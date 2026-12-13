@@ -136,14 +136,30 @@ describe("recommend_pattern against the fixtures", () => {
 describe("recommend_pattern limit and results", () => {
   it("AC-RP-3 limit default, range and fewer results", async () => {
     const client = await connect();
-    const defaulted = await rankedFor(client, { need: "card with a table of records" });
-    expect(defaulted.map((r) => r.id)).toEqual(["fixture-data-table", "fixture-sign-in"]);
+    const defaulted = await rankedFor(client, { need: "card form" });
+    expect(defaulted.map((r) => r.id)).toEqual(["fixture-sign-in", "fixture-order-form", "fixture-data-table"]);
+    const explicit = await rankedFor(client, { need: "card form", limit: 2 });
+    expect(explicit.length).toBe(2);
+    expect(explicit.map((r) => r.id)).toEqual(defaulted.slice(0, 2).map((r) => r.id));
     const fiveAllowed = await rankedFor(client, { need: "email and password form", limit: 5 });
     expect(fiveAllowed.map((r) => r.id)).toEqual(["fixture-sign-in", "fixture-order-form"]);
     const one = await rankedFor(client, { need: "email and password form", limit: 1 });
     expect(one.map((r) => r.id)).toEqual(["fixture-sign-in"]);
     const three = await rankedFor(client, { need: "sign in", limit: 3 });
     expect(three.length).toBe(1);
+  });
+
+  it("AC-RP-3 limit rejects 0, 6 and 2.5", async () => {
+    const client = await connect();
+    const zero = await callToolRaw(client, "recommend_pattern", { need: "sign in", limit: 0 });
+    expect(zero.isError).toBe(true);
+    expect(readErrorBody(zero)).toMatchObject({ code: "INVALID_INPUT", field: "limit", rule: "min" });
+    const six = await callToolRaw(client, "recommend_pattern", { need: "sign in", limit: 6 });
+    expect(six.isError).toBe(true);
+    expect(readErrorBody(six)).toMatchObject({ code: "INVALID_INPUT", field: "limit", rule: "max" });
+    const fraction = await callToolRaw(client, "recommend_pattern", { need: "sign in", limit: 2.5 });
+    expect(fraction.isError).toBe(true);
+    expect(readErrorBody(fraction)).toMatchObject({ code: "INVALID_INPUT", field: "limit", rule: "integer" });
   });
 
   it("AC-RP-4 NO_MATCH suggestions and the empty-patterns message", async () => {
@@ -162,6 +178,22 @@ describe("recommend_pattern limit and results", () => {
       "fixture-order-form",
       "fixture-sign-in",
     ]);
+  });
+
+  it("AC-RP-4 suggestions are sorted even when patterns load out of order", async () => {
+    const reversed: DataSet = {
+      ...data,
+      patterns: [...data.patterns].reverse(),
+      indexes: buildIndexes({ components: data.components }, [...data.patterns].reverse()),
+    };
+    const client = await connect(reversed);
+    const miss = await callToolRaw(client, "recommend_pattern", { need: "weather forecast" });
+    expect(readErrorBody(miss)).toEqual({
+      code: "NO_MATCH",
+      message:
+        "No pattern matches 'weather forecast'. Available patterns: fixture-data-table, fixture-order-form, fixture-sign-in.",
+      suggestions: ["fixture-data-table", "fixture-order-form", "fixture-sign-in"],
+    });
   });
 
   it("AC-RP-2 returned pattern carries the fixture fields unchanged", async () => {
@@ -279,6 +311,8 @@ describe("recommend_pattern input errors", () => {
       expect(result.isError).toBe(true);
       expect(result.structuredContent).toBeUndefined();
       expect(readErrorBody(result)).toEqual(testCase.error);
+      const next = await recommend(client, { need: "sign in" });
+      expect((next.patterns as Array<Record<string, unknown>>)[0]?.id).toBe("fixture-sign-in");
     });
   }
 });
