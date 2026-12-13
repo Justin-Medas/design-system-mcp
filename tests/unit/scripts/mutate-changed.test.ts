@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mutateChanged, selectMutationFiles } from "../../../scripts/mutate-changed.mjs";
+import { gitDiffArgs, mutateChanged, selectMutationFiles } from "../../../scripts/mutate-changed.mjs";
 
 describe("mutate-changed", () => {
   it("AC-CI-2 keeps added and modified src TypeScript files", () => {
@@ -52,5 +52,14 @@ describe("mutate-changed", () => {
     expect(seen.base).toBe("origin/integration");
     expect(seen.args).toEqual(["run", "--mutate", "src/a.ts,src/b.ts"]);
     expect(exitCode).toBe(3);
+  });
+
+  it("AC-CI-2 diffs with --diff-filter=AM and without --no-renames", () => {
+    expect(gitDiffArgs("origin/integration")).toEqual([
+      "diff",
+      "--name-status",
+      "--diff-filter=AM",
+      "origin/integration...HEAD",
+    ]);
   });
 });

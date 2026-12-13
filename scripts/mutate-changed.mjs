@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 const DEFAULT_BASE = "origin/integration";
 const SKIP_MESSAGE = "No changed source files; mutation testing skipped.";
 
-// Input: lines of `git diff --name-status --no-renames <base>...HEAD`.
+// Input: lines of `git diff --name-status --diff-filter=AM <base>...HEAD` (specs/11 §5).
 export function selectMutationFiles(nameStatus) {
   return nameStatus
     .split("\n")
@@ -26,8 +26,12 @@ export function mutateChanged({ base, gitNameStatus, runStryker, log }) {
   return runStryker(["run", "--mutate", files.join(",")]);
 }
 
+export function gitDiffArgs(base) {
+  return ["diff", "--name-status", "--diff-filter=AM", `${base}...HEAD`];
+}
+
 function gitNameStatus(base) {
-  return execFileSync("git", ["diff", "--name-status", "--no-renames", `${base}...HEAD`], { encoding: "utf8" });
+  return execFileSync("git", gitDiffArgs(base), { encoding: "utf8" });
 }
 
 function runStryker(args) {

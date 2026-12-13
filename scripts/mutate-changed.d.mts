@@ -1,3 +1,4 @@
+export function gitDiffArgs(base: string): string[];
 export function selectMutationFiles(nameStatus: string): string[];
 export function mutateChanged(deps: {
   base: string;
