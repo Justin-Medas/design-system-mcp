@@ -1,0 +1,5 @@
+# Paths that change the agents' rules, prompts, gates or specs need Justin's review (specs/11 §2, ADR-18).
+/specs/ @Justin-Medas
+/.claude/ @Justin-Medas
+/CLAUDE.md @Justin-Medas
+/.github/ @Justin-Medas

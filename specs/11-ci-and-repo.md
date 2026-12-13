@@ -94,11 +94,18 @@ When the environment variable `STRYKER=1` is set (the script sets it), `vitest.c
 
 | Branch | Who merges | Rules (repository rulesets) |
 |---|---|---|
-| `main` | Justin | PR required; 1 approval; all checks in §3 plus CodeQL required; no force push; squash merge only |
+| `main` | Justin | PR required; 1 approval; all checks in §3 plus CodeQL required; no force push; merge commits only (squashing `integration` into `main` would make the two branches diverge after the first release) |
 | `integration` | Orchestrator agent (`gh pr merge --squash --delete-branch`) | PR required; 0 approvals but "Require review from Code Owners" on, so PRs touching code-owned paths need Justin; all checks in §3 plus CodeQL required; branch must be up to date before merging; no force push |
 | `task/FR-XXX-short-name` | Builder agent pushes | none |
 
-During setup, Justin confirms with a test PR that a PR touching only `src/` can merge into `integration` without approval and one touching `specs/` cannot.
+During setup, a test PR confirms that a PR touching only non-owned paths can merge into `integration` without approval and one touching `specs/` cannot.
+
+Setup notes:
+
+- Required status checks are added to both rulesets once `ci.yml` has merged (task A4) and each job has reported at least once. Requiring them earlier would block every PR, because no workflow exists to report them.
+- Repository admins may bypass the rulesets in pull requests only (never by direct push), so Justin can merge his own `spec-change` PRs. Agents running locally act with Justin's token, so no prompt ever uses `gh pr merge --admin`.
+- "Allow GitHub Actions to create and approve pull requests" stays off and the default workflow token is read-only. No workflow needs `GITHUB_TOKEN` to open PRs (the agent loop uses the Claude app's token, the baseline workflow uses `BASELINE_BOT_TOKEN`), and an approval from Actions could satisfy `main`'s approval rule without Justin.
+- Repository merge settings: squash and merge commits allowed (rulesets restrict each branch), rebase merging off, head branches deleted after merge, "update branch" button on.
 
 The release PR from `integration` to `main` is opened by the orchestrator after writing `REPORT.md`, so Justin can approve and merge it.
 

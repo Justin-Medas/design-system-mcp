@@ -46,6 +46,8 @@ Each entry: the decision, then why. Changing one is a `spec-change`.
 | 13 | Track A "CI gates" task reviewed by agent | It changes `.github/`, which is code-owned, so Justin approves it | ADR-18 |
 | 14 | `examples: [code]` | `examples: [{ title, code }]` | ADR-14 |
 | 15 | Branch protection setup | Also CODEOWNERS and a test PR confirming code-owner review works on `integration` | `11` §6 |
+| 16 | Allow GitHub Actions to create and approve pull requests | Off; workflow token read-only by default | `11` §6 setup notes |
+| 17 | Branch protection with required checks from the start | Required checks added once `ci.yml` exists | `11` §6 setup notes |
 
 ## 3. Open questions for Justin
 

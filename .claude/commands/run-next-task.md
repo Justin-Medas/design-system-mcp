@@ -33,7 +33,7 @@ Find merged PRs labeled `provisional` (`gh pr list --state merged --label provis
 3. `NEEDS_HUMAN`: go to step 6.
 4. `APPROVE`:
    1. Check out the PR branch and commit the PROGRESS.md change for this task: status `merged` (Review `agent`) or `provisional` (Review `human`), the PR number, the round count, and a Log entry (date, ID, 3-line summary). For `provisional`, also add the task to the Human Review Queue. Push, and wait for CI again.
-   2. If the branch is behind `integration`, run `gh pr update-branch <n>` and wait for CI. Then merge: `gh pr merge <n> --squash --delete-branch`. If the merge is blocked only because the PR touches a code-owned path (specs/, .claude/, CLAUDE.md, .github/), request Justin's review (`gh pr edit <n> --add-reviewer <his login>`), comment that it is approved by the reviewer agent and waiting on him, and go to step 7. The next run merges it once he approves.
+   2. If the branch is behind `integration`, run `gh pr update-branch <n>` and wait for CI. Then merge: `gh pr merge <n> --squash --delete-branch`. Never pass `--admin` or otherwise bypass branch rules. If the merge is blocked only because the PR touches a code-owned path (specs/, .claude/, CLAUDE.md, .github/), request Justin's review (`gh pr edit <n> --add-reviewer <his login>`), comment that it is approved by the reviewer agent and waiting on him, and go to step 7. The next run merges it once he approves.
    3. For `provisional`, add the label `provisional`, assign the PR to Justin, and comment: "Merged as provisional. Comment /approve or /reject <reason>."
 
 ## 6. Escalate
