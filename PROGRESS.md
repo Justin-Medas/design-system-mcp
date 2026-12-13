@@ -49,7 +49,7 @@
 | FR-044 | hardcoded-spacing rule | E | todo | FR-040 | agent | | 0 |
 | FR-045 | Accessibility rules | E | todo | FR-040 | agent | | 0 |
 | FR-046 | Known-good and known-bad fixtures end to end | E | todo | FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
-| FR-047 | Example app workspace, theme and routing | F | todo | FR-001, FR-018 | agent | | 0 |
+| FR-047 | Example app workspace, theme and routing | F | merged | FR-001, FR-018 | agent | #42 | 1 |
 | FR-048 | App shell and formatters | F | todo | FR-047 | agent | | 0 |
 | FR-049 | Mock API | F | todo | FR-047 | agent | | 0 |
 | FR-050 | Login screen | F | todo | FR-048, FR-049 | agent | | 0 |
@@ -125,6 +125,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-047 (#42): `example-app/` npm workspace (Vite, exact pins, tsconfig, Playwright config per specs/10 §5) with the theme, hash routing and five placeholder screens.
+  Root `package.json` gains `workspaces` and the `typecheck`, `app:dev`, `app:build`, `test:visual` and `test:visual:docker` scripts of specs/11 §1.
+  Approved in round 1. Reviewer note: `example-app/tsconfig.tsbuildinfo` is not in the specs/11 §2 `.gitignore` list; it must not be committed.
 
 - 2026-12-13 FR-032 (#41): `src/tools/get-tokens.ts` (strict input, optional `group`, `mode` defaulting to `light`) returns tokens per specs/01 §6, registered third in TOOLS.
   Output reports `group: "all"` when no group is given and keeps snapshot and TokenGroup order.
