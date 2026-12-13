@@ -194,7 +194,7 @@
       "slots": [],
       "a11yNotes": ["Give each option visible text so that screen readers announce the choice."],
       "examples": [
-        { "title": "Option inside a select", "code": "import { InputLabel, MenuItem, Select } from \"@mui/material\";\nexport default function Example() {\n  return (\n    <Select value=\"monthly\" labelId=\"frequency-label\" label=\"Frequency\">\n      <MenuItem value=\"monthly\">Monthly</MenuItem>\n      <MenuItem value=\"yearly\">Yearly</MenuItem>\n    </Select>\n  );\n}\n" }
+        { "title": "Option inside a select", "code": "import { InputLabel, MenuItem, Select, Stack } from \"@mui/material\";\nexport default function Example() {\n  return (\n    <Stack spacing={1}>\n      <InputLabel id=\"frequency-label\">Frequency</InputLabel>\n      <Select value=\"monthly\" labelId=\"frequency-label\" label=\"Frequency\">\n        <MenuItem value=\"monthly\">Monthly</MenuItem>\n        <MenuItem value=\"yearly\">Yearly</MenuItem>\n      </Select>\n    </Stack>\n  );\n}\n" }
       ]
     },
     {
@@ -219,7 +219,7 @@
       "slots": [],
       "a11yNotes": ["Pair every Select with a visible label and set labelId so that assistive technology names it.", "Keep option text specific so that the choice is clear when announced."],
       "examples": [
-        { "title": "Outlined select", "code": "import { InputLabel, MenuItem, Select } from \"@mui/material\";\nexport default function Example() {\n  return (\n    <Select value=\"monthly\" labelId=\"frequency-label\" label=\"Frequency\" variant=\"outlined\">\n      <MenuItem value=\"monthly\">Monthly</MenuItem>\n      <MenuItem value=\"yearly\">Yearly</MenuItem>\n    </Select>\n  );\n}\n" }
+        { "title": "Outlined select", "code": "import { InputLabel, MenuItem, Select, Stack } from \"@mui/material\";\nexport default function Example() {\n  return (\n    <Stack spacing={1}>\n      <InputLabel id=\"frequency-label\">Frequency</InputLabel>\n      <Select value=\"monthly\" labelId=\"frequency-label\" label=\"Frequency\" variant=\"outlined\">\n        <MenuItem value=\"monthly\">Monthly</MenuItem>\n        <MenuItem value=\"yearly\">Yearly</MenuItem>\n      </Select>\n    </Stack>\n  );\n}\n" }
       ]
     },
     {
