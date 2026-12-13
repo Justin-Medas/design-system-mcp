@@ -50,7 +50,7 @@
 | FR-045 | Accessibility rules | E | todo | FR-040 | agent | | 0 |
 | FR-046 | Known-good and known-bad fixtures end to end | E | todo | FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-047 | Example app workspace, theme and routing | F | merged | FR-001, FR-018 | agent | #42 | 1 |
-| FR-048 | App shell and formatters | F | todo | FR-047 | agent | | 0 |
+| FR-048 | App shell and formatters | F | merged | FR-047 | agent | #43 | 2 |
 | FR-049 | Mock API | F | todo | FR-047 | agent | | 0 |
 | FR-050 | Login screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-051 | Accounts screen | F | todo | FR-048, FR-049 | agent | | 0 |
@@ -125,6 +125,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-048 (#43): `example-app/src/App.tsx` shell (AppBar "Example Bank", link Tabs with the current route selected, one `Container component="main"`, no shell on login).
+  `example-app/src/format.ts` gives `formatCurrency`, `formatPercent` (two decimals) and `formatDate` (en-US, UTC, "Nov 30, 2026"); the specs name no date or percent format.
+  Round 2 made the FR-048-3 test load the formatter under America/New_York, so it fails without `timeZone: "UTC"`.
 
 - 2026-12-13 FR-047 (#42): `example-app/` npm workspace (Vite, exact pins, tsconfig, Playwright config per specs/10 §5) with the theme, hash routing and five placeholder screens.
   Root `package.json` gains `workspaces` and the `typecheck`, `app:dev`, `app:build`, `test:visual` and `test:visual:docker` scripts of specs/11 §1.
