@@ -5,7 +5,7 @@
 |----|-------|-------|--------|------------|--------|----|--------|
 | FR-001 | Package, TypeScript, lint and test tooling | A | merged | none | agent | #9 | 1 |
 | FR-002 | Mutation testing and baseline guard scripts | A | merged | FR-001 | agent | #16 | 2 |
-| FR-003 | Logger and configuration | A | todo | FR-001 | agent | | 0 |
+| FR-003 | Logger and configuration | A | merged | FR-001 | agent | #17 | 2 |
 | FR-004 | Text normalization and did-you-mean | A | merged | FR-001 | agent | #13 | 2 |
 | FR-005 | Data schemas and JSON Schema generation | A | merged | FR-001 | agent | #10 | 2 |
 | FR-006 | TypeScript sandbox helper | A | merged | FR-001 | agent | #11 | 2 |
@@ -123,6 +123,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-003 (#17): `src/logger.ts` writes `design-system-mcp [<level>] <message>` lines at or above the set level, to a given stream or to stderr through `console.error`.
+  `src/config.ts` `resolveConfig(env, cwd, moduleUrl)` resolves the data dir and log level, falling back to `warn` with a warning.
+  Round 2 made the stream optional (stderr by default) and made the FR-003-2 test set conflicting `process.env` values.
 
 - 2026-12-13 FR-002 (#16): `stryker.config.mjs`, `scripts/mutate-changed.mjs` and `scripts/check-baseline-guard.mjs`, with the `mutate:changed`, `mutate:all` and `guard:baselines` scripts.
   With `STRYKER=1`, Vitest runs only the unit and in-memory contract tests; mutate:changed skips cleanly when no src/ file changed.
