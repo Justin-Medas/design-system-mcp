@@ -4,7 +4,7 @@
 H
 
 ## Goal
-Write the README with setup steps for Claude Code and Claude Desktop, the five tools, the configuration and the development commands.
+Complete the README with setup steps for Claude Code and Claude Desktop, the configuration and the development commands, keeping the project overview it already has.
 
 ## Spec references
 - specs/00 §1, §4, §6, §7 item 6
@@ -14,8 +14,8 @@ Write the README with setup steps for Claude Code and Claude Desktop, the five t
 - specs/12 §3 (OQ-3, OQ-4)
 
 ## Scope
-Create:
-- `README.md`: what the server is and who it is for; requirements (Node 26, at least 24); install and build; Claude Code and Claude Desktop setup exactly as specs/04 §8; the five tools with their titles and one line each; `DS_MCP_DATA_DIR` and `DS_MCP_LOG_LEVEL` with their defaults; the development commands of specs/11 §1; the example app (`npm run app:dev`); how the project is built by the agent loop (links to `specs/`, `CLAUDE.md` and `PROGRESS.md`); credit to MUI (MIT) and the repository license (MIT, OQ-3); runs from a clone, not npm (OQ-4); a marked place for the demo GIF that Justin records.
+Create or change:
+- `README.md`: it already exists, with Justin's project overview (added in a `spec-change` PR before this task). Keep its sections and wording, and change them only where they disagree with the specs. The overview already covers what the server is and who it is for, the five tools with their titles and one line each (its tool table is the one FR-064-2 checks), how the project is built by the agent loop (links to `specs/`, `CLAUDE.md` and `PROGRESS.md`), and the credit to MUI (MIT) and the repository license (MIT, OQ-3). Replace its "Status: under construction" note with the setup sections, and add: requirements (Node 26, at least 24); install and build; Claude Code and Claude Desktop setup exactly as specs/04 §8; `DS_MCP_DATA_DIR` and `DS_MCP_LOG_LEVEL` with their defaults; the development commands of specs/11 §1; the example app (`npm run app:dev`); runs from a clone, not npm (OQ-4); a marked place for the demo GIF that Justin records.
 - `tests/unit/docs/readme.test.ts`.
 
 Out of scope:

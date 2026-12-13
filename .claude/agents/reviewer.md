@@ -34,5 +34,5 @@ Do not comment on style the linter covers. Do not ask for changes the specs do n
 Post your result on the PR with `gh pr comment <n>` and return the same text. Start with exactly one of:
 
 - `APPROVE`, then one or two lines on what you checked.
-- `REQUEST_CHANGES`, then a numbered list of specific fixes. Each cites `file:line`, says what is wrong, which spec section or criterion it breaks, and what correct looks like.
+- `REQUEST_CHANGES`, then a numbered list of specific fixes. Each starts with one category tag in brackets, the name of the check it comes from: `[tests-that-bite]`, `[spec-match]`, `[scope]`, `[gates]`, `[boundaries]`, `[contradictions]`, `[visual]`, `[pr-body]` or `[other]`. Each cites `file:line`, says what is wrong, which spec section or criterion it breaks, and what correct looks like.
 - `NEEDS_HUMAN`, when the requirement or the specs are ambiguous or contradict each other, so no code change can satisfy both. State both positions, cite the spec sections, and say which tasks are affected.

@@ -67,6 +67,8 @@
 | FR-062 | LLM eval judge and runner | G | todo | FR-060, FR-061 | agent | | 0 |
 | FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-062 | human | | 0 |
 | FR-064 | README and client setup docs | H | todo | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | | 0 |
+| FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
+| FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
@@ -78,9 +80,13 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Blocked
 (Task, reason, and the tasks it holds up.)
 
+- FR-013: waits for OQ-9 (leftover branch over the size limit). Holds up FR-040, and through it FR-041 to FR-046, the patterns FR-035 to FR-039, FR-055 to FR-059 and FR-064.
+
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
+
+- **OQ-9** (raised by the builder on FR-013, 2026-12-13): `origin/task/FR-013-validator-parser-walker-style` already has a commit with no PR (2fb8fbc, claude[bot], 2026-12-13 20:17 UTC, from an earlier run that stopped). It adds 442 lines in 6 files (`src/validate/parse.ts`, `walk.ts`, `style.ts` and their tests), against the requirement's Size of ~230 and the ~300-line limit (CLAUDE.md rule 5). It is cut from FR-012 (513d3c5) and is behind `integration`. The builder did not run the gates on it or change it. Options: (a) keep the commit, rebase it and send it to review with an exception to the size limit; (b) delete the branch and have a builder redo FR-013 from `integration` within the size; (c) split FR-013 (for example, style traversal into its own task; spec change). Needed before FR-013.
 
 
 ## Answered Questions
@@ -123,8 +129,49 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 - **PQ-17** Visual-Changes PRs and the CI wait (specs/10 §6; .claude/commands/run-next-task.md step 4): the orchestrator waits for CI and counts failures before it adds `update-baselines` in step 4.3. FR-055's PR (the first baselines) fails the visual job until the workflow has run, which can count toward the three-failure escalation. Options: (a) add the label before waiting on CI; (b) do not count visual failures until the baselines are updated. Code-owned path (.claude/). Needed before FR-055. **Answer (Justin, 2026-12-12):** (a). run-next-task now adds the label before it waits on CI.
 - **PQ-18** The baseline task FR-063 vs the builder prompt (specs/03 §5): .claude/agents/builder.md forbids running `npm run eval:llm` and touching specs/, and run-next-task never merges `spec-change` PRs, so the task's PROGRESS.md entry is not added at merge time. Options: (a) Justin runs the eval and opens the PR; (b) amend builder.md for this one task; (c) a `workflow_dispatch` job that runs the eval and uploads the baseline as an artifact. Needed before FR-063. **Answer (Justin, 2026-12-12):** (a). Justin runs FR-063 (specs/03 §5); its file has a Runner section and the loop skips it.
 
+## Routing Ledger
+(One row per merged task, added with its PROGRESS.md change. Source `backfill` rows are the baseline in specs/baselines/builder-routing-backtest.md. FR-014 has Rounds `n/a`: its PR has no reviewer comment, so reports skip it. Rules: specs/11 §11.)
+
+| ID | PR | Builder | Score | Rounds | Needs human | Source |
+|----|----|---------|-------|--------|-------------|--------|
+| FR-001 | #9 | sonnet | 3 | 1 | no | backfill |
+| FR-002 | #16 | haiku | 6 | 2 | no | backfill |
+| FR-003 | #17 | haiku | 1 | 2 | no | backfill |
+| FR-004 | #13 | haiku | 2 | 2 | no | backfill |
+| FR-005 | #10 | sonnet | 6 | 2 | no | backfill |
+| FR-006 | #11 | sonnet | 1 | 2 | no | backfill |
+| FR-007 | #14 | haiku | 2 | 2 | no | backfill |
+| FR-008 | #18 | haiku | 2 | 2 | no | backfill |
+| FR-009 | #19 | haiku | 2 | 2 | no | backfill |
+| FR-010 | #15 | haiku | 1 | 1 | no | backfill |
+| FR-011 | #20 | haiku | 6 | 2 | no | backfill |
+| FR-012 | #46 | haiku | 4 | 2 | no | backfill |
+| FR-014 | #21 | haiku | 2 | n/a | no | backfill |
+| FR-015 | #23 | haiku | 2 | 2 | no | backfill |
+| FR-016 | #33 | haiku | 3 | 2 | no | backfill |
+| FR-018 | #27 | haiku | 5 | 3 | no | backfill |
+| FR-019 | #32 | haiku | 5 | 3 | no | backfill |
+| FR-030 | #35 | haiku | 4 | 2 | no | backfill |
+| FR-031 | #40 | haiku | 4 | 2 | no | backfill |
+| FR-032 | #41 | haiku | 2 | 2 | no | backfill |
+| FR-033 | #31 | haiku | 2 | 2 | no | backfill |
+| FR-034 | #34 | haiku | 4 | 2 | no | backfill |
+| FR-047 | #42 | haiku | 3 | 1 | no | backfill |
+| FR-048 | #43 | haiku | 2 | 2 | no | backfill |
+| FR-049 | #44 | haiku | 4 | 1 | no | backfill |
+| FR-065 | #49 | sonnet | 7 | 2 | yes | routed |
+| FR-066 | #53 | sonnet | 6 | 2 | no | routed |
+
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-066 (#53): `scripts/check-retro-records.mjs` exports a pure `checkRecords({ progress, taskLog })` and a CLI that prints one `FR-NNN: message` line per gap of specs/11 §12.6 and exits 1 on any gap.
+  The `retro:check` script runs it; fixtures in `tests/fixtures/retro/` cover a complete record set and each gap kind; `n/a` rounds and unfinished tasks need no rework notes or records.
+  Round 2 removed a committed `example-app/tsconfig.tsbuildinfo`. Mutation has no score here, since Stryker covers only `src/`.
+
+- 2026-12-13 FR-065 (#49): `scripts/routing-score.mjs` scores a requirement file by specs/11 §11.1 and `scripts/routing-report.mjs` checks the Routing Ledger by §11.4, with the `routing:score` and `routing:report` scripts.
+  Round 2 grouped routed rows by score range and builder together and built the backfill baseline from Haiku rows only (17 / 1.82 and 4 / 2.50), and removed a committed `tsbuildinfo`.
+  Approved in round 2; Justin merged it because the CI runs on the fix commits waited for approval (`action_required`, counted as 2 failed runs with no jobs).
 
 - 2026-12-13 FR-012 (#46): `src/validate/issues.ts` gives rule severities, the Issue and ValidationResult Zod schemas (severity and count refinements) and `finalize(issues, muiVersion)` (dedupe, sort).
   Code fixtures `tests/fixtures/code/{known-good,known-bad,parse-error}.tsx` and their `.expected.json` per specs/06 §12; eslint ignores and tsconfig excludes `tests/fixtures/code` only (OQ-7).
