@@ -1,0 +1,60 @@
+# 12 Decisions, plan corrections and open questions
+
+## 1. Architecture decisions
+
+Each entry: the decision, then why. Changing one is a `spec-change`.
+
+| ID | Decision | Why |
+|---|---|---|
+| ADR-01 | Pin `@mui/material` and `@mui/icons-material` 9.6.0 | Latest release at spec time; the plan named no version. Pinning keeps the snapshot, tests and example app on one version. |
+| ADR-02 | TypeScript 6.0.3, not 7 | TypeScript 7 (the native compiler) ships only an unstable JavaScript API, and `typescript-eslint` 8.75 requires TypeScript below 6.1. The generator needs the stable compiler API. |
+| ADR-03 | Babel parser for `validate_code`; TypeScript stays a dev dependency | Babel is small, gives 1-based lines, throws located syntax errors, and keeps the runtime light. No type-checking is needed at run time because props come from the snapshot. |
+| ADR-04 | Low-level SDK `Server` with our own dispatcher instead of `McpServer.registerTool` | One place controls input validation and the exact error shape, independent of how the SDK version in use reports validation failures. |
+| ADR-05 | Tool errors are results with `isError: true` and a JSON text body, no `structuredContent`; only an unknown tool name is a JSON-RPC error | The model sees and can act on the error. Leaving out `structuredContent` avoids clients rejecting error bodies that do not match `outputSchema`. |
+| ADR-06 | Outputs that were arrays in the plan are wrapped in objects (`{ total, components }`, `{ need, patterns }`) | MCP `structuredContent` must be a JSON object. |
+| ADR-07 | Category value `data-display` instead of "data display" | Enum values without spaces are easier for models and JSON Schema. |
+| ADR-08 | Severities: `hardcoded-*` are warnings, everything else is an error; `valid` means no errors | A literal color should lower the eval's token score, not hard-fail the whole screen. Unknown props, bad values and missing labels are real defects. |
+| ADR-09 | Unimported capitalized names that match curated components are checked as MUI | Engineers and models often validate fragments without import lines (D-07). |
+| ADR-10 | The snapshot stores every `@mui/material` export name | So `unknown-component` flags only names MUI really lacks, not real but uncurated exports such as `CssBaseline`. |
+| ADR-11 | Deterministic keyword and phrase scoring for `recommend_pattern` | The server makes no model or network calls; scoring is testable to the exact number. |
+| ADR-12 | LLM evals: Sonnet 5.5 builds at effort `medium`, Opus 5.5 judges at effort `high`, three judge runs with the median; no server-side refusal fallbacks | Sonnet mirrors the everyday engineering model and the project's own builder; Opus is the plan's judge. A refusal fallback would swap the measured model, so a refusal is retried once and otherwise reported as inconclusive. |
+| ADR-13 | A fifth rubric criterion, `requirements` (does the screen contain what the prompt asked for) | The plan's four criteria could all score 5 on a screen that skips the review step the prompt required. |
+| ADR-14 | `examples` are `{ title, code }` objects; `a11yNotes` and `layoutNotes` are string arrays | Titles help a model pick the right example; lists are easier to check and render than paragraphs. |
+| ADR-15 | Visual baselines only from the pinned Playwright Docker image, written only by a label-triggered workflow with a bot token | Screenshots differ across operating systems; a bot token is needed so the baseline commit starts CI again. |
+| ADR-16 | The blocking `npm audit` gate covers production dependencies only; the full audit is a warning and runs nightly | A transient advisory in a dev-only tool should not stop every PR. |
+| ADR-17 | Node 26 in CI, `engines >=24`, a Node 24 test job | Vitest 5 needs Node 22.12, 24 or 26+; Node 26 is the active LTS in December 2026. |
+| ADR-18 | CODEOWNERS on `specs/`, `.claude/`, `CLAUDE.md`, `.github/`, with code-owner review required on `integration` | Agents cannot change their own rules, prompts, gates or baselines without Justin, while ordinary code PRs still merge without him. |
+| ADR-19 | `PROGRESS.md` changes only through PRs; in-flight status is read from PRs and labels (`11` §10) | `integration` is protected, so the orchestrator cannot push status commits to it directly. |
+| ADR-20 | LLM evals run on PRs that touch relevant paths, plus nightly, not on every PR | Each run costs money and minutes; PRs that touch only docs, the example app or CI cannot change the score. |
+
+## 2. Corrections to `docs/plan.md`
+
+| # | Plan says | Specs say | Where |
+|---|---|---|---|
+| 1 | CLAUDE.md goal: "a remote MCP server ... to engineers, designers and PMs" | Local stdio server for engineers; remote and designers/PMs are non-goals | `00` §3, §6. Fix the Goal line in CLAUDE.md. |
+| 2 | Install Node 20 or newer | Node 26 (24 minimum) | `11` §2, ADR-17 |
+| 3 | Repo layout in section 1 | Adds `data/`, `curation/`, `schemas/`, `scripts/`, `evals/llm/`, `example-app/`, `docs/`, `specs/baselines/` | `04` §1 |
+| 4 | Tool outputs that are arrays | Wrapped in objects | ADR-06 |
+| 5 | "DataGrid-free Table" | DataGrid is MUI X, out of scope; Table is the core component | `00` §6 |
+| 6 | LLM-judged evals on every PR | Relevant paths plus nightly | ADR-20 |
+| 7 | Rubric with four criteria | Five criteria | ADR-13 |
+| 8 | Orchestrator sets statuses in `PROGRESS.md` directly | Through PRs; in-flight status from GitHub | ADR-19. Update `run-next-task.md` step 1 to resolve status from open PRs and labels. |
+| 9 | Agent loop concurrency not stated | One orchestrator at a time (`agent-loop` concurrency group) | `11` §4 |
+| 10 | Setup labels: `needs-human`, `spec-change` | Also `provisional`, `update-baselines` | `11` §7 |
+| 11 | Setup secrets: Claude app auth | Also `ANTHROPIC_API_KEY` for evals and `BASELINE_BOT_TOKEN` | `11` §8 |
+| 12 | Track G depends on "C, D tool, E" | The deterministic suite also needs the generated snapshot (B6) and the five patterns (provisional) | `03` §1 |
+| 13 | Track A "CI gates" task reviewed by agent | It changes `.github/`, which is code-owned, so Justin approves it | ADR-18 |
+| 14 | `examples: [code]` | `examples: [{ title, code }]` | ADR-14 |
+| 15 | Branch protection setup | Also CODEOWNERS and a test PR confirming code-owner review works on `integration` | `11` §6 |
+
+## 3. Open questions for Justin
+
+Defaults below apply until answered. Answering one is a `spec-change` PR (or a reply the planner turns into one).
+
+| ID | Question | Default |
+|---|---|---|
+| OQ-1 | The plan names the repo `design-system-mcp`; this folder is `ui-component-mcp`. Which name for the GitHub repo and the server? | `design-system-mcp` |
+| OQ-2 | LLM evals cost real money on each qualifying PR (a few dollars per run is the rough expectation; the harness prints the actual figure). Keep them on PRs after seeing the first run's cost, or move them to nightly only? | PRs touching relevant paths, plus nightly |
+| OQ-3 | License for the repo? | MIT |
+| OQ-4 | Publish to npm later so users can run `npx design-system-mcp`? | Not in v1 |
+| OQ-5 | Should the eval builder model be Opus 5.5 instead of Sonnet 5.5 (higher scores, higher cost, less like everyday use)? | Sonnet 5.5 |

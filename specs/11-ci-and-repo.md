@@ -1,0 +1,150 @@
+# 11 CI and repo
+
+## 1. npm scripts (root `package.json`)
+
+| Script | Command |
+|---|---|
+| `build` | `tsc -p tsconfig.build.json` |
+| `typecheck` | `tsc -p tsconfig.json --noEmit && npm run typecheck -w example-app --if-present` |
+| `lint` | `eslint .` |
+| `test` | `npm run build && vitest run` |
+| `test:unit` | `vitest run --project unit` |
+| `test:contract` | `npm run build && vitest run --project contract` |
+| `test:data` | `vitest run --project data` |
+| `test:evals` | `vitest run --project evals` |
+| `mutate:changed` | `node scripts/mutate-changed.mjs` |
+| `mutate:all` | `stryker run` |
+| `schemas` / `schemas:check` | `tsx scripts/generate-schemas.ts` / same with `--check` |
+| `snapshot` / `snapshot:check` | `tsx scripts/generate-snapshot.ts` / same with `--check` |
+| `eval:llm` | `npm run build && tsx evals/llm/run.ts` |
+| `app:dev` / `app:build` | `npm run dev -w example-app` / `npm run build -w example-app` |
+| `test:visual` | `npm run test:visual -w example-app` |
+| `test:visual:docker` | Runs `npm ci && npm run test:visual` inside `mcr.microsoft.com/playwright:v1.66.0-noble` with the repo mounted and `node_modules` in an anonymous volume, so the host's `node_modules` are untouched |
+| `audit:prod` | `npm audit --omit=dev --audit-level=high` |
+| `guard:baselines` | `node scripts/check-baseline-guard.mjs` |
+| `check` | `npm run lint && npm run typecheck && npm run schemas:check && npm test` |
+
+These are the commands for the CLAUDE.md "Commands" section: Install `npm ci`; Test (all) `npm test`; Lint `npm run lint && npm run typecheck`; Mutation `npm run mutate:changed`; Evals `npm run test:evals` (deterministic) and `npm run eval:llm` (LLM-judged, needs `ANTHROPIC_API_KEY`).
+
+Vitest config sets `passWithNoTests: true` so empty projects do not fail early in the build.
+
+## 2. Repo files
+
+- `.nvmrc`: `26`.
+- `.gitignore`: `node_modules`, `dist`, `.cache`, `reports`, `coverage`, `test-results`, `playwright-report`, `evals/llm/results`, `example-app/dist`, `.env*`, `.DS_Store`.
+- `eslint.config.js`: flat config; `typescript-eslint` `recommendedTypeChecked` for `src`, `tests`, `scripts`, `evals`, `example-app/src`; `eqeqeq`; `@typescript-eslint/no-floating-promises`; the import and console rules of `04` §2. Ignores build output, reports and `example-app/public/mockServiceWorker.js`.
+- `.github/CODEOWNERS`: `/specs/`, `/.claude/`, `/CLAUDE.md`, `/.github/` owned by Justin. `PROGRESS.md`, `REPORT.md` and `data/` are not code-owned.
+- `.github/dependabot.yml`: `npm` at `/` weekly with minor and patch updates grouped; majors of `@mui/*` ignored (a MUI major is a planned PR, `08` §8); `github-actions` weekly.
+
+## 3. `ci.yml`
+
+Triggers: `pull_request` to `integration` or `main`; `push` to `integration` or `main`. Top-level `permissions: contents: read`. Concurrency group `ci-${{ github.ref }}` with cancel-in-progress. Every third-party action is pinned to a commit SHA (Dependabot keeps them current). Node from `.nvmrc` with npm caching.
+
+**Bootstrapping rule**: a job whose input does not exist yet (no `data/components.json`, no `example-app/package.json`, no `evals/llm/run.ts`) prints a `::notice::` saying why and exits 0. Once the input exists, the job is enforced. This lets Track A merge CI before the tracks that feed it.
+
+| Job | Runs on | Steps | Fails when |
+|---|---|---|---|
+| `quality` | PR and push | `npm ci`, `lint`, `typecheck`, `schemas:check`, `snapshot:check` (bootstrapping rule), `build`, `vitest run` (all projects) | any step fails |
+| `node-24` | PR and push | Node 24: `npm ci`, `build`, `vitest run --project unit --project contract` | any step fails |
+| `mutation` | PR | `checkout` with full history, `npm ci`, `mutate:changed -- --base origin/${{ github.base_ref }}`; uploads `reports/mutation` | score below 70% on changed `src` files (§5) |
+| `visual` | PR and push | In container `mcr.microsoft.com/playwright:v1.66.0-noble`: `npm ci`, `test:visual` (bootstrapping rule); uploads `test-results` on failure | screenshot diff, axe `serious`/`critical` violation, console error |
+| `baseline-guard` | PR | full history; `guard:baselines -- --base origin/${{ github.base_ref }}` with the PR body in env `PR_BODY` | `10` §6 rules |
+| `security` | PR and push | `audit:prod`; `npm audit --audit-level=high` as a warning only; `gitleaks/gitleaks-action` on full history | high or critical in production dependencies; any secret found |
+| `evals-llm` | PR | If no changed file matches `src/`, `data/`, `evals/llm/`, `specs/baselines/` or `package-lock.json`: notice and exit 0. Else `eval:llm -- --compare specs/baselines/llm-eval-baseline.json` with `ANTHROPIC_API_KEY`; writes the result table to `$GITHUB_STEP_SUMMARY`; uploads `evals/llm/results` | `03` §5 thresholds, or any hard fail |
+
+Every job always runs (path filtering happens inside the job, never with `on.paths`), so required checks never stay pending.
+
+CodeQL runs through GitHub's default setup, not in `ci.yml`.
+
+## 4. Other workflows
+
+- **`nightly.yml`**: `schedule` daily at 06:00 UTC and `workflow_dispatch`, on `integration`. Runs `eval:llm -- --compare` (full run regardless of paths), `mutate:all` with `--thresholds.break 0` (report only), and the full `npm audit`. Uploads all reports.
+- **`update-baselines.yml`**: `10` §6.
+- **`claude.yml`**: the Claude Code GitHub Action (`anthropics/claude-code-action`, pinned SHA). Triggers: `workflow_dispatch` with input `tasks` (integer, default 3) that runs `/run-next-task` up to that many times; and `@claude` mentions in issue and PR comments. Concurrency group `agent-loop` with `cancel-in-progress: false`, so only one orchestrator runs at a time. Permissions: `contents: write`, `pull-requests: write`, `issues: write`, `actions: read`. It MUST push and open PRs with the Claude GitHub App's token (the action's default after `/install-github-app`), not `GITHUB_TOKEN`, because events created with `GITHUB_TOKEN` do not start other workflows and CI would never run on agent PRs.
+
+## 5. Mutation testing
+
+`stryker.config.mjs`:
+
+```js
+export default {
+  testRunner: 'vitest',
+  plugins: ['@stryker-mutator/vitest-runner'],
+  vitest: { configFile: 'vitest.config.ts' },
+  mutate: ['src/**/*.ts', '!src/index.ts'],
+  coverageAnalysis: 'perTest',
+  thresholds: { high: 85, low: 70, break: 70 },
+  reporters: ['clear-text', 'progress', 'html', 'json'],
+  htmlReporter: { fileName: 'reports/mutation/index.html' },
+  jsonReporter: { fileName: 'reports/mutation/mutation.json' },
+  timeoutMS: 10000,
+};
+```
+
+When the environment variable `STRYKER=1` is set (the script sets it), `vitest.config.ts` includes only the `unit` project and `tests/contract/**/*.memory.test.ts`.
+
+`scripts/mutate-changed.mjs`:
+
+1. `--base <ref>`, default `origin/integration`.
+2. Changed files: `git diff --name-only --diff-filter=AM <base>...HEAD`, keep paths matching `^src/.*\.ts$`, drop `src/index.ts`. This selection is an exported function with unit tests (AC-CI-2).
+3. None: print `No changed source files; mutation testing skipped.` and exit 0.
+4. Otherwise run `stryker run --mutate <files joined by ",">` and exit with its code. The 70% break threshold then applies to the changed files only.
+
+## 6. Branches, merges and protection
+
+| Branch | Who merges | Rules (repository rulesets) |
+|---|---|---|
+| `main` | Justin | PR required; 1 approval; all checks in §3 plus CodeQL required; no force push; squash merge only |
+| `integration` | Orchestrator agent (`gh pr merge --squash --delete-branch`) | PR required; 0 approvals but "Require review from Code Owners" on, so PRs touching code-owned paths need Justin; all checks in §3 plus CodeQL required; branch must be up to date before merging; no force push |
+| `task/FR-XXX-short-name` | Builder agent pushes | none |
+
+During setup, Justin confirms with a test PR that a PR touching only `src/` can merge into `integration` without approval and one touching `specs/` cannot.
+
+The release PR from `integration` to `main` is opened by the orchestrator after writing `REPORT.md`, so Justin can approve and merge it.
+
+## 7. Labels
+
+| Label | Meaning | Applied by |
+|---|---|---|
+| `needs-human` | Agents stopped and need Justin | orchestrator |
+| `spec-change` | PR changes `specs/`; only Justin merges | planner, orchestrator |
+| `provisional` | Merged pending Justin's content review | orchestrator |
+| `update-baselines` | Run the baseline workflow on this PR | orchestrator |
+
+## 8. Secrets
+
+| Secret | Used by | Notes |
+|---|---|---|
+| Claude app auth (`CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY`) | `claude.yml` | Set by `/install-github-app` |
+| `ANTHROPIC_API_KEY` | `evals-llm` job, `nightly.yml` | API key from a Claude Console account; billed per run (`03` §3.7) |
+| `BASELINE_BOT_TOKEN` | `update-baselines.yml` | Fine-grained token for this repo only: Contents read and write, Pull requests read and write |
+
+## 9. Pull request template
+
+```markdown
+## Requirement
+FR-XXX: <title> (specs/requirements/FR-XXX-<name>.md)
+
+## Acceptance criteria and tests
+| AC | Test file | Test name |
+|----|-----------|-----------|
+
+## Checked locally
+- [ ] npm run lint && npm run typecheck
+- [ ] npm test
+- [ ] npm run mutate:changed
+
+Visual-Changes: none
+
+## Uncertain
+None.
+```
+
+## 10. `PROGRESS.md` updates
+
+`integration` is protected, so `PROGRESS.md` changes only through PRs:
+
+- A task PR includes its own `PROGRESS.md` change (status `merged` or `provisional`, round count, Log entry). The orchestrator commits it to the PR branch just before merging.
+- Status that has no PR yet or that a PR cannot record (`in-progress`, `in-review`, `blocked`) is read from GitHub, not from the file: an open PR on `task/FR-XXX-*` without `needs-human` means `in-review`; with `needs-human` means `blocked`. The orchestrator command resolves status this way.
+- The Human Review Queue, Blocked and Open Questions sections are updated in the same task PRs, or in a small `chore/progress-<date>` PR when nothing else is merging.
+- Justin approves or rejects a provisional task by commenting `/approve` or `/reject <reason>` on its merged PR. Only comments from his GitHub login (named in CLAUDE.md) count; the orchestrator turns them into a `chore/approve-FR-NNN` PR or a planner fix task.

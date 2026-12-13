@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+reports/
+coverage/
+test-results/
+playwright-report/
+evals/llm/results/
+example-app/dist/
+.env*
+.DS_Store
