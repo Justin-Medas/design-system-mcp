@@ -12,5 +12,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src", "tests", "scripts", "evals", "vitest.config.ts"]
+  "include": ["src", "tests", "scripts", "evals", "vitest.config.ts"],
+  "exclude": ["tests/fixtures/code"]
 }

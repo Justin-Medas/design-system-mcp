@@ -1,0 +1,64 @@
+{
+  "valid": false,
+  "errorCount": 5,
+  "warningCount": 2,
+  "issues": [
+    {
+      "rule": "unknown-component",
+      "severity": "error",
+      "line": 1,
+      "column": 46,
+      "message": "'Buton' is not exported by @mui/material.",
+      "fix": "Did you mean 'Button'?"
+    },
+    {
+      "rule": "hardcoded-color",
+      "severity": "warning",
+      "line": 6,
+      "column": 23,
+      "message": "Hard-coded color '#1976d2'. Use a theme palette token.",
+      "fix": "Use the theme token 'primary.main' (for example sx={{ color: 'primary.main' }})."
+    },
+    {
+      "rule": "hardcoded-spacing",
+      "severity": "warning",
+      "line": 6,
+      "column": 43,
+      "message": "Hard-coded spacing '16px'. Use theme spacing.",
+      "fix": "Use theme spacing 2 (for example sx={{ p: 2 }}), which is 16px."
+    },
+    {
+      "rule": "invalid-variant",
+      "severity": "error",
+      "line": 7,
+      "column": 23,
+      "message": "'big' is not a valid value for Button prop 'variant'. Allowed: contained, outlined, text.",
+      "fix": "Use one of: contained, outlined, text."
+    },
+    {
+      "rule": "unknown-prop",
+      "severity": "error",
+      "line": 7,
+      "column": 29,
+      "message": "<Button> does not accept prop 'colour'.",
+      "fix": "Did you mean 'color'?"
+    },
+    {
+      "rule": "a11y-missing-label",
+      "severity": "error",
+      "line": 8,
+      "column": 7,
+      "message": "<TextField> has no accessible label.",
+      "fix": "Add a label prop, for example label=\"Email\"."
+    },
+    {
+      "rule": "a11y-icon-button-label",
+      "severity": "error",
+      "line": 9,
+      "column": 7,
+      "message": "IconButton has no accessible name.",
+      "fix": "Add aria-label describing the action, for example aria-label=\"Delete transaction\", or wrap it in a Tooltip with a title."
+    }
+  ],
+  "muiVersion": "9.6.0"
+}
