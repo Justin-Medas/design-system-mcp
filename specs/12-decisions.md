@@ -17,7 +17,7 @@ Each entry: the decision, then why. Changing one is a `spec-change`.
 | ADR-09 | Unimported capitalized names that match curated components are checked as MUI | Engineers and models often validate fragments without import lines (D-07). |
 | ADR-10 | The snapshot stores every `@mui/material` export name | So `unknown-component` flags only names MUI really lacks, not real but uncurated exports such as `CssBaseline`. |
 | ADR-11 | Deterministic keyword and phrase scoring for `recommend_pattern` | The server makes no model or network calls; scoring is testable to the exact number. |
-| ADR-12 | LLM evals: Sonnet 5.5 builds at effort `medium`, Opus 5.5 judges at effort `high`, three judge runs with the median; no server-side refusal fallbacks | Sonnet mirrors the everyday engineering model and the project's own builder; Opus is the plan's judge. A refusal fallback would swap the measured model, so a refusal is retried once and otherwise reported as inconclusive. |
+| ADR-12 | LLM evals: Sonnet 5.5 builds at effort `medium`, Opus 5.5 judges at effort `high`, three judge runs with the median; no server-side refusal fallbacks | Sonnet mirrors the everyday engineering model; Opus is the plan's judge. A refusal fallback would swap the measured model, so a refusal is retried once and otherwise reported as inconclusive. |
 | ADR-13 | A fifth rubric criterion, `requirements` (does the screen contain what the prompt asked for) | The plan's four criteria could all score 5 on a screen that skips the review step the prompt required. |
 | ADR-14 | `examples` are `{ title, code }` objects; `a11yNotes` and `layoutNotes` are string arrays | Titles help a model pick the right example; lists are easier to check and render than paragraphs. |
 | ADR-15 | Visual baselines only from the pinned Playwright Docker image, written only by a label-triggered workflow that pushes with its own `GITHUB_TOKEN`; the orchestrator then starts CI with an empty commit | Screenshots differ across operating systems, and one workflow writing them keeps baseline changes reviewable. A `GITHUB_TOKEN` push does not start CI, but the empty commit does, so no personal token has to be stored or renewed. |
@@ -28,6 +28,8 @@ Each entry: the decision, then why. Changing one is a `spec-change`.
 | ADR-20 | LLM evals run on PRs that touch relevant paths, plus nightly, not on every PR | Each run costs money and minutes; PRs that touch only docs, the example app or CI cannot change the score. |
 | ADR-21 | `integration` is the default branch; `main` is the release branch | GitHub runs scheduled workflows (`claude.yml`, `nightly.yml`) only from the default branch, and PRs and Dependabot then target `integration` without extra settings. |
 | ADR-22 | The agent loop runs on a schedule in GitHub Actions (`claude.yml`, every 4 hours, up to 3 tasks a run), with a job timeout and a spending cap | The project builds without anyone starting runs; the timeout ends a stuck run, and the subscription's usage limits or the Console spending limit bound the cost. |
+| ADR-23 | The builder sub-agent runs on Claude Haiku 5.5 (`model: haiku`) at effort `low`; the orchestrator, reviewer and planner stay on Opus 5.5 | Cost: Haiku 5.5 lists at $0.10 / $0.50 per million input / output tokens, Sonnet 5.5 at $2 / $10. The Opus reviewer, the mutation gate and the escalation after two failed reviews still guard quality. If review rounds or `needs-human` labels rise, move the builder back to Sonnet. |
+| ADR-24 | The agent loop may sign in with its own GitHub App, which can write `.github/workflows/` (`11` §4, §8) | The Claude GitHub App cannot push workflow files, so FR-018 (CI) and FR-019 needed a local run, and FR-018 gates the first task of tracks B to H. The cost is that an agent can change workflows that run on `integration` before Justin reviews them. Limits: the token covers this repository only; a task may change only the workflow files its Scope lists and never `claude.yml` (reviewer and orchestrator check); such tasks are Review `human` (ADR-18). |
 
 ## 2. Corrections to `docs/plan.md`
 
@@ -51,6 +53,7 @@ Each entry: the decision, then why. Changing one is a `spec-change`.
 | 16 | Allow GitHub Actions to create and approve pull requests | Off; workflow token read-only by default | `11` §6 setup notes |
 | 17 | Branch protection with required checks from the start | Required checks added once `ci.yml` exists | `11` §6 setup notes |
 | 18 | The agent loop runs only when started by hand or by an `@claude` mention | Also every 4 hours on a schedule, with `integration` as the default branch | ADR-21, ADR-22 |
+| 19 | builder: Sonnet, low effort | Haiku 5.5, low effort | ADR-23 |
 
 ## 3. Open questions for Justin
 
