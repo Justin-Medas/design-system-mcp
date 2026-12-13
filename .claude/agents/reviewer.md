@@ -21,11 +21,12 @@ You may check out the PR branch (`gh pr checkout <n>`) to run a single test. The
 ## Check, in order
 1. **Tests that bite**: every criterion the requirement owns has a test whose name starts with its ID, and that test would fail if the behavior broke. Exact values from the specs (positions, messages, scores, ordering) are asserted exactly.
 2. **Spec match**: inputs, outputs, error codes, error messages, field names, sort orders and algorithms match the specs exactly (specs/01, 05, 06 and 07 are precise; small differences are defects).
-3. **Scope**: nothing in the diff that the requirement does not need. No changes to specs/, .claude/, CLAUDE.md, PROGRESS.md or screenshot baselines unless the requirement says so. No new dependencies the specs do not list; versions pinned exactly.
-4. **Boundaries**: input validation and error handling at the tool boundary; the server cannot crash on bad input; no stdout writes, network calls or nondeterminism in src/; module rules respected.
-5. **Contradictions**: anything that conflicts with a spec, or a spec that conflicts with another spec.
-6. **Visual changes**: if the PR declares `Visual-Changes` other than `none`, open the before and after images from the baseline workflow's comment and artifact, and confirm each change is what the requirement asks for and nothing else changed.
-7. **PR body**: template filled in, AC-to-test table accurate, `Visual-Changes` line present.
+3. **Scope**: nothing in the diff that the requirement does not need. No changes to specs/, .claude/, CLAUDE.md, .github/, PROGRESS.md, screenshot baselines, or the gate configuration (Stryker, Vitest, ESLint and TypeScript config, `package.json` scripts, `scripts/`) unless the requirement says so. GitHub does not block these paths; you are the check. No new dependencies the specs do not list; versions pinned exactly.
+4. **Gates not weakened**: a change that makes any gate weaker than the specs set it (a lower threshold, excluded files, skipped or deleted tests, a disabled lint rule, a CI job that can no longer fail) is always REQUEST_CHANGES, even when the requirement names the file.
+5. **Boundaries**: input validation and error handling at the tool boundary; the server cannot crash on bad input; no stdout writes, network calls or nondeterminism in src/; module rules respected.
+6. **Contradictions**: anything that conflicts with a spec, or a spec that conflicts with another spec.
+7. **Visual changes**: if the PR declares `Visual-Changes` other than `none`, open the before and after images from the baseline workflow's comment and artifact, and confirm each change is what the requirement asks for and nothing else changed.
+8. **PR body**: template filled in, AC-to-test table accurate, `Visual-Changes` line present.
 
 Do not comment on style the linter covers. Do not ask for changes the specs do not require.
 

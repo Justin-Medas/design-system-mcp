@@ -41,6 +41,7 @@ Check out the existing PR branch. Apply each numbered fix (or fix the CI failure
 - Use `console.log` or write to stdout in src/, or make network calls from src/.
 - Run `npm run eval:llm` (it costs money; CI runs it).
 - Weaken, skip or delete an existing test to make your change pass.
+- Lower a threshold, exclude files, or turn off a rule or check in the Stryker, Vitest, ESLint, TypeScript or CI configuration. If a gate blocks you, stop and report it.
 
 ## When to stop
 Stop without opening a PR and report why if:

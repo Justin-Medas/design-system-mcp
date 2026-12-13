@@ -20,12 +20,14 @@ Each entry: the decision, then why. Changing one is a `spec-change`.
 | ADR-12 | LLM evals: Sonnet 5.5 builds at effort `medium`, Opus 5.5 judges at effort `high`, three judge runs with the median; no server-side refusal fallbacks | Sonnet mirrors the everyday engineering model and the project's own builder; Opus is the plan's judge. A refusal fallback would swap the measured model, so a refusal is retried once and otherwise reported as inconclusive. |
 | ADR-13 | A fifth rubric criterion, `requirements` (does the screen contain what the prompt asked for) | The plan's four criteria could all score 5 on a screen that skips the review step the prompt required. |
 | ADR-14 | `examples` are `{ title, code }` objects; `a11yNotes` and `layoutNotes` are string arrays | Titles help a model pick the right example; lists are easier to check and render than paragraphs. |
-| ADR-15 | Visual baselines only from the pinned Playwright Docker image, written only by a label-triggered workflow with a bot token | Screenshots differ across operating systems; a bot token is needed so the baseline commit starts CI again. |
+| ADR-15 | Visual baselines only from the pinned Playwright Docker image, written only by a label-triggered workflow that pushes with its own `GITHUB_TOKEN`; the orchestrator then starts CI with an empty commit | Screenshots differ across operating systems, and one workflow writing them keeps baseline changes reviewable. A `GITHUB_TOKEN` push does not start CI, but the empty commit does, so no personal token has to be stored or renewed. |
 | ADR-16 | The blocking `npm audit` gate covers production dependencies only; the full audit is a warning and runs nightly | A transient advisory in a dev-only tool should not stop every PR. |
 | ADR-17 | Node 26 in CI, `engines >=24`, a Node 24 test job | Vitest 5 needs Node 22.12, 24 or 26+; Node 26 is the active LTS in December 2026. |
-| ADR-18 | CODEOWNERS on `specs/`, `.claude/`, `CLAUDE.md`, `.github/`, with code-owner review required on `integration` | Agents cannot change their own rules, prompts, gates or baselines without Justin, while ordinary code PRs still merge without him. |
+| ADR-18 | CODEOWNERS on `specs/`, `.claude/`, `CLAUDE.md`, `.github/` requests Justin's review but does not block merges into `integration`. Agents stay out of these paths through their prompts and the reviewer's scope check; tasks that must change them are Review `human` (merged as provisional); every release into `main` needs Justin's approval | The loop should run unattended. Requiring Justin on these paths would stop every CI and workflow task, and a personal repo cannot require one person's approval for some paths only. `main` is the human gate. |
 | ADR-19 | `PROGRESS.md` changes only through PRs; in-flight status is read from PRs and labels (`11` §10) | `integration` is protected, so the orchestrator cannot push status commits to it directly. |
 | ADR-20 | LLM evals run on PRs that touch relevant paths, plus nightly, not on every PR | Each run costs money and minutes; PRs that touch only docs, the example app or CI cannot change the score. |
+| ADR-21 | `integration` is the default branch; `main` is the release branch | GitHub runs scheduled workflows (`claude.yml`, `nightly.yml`) only from the default branch, and PRs and Dependabot then target `integration` without extra settings. |
+| ADR-22 | The agent loop runs on a schedule in GitHub Actions (`claude.yml`, every 4 hours, up to 3 tasks a run), with a job timeout and a spending cap | The project builds without anyone starting runs; the timeout ends a stuck run, and the subscription's usage limits or the Console spending limit bound the cost. |
 
 ## 2. Corrections to `docs/plan.md`
 
@@ -41,13 +43,14 @@ Each entry: the decision, then why. Changing one is a `spec-change`.
 | 8 | Orchestrator sets statuses in `PROGRESS.md` directly | Through PRs; in-flight status from GitHub | ADR-19. Update `run-next-task.md` step 1 to resolve status from open PRs and labels. |
 | 9 | Agent loop concurrency not stated | One orchestrator at a time (`agent-loop` concurrency group) | `11` §4 |
 | 10 | Setup labels: `needs-human`, `spec-change` | Also `provisional`, `update-baselines` | `11` §7 |
-| 11 | Setup secrets: Claude app auth | Also `ANTHROPIC_API_KEY` for evals and `BASELINE_BOT_TOKEN` | `11` §8 |
+| 11 | Setup secrets: Claude app auth | Also `ANTHROPIC_API_KEY` for evals; no personal GitHub token (ADR-15) | `11` §8 |
 | 12 | Track G depends on "C, D tool, E" | The deterministic suite also needs the generated snapshot (B6) and the five patterns (provisional) | `03` §1 |
-| 13 | Track A "CI gates" task reviewed by agent | It changes `.github/`, which is code-owned, so Justin approves it | ADR-18 |
+| 13 | Track A "CI gates" task reviewed by agent | It changes `.github/`, which is code-owned, so its review is `human`: it merges as provisional and Justin reviews it afterwards | ADR-18 |
 | 14 | `examples: [code]` | `examples: [{ title, code }]` | ADR-14 |
-| 15 | Branch protection setup | Also CODEOWNERS and a test PR confirming code-owner review works on `integration` | `11` §6 |
+| 15 | Branch protection setup | Also CODEOWNERS; a setup test showed code-owner review did not block merges with 0 required approvals, so it is off and ADR-18 applies | `11` §6 |
 | 16 | Allow GitHub Actions to create and approve pull requests | Off; workflow token read-only by default | `11` §6 setup notes |
 | 17 | Branch protection with required checks from the start | Required checks added once `ci.yml` exists | `11` §6 setup notes |
+| 18 | The agent loop runs only when started by hand or by an `@claude` mention | Also every 4 hours on a schedule, with `integration` as the default branch | ADR-21, ADR-22 |
 
 ## 3. Open questions for Justin
 

@@ -7,15 +7,16 @@ Goal: a local MCP server (TypeScript, stdio) that gives engineers working in Cla
 - docs/plan.md is the original plan and is history only; specs/12 §2 lists where the specs differ from it.
 - Never edit anything in specs/ except in a PR labeled `spec-change`. Only Justin merges those.
 - One task = one requirement file in specs/requirements/ = one PR into `integration`.
-- Code-owned paths need Justin's approval: specs/, .claude/, CLAUDE.md, .github/. Do not touch them unless your requirement says so.
+- Code-owned paths hold the rules, prompts and gates: specs/, .claude/, CLAUDE.md, .github/. Do not touch them unless your requirement says so. GitHub does not block them; you and the reviewer do (specs/12 ADR-18).
 
 ## Roles
-- Orchestrator (Opus): runs /run-next-task. Picks the next ready task, delegates, merges. Never writes feature code itself.
+- Orchestrator (Opus): runs /run-next-task, every 4 hours through .github/workflows/claude.yml or by hand. Picks the next ready task, delegates, merges. Never writes feature code itself.
 - builder (Sonnet, low effort): implements exactly one requirement with tests and opens a PR. Prompt: .claude/agents/builder.md.
 - reviewer (Opus, fresh context): reviews one PR against its requirement and the specs it cites. Prompt: .claude/agents/reviewer.md.
 - planner (Opus): turns specs into requirement files and PROGRESS.md, and adds fix tasks. Prompt: .claude/agents/planner.md.
 
 ## Branches
+- `integration` is the default branch; `main` is the release branch.
 - `task/FR-XXX-short-name` for each task, cut from the latest `integration`, PR base `integration`.
 - Agents never push to or merge into `main`. Justin merges `integration` into `main`.
 - Squash merge only.
@@ -30,6 +31,7 @@ Goal: a local MCP server (TypeScript, stdio) that gives engineers working in Cla
 7. A PR that changes a screen on purpose declares it with a `Visual-Changes:` line in its body. Never edit files under example-app/tests/__screenshots__/; only the baseline workflow writes them.
 8. Never hand-edit data/components.json or data/tokens.json. Change the generator or curation/ and run `npm run snapshot`.
 9. PROGRESS.md changes only through PRs (specs/11 §10). The orchestrator adds each task's PROGRESS.md entry to its PR just before merging.
+10. Never weaken a gate: no lowered thresholds, excluded files, skipped tests or disabled rules or checks. If a gate blocks you, stop and report it.
 
 ## Code constraints (details in specs/04)
 - src/ makes no network calls and no LLM calls, and writes nothing to stdout except MCP messages. Log through src/logger.ts (stderr).

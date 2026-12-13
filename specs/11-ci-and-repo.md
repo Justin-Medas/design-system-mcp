@@ -60,7 +60,15 @@ CodeQL runs through GitHub's default setup, not in `ci.yml`.
 
 - **`nightly.yml`**: `schedule` daily at 06:00 UTC and `workflow_dispatch`, on `integration`. Runs `eval:llm -- --compare` (full run regardless of paths), `mutate:all` with `--thresholds.break 0` (report only), and the full `npm audit`. Uploads all reports.
 - **`update-baselines.yml`**: `10` §6.
-- **`claude.yml`**: the Claude Code GitHub Action (`anthropics/claude-code-action`, pinned SHA). Triggers: `workflow_dispatch` with input `tasks` (integer, default 3) that runs `/run-next-task` up to that many times; and `@claude` mentions in issue and PR comments. Concurrency group `agent-loop` with `cancel-in-progress: false`, so only one orchestrator runs at a time. Permissions: `contents: write`, `pull-requests: write`, `issues: write`, `actions: read`. It MUST push and open PRs with the Claude GitHub App's token (the action's default after `/install-github-app`), not `GITHUB_TOKEN`, because events created with `GITHUB_TOKEN` do not start other workflows and CI would never run on agent PRs.
+- **`claude.yml`**: the Claude Code GitHub Action (`anthropics/claude-code-action`, pinned SHA) that runs the agent loop unattended (ADR-22). It is written during setup, not by a task, because the loop cannot build the workflow it runs in.
+  - Triggers: `schedule` every 4 hours (`0 */4 * * *`), running `/run-next-task` for up to 3 tasks; `workflow_dispatch` with input `tasks` (integer, default 3); and `@claude` mentions in issue and PR comments, only when the comment's author is `Justin-Medas` (a job-level `if:`). Mentions from anyone else are ignored.
+  - Scheduled runs use the workflow file on the default branch, `integration` (§6).
+  - Concurrency group `agent-loop` with `cancel-in-progress: false`, so only one orchestrator runs at a time and at most one run waits.
+  - `timeout-minutes: 330` on the job (under GitHub's 6-hour limit), so a stuck run ends on its own.
+  - Permissions: `contents: write`, `pull-requests: write`, `issues: write`, `actions: read`.
+  - Claude sign-in from the secret in §8.
+  - It MUST push and open PRs with the Claude GitHub App's token (the action's default once the app is installed), not `GITHUB_TOKEN`, because events created with `GITHUB_TOKEN` do not start other workflows and CI would never run on agent PRs.
+  - To stop the loop: `gh workflow disable claude.yml`; to restart it: `gh workflow enable claude.yml`.
 
 ## 5. Mutation testing
 
@@ -95,16 +103,18 @@ When the environment variable `STRYKER=1` is set (the script sets it), `vitest.c
 | Branch | Who merges | Rules (repository rulesets) |
 |---|---|---|
 | `main` | Justin | PR required; 1 approval; all checks in §3 plus CodeQL required; no force push; merge commits only (squashing `integration` into `main` would make the two branches diverge after the first release) |
-| `integration` | Orchestrator agent (`gh pr merge --squash --delete-branch`) | PR required; 0 approvals but "Require review from Code Owners" on, so PRs touching code-owned paths need Justin; all checks in §3 plus CodeQL required; branch must be up to date before merging; no force push |
+| `integration` (default branch) | Orchestrator agent (`gh pr merge --squash --delete-branch`) | PR required; 0 approvals; all checks in §3 plus CodeQL required; branch must be up to date before merging; no force push |
 | `task/FR-XXX-short-name` | Builder agent pushes | none |
 
-During setup, a test PR confirms that a PR touching only non-owned paths can merge into `integration` without approval and one touching `specs/` cannot.
+`integration` is the default branch (ADR-21): GitHub runs scheduled workflows only from the default branch, and PRs and Dependabot target it without extra settings. The `main` ruleset names `refs/heads/main` directly.
+
+Code-owned paths do not block merges into `integration` (ADR-18). CODEOWNERS makes GitHub request Justin's review on PRs that touch them, nothing more. A setup test on 2026-12-12 found that "Require review from Code Owners" did not block a PR when 0 approvals are required, so that setting is off rather than half-working.
 
 Setup notes:
 
 - Required status checks are added to both rulesets once `ci.yml` has merged (task A4) and each job has reported at least once. Requiring them earlier would block every PR, because no workflow exists to report them.
 - Repository admins may bypass the rulesets in pull requests only (never by direct push), so Justin can merge his own `spec-change` PRs. Agents running locally act with Justin's token, so no prompt ever uses `gh pr merge --admin`.
-- "Allow GitHub Actions to create and approve pull requests" stays off and the default workflow token is read-only. No workflow needs `GITHUB_TOKEN` to open PRs (the agent loop uses the Claude app's token, the baseline workflow uses `BASELINE_BOT_TOKEN`), and an approval from Actions could satisfy `main`'s approval rule without Justin.
+- "Allow GitHub Actions to create and approve pull requests" stays off and the default workflow token is read-only. No workflow needs `GITHUB_TOKEN` to open PRs (the agent loop uses the Claude app's token; the baseline workflow only pushes a commit and comments), and an approval from Actions could satisfy `main`'s approval rule without Justin.
 - Repository merge settings: squash and merge commits allowed (rulesets restrict each branch), rebase merging off, head branches deleted after merge, "update branch" button on.
 
 The release PR from `integration` to `main` is opened by the orchestrator after writing `REPORT.md`, so Justin can approve and merge it.
@@ -122,9 +132,10 @@ The release PR from `integration` to `main` is opened by the orchestrator after 
 
 | Secret | Used by | Notes |
 |---|---|---|
-| Claude app auth (`CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY`) | `claude.yml` | Set by `/install-github-app` |
-| `ANTHROPIC_API_KEY` | `evals-llm` job, `nightly.yml` | API key from a Claude Console account; billed per run (`03` §3.7) |
-| `BASELINE_BOT_TOKEN` | `update-baselines.yml` | Fine-grained token for this repo only: Contents read and write, Pull requests read and write |
+| Claude sign-in for the agent loop: `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | `claude.yml` | `CLAUDE_CODE_OAUTH_TOKEN` comes from `claude setup-token` and uses Justin's Claude subscription, whose usage limits cap the loop's cost. With an API key instead, the spending limit below caps it. |
+| `ANTHROPIC_API_KEY` | `evals-llm` job, `nightly.yml` | API key from a Claude Console account; billed per run (`03` §3.7). The Console workspace holding it has a monthly spending limit. If `claude.yml` also uses an API key, it is this same secret. |
+
+There are no other secrets. The baseline workflow pushes with its own `GITHUB_TOKEN` (`10` §6).
 
 ## 9. Pull request template
 
