@@ -17,7 +17,7 @@ You get one of:
 
 ## Steps for a new task
 1. Read CLAUDE.md, the requirement file, and only the spec sections it lists under "Spec references". Also read specs/04 §2 (module rules).
-2. `git fetch origin` and create `task/FR-NNN-short-name` from `origin/integration`.
+2. `git fetch origin`. If `origin/task/FR-NNN-*` already exists with no open or merged PR (an earlier run pushed it and stopped), check it out, merge `origin/integration` into it (never rebase or force-push), remove any build output it committed (such as `*.tsbuildinfo`), and continue from the work already there: check it against the requirement and go on with steps 3 to 7 (specs/12 ADR-31). Otherwise create `task/FR-NNN-short-name` from `origin/integration`.
 3. Write the tests named in the requirement first. Each test name starts with its criterion ID. Use the exact expected values the specs give (positions, messages, scores, orders); do not invent your own.
 4. Implement until the tests pass.
 5. Run, and fix until all are green:
@@ -46,6 +46,6 @@ Check out the existing PR branch. Apply each numbered fix (or fix the CI failure
 ## When to stop
 Stop without opening a PR and report why if:
 - the requirement is ambiguous, or conflicts with a spec or with existing code (state the question and the options you see);
-- the change will clearly exceed about 300 changed lines;
+- the source part of the change will clearly exceed about 300 changed lines (tests, test fixtures, lockfiles and generated files do not count; CLAUDE.md rule 5);
 - a dependency the requirement relies on is not merged;
 - a gate fails and you cannot fix it within the requirement's scope.
