@@ -59,3 +59,4 @@ Full text and answers: PROGRESS.md "Answered Questions".
 
 | Date | Source (PR, comment or session) | What was misunderstood or changed | Correct intent | Suggested theme |
 |------|---------------------------------|-----------------------------------|----------------|-----------------|
+| 2026-12-13 | #47 (local session) | The first draft of the routing spec left four gaps: FR-012 (#46) had no backfill rows; nothing ever wrote Needs human `yes`, so escalated tasks fell out of the records; FR-065 and FR-066 had no dependents and would be built last, leaving most tasks scored by hand; §11.1's Files, Gated, Extends and Size rules could be read more than one way, and the readings sent FR-020, FR-062 and FR-064 to different models | FR-012 backfilled; an escalated task gets its rows when its PR merges, with Needs human `yes`; FR-065 and FR-066 are built first; §11.1 defines each signal as the back-test read it (specs/11 §11, run-next-task steps 2.5, 3.1, 5.4.1, 6) | E |

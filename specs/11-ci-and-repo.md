@@ -184,16 +184,18 @@ Which model builds a task depends on its score from 1 to 10 (ADR-27). The orches
 
 ### 11.1 Score
 
-The score runs from 1 to 10. Start at 1 and add the points of every signal that applies. The inputs are the sections of the requirement file.
+The score runs from 1 to 10. Start at 1 and add the points of every signal that applies. The inputs are the sections of the requirement file. Read each signal literally, as the back-test did, so that a score by hand and `routing:score` agree.
+
+A **Scope bullet** is a line of the Scope section, above the "Out of scope" line, that starts with `- ` and a backticked text, with no indent: ``- `src/x.ts`: ...`` and ``- `msw` 3.0.10 in ...`` are Scope bullets. Indented sub-bullets and bullets that start with plain text are not.
 
 | Signal | Points |
 |---|---|
-| **Gated**: Review is `human`, or a path in Scope (above "Out of scope") starts with `.github`, `.claude`, `scripts/`, `specs/` or `CLAUDE` | 3 |
-| **Files**: the number of paths listed in Scope above "Out of scope" (bullets that start with a backticked path): 4 to 6 / 7 or more | 1 / 2 |
-| **Refs**: more than 3 `specs/NN` mentions in Spec references | 1 |
-| **Extends**: any acceptance criterion says "extends" | 1 |
-| **Size**: the Size estimate is above 200 | 1 |
-| **ACs**: 6 or more criteria (bullets that start with `- **AC-` or `- **FR-`) | 1 |
+| **Gated**: Review is `human`, or the first backticked text of a Scope bullet starts with `.github`, `.claude`, `scripts/`, `specs/` or `CLAUDE`. Backticked text later in a bullet, or in a line that is not a Scope bullet, does not count | 3 |
+| **Files**: the number of Scope bullets, each counted once however many paths it names: 4 to 6 / 7 or more | 1 / 2 |
+| **Refs**: more than 3 `specs/NN` mentions in Spec references, counting each occurrence (`specs/11 §1, §10` is one; `specs/03 §3.5` and `specs/03 §3.7` are two) | 1 |
+| **Extends**: the word "extends", in any case, appears anywhere in the Acceptance criteria section | 1 |
+| **Size**: the first number in the Size section is above 200 (`~260 changed lines.` is 260) | 1 |
+| **ACs**: 6 or more criteria (lines that start with `- **AC-` or `- **FR-`) | 1 |
 
 The highest possible score is 10. The score is known before the builder starts, because it comes from the requirement file alone.
 
@@ -204,24 +206,26 @@ The highest possible score is 10. The score is known before the builder starts, 
 | 1 to 4 | Haiku 5.5 (the default in `.claude/agents/builder.md`) |
 | 5 to 10 | Sonnet 5.5 |
 
-The orchestrator passes the model when it starts the builder. Fix rounds for a task use the same model as the first build. The effort stays `low` in both cases. The reviewer and the escalation rules (CLAUDE.md) do not change. The cut-off of 5 is the back-test's: scores of 5 and above averaged 2.50 rounds on Haiku, 4 and below averaged 1.81.
+The orchestrator passes the model when it starts the builder. Fix rounds for a task use the same model as the first build. The effort stays `low` in both cases. The reviewer and the escalation rules (CLAUDE.md) do not change. The cut-off of 5 is the back-test's: scores of 5 and above averaged 2.50 rounds on Haiku, 4 and below averaged 1.82.
 
-Until `scripts/routing-score.mjs` is merged (FR-065), the orchestrator applies the table by hand and writes the score in the ledger row.
+The orchestrator builds FR-065 and FR-066 before any other ready task (run-next-task step 3.1), so that few tasks are scored by hand and the first checkpoint has its report. Until `scripts/routing-score.mjs` is merged (FR-065), the orchestrator applies §11.1 by hand and writes the score in the ledger row.
 
 ### 11.3 Ledger
 
 `PROGRESS.md` has a `Routing Ledger` section with one row per merged task: ID, PR, Builder (`haiku` or `sonnet`), Score (1 to 10), Rounds, Needs human (`yes` or `no`), Source. The orchestrator adds the row in the same commit as the task's other `PROGRESS.md` changes (§10). `Source` is `routed` for tasks built after this section merged and `backfill` for the rows copied from `specs/baselines/builder-routing-backtest.md`. Rounds counts reviewer runs up to and including the APPROVE, as in the Tasks table. `n/a` is allowed for a task whose PR has no reviewer comment; reports leave such rows out of every average.
 
+Needs human is `yes` when the task's PR carried the `needs-human` label at any point, including one Justin removed so the loop could resume (`gh api repos/{owner}/{repo}/issues/<n>/events` lists the `labeled` events), and `no` otherwise. An escalated task gets its rows when its PR merges, whoever merges it. When the loop merges it, the rows go in with the task's other `PROGRESS.md` changes as above. When Justin merges it himself, the orchestrator's next run records it in a `chore/progress-<YYYY-MM-DD>` PR (run-next-task step 2.5): status `merged`, the ledger row with the score and builder from the escalation comment and Rounds counting every reviewer run on the PR, and the task-log row and rework notes (§12.2). Without these rows the checkpoints could never see a needs-human task, and the hardest tasks would drop out of the records.
+
 ### 11.4 Checkpoints
 
-`npm run routing:report` reads the ledger and prints, for `routed` rows, the task count, the average rounds and the needs-human count per group, next to the `backfill` baseline. The orchestrator runs it when the ledger holds 10 more `routed` rows than at the last checkpoint, and puts the output in REPORT.md. A group's verdict:
+`npm run routing:report` (FR-065; until it merges, the orchestrator works out the same table by hand) reads the ledger and prints, for `routed` rows, the task count, the average rounds and the needs-human count per group, next to the `backfill` baseline. The orchestrator runs it when the ledger holds 10 more `routed` rows than at the last checkpoint, and puts the output in REPORT.md. A group's verdict:
 
 | Group | Needs at least | `keep` when | Otherwise |
 |---|---|---|---|
 | Score 5 to 10, built by Sonnet | 4 tasks | average rounds at most 2.0 and no needs-human | `adjust` |
 | Score 1 to 4, built by Haiku | 8 tasks | average rounds at most 2.4 and no needs-human | `adjust` |
 
-Below the minimum, the verdict is `insufficient-data`. The thresholds are set from the back-test baseline (scores 5 to 10 on Haiku averaged 2.50 rounds; scores 1 to 4 averaged 1.81). An `adjust` verdict makes the orchestrator add an Open Question to `PROGRESS.md` with the numbers. It never changes the routing itself: moving the score cut-off, a task between models or back to one model is a `spec-change` PR that cites the report.
+Below the minimum, the verdict is `insufficient-data`. The thresholds are set from the back-test baseline (scores 5 to 10 on Haiku averaged 2.50 rounds; scores 1 to 4 averaged 1.82). An `adjust` verdict makes the orchestrator add an Open Question to `PROGRESS.md` with the numbers. It never changes the routing itself: moving the score cut-off, a task between models or back to one model is a `spec-change` PR that cites the report.
 
 Rounds and needs-human labels are the only quality measures here. They do not capture builder cost, which GitHub does not show. Justin can add that from Console usage when he reviews a checkpoint.
 
@@ -259,5 +263,5 @@ Claude Code sessions run locally are stored under `~/.claude/projects/<project p
 
 ### 12.6 Completeness check
 
-`npm run retro:check` (FR-066) reports a gap for each merged or provisional task that has no task-log row or no ledger row, each task-log row whose task is not merged or provisional, each task with 2 or more rounds and no rework notes, and each blank cell. The orchestrator runs it at step 7 and lists the gaps in REPORT.md. It is not a CI gate.
+`npm run retro:check` (FR-066) reports a gap for each merged or provisional task that has no task-log row or no ledger row, each task-log row whose task is not merged or provisional, each task with 2 or more rounds and no rework notes, and each blank cell. The orchestrator runs it at step 7 and lists the gaps in REPORT.md. It is not a CI gate. FR-066 is built early (run-next-task step 3.1), so gaps show up while the PRs they come from are fresh.
 

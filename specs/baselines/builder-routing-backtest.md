@@ -1,6 +1,6 @@
 # Builder routing back-test baseline
 
-Scored on 2026-12-13 against the 24 task PRs merged before this spec change, using the rubric in specs/11 §11 (score 1 to 10; 1 to 4 routes to Haiku, 5 to 10 to Sonnet). `Routed to` is what the rule would have chosen, not who built it. Inputs are planning-time only (requirement file text). `Rounds` is the Rounds column of PROGRESS.md at that date. FR-014 is excluded from the statistics (Rounds `n/a`): its PR has no reviewer comment, so its 0 rounds is not a review result. Builder is the model in `.claude/agents/builder.md` when the PR was created (Sonnet until PR #12 merged, Haiku after).
+Scored on 2026-12-13 against the 25 task PRs merged before this spec change, using the rubric in specs/11 §11 (score 1 to 10; 1 to 4 routes to Haiku, 5 to 10 to Sonnet). `Routed to` is what the rule would have chosen, not who built it. Inputs are planning-time only (requirement file text). `Rounds` is the Rounds column of PROGRESS.md at that date. FR-014 is excluded from the statistics (Rounds `n/a`): its PR has no reviewer comment, so its 0 rounds is not a review result. Builder is the model in `.claude/agents/builder.md` when the PR was created (Sonnet until PR #12 merged, Haiku after).
 
 | ID | PR | Builder | Gated | Files | Refs | ACs | Extends | Planned size | Actual lines | Score (1 to 10) | Routed to | Rounds |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,6 +15,7 @@ Scored on 2026-12-13 against the 24 task PRs merged before this spec change, usi
 | FR-009 | #19 | haiku | no | 2 | 2 | 1 | 1 | 180 | 216 | 2 | haiku | 2 |
 | FR-010 | #15 | haiku | no | 2 | 2 | 4 | 0 | 160 | 179 | 1 | haiku | 1 |
 | FR-011 | #20 | haiku | yes | 3 | 3 | 3 | 2 | 240 | 501 | 6 | sonnet | 2 |
+| FR-012 | #46 | haiku | no | 6 | 5 | 3 | 0 | 290 | 386 | 4 | haiku | 2 |
 | FR-014 | #21 | haiku | no | 2 | 2 | 4 | 0 | 300 | 644 | 2 | haiku | n/a |
 | FR-015 | #23 | haiku | no | 1 | 2 | 4 | 0 | 240 | 434 | 2 | haiku | 2 |
 | FR-016 | #33 | haiku | no | 3 | 3 | 6 | 0 | 290 | 435 | 3 | haiku | 2 |
@@ -33,15 +34,15 @@ Scored on 2026-12-13 against the 24 task PRs merged before this spec change, usi
 
 | Score | Tasks | Avg rounds | Approved on first review |
 |---|---|---|---|
-| 1 to 4 | 16 | 1.81 | 3 |
+| 1 to 4 | 17 | 1.82 | 3 |
 | 5 to 10 | 4 | 2.50 | 0 |
-| all | 20 | 1.95 | 3 |
+| all | 21 | 1.95 | 3 |
 
 Sonnet builds (3 tasks, too few to compare): FR-001 (score 3) 1 round, FR-005 (score 6) 2 rounds, FR-006 (score 1) 2 rounds.
 
 ## What the back-test showed
 
-- Only scores of 5 and above separate from the rest: 2.50 average rounds against 1.81. Below 5 the score did not predict rounds, so the cut-off sits at 5.
+- Only scores of 5 and above separate from the rest: 2.50 average rounds against 1.82. Below 5 the score did not predict rounds, so the cut-off sits at 5.
 - Scores of 5 and above are driven by the gated-path signal. Two of its four Haiku tasks (FR-018, FR-019, both `.github/` workflows) needed three rounds; the other two needed two, which is typical for Haiku.
 - Planned size understates actual changed lines (lockfiles and generated files included), so size carries one point only.
 - Nearly every Haiku task needed one fix round, so "escalate on the first REQUEST_CHANGES" would send most fixes to Sonnet and is not used.

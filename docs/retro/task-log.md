@@ -25,6 +25,7 @@ Columns:
 | FR-009 | #19 | haiku | opus | 2 | 0 | no | 3 | 180 | 216 | 49068916203 | not measured |
 | FR-010 | #15 | haiku | opus | 1 | 0 | no | 1 | 160 | 179 | 49068916203 | not measured |
 | FR-011 | #20 | haiku | opus | 2 | 0 | no | 3 | 240 | 501 | 49068916203 | not measured |
+| FR-012 | #46 | haiku | opus | 2 | 2 | no | 10 | 290 | 386 | 49156955935 | not measured |
 | FR-014 | #21 | haiku | opus | n/a | 0 | no | 304 | 300 | 644 | local | not measured |
 | FR-015 | #23 | haiku | opus | 2 | 0 | no | 3 | 240 | 434 | 49100639936 | not measured |
 | FR-016 | #33 | haiku | opus | 2 | 1 | no | 6 | 290 | 435 | 49124202735 | not measured |
@@ -86,6 +87,10 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 
 ### FR-011 (#20): 1 findings in 1 REQUEST_CHANGES review(s)
 - `src/data/schemas.ts:185-186`: the `Pattern` object does not spread `...schemaKey`, so `schemas/pattern.schema.json:100` has `"additionalProperties": false` and no `$sche `[unclassified]`
+
+### FR-012 (#46): 2 findings in 1 REQUEST_CHANGES review(s)
+- tests/unit/validate/issues.test.ts:32-33: the severity-mismatch check is not tested (FR-012-1). Both cases change an issue's severity without changing `errorCount`/`warni `[unclassified]`
+- tests/fixtures/code/known-bad.expected.json:43 and :51: the messages do not follow specs/06 §6 and §10.3. In specs/06, `<X>` is a placeholder that gets replaced, angle br `[unclassified]`
 
 ### FR-014 (#21): no REQUEST_CHANGES comment found
 

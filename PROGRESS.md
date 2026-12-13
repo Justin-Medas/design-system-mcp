@@ -141,6 +141,7 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-009 | #19 | haiku | 2 | 2 | no | backfill |
 | FR-010 | #15 | haiku | 1 | 1 | no | backfill |
 | FR-011 | #20 | haiku | 6 | 2 | no | backfill |
+| FR-012 | #46 | haiku | 4 | 2 | no | backfill |
 | FR-014 | #21 | haiku | 2 | n/a | no | backfill |
 | FR-015 | #23 | haiku | 2 | 2 | no | backfill |
 | FR-016 | #33 | haiku | 3 | 2 | no | backfill |
