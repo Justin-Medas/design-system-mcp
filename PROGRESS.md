@@ -34,7 +34,7 @@
 | FR-029 | Type parity and token parity | B | todo | FR-028 | agent | | 0 |
 | FR-030 | list_components tool | C | merged | FR-004, FR-016, FR-018 | agent | #35 | 2 |
 | FR-031 | get_component tool | C | merged | FR-004, FR-016, FR-018 | agent | #40 | 2 |
-| FR-032 | get_tokens tool | C | todo | FR-016, FR-018 | agent | | 0 |
+| FR-032 | get_tokens tool | C | merged | FR-016, FR-018 | agent | #41 | 2 |
 | FR-033 | Pattern scoring and ranking | D | merged | FR-004, FR-014, FR-018 | agent | #31 | 2 |
 | FR-034 | recommend_pattern tool | D | merged | FR-016, FR-033 | agent | #34 | 2 |
 | FR-035 | Pattern: login | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
@@ -125,6 +125,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-032 (#41): `src/tools/get-tokens.ts` (strict input, optional `group`, `mode` defaulting to `light`) returns tokens per specs/01 §6, registered third in TOOLS.
+  Output reports `group: "all"` when no group is given and keeps snapshot and TokenGroup order.
+  Round 2 added the AC-SRV-6 case that checks a valid call succeeds after an invalid one on the same client.
 
 - 2026-12-13 FR-031 (#40): `src/tools/get-component.ts` (strict input, specs/01 §5 name matching) returns the full component record, registered second in TOOLS.
   NOT_FOUND uses did-you-mean suggestions, and a separate message for uncurated exports in the export's spelling, always with `field: "name"`.
