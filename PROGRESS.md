@@ -68,7 +68,7 @@
 | FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-062 | human | | 0 |
 | FR-064 | README and client setup docs | H | todo | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | | 0 |
 | FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
-| FR-066 | Retro records completeness check | A | todo | FR-001 | agent | | 0 |
+| FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
@@ -156,9 +156,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-048 | #43 | haiku | 2 | 2 | no | backfill |
 | FR-049 | #44 | haiku | 4 | 1 | no | backfill |
 | FR-065 | #49 | sonnet | 7 | 2 | yes | routed |
+| FR-066 | #53 | sonnet | 6 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-066 (#53): `scripts/check-retro-records.mjs` exports a pure `checkRecords({ progress, taskLog })` and a CLI that prints one `FR-NNN: message` line per gap of specs/11 §12.6 and exits 1 on any gap.
+  The `retro:check` script runs it; fixtures in `tests/fixtures/retro/` cover a complete record set and each gap kind; `n/a` rounds and unfinished tasks need no rework notes or records.
+  Round 2 removed a committed `example-app/tsconfig.tsbuildinfo`. Mutation has no score here, since Stryker covers only `src/`.
 
 - 2026-12-13 FR-065 (#49): `scripts/routing-score.mjs` scores a requirement file by specs/11 §11.1 and `scripts/routing-report.mjs` checks the Routing Ledger by §11.4, with the `routing:score` and `routing:report` scripts.
   Round 2 grouped routed rows by score range and builder together and built the backfill baseline from Haiku rows only (17 / 1.82 and 4 / 2.50), and removed a committed `tsbuildinfo`.
