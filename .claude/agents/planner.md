@@ -25,6 +25,7 @@ Each file has exactly these sections:
 9. **Review**: `agent` or `human`.
 10. **Visual changes**: `none`, or the screenshot names from specs/10 §5 this task changes on purpose.
 11. **Size**: your estimate of changed lines. It must be about 300 or fewer; split the task if larger.
+12. **Runner** (only when the agent loop must not build the task, for example a paid run): `Justin`, with the reason. The orchestrator skips these tasks.
 
 ## Rules
 - Every AC in specs/02 is owned by exactly one task. A task that extends an AC owned by another task (for example AC-SRV-4 or AC-VC-7) says "extends AC-XXX-N" and names the added cases.

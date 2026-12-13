@@ -14,7 +14,7 @@ Find merged PRs labeled `provisional` (`gh pr list --state merged --label provis
 ## 2. Resolve task status
 1. `git fetch origin`, then read PROGRESS.md from `origin/integration`. If it does not exist, there is no plan yet: unless an open PR from a `spec/plan-*` branch already exists, delegate to the planner sub-agent to write the plan. Either way, stop and go to Summary; Justin merges the plan PR.
 2. `gh pr list --state open --json number,headRefName,labels`. For each open PR on a `task/FR-NNN-*` branch: with `needs-human` the task is `blocked`; otherwise it is `in-review`. These override the file.
-3. A task is **ready** when its status is `todo`, it has no open PR, and every dependency is `merged` or `provisional`. When you run in GitHub Actions (`GITHUB_ACTIONS` is `true`), a task whose Scope lists files under `.github/workflows/` is not ready here, because the Claude app cannot push workflow files: leave it for a local run and name it in the Summary.
+3. A task is **ready** when its status is `todo`, it has no open PR, and every dependency is `merged` or `provisional`. When you run in GitHub Actions (`GITHUB_ACTIONS` is `true`), a task whose Scope lists files under `.github/workflows/` is not ready here, because the Claude app cannot push workflow files: leave it for a local run and name it in the Summary. A task whose requirement file has a `## Runner` section naming Justin is never ready for the loop, wherever it runs: name it in the Summary once its dependencies are met.
 4. If a task is `in-review` with no `needs-human` (a previous run stopped midway), resume it instead of starting a new one: if the reviewer already posted APPROVE on the latest commit and CI is green, go to step 5.4; otherwise go to step 4.
 
 ## 3. Pick and build
@@ -25,9 +25,9 @@ Find merged PRs labeled `provisional` (`gh pr list --state merged --label provis
 ## 4. CI
 Until `integration` has `.github/workflows/ci.yml`, there is no CI: wherever these steps say to wait for CI, skip it; the builder's local gate run stands in.
 
-1. Wait for checks: `gh pr checks <n> --watch`.
-2. If CI fails, send the failing job's log to a fresh builder run (requirement path, PR number, log). After three CI failures in a row on this task, go to step 6.
-3. If the PR body's `Visual-Changes` line names screenshots, add the label `update-baselines` and wait for the baseline workflow's commit and comment. That commit was pushed with `GITHUB_TOKEN`, so it does not start CI: check out the PR branch, push an empty commit with the subject `chore: run CI on new baselines` (`git commit --allow-empty`), then wait for CI again.
+1. If the PR body's `Visual-Changes` line names screenshots, first add the label `update-baselines` and wait for the baseline workflow's commit and comment, so the visual job is not failing only because baselines are missing. That commit was pushed with `GITHUB_TOKEN`, so it does not start CI: check out the PR branch and push an empty commit with the subject `chore: run CI on new baselines` (`git commit --allow-empty`). Do this again after any builder fix that changes those screens.
+2. Wait for checks: `gh pr checks <n> --watch`.
+3. If CI fails, send the failing job's log to a fresh builder run (requirement path, PR number, log). After three CI failures in a row on this task, go to step 6.
 
 ## 5. Review
 1. Delegate to the reviewer sub-agent with the PR number and the requirement file path.
