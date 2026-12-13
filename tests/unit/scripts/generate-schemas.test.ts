@@ -13,6 +13,7 @@ it("FR-005-4 check mode exits 1 and names a stale schema file", () => {
   expect(readdirSync(dir).sort()).toEqual([
     "components.schema.json",
     "curation.schema.json",
+    "pattern.schema.json",
     "token-usage.schema.json",
     "tokens.schema.json",
   ]);

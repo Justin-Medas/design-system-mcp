@@ -4,6 +4,7 @@ import {
   TokensFile,
   CurationFile,
   TokenUsageFile,
+  Pattern,
 } from "../../../src/data/schemas.js";
 
 const prop = (over: object = {}) => ({
@@ -180,5 +181,76 @@ describe("curation schemas", () => {
     expect(u({})).toBe(false);
     expect(u({ rules: [{ match: "x" }] })).toBe(false);
     expect(u({ rules: [{ usage: "Elevation only." }] })).toBe(false);
+  });
+});
+
+const pattern = (over: object = {}) => ({
+  id: "fixture-sign-in",
+  name: "Sign-in form",
+  summary: "A centered card with email and password fields and a primary submit button.",
+  status: "draft",
+  triggers: ["sign in", "log in", "login", "sign in form", "login page"],
+  keywords: ["auth", "password", "email"],
+  components: ["Button", "TextField"],
+  layoutNotes: ["Place the card in the vertical center.", "Stack the fields with even spacing.", "Keep the form narrow."],
+  a11yNotes: ["Label every field with a visible label.", "Submit on Enter with a real form.", "Use autocomplete tokens."],
+  exampleCode: "export default function X() { return null; }",
+  ...over,
+});
+const patternOk = (over: object = {}) => Pattern.safeParse(pattern(over)).success;
+const approved = { status: "approved", reviewedBy: "Reviewer", reviewedAt: "2026-05-01" };
+
+describe("pattern schema", () => {
+  it("FR-011-1 accepts a valid draft pattern", () => {
+    expect(patternOk()).toBe(true);
+  });
+  it("FR-011-1 accepts an approved pattern with reviewedBy and reviewedAt", () => {
+    expect(patternOk(approved)).toBe(true);
+  });
+  it("FR-011-1 rejects an id not matching the id pattern", () => {
+    expect(patternOk({ id: "Bad_id" })).toBe(false);
+    expect(patternOk({ id: "a" })).toBe(false);
+    expect(patternOk({ id: "a".repeat(41) })).toBe(false);
+    expect(patternOk({ id: "a".repeat(40) })).toBe(true);
+  });
+  it("FR-011-1 rejects a trigger that is not normalized", () => {
+    expect(patternOk({ triggers: ["Sign In", "log in", "login", "sign in form", "login page"] })).toBe(false);
+    expect(patternOk({ triggers: ["a", "log in", "login", "sign in form", "login page"] })).toBe(false);
+  });
+  it("FR-011-1 rejects fewer than 5 triggers", () => {
+    expect(patternOk({ triggers: ["sign in", "log in", "login", "sign in form"] })).toBe(false);
+  });
+  it("FR-011-1 rejects duplicate triggers", () => {
+    expect(patternOk({ triggers: ["sign in", "sign in", "login", "sign in form", "login page"] })).toBe(false);
+  });
+  it("FR-011-1 rejects a keyword not matching the keyword pattern", () => {
+    expect(patternOk({ keywords: ["Auth", "password", "email"] })).toBe(false);
+    expect(patternOk({ keywords: ["a", "password", "email"] })).toBe(false);
+  });
+  it("FR-011-1 rejects fewer than 3 layout notes", () => {
+    const note = "Place the card in the vertical center.";
+    expect(patternOk({ layoutNotes: [note, note] })).toBe(false);
+    expect(patternOk({ layoutNotes: [note, note, note] })).toBe(true);
+  });
+  it("FR-011-1 rejects an approved pattern without reviewedBy", () => {
+    expect(patternOk({ status: "approved", reviewedAt: "2026-05-01" })).toBe(false);
+  });
+  it("FR-011-1 rejects an approved pattern without reviewedAt", () => {
+    expect(patternOk({ status: "approved", reviewedBy: "Reviewer" })).toBe(false);
+  });
+  it("FR-011-1 rejects a draft pattern with reviewedBy and reviewedAt", () => {
+    expect(patternOk({ reviewedBy: "Reviewer", reviewedAt: "2026-05-01" })).toBe(false);
+  });
+  it("FR-011-1 rejects a reviewedAt not in YYYY-MM-DD form", () => {
+    expect(patternOk({ status: "approved", reviewedBy: "Reviewer", reviewedAt: "2026-5-1" })).toBe(false);
+    expect(patternOk({ status: "approved", reviewedBy: "Reviewer", reviewedAt: "05/01/2026" })).toBe(false);
+  });
+  it("FR-011-1 trigger and keyword count boundaries", () => {
+    const triggers = Array.from({ length: 21 }, (_, i) => `trigger ${String.fromCharCode(97 + i)}`);
+    expect(patternOk({ triggers: triggers.slice(0, 20) })).toBe(true);
+    expect(patternOk({ triggers })).toBe(false);
+    const keywords = Array.from({ length: 21 }, (_, i) => `kw${i}`);
+    expect(patternOk({ keywords: keywords.slice(0, 20) })).toBe(true);
+    expect(patternOk({ keywords })).toBe(false);
   });
 });

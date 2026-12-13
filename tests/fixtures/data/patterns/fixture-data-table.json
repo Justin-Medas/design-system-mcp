@@ -1,0 +1,37 @@
+{
+  "id": "fixture-data-table",
+  "name": "Data table",
+  "summary": "A card with a title, a row of actions and a table of records.",
+  "status": "draft",
+  "triggers": [
+    "data table",
+    "table of records",
+    "list of items",
+    "records list",
+    "item table"
+  ],
+  "keywords": [
+    "rows",
+    "columns",
+    "records",
+    "sort"
+  ],
+  "components": [
+    "Card",
+    "IconButton",
+    "Stack",
+    "Tooltip",
+    "Typography"
+  ],
+  "layoutNotes": [
+    "Put the title on the left and the row of actions on the right of one header row.",
+    "Use a Card as the container so the table sits on a surface.",
+    "Keep the action buttons small and aligned with the title."
+  ],
+  "a11yNotes": [
+    "Give every icon button an aria-label that names the action.",
+    "Use a heading element for the table title so it can be reached by heading navigation.",
+    "Use table header cells so each column is announced with its name."
+  ],
+  "exampleCode": "import { Card, IconButton, Stack, Tooltip, Typography } from '@mui/material';\n\nconst rows = [\n  { id: 1, name: 'Alpha', status: 'Open' },\n  { id: 2, name: 'Beta', status: 'Closed' },\n];\n\nexport default function FixtureDataTablePattern() {\n  return (\n    <Card>\n      <Stack spacing={2} sx={{ p: 2 }}>\n        <Stack direction=\"row\" sx={{ justifyContent: 'space-between', alignItems: 'center' }}>\n          <Typography variant=\"h6\" component=\"h2\">\n            Records\n          </Typography>\n          <Tooltip title=\"Refresh\">\n            <IconButton aria-label=\"Refresh\" size=\"small\">\n              <span aria-hidden=\"true\">R</span>\n            </IconButton>\n          </Tooltip>\n        </Stack>\n        <table>\n          <thead>\n            <tr>\n              <th>Name</th>\n              <th>Status</th>\n            </tr>\n          </thead>\n          <tbody>\n            {rows.map((row) => (\n              <tr key={row.id}>\n                <td>{row.name}</td>\n                <td>{row.status}</td>\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </Stack>\n    </Card>\n  );\n}"
+}
