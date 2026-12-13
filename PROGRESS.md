@@ -36,7 +36,7 @@
 | FR-031 | get_component tool | C | todo | FR-004, FR-016, FR-018 | agent | | 0 |
 | FR-032 | get_tokens tool | C | todo | FR-016, FR-018 | agent | | 0 |
 | FR-033 | Pattern scoring and ranking | D | merged | FR-004, FR-014, FR-018 | agent | #31 | 2 |
-| FR-034 | recommend_pattern tool | D | todo | FR-016, FR-033 | agent | | 0 |
+| FR-034 | recommend_pattern tool | D | merged | FR-016, FR-033 | agent | #34 | 2 |
 | FR-035 | Pattern: login | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-036 | Pattern: account overview | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-037 | Pattern: trade entry | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
@@ -127,6 +127,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-034 (#34): `src/tools/recommend-pattern.ts` (strict input, trimmed need 3 to 500, limit 1 to 5 default 3) returns ranked patterns per specs/01 §7 and specs/07 §4, registered in TOOLS.
+  NO_MATCH lists every pattern id sorted, or says "No patterns are available."; `ToolDefinition.handler` uses method syntax so typed tools fit TOOLS.
+  Round 2 added an out-of-order AC-RP-4 case, a default-limit need matching all three fixtures, AC-RP-3 rejections and AC-SRV-6 follow-up valid calls.
 
 - 2026-12-13 FR-016 (#33): `src/registry.ts` (ToolDefinition, TOOL_ANNOTATIONS, empty TOOLS) and `src/server.ts` `createServer`, with tools/list computed once and input schemas from `z.toJSONSchema(..., { io: "input" })`.
   `tools/call` is registered through `Protocol.prototype.setRequestHandler` (ADR-25), so non-object arguments get INVALID_INPUT `(root)`; dispatch follows specs/04 §5.3 steps 1 to 5.
