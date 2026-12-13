@@ -1,0 +1,15 @@
+{
+  "valid": false,
+  "errorCount": 1,
+  "warningCount": 0,
+  "issues": [
+    {
+      "rule": "parse-error",
+      "severity": "error",
+      "line": 1,
+      "column": 32,
+      "message": "Expected corresponding JSX closing tag for <Button>."
+    }
+  ],
+  "muiVersion": "9.6.0"
+}

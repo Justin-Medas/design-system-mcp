@@ -9,7 +9,7 @@ const banned = () => [
 ];
 
 export default tseslint.config(
-  { ignores: ["dist/**", "reports/**", "coverage/**", ".cache/**", "node_modules/**", "example-app/public/mockServiceWorker.js", "example-app/dist/**"] },
+  { ignores: ["dist/**", "reports/**", "coverage/**", ".cache/**", "node_modules/**", "example-app/public/mockServiceWorker.js", "example-app/dist/**", "tests/fixtures/code/**"] },
   {
     files: ["{src,tests,scripts,evals}/**/*.{ts,tsx}", "example-app/src/**/*.{ts,tsx}", "vitest.config.ts"],
     extends: [tseslint.configs.recommendedTypeChecked],
