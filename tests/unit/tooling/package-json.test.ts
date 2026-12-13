@@ -44,6 +44,7 @@ describe("package.json", () => {
       "mutate:changed": "node scripts/mutate-changed.mjs",
       "mutate:all": "stryker run",
       "guard:baselines": "node scripts/check-baseline-guard.mjs",
+      "audit:prod": "npm audit --omit=dev --audit-level=high",
     });
   });
 });

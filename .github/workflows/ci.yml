@@ -1,0 +1,171 @@
+# CI gates (specs/11 §3). Every job always runs; path filtering happens inside a job, never with on.paths,
+# so required checks never stay pending. A job whose input does not exist yet prints a notice and exits 0
+# (bootstrapping rule). Actions are pinned to commit SHAs; Dependabot keeps them current.
+name: CI
+
+on:
+  pull_request:
+    branches: [integration, main]
+  push:
+    branches: [integration, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run schemas:check
+      - name: snapshot:check (bootstrapped until data/components.json exists)
+        run: |
+          if [ -f data/components.json ]; then
+            npm run snapshot:check
+          else
+            echo "::notice::snapshot:check is bootstrapped: data/components.json does not exist yet"
+          fi
+      - run: npm run build
+      - run: npx vitest run
+
+  node-24:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx vitest run --project unit --project contract
+
+  mutation:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run mutate:changed -- --base origin/${{ github.base_ref }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: mutation-report
+          path: reports/mutation
+          if-no-files-found: ignore
+
+  visual:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Visual tests (bootstrapped until example-app/package.json exists)
+        run: |
+          if [ ! -f example-app/package.json ]; then
+            echo "::notice::visual is bootstrapped: example-app/package.json does not exist yet"
+            exit 0
+          fi
+          npm ci
+          npm run test:visual
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: test-results
+          path: test-results
+          if-no-files-found: ignore
+
+  baseline-guard:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: guard:baselines
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: npm run guard:baselines -- --base origin/${{ github.base_ref }}
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: audit:prod (high or critical in production dependencies fails)
+        run: npm run audit:prod
+      - name: npm audit (warning only)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+      - name: gitleaks (any secret fails)
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  evals-llm:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Decide whether eval:llm runs
+        id: gate
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+        run: |
+          if [ ! -f specs/baselines/llm-eval-baseline.json ] || [ ! -f evals/llm/run.ts ]; then
+            echo "::notice::eval:llm is bootstrapped: the baseline or evals/llm/run.ts does not exist yet"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BASE_REF...HEAD" | grep -Eq '^(src/|data/|evals/llm/|specs/baselines/|package-lock\.json$)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::no changed file matches the eval inputs; eval:llm skipped"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: npm ci
+        if: steps.gate.outputs.run == 'true'
+        run: npm ci
+      - name: eval:llm against the baseline
+        if: steps.gate.outputs.run == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set -o pipefail
+          npm run eval:llm -- --compare specs/baselines/llm-eval-baseline.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always() && steps.gate.outputs.run == 'true'
+        with:
+          name: llm-eval-results
+          path: evals/llm/results
+          if-no-files-found: ignore
