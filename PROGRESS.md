@@ -14,7 +14,7 @@
 | FR-009 | Component fixtures, part 2 | A | merged | FR-008 | agent | #19 | 2 |
 | FR-010 | Token fixtures | A | merged | FR-005 | agent | #15 | 1 |
 | FR-011 | Pattern schema and pattern fixtures | A | merged | FR-004, FR-005, FR-006, FR-007 | agent | #20 | 2 |
-| FR-012 | validate_code result schema and code fixtures | A | todo | FR-010 | agent | | 0 |
+| FR-012 | validate_code result schema and code fixtures | A | merged | FR-010 | agent | #46 | 2 |
 | FR-013 | Validator parser, AST walker and style-value traversal | A | todo | FR-012 | agent | | 0 |
 | FR-014 | Data loader, integrity checks and indexes | A | merged | FR-009, FR-010, FR-011 | agent | #21 | 0 |
 | FR-015 | Tool errors and input-error mapping | A | merged | FR-001 | agent | #23 | 2 |
@@ -125,6 +125,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-012 (#46): `src/validate/issues.ts` gives rule severities, the Issue and ValidationResult Zod schemas (severity and count refinements) and `finalize(issues, muiVersion)` (dedupe, sort).
+  Code fixtures `tests/fixtures/code/{known-good,known-bad,parse-error}.tsx` and their `.expected.json` per specs/06 §12; eslint ignores and tsconfig excludes `tests/fixtures/code` only (OQ-7).
+  Round 2 tested the severity refinement on its own and wrote the `<C>` placeholders as bare names ("Button does not accept prop 'colour'.", "TextField has no accessible label.").
 
 - 2026-12-13 FR-049 (#44): MSW 3.0.10 mock API in `example-app/src/mocks/` (login, accounts, portfolio, orders, 40 transactions) per specs/10 §3, started before render in `main.tsx`.
   `example-app/src/api.ts` holds the types, fetch helpers and the documented `sort`, `page` and `pageSize` formats; transaction dates come from a fixed formula.
