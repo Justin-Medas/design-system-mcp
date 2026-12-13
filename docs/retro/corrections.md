@@ -19,6 +19,7 @@ Full text and answers: PROGRESS.md "Answered Questions".
 | OQ-7 | builder (FR-012) | 2026-12-13 | the code fixtures of specs/06 §12 (tests/fixtures/code/*.tsx, exact text required by FR-012 and specs/05 §7.4) fail the lint and typecheck gates, be | D |
 | OQ-8 | builder (FR-016) | 2026-12-13 | specs/04 §5.3 registers tools/call with the server's own request schema so non-object arguments get INVALID_INPUT with field (root), and says FR-016 | C |
 | OQ-9 | builder (FR-013) | 2026-12-13 | origin/task/FR-013-validator-parser-walker-style already has a commit with no PR (2fb8fbc, claude[bot], 2026-12-13 20:17 UTC, from an earlier run th | E |
+| OQ-10 | builder (FR-020) | 2026-12-13 | the builder stopped before opening a PR because the diff is 461 added lines (scripts/snapshot/cli.ts 188, tests/unit/scripts/generator-cli.test.ts 272, p | D |
 | PQ-1 | planner | 2026-12-12 | Fixture JSON formatting vs the 300-line task size (specs/05 intro and §7; planner size rule). | D |
 | PQ-2 | planner | 2026-12-12 | The typecheck script of specs/11 §1 (... | C |
 | PQ-3 | planner | 2026-12-12 | No task depends on the CI task FR-018, so the orchestrator (run-next-task step 3.1, lowest ready ID) may build it only after other ready Track A tasks | E |
@@ -48,6 +49,7 @@ Full text and answers: PROGRESS.md "Answered Questions".
 | 2026-12-13 | #39 | FR-018 and FR-019 approved after merge as provisional | n/a | PROGRESS.md |
 | 2026-12-13 | #45 | TypeScript 7.0.2 Dependabot bump reverted: it breaks `npm ci` | ADR-02 pins TypeScript 6.0.3 | specs/12 ADR-02 |
 | 2026-12-13 | (this PR) | Builder routed by a 1 to 10 task score (Haiku for 1 to 4, Sonnet for 5 to 10) | One builder model for every task | specs/12 ADR-27, specs/11 §11 |
+| 2026-12-13 | (this PR) | The ~300-line task size counts source only (tests, fixtures, lockfiles and generated files do not count), and a builder continues a task branch an earlier run pushed with no PR | ~300 changed lines including tests, and every builder starts a new branch from `integration` | specs/12 ADR-30, ADR-31, §2 row 21; CLAUDE.md rule 5; builder.md; planner.md |
 
 ## 3. Anomalies to look at in the retro
 

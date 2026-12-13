@@ -7,5 +7,6 @@ test-results/
 playwright-report/
 evals/llm/results/
 example-app/dist/
+*.tsbuildinfo
 .env*
 .DS_Store
