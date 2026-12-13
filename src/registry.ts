@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { DataSet } from "./data/load.js";
+import { listComponents } from "./tools/list-components.js";
 import { recommendPattern } from "./tools/recommend-pattern.js";
 
 // specs/04 §5.1. Tools are added here by Tracks C, D and E at their specs/01 §1 positions.
@@ -27,5 +28,5 @@ export const TOOL_ANNOTATIONS = {
   openWorldHint: false,
 } as const;
 
-// Position 4 in specs/01 §1. The other tools are added by Tracks C and E.
-export const TOOLS: ToolDefinition[] = [recommendPattern];
+// Positions 1 and 4 in specs/01 §1. The other tools are added by Tracks C and E.
+export const TOOLS: ToolDefinition[] = [listComponents, recommendPattern];
