@@ -39,6 +39,7 @@ Columns:
 | FR-047 | #42 | haiku | opus | 1 | 0 | no | 4 | 300 | 594 | 49128957177 | not measured |
 | FR-048 | #43 | haiku | opus | 2 | 0 | no | 7 | 150 | 123 | 49128957177 | not measured |
 | FR-049 | #44 | haiku | opus | 1 | 0 | no | 4 | 300 | 1628 | 49128957177 | not measured |
+| FR-065 | #49 | sonnet | opus | 2 | 2 | yes | 83 | 300 | 1075 | local | not measured |
 
 ## Rework notes
 
@@ -150,3 +151,7 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - tests/unit/example-app/format.test.ts:10-18 (FR-048-3 dates are formatted in UTC): this test does not check the behavior it names. `example-app/src/format.ts:7` builds th `[unclassified]`
 
 ### FR-049 (#44): no REQUEST_CHANGES comment found
+
+### FR-065 (#49): 2 findings in 1 REQUEST_CHANGES review(s)
+- scripts/routing-report.mjs:118-131 (`inGroup` in `buildReport`) puts rows in a group by Score alone. specs/11 §11.4 defines the groups as "Score 5 to 10, built by Sonnet" and `[spec-match]`
+- example-app/tsconfig.tsbuildinfo (new file) is a TypeScript build artifact from a local `tsc -b`. FR-065's Scope does not list it, and it should not be committed. Remove `[scope]`

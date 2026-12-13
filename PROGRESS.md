@@ -67,7 +67,7 @@
 | FR-062 | LLM eval judge and runner | G | todo | FR-060, FR-061 | agent | | 0 |
 | FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-062 | human | | 0 |
 | FR-064 | README and client setup docs | H | todo | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | | 0 |
-| FR-065 | Builder routing score and report scripts | A | todo | FR-001 | agent | | 0 |
+| FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
 | FR-066 | Retro records completeness check | A | todo | FR-001 | agent | | 0 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
@@ -155,9 +155,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-047 | #42 | haiku | 3 | 1 | no | backfill |
 | FR-048 | #43 | haiku | 2 | 2 | no | backfill |
 | FR-049 | #44 | haiku | 4 | 1 | no | backfill |
+| FR-065 | #49 | sonnet | 7 | 2 | yes | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-065 (#49): `scripts/routing-score.mjs` scores a requirement file by specs/11 §11.1 and `scripts/routing-report.mjs` checks the Routing Ledger by §11.4, with the `routing:score` and `routing:report` scripts.
+  Round 2 grouped routed rows by score range and builder together and built the backfill baseline from Haiku rows only (17 / 1.82 and 4 / 2.50), and removed a committed `tsbuildinfo`.
+  Approved in round 2; Justin merged it because the CI runs on the fix commits waited for approval (`action_required`, counted as 2 failed runs with no jobs).
 
 - 2026-12-13 FR-012 (#46): `src/validate/issues.ts` gives rule severities, the Issue and ValidationResult Zod schemas (severity and count refinements) and `finalize(issues, muiVersion)` (dedupe, sort).
   Code fixtures `tests/fixtures/code/{known-good,known-bad,parse-error}.tsx` and their `.expected.json` per specs/06 §12; eslint ignores and tsconfig excludes `tests/fixtures/code` only (OQ-7).
