@@ -72,6 +72,7 @@ CodeQL runs through GitHub's default setup, not in `ci.yml`.
   - Claude runs in the action's default auto mode, where a safety review decides tool calls no rule covers, with narrow allow rules for the loop's routine `git` and `gh pr` commands. Actions are pinned to commit SHAs (§3).
   - The Claude GitHub App cannot create or change files under `.github/workflows/`. In Actions the orchestrator skips tasks whose scope includes them; Justin runs those with `/run-next-task` locally, where his token can push workflow files.
   - It MUST push and open PRs with the Claude GitHub App's token (the action's default once the app is installed), not `GITHUB_TOKEN`, because events created with `GITHUB_TOKEN` do not start other workflows and CI would never run on agent PRs.
+  - A last step copies the orchestrator's final summary, and nothing else, to the run's step summary, so each run's outcome shows on its page. Run pages are public, so tool output is never copied.
   - To stop the loop: `gh workflow disable claude.yml`; to restart it: `gh workflow enable claude.yml`.
 
 ## 5. Mutation testing

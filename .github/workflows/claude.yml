@@ -42,7 +42,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
-      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
+      - id: claude
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           additional_permissions: |
@@ -54,6 +55,17 @@ jobs:
           claude_args: |
             --model claude-opus-5-5
             --allowedTools "Agent,Task,Bash(git fetch:*),Bash(git switch:*),Bash(git checkout:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git pull:*),Bash(git branch:*),Bash(git rev-parse:*),Bash(git cat-file:*),Bash(git ls-tree:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr checks:*),Bash(gh pr checkout:*),Bash(gh pr create:*),Bash(gh pr comment:*),Bash(gh pr edit:*),Bash(gh pr merge:*),Bash(gh pr update-branch:*),Bash(gh run list:*),Bash(gh run view:*),Bash(gh run download:*)"
+      # Copies only the orchestrator's final summary to the run page (public), never tool output.
+      - name: Run summary
+        if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          {
+            echo "## Agent loop summary"
+            echo
+            jq -rs 'flatten | map(select(.type? == "result")) | last | .result // "No summary was returned."' "$EXECUTION_FILE"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   mention:
     # Only Justin's comments start a run; the action also requires write access.
