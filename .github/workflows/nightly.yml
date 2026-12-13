@@ -1,0 +1,50 @@
+# Nightly runs (specs/11 §4). Reports only: mutate:all never fails the run (--thresholds.break 0),
+# and the full npm audit is a warning (ADR-16). The eval:llm step follows the bootstrapping rule (specs/11 §3).
+name: Nightly
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: integration
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: eval:llm against the baseline (bootstrapped until the baseline exists)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set -o pipefail
+          if [ ! -f specs/baselines/llm-eval-baseline.json ]; then
+            echo "::notice::eval:llm is bootstrapped: specs/baselines/llm-eval-baseline.json does not exist yet"
+            exit 0
+          fi
+          npm run eval:llm -- --compare specs/baselines/llm-eval-baseline.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: mutate:all (report only)
+        if: ${{ !cancelled() }}
+        run: npm run mutate:all -- --thresholds.break 0
+      - name: npm audit (full, warning only)
+        if: ${{ !cancelled() }}
+        run: npm audit
+        continue-on-error: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: nightly-reports
+          path: |
+            reports
+            evals/llm/results
+          if-no-files-found: ignore
