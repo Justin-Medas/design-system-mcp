@@ -1,0 +1,43 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+interface Pkg {
+  type: string; private: boolean; bin: Record<string, string>; files: string[];
+  engines: Record<string, string>; scripts: Record<string, string>;
+  dependencies: Record<string, string>; devDependencies: Record<string, string>;
+  workspaces?: unknown;
+}
+
+describe("package.json", () => {
+  it("FR-001-4 package.json fields, exact versions and scripts", () => {
+    const pkg = JSON.parse(readFileSync("package.json", "utf8")) as Pkg;
+    expect(pkg.type).toBe("module");
+    expect(pkg.private).toBe(true);
+    expect(pkg.bin).toEqual({ "design-system-mcp": "dist/index.js" });
+    expect(pkg.files).toEqual(["dist", "data", "schemas", "README.md", "LICENSE"]);
+    expect(pkg.engines).toEqual({ node: ">=24" });
+    expect(pkg.workspaces).toBeUndefined();
+    expect(Object.keys(pkg.dependencies).sort()).toEqual(
+      ["@babel/parser", "@babel/types", "@modelcontextprotocol/sdk", "zod"],
+    );
+    for (const v of [...Object.values(pkg.dependencies), ...Object.values(pkg.devDependencies)]) {
+      expect(v).toMatch(/^\d+\.\d+\.\d+$/);
+    }
+    expect(Object.keys(pkg.devDependencies).sort()).toEqual([
+      "@emotion/react", "@emotion/styled", "@mui/icons-material", "@mui/material",
+      "@stryker-mutator/core", "@stryker-mutator/vitest-runner", "@types/node",
+      "@types/react", "@types/react-dom", "eslint", "fast-check", "react", "react-dom",
+      "tsx", "typescript", "typescript-eslint", "vitest",
+    ]);
+    expect(pkg.scripts).toEqual({
+      build: "tsc -p tsconfig.build.json",
+      typecheck: "tsc -p tsconfig.json --noEmit",
+      lint: "eslint .",
+      test: "npm run build && vitest run",
+      "test:unit": "vitest run --project unit",
+      "test:contract": "npm run build && vitest run --project contract",
+      "test:data": "vitest run --project data",
+      "test:evals": "vitest run --project evals",
+    });
+  });
+});

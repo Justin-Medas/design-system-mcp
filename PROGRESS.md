@@ -3,7 +3,7 @@
 ## Tasks
 | ID | Title | Track | Status | Depends on | Review | PR | Rounds |
 |----|-------|-------|--------|------------|--------|----|--------|
-| FR-001 | Package, TypeScript, lint and test tooling | A | todo | none | agent | | 0 |
+| FR-001 | Package, TypeScript, lint and test tooling | A | merged | none | agent | #9 | 1 |
 | FR-002 | Mutation testing and baseline guard scripts | A | todo | FR-001 | agent | | 0 |
 | FR-003 | Logger and configuration | A | todo | FR-001 | agent | | 0 |
 | FR-004 | Text normalization and did-you-mean | A | todo | FR-001 | agent | | 0 |
@@ -123,3 +123,7 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-001 (#9): Package scaffold with exact dependency pins, scripts, tsconfigs, .nvmrc and MIT LICENSE.
+  ESLint config enforces the folder import boundaries and no-console; Vitest has the four projects.
+  `src/version.ts` exports the server name and version; mutation testing waits for FR-002.
