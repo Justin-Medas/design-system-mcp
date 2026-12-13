@@ -12,7 +12,7 @@ Write `tests/fixtures/data/tokens.json` with the paths of specs/05 §7.2 and val
 
 ## Scope
 Create:
-- `tests/fixtures/data/tokens.json`: `meta` (`muiVersion` `9.6.0`, `generatorVersion` 1); both modes; exactly the paths of specs/05 §7.2 in each mode; values copied from `createTheme()` and `createTheme({ palette: { mode: 'dark' } })` of the installed `@mui/material`; a `usage` for each token. 2-space indentation with one Token object per line (PQ-1).
+- `tests/fixtures/data/tokens.json`: `meta` (`muiVersion` `9.6.0`, `generatorVersion` 1); both modes; exactly the paths of specs/05 §7.2 in each mode; values copied from `createTheme()` and `createTheme({ palette: { mode: 'dark' } })` of the installed `@mui/material`; a `usage` for each token. 2-space indentation with one Token object per line (specs/05 intro).
 - `tests/data/fixtures/tokens.test.ts`.
 
 Out of scope:

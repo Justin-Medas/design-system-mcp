@@ -17,7 +17,7 @@ Create or change:
 - `evals/llm/run.ts`: for each case, build (FR-061), check, judge and score (FR-060) with the configured concurrency; write `evals/llm/results/<UTC timestamp>.json` and `latest.json` with the fields of specs/03 §3.7; print the Markdown table and the token and cost totals; `--compare <file>` and `--record-baseline` (writes the specs/03 §5 baseline shape); exit codes 0, 1 and 2.
 - npm script `eval:llm` with the exact command of specs/11 §1.
 - `tests/unit/evals/judge.test.ts` and `tests/unit/evals/run.test.ts`, with stub clients.
-- Note: once `evals/llm/run.ts` exists, the `evals-llm` CI job is enforced (specs/11 §3) and runs a paid live eval on PRs that touch `src/`, `data/` and the other listed paths. That is why this task waits for every tool, the whole validator and the snapshot (PQ-16).
+- Note: the `evals-llm` CI job stays in bootstrapping mode until `specs/baselines/llm-eval-baseline.json` exists (specs/11 §3), so this task's PR runs no paid eval.
 
 Out of scope:
 - Running the live eval and recording the baseline (FR-063).
@@ -32,7 +32,7 @@ Out of scope:
 - `tests/unit/evals/run.test.ts`: `AC-EVAL-2 result file shape`, `FR-062-1 record-baseline output`, `FR-062-2 Markdown report`
 
 ## Depends on
-FR-028, FR-030, FR-031, FR-032, FR-034, FR-041, FR-042, FR-043, FR-044, FR-045, FR-060, FR-061
+FR-060, FR-061
 
 ## Review
 agent

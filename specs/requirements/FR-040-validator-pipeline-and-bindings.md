@@ -33,7 +33,7 @@ Out of scope:
 - `tests/unit/validate/property.test.ts`: `AC-VC-7 validate never throws and its output passes the result schema`
 
 ## Depends on
-FR-013, FR-014
+FR-013, FR-014, FR-018
 
 ## Review
 agent

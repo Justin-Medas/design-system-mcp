@@ -27,6 +27,11 @@ The keys of `curation/components.json`. 68 components:
 
 If `@mui/material` 9.6.0 does not export one of these, or does not export `<Name>Props` from `@mui/material/<Name>`, the builder MUST stop and add an Open Question to `PROGRESS.md` rather than drop or rename it.
 
+The generator checks the same at run time. For each problem it prints one line to stderr, sorted, then writes nothing and exits 1 (AC-GEN-4):
+
+- `curation/components.json: '<Name>' is not exported by @mui/material <version>.`
+- `curation/components.json: '@mui/material/<Name>' does not export '<Name>Props'.`
+
 ## 3. Program setup
 
 Uses the TypeScript 6 compiler API (`typescript` devDependency).
@@ -70,7 +75,7 @@ Let `t` = `checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(symbol, 
 - Otherwise: no `values`. `type` = the text of the MUI declaration's type annotation with every whitespace run collapsed to one space, or `checker.typeToString(t, undefined, ts.TypeFormatFlags.NoTruncation)` when there is no annotation.
 - `type` longer than 300 characters is cut to 299 characters plus `…`.
 
-Unions that include `string`, `string & {}`, numbers or booleans are open: no `values`.
+Unions that include `string`, `string & {}`, numbers, `true` or `boolean` are open: no `values`. A `false` member is ignored, because it only turns the prop off: `'start' | 'end' | false` gives `values` `["end", "start"]` and `type` `'end' | 'start' | false`.
 
 ### 4.5 Docs
 

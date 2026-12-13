@@ -79,7 +79,7 @@ A requirement is done only when every criterion it cites has a test whose name s
 | AC-RP-4 | No match gives `NO_MATCH` with all pattern ids sorted as `suggestions`; with no patterns loaded, the empty-patterns message | D |
 | AC-RP-5 | `matchReason` follows `07` §4.4 in the phrase and no-phrase forms | D |
 | AC-RP-6 | A `draft` pattern is returned with `status: "draft"` | D |
-| AC-RP-7 | Against `data/`, the scores in `09` §1 hold | D (the last pattern task) |
+| AC-RP-7 | Against `data/`, the scores in `09` §1 hold | G (after the five patterns) |
 
 ### 1.8 `validate_code` (`VC`)
 
@@ -92,7 +92,7 @@ A requirement is done only when every criterion it cites has a test whose name s
 | AC-VC-5 | Every pattern `exampleCode` in `data/` gives zero issues of any severity | D |
 | AC-VC-6 | A `code` of exactly 20480 UTF-8 bytes is accepted; 20481 bytes gives `INVALID_INPUT` with `rule: "max_bytes"`; whitespace-only code gives `min_length` | E1 |
 | AC-VC-7 | Property test (`fast-check`, at least 500 runs) over arbitrary strings and random edits of the fixture snippets: `validate` never throws and its output always passes the output schema | E1, extended by each rule task |
-| AC-VC-8 | A realistic 20 KB snippet (the five pattern examples concatenated and trimmed) validates in under 2000 ms in CI | E5 |
+| AC-VC-8 | A realistic snippet of about 20 KB that parses without error, built from the five pattern examples, validates in under 2000 ms in CI | G (after the five patterns) |
 
 ### 1.9 Patterns (`PAT`)
 
@@ -125,7 +125,7 @@ A requirement is done only when every criterion it cites has a test whose name s
 
 | ID | Criterion | Track |
 |---|---|---|
-| AC-CI-1 | The CI task's PR links one failing run per gate in §2 on a deliberate violation, then a passing run | A |
+| AC-CI-1 | The CI task's PR links one failing run per gate in §2 on a deliberate violation, then a passing run, for each gate whose input exists at that point; it lists the bootstrapped gates, and the task that first gives each one its input links that gate's first enforced run | A |
 | AC-CI-2 | `mutate-changed`'s file selection is unit-tested: added and modified `src/**/*.ts` kept, `src/index.ts`, deleted files, tests and non-TS files dropped | A |
 | AC-CI-3 | The baseline guard is unit-tested for each rule in `10` §6, allowed and rejected | A |
 

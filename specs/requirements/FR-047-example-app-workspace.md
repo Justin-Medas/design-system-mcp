@@ -14,12 +14,12 @@ Create the `example-app` workspace with Vite, the light and dark themes, hash ro
 
 ## Scope
 Create or change:
-- Root `package.json`: add `"workspaces": ["example-app"]`; add the scripts `app:dev`, `app:build`, `test:visual` and `test:visual:docker`; switch `typecheck` to the full specs/11 §1 command (PQ-2).
+- Root `package.json`: add `"workspaces": ["example-app"]`; add the scripts `app:dev`, `app:build`, `test:visual` and `test:visual:docker`; switch `typecheck` to the full specs/11 §1 command.
 - `example-app/package.json` (private; scripts `dev`, `typecheck`, `build`, `preview` and `test:visual` exactly as specs/10 §1; exact versions of `react`, `react-dom`, `@mui/material`, `@mui/icons-material`, `@emotion/react`, `@emotion/styled`, `@fontsource/roboto`, `vite`, `@vitejs/plugin-react`, `@playwright/test`, `@axe-core/playwright`, and the TypeScript and React type packages it needs).
 - `example-app/tsconfig.json`, `vite.config.ts`, `index.html`, `src/main.tsx`, `src/App.tsx` (theme from `?theme=dark`, `CssBaseline`, route switch), `src/routes.ts` (`useHashRoute()` and the route table), `src/theme.ts` (`createAppTheme(mode)`).
 - Placeholder `example-app/src/screens/*.tsx` for the five screens of specs/10 §1, each rendering its root with `data-testid="screen-ready"`; FR-050 to FR-054 replace them.
 - `example-app/playwright.config.ts`, exactly as specs/10 §5.
-- `example-app/tests/routing.spec.ts` and `tests/data/example-app.test.ts` (test locations: PQ-12).
+- `example-app/tests/routing.spec.ts` and `tests/data/example-app.test.ts` (test locations agreed in PQ-12).
 
 Out of scope:
 - The shell and formatters (FR-048), the mock API (FR-049), the real screens (FR-050 to FR-054), and the visual and axe specs (FR-055).
@@ -35,7 +35,7 @@ Out of scope:
 - `example-app/tests/routing.spec.ts`: `FR-047-1 hash routes and fallback to dashboard`, `FR-047-2 dark theme from the query string`
 
 ## Depends on
-FR-001
+FR-001, FR-018
 
 ## Review
 agent

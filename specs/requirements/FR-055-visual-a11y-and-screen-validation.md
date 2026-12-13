@@ -18,7 +18,7 @@ Create or change:
 - `example-app/src/main.tsx`: load `@fontsource/roboto` if it is not loaded yet.
 - `tests/data/example-app.test.ts`: the AC-APP-5 check, running `validate()` against `data/` on each file in `example-app/src/screens/`.
 - Small fixes to screen files when AC-APP-4 or AC-APP-5 needs them.
-- The PR body declares `Visual-Changes: login, accounts, trade, transactions, dashboard, dashboard-dark`. Baselines are written only by the update-baselines workflow (specs/10 §6; PQ-17); never add or edit files under `example-app/tests/__screenshots__/`.
+- The PR body declares `Visual-Changes: login, accounts, trade, transactions, dashboard, dashboard-dark`. Baselines are written only by the update-baselines workflow (specs/10 §6; the orchestrator adds the `update-baselines` label before it waits on CI); never add or edit files under `example-app/tests/__screenshots__/`.
 
 Out of scope:
 - Layout changes beyond those fixes.

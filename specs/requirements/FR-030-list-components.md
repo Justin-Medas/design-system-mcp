@@ -39,7 +39,7 @@ Out of scope:
 - `tests/contract/list-components.memory.test.ts`: `AC-LC-1 no arguments lists every component sorted by name`, `AC-LC-2 category filter`, `AC-LC-3 query filter examples`, `AC-LC-4 category and query intersect`, `AC-LC-5 no match is an empty success`, `AC-LC-6 unknown category is an enum error listing the six categories`, `AC-SRV-6 list_components <case>` (one `it` per case), `AC-SRV-8 list_components success and error results`, `AC-SRV-9 list_components repeated calls are byte-identical`, `FR-030-1 list_components name, title and descriptions`
 
 ## Depends on
-FR-004, FR-016
+FR-004, FR-016, FR-018
 
 ## Review
 agent

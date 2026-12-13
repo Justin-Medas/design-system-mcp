@@ -13,7 +13,7 @@ Build `TradeScreen` following the `trade-entry` pattern of specs/09 §2.3, placi
 ## Scope
 Create or change:
 - `example-app/src/screens/TradeScreen.tsx`: replaces the placeholder with the two-step layout, components and accessibility of specs/09 §2.3; "Place order" calls `POST /api/orders` and shows the returned id.
-- `example-app/tests/trade.spec.ts` (test location: PQ-12).
+- `example-app/tests/trade.spec.ts` (test location agreed in PQ-12).
 
 Out of scope:
 - Other screens and baselines (FR-055).

@@ -31,7 +31,7 @@ Out of scope:
 - `tests/data/curation/token-usage.test.ts`: `FR-023-5 token-usage rules cover every token`
 
 ## Depends on
-FR-005
+FR-005, FR-018
 
 ## Review
 agent

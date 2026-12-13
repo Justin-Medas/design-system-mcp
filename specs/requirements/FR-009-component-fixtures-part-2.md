@@ -12,7 +12,7 @@ Add the remaining six components of specs/05 §7.1 to the components fixture.
 
 ## Scope
 Change:
-- `tests/fixtures/data/components.json`: add MenuItem, Select, Stack, TextField, Tooltip and Typography with the same rules and formatting as FR-008 (PQ-1), and set `componentCount` to 13.
+- `tests/fixtures/data/components.json`: add MenuItem, Select, Stack, TextField, Tooltip and Typography with the same rules and formatting as FR-008 (specs/05 intro), and set `componentCount` to 13.
 - `tests/data/fixtures/components.test.ts`: extend the specs/05 §7.1 checks to the six new components.
 
 Out of scope:

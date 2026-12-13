@@ -15,7 +15,7 @@ Add the pattern Zod schema and its JSON Schema, and the three fixture patterns w
 Create or change:
 - `src/data/schemas.ts`: add the pattern schema with every rule of specs/05 §3 that one file can check, including triggers already normalized (`normalize(t) === t`, FR-004), and `reviewedBy`/`reviewedAt` required when `status` is `approved` and absent otherwise.
 - `scripts/generate-schemas.ts`: also write `schemas/pattern.schema.json`; regenerate.
-- `tests/fixtures/data/patterns/fixture-sign-in.json`, `fixture-order-form.json`, `fixture-data-table.json`: `status: "draft"`; exactly the id, name, summary, triggers and keywords of specs/07 §4.6; the components of specs/05 §7.3; `exampleCode` that uses only those components and is written to pass `validate_code` against the fixtures with zero issues (checked by FR-057). 2-space indentation (PQ-1).
+- `tests/fixtures/data/patterns/fixture-sign-in.json`, `fixture-order-form.json`, `fixture-data-table.json`: `status: "draft"`; exactly the id, name, summary, triggers and keywords of specs/07 §4.6; the components of specs/05 §7.3; `exampleCode` that uses only those components and is written to pass `validate_code` against the fixtures with zero issues (checked by FR-057). 2-space indentation (specs/05 intro).
 
 Out of scope:
 - The id-equals-file-name rule and cross-file checks (FR-014).

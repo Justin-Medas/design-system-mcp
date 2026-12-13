@@ -14,9 +14,9 @@ Create the npm package, TypeScript configs, ESLint config and Vitest projects so
 
 ## Scope
 Create:
-- `package.json` with the fields of specs/04 §3. Leave out `"workspaces"` for now; FR-047 adds it (PROGRESS.md PQ-2).
+- `package.json` with the fields of specs/04 §3. Leave out `"workspaces"` for now; FR-047 adds it (specs/11 §1).
 - Dependencies pinned to exact versions (no `^` or `~`) from "Pinned versions": runtime `@modelcontextprotocol/sdk`, `zod`, `@babel/parser`, `@babel/types`; dev `typescript`, `@mui/material`, `@mui/icons-material`, `@emotion/react`, `@emotion/styled`, `react`, `react-dom`, `@types/react`, `@types/react-dom`, `vitest`, `@stryker-mutator/core`, `@stryker-mutator/vitest-runner`, `eslint`, `typescript-eslint`, `tsx`, `fast-check`. Resolve each "latest" entry once and pin that exact version. `@anthropic-ai/sdk` is added by FR-061; example-app dependencies by FR-047.
-- Scripts with the exact commands of specs/11 §1: `build`, `lint`, `test`, `test:unit`, `test:contract`, `test:data`, `test:evals`. `typecheck` is `tsc -p tsconfig.json --noEmit` until FR-047 adds the workspace part (PQ-2).
+- Scripts with the exact commands of specs/11 §1: `build`, `lint`, `test`, `test:unit`, `test:contract`, `test:data`, `test:evals`. `typecheck` is `tsc -p tsconfig.json --noEmit` until FR-047 adds the workspace part (specs/11 §1).
 - `package-lock.json`, `tsconfig.json`, `tsconfig.build.json` (specs/04 §3), `.nvmrc` (`26`), `LICENSE` (MIT, the OQ-3 default).
 - `eslint.config.js`: the rules of specs/11 §2, and specs/04 §2 rules 1, 3 and 4 enforced with `no-restricted-imports` overrides per folder, plus `no-console` everywhere under `src/` except `src/logger.ts`.
 - `vitest.config.ts`: the four projects of specs/04 §9 and `passWithNoTests: true`.

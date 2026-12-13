@@ -30,7 +30,7 @@ Out of scope:
 - `tests/unit/evals/files.test.ts`: `FR-060-1 builder prompt, cases and config match specs/03`
 
 ## Depends on
-FR-001
+FR-001, FR-018
 
 ## Review
 agent

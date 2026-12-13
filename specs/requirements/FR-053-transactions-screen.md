@@ -13,7 +13,7 @@ Build `TransactionsScreen` following the `transaction-history` pattern of specs/
 ## Scope
 Create or change:
 - `example-app/src/screens/TransactionsScreen.tsx`: replaces the placeholder with the layout, components and accessibility of specs/09 §2.4; filters, sort and page call the API (with the parameter formats documented in `api.ts`, FR-049); search is debounced by 300 ms.
-- `example-app/tests/transactions.spec.ts` (test location: PQ-12).
+- `example-app/tests/transactions.spec.ts` (test location agreed in PQ-12).
 
 Out of scope:
 - Other screens and baselines (FR-055).

@@ -31,7 +31,7 @@ Out of scope:
 - `tests/data/curation/navigation-layout.test.ts`: `FR-027-1 the category has exactly the specs/08 §2 components`, `FR-027-2 entries pass the curation schema`, `FR-027-3 examples follow the example module rules`, `FR-027-4 examples and component imports typecheck`
 
 ## Depends on
-FR-005, FR-006, FR-007
+FR-005, FR-006, FR-007, FR-018
 
 ## Review
 agent

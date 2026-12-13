@@ -14,7 +14,7 @@ Add the shell shared by every screen except login, and the currency, percent and
 Create or change:
 - `example-app/src/App.tsx`: the shell of specs/10 §2 (an AppBar with "Example Bank"; Tabs for Accounts, Trade, Transactions and Dashboard, each a link to its hash, with the current route's tab selected; `Container component="main"`); the login route has no shell.
 - `example-app/src/format.ts`: currency with `new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })`, percent, and dates formatted in UTC; no `Date.now()`.
-- `example-app/tests/shell.spec.ts` and `tests/unit/example-app/format.test.ts` (test locations: PQ-12).
+- `example-app/tests/shell.spec.ts` and `tests/unit/example-app/format.test.ts` (test locations agreed in PQ-12).
 
 Out of scope:
 - Screen content (FR-050 to FR-054).

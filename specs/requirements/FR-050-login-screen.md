@@ -13,7 +13,7 @@ Build `LoginScreen` following the `login` pattern of specs/09 §2.1, using the l
 ## Scope
 Create or change:
 - `example-app/src/screens/LoginScreen.tsx`: replaces the placeholder with the layout, components and accessibility of specs/09 §2.1; calls `POST /api/login`; on success navigates to `#/dashboard`; on 401 shows the error Alert.
-- `example-app/tests/login.spec.ts` (test location: PQ-12).
+- `example-app/tests/login.spec.ts` (test location agreed in PQ-12).
 
 Out of scope:
 - Other screens and baselines (FR-055).

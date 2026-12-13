@@ -32,7 +32,7 @@ Scripts in `example-app/package.json`: `dev`, `typecheck` (`tsc -b --noEmit`), `
 - Hash routes: `#/login`, `#/accounts`, `#/trade`, `#/transactions`, `#/dashboard`. Empty or unknown hash goes to `#/dashboard`.
 - `useHashRoute()` listens to `hashchange` and returns the current route id.
 - Theme: `createTheme()` for light; `createTheme({ palette: { mode: 'dark' } })` when the URL has `?theme=dark`. No other theme customization, so screens use exactly the tokens the server documents.
-- Shell for every screen except login: an AppBar with "Example Bank" and Tabs for Accounts, Trade, Transactions, Dashboard (each Tab is a link to its hash), and a `Container component="main"`. The login screen has no shell.
+- Shell for every screen except login: an AppBar with "Example Bank" and Tabs for Accounts, Trade, Transactions, Dashboard (each Tab is a link to its hash), and a `Container component="main"`. The login screen has no shell. A screen built from a pattern leaves out the pattern example's own AppBar and `Container component="main"`, because the shell provides them (one `main` landmark per page).
 - Every screen renders its root with `data-testid="screen-ready"` only after its data has loaded; while loading it shows Skeletons.
 
 ## 3. Mock API (MSW)

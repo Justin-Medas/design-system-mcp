@@ -19,7 +19,7 @@ Each tool's `description` is the exact text in its section below. Field descript
 ## 2. Common rules
 
 1. Input objects are strict: an unknown field is an `INVALID_INPUT` error with rule `unknown_field`.
-2. Strings are trimmed before length checks. A string that is empty after trimming fails `min_length`.
+2. Strings are trimmed before length checks. A string that is empty after trimming fails `min_length`. For `validate_code` the trim is used only for that check: the code is validated exactly as sent, so issue positions match the caller's text, and `max_bytes` is measured on the code as sent.
 3. Output objects never contain `undefined`; optional fields are omitted.
 4. Arrays in outputs have a defined order (stated per tool). Nothing depends on object key insertion order except where `05` fixes it.
 5. `Category`, `TokenGroup`, `Mode` are the enums in `05`.
@@ -61,7 +61,7 @@ Error results carry no `structuredContent` (it would not match `outputSchema`). 
 | Zod issue | `rule` | `message` |
 |---|---|---|
 | missing required field | `required` | `'<field>' is required.` |
-| wrong type | `type` | `'<field>' must be a <string\|number\|object>.` |
+| wrong type | `type` | `'<field>' must be a string.`, `'<field>' must be a number.` or `'<field>' must be an object.` |
 | not an integer | `integer` | `'<field>' must be an integer.` |
 | string too short | `min_length` | `'<field>' must be at least <n> characters.` |
 | string too long | `max_length` | `'<field>' must be at most <n> characters.` |
@@ -132,6 +132,7 @@ Errors:
 
 - Not a curated component and not in `exports`: `NOT_FOUND`, `field: "name"`, `suggestions` from `07` §3 over curated names. Message: `No component named '<input>'. Did you mean: <s1>, <s2>?`, or when there are no suggestions `No component named '<input>'. Use list_components to see available components.`
 - In `exports` but not curated (for example `ButtonBase`): `NOT_FOUND`, message `'<Name>' is exported by @mui/material but is not documented by this server.` followed by the same "Did you mean" or list_components sentence.
+- `<input>` is the name after the matching steps above, so `<Buton />` gives `Buton`. The `exports` check is case-insensitive like the curated match, and `<Name>` is written in the export's spelling: `buttonbase` gives `'ButtonBase' is exported by @mui/material ...`.
 
 ## 6. `get_tokens`
 

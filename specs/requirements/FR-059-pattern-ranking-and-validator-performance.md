@@ -14,14 +14,14 @@ Check the specs/09 §1 scores and every trigger's ranking across all five patter
 ## Scope
 Create:
 - `tests/data/patterns/ranking.test.ts`: `recommend_pattern` through the in-memory client against `loadData('data')`, for the specs/09 §1 scores and for every trigger of every pattern.
-- `tests/data/validate-performance.test.ts`: builds the AC-VC-8 snippet from the five pattern `exampleCode` values and times `validate()`. PQ-14 settles how the snippet is built so that it still parses.
+- `tests/data/validate-performance.test.ts`: builds the AC-VC-8 snippet from the five pattern `exampleCode` values and times `validate()`. The snippet must parse without error: merge the five examples' imports into one import block, keep each example's component whole under a distinct name, and repeat whole components until it reaches about 20 KB. Never cut in the middle of code.
 
 Out of scope:
 - Pattern or validator changes.
 
 ## Acceptance criteria
-- **AC-RP-7**: Against `data/`, the scores in `09` §1 hold. (Placed here rather than in a pattern task: PQ-15.)
-- **AC-VC-8**: A realistic 20 KB snippet (the five pattern examples concatenated and trimmed) validates in under 2000 ms in CI. (Placed here rather than in Track E: PQ-14.)
+- **AC-RP-7**: Against `data/`, the scores in `09` §1 hold. (Owned here, after the five patterns: specs/02.)
+- **AC-VC-8**: A realistic snippet of about 20 KB that parses without error, built from the five pattern examples, validates in under 2000 ms in CI.
 - Extends **AC-RP-1** (owned by FR-034): every trigger of every one of the five patterns ranks its pattern first against `data/` with all five loaded.
 
 ## Tests

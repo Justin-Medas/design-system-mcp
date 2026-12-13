@@ -23,7 +23,7 @@ Out of scope:
 - Rulesets and required checks, which are Justin's setup steps (specs/11 §6).
 
 ## Acceptance criteria
-- **AC-CI-1**: The CI task's PR links one failing run per gate in §2 on a deliberate violation, then a passing run. (PQ-4: gates whose inputs do not exist yet run in bootstrapping mode; the PR lists them.)
+- **AC-CI-1**: The CI task's PR links one failing run per gate in §2 on a deliberate violation, then a passing run, for each gate whose input exists at that point; it lists the bootstrapped gates, and the task that first gives each one its input links that gate's first enforced run.
 - **FR-018-1**: Every job of specs/11 §3 exists with its trigger scope; no workflow uses `on.paths`; every third-party `uses:` is pinned to a 40-character commit SHA; the top-level permissions are `contents: read`.
 
 ## Tests

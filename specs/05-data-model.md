@@ -1,6 +1,6 @@
 # 05 Data model
 
-All data files are JSON, UTF-8, 2-space indented, with a trailing newline. Key order in every object follows the field order in the tables below, so regenerated files diff cleanly.
+All data files are JSON, UTF-8, 2-space indented, with a trailing newline. Hand-written test fixtures (§7) may keep each Prop, Token, Slot and Example object on one line, so they stay small and readable. Key order in every object follows the field order in the tables below, so regenerated files diff cleanly.
 
 The Zod schemas in `src/data/schemas.ts` are the single definition. `scripts/generate-schemas.ts` writes `schemas/*.schema.json` from them with `z.toJSONSchema()`; a test fails if the checked-in files differ from fresh output (AC-DATA-1). Files that reference the schema use `"$schema": "../schemas/<name>.schema.json"` as their first key (patterns: `"../../schemas/pattern.schema.json"`); the loader ignores `$schema`.
 

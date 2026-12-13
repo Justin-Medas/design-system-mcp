@@ -33,7 +33,7 @@ Out of scope:
 - `tests/contract/get-tokens.memory.test.ts`: `AC-GT-1 group and mode select tokens in snapshot order`, `AC-GT-2 mode defaults to light`, `AC-GT-3 no group returns all groups in TokenGroup order`, `AC-GT-4 only palette differs between modes`, `AC-SRV-6 get_tokens <case>` (one `it` per case), `AC-SRV-8 get_tokens success and error results`, `AC-SRV-9 get_tokens repeated calls are byte-identical`, `FR-032-1 get_tokens name, title and descriptions`
 
 ## Depends on
-FR-016
+FR-016, FR-018
 
 ## Review
 agent

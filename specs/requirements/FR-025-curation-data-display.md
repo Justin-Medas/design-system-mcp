@@ -31,7 +31,7 @@ Out of scope:
 - `tests/data/curation/data-display.test.ts`: `FR-025-1 the category has exactly the specs/08 §2 components`, `FR-025-2 entries pass the curation schema`, `FR-025-3 examples follow the example module rules`, `FR-025-4 examples and component imports typecheck`
 
 ## Depends on
-FR-005, FR-006, FR-007
+FR-005, FR-006, FR-007, FR-018
 
 ## Review
 agent

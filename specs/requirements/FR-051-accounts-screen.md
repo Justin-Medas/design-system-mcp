@@ -13,7 +13,7 @@ Build `AccountsScreen` following the `account-overview` pattern of specs/09 §2.
 ## Scope
 Create or change:
 - `example-app/src/screens/AccountsScreen.tsx`: replaces the placeholder with the layout, components and accessibility of specs/09 §2.2; Skeletons while loading and `screen-ready` once the accounts have loaded; "View details" navigates to `#/transactions`.
-- `example-app/tests/accounts.spec.ts` (test location: PQ-12).
+- `example-app/tests/accounts.spec.ts` (test location agreed in PQ-12).
 
 Out of scope:
 - Other screens and baselines (FR-055).

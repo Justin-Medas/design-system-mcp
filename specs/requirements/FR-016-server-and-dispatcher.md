@@ -14,9 +14,9 @@ Add `createServer` with the tool registry, `tools/list` and the `tools/call` dis
 ## Scope
 Create:
 - `src/registry.ts`: `ToolDefinition` (specs/04 §5.1), the shared annotations, and `TOOLS`, empty for now; each tool task adds its tool at its specs/01 §1 position.
-- `src/server.ts`: `createServer({ data, logger, tools? })` on the low-level SDK `Server`; server info from `src/version.ts`; capabilities `{ tools: { listChanged: false } }`; the `instructions` of specs/04 §5 with the snapshot's MUI version; `tools/list` computed once (specs/04 §5.2; PQ-5 decides the `io` option for input schemas); `tools/call` steps 1 to 5 of specs/04 §5.3.
+- `src/server.ts`: `createServer({ data, logger, tools? })` on the low-level SDK `Server`; server info from `src/version.ts`; capabilities `{ tools: { listChanged: false } }`; the `instructions` of specs/04 §5 with the snapshot's MUI version; `tools/list` computed once (specs/04 §5.2, input schemas with `io: "input"`); `tools/call` steps 1 to 5 of specs/04 §5.3.
 - `tests/helpers/memory-client.ts`: connects an SDK `Client` over `InMemoryTransport` to `createServer`, with helpers to call a tool and read an error body.
-- Note: with SDK 1.32.2, `setRequestHandler(CallToolRequestSchema, ...)` answers non-object `arguments` with JSON-RPC error -32603 before any handler runs (checked by the planner in a scratch install). specs/01 §3.2 requires `INVALID_INPUT` with `field: "(root)"` instead, so register `tools/call` so that such arguments reach the dispatcher (for example with a request schema whose `arguments` is `unknown`). If that is not possible, stop and report.
+- Note: with SDK 1.32.2, `setRequestHandler(CallToolRequestSchema, ...)` answers non-object `arguments` with JSON-RPC error -32603 before any handler runs (checked by the planner in a scratch install). specs/01 §3.2 requires `INVALID_INPUT` with `field: "(root)"` instead, so register `tools/call` with the request schema of specs/04 §5.3, whose `arguments` is `unknown`, so such arguments reach the dispatcher. If that is not possible, stop and report.
 
 Out of scope:
 - The five tools (Tracks C, D and E) and the stdio entry (FR-017).

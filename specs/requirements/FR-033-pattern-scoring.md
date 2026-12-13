@@ -29,7 +29,7 @@ Out of scope:
 - `tests/unit/data/indexes.test.ts`: `FR-033-2 pattern term sets T, K and X`
 
 ## Depends on
-FR-004, FR-014
+FR-004, FR-014, FR-018
 
 ## Review
 agent

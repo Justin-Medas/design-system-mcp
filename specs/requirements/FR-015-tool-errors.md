@@ -23,7 +23,7 @@ Out of scope:
 ## Acceptance criteria
 - **FR-015-1**: A success result has `structuredContent` equal to the output and one text content equal to `JSON.stringify(output)`, and no `isError`.
 - **FR-015-2**: An error result has `isError: true` and one text content equal to the compact JSON `{"error":{...}}` with `code` and `message`, `field` for `INVALID_INPUT` and `NOT_FOUND`, `rule` for `INVALID_INPUT`, and `suggestions` (0 to 10) for `NOT_FOUND` and `NO_MATCH`; it has no `structuredContent`.
-- **FR-015-3**: Each row of the specs/01 §3.2 table gives its `rule` and exact `message`, checked with a sample strict schema: `required`; `type` (string, number, object); `integer`; `min_length` (after trimming); `max_length`; `min`; `max`; `enum` (values joined by `, `); `unknown_field` (`field` is the key; allowed fields listed); `max_bytes`; `invalid` for any other issue; and `field: "(root)"` for non-object arguments. PQ-6 decides the wording of the object case.
+- **FR-015-3**: Each row of the specs/01 §3.2 table gives its `rule` and exact `message`, checked with a sample strict schema: `required`; `type` (string, number, object); `integer`; `min_length` (after trimming); `max_length`; `min`; `max`; `enum` (values joined by `, `); `unknown_field` (`field` is the key; allowed fields listed); `max_bytes`; `invalid` for any other issue; and `field: "(root)"` for non-object arguments. The object case reads `'<field>' must be an object.`
 - **FR-015-4**: The `INTERNAL` message is `Internal error in <tool name>. The server is still running; try again or report this.`
 
 ## Tests

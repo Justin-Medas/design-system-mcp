@@ -29,7 +29,7 @@ Out of scope:
 - `tests/unit/scripts/generator-cli.test.ts`: `FR-020-1 write mode output format`, `FR-020-2 check mode exit codes`, `FR-020-3 problems exit 1 and write nothing`, `FR-020-4 curation folder is passed to the builders`
 
 ## Depends on
-FR-014
+FR-014, FR-018
 
 ## Review
 agent

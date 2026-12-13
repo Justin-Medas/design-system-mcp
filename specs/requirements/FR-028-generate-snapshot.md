@@ -25,7 +25,7 @@ Out of scope:
 
 ## Acceptance criteria
 - **AC-GEN-1**: `npm run snapshot:check` exits 0 (regeneration is byte-identical).
-- **AC-GEN-4**: Given a curation file naming a component that MUI does not export, the generator exits 1 with the message of `08` §2 and writes nothing. (Message text: PQ-9.)
+- **AC-GEN-4**: Given a curation file naming a component that MUI does not export, the generator exits 1 with the message of `08` §2 and writes nothing. (Message text: specs/08 §2.)
 - **AC-GEN-5**: Every curated component is in `components.json` with every field, and `meta.muiVersion` equals the installed `@mui/material` version.
 - **AC-GEN-6**: Given a token-usage file missing a rule, the generator exits 1 and lists every unmatched path.
 - **AC-DATA-3**: `data/` loads without errors.

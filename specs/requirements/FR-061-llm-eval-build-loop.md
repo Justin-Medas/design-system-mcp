@@ -28,7 +28,7 @@ Out of scope:
 - `tests/unit/evals/builder.test.ts`: `AC-EVAL-2 extracts the last tsx code block`, `AC-EVAL-2 hard fail <reason>` (one `it` per hard-fail reason), `AC-EVAL-2 a refusal is retried once, then the case is inconclusive`, `FR-061-1 tool definitions and tool results`, `FR-061-2 request parameters`
 
 ## Depends on
-FR-006
+FR-006, FR-018
 
 ## Review
 agent

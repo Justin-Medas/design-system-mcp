@@ -12,8 +12,8 @@ Build `DashboardScreen` following the `dashboard` pattern of specs/09 §2.5, usi
 
 ## Scope
 Create or change:
-- `example-app/src/screens/DashboardScreen.tsx`: replaces the placeholder with the layout, components and accessibility of specs/09 §2.5, inside the shell of FR-048. PQ-13 decides how the pattern's own AppBar and `main` landmark combine with the shell's.
-- `example-app/tests/dashboard.spec.ts` (test location: PQ-12).
+- `example-app/src/screens/DashboardScreen.tsx`: replaces the placeholder with the layout, components and accessibility of specs/09 §2.5, inside the shell of FR-048. It leaves out the pattern example's own AppBar and `Container component="main"`, because the shell provides them (specs/10 §2).
+- `example-app/tests/dashboard.spec.ts` (test location agreed in PQ-12).
 
 Out of scope:
 - Other screens and baselines (FR-055); chart libraries (specs/09 §2.5).

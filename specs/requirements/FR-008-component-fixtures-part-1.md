@@ -15,10 +15,10 @@ Create:
 - `tests/fixtures/data/components.json`:
   - `meta`: `muiVersion` `9.6.0`, `generatorVersion` 1, `componentCount` 7.
   - The full `exports` list of specs/05 §7.1 (the 13 component names plus the nine others) and all seven `domAttributeSets` of specs/05 §7.1.
-  - Components Box, Button, Card, Checkbox, FormControlLabel, IconButton, InputLabel, each with at least the props of the specs/05 §7.1 table (`type`, `required`, `default` and `description` written to match MUI 9.6.0's types; IconButton `edge` with values `end`, `start` as the table lists, see PQ-10), the per-component `domAttributeSets` of specs/05 §7.1, `slots`, at least one a11y note and one example.
+  - Components Box, Button, Card, Checkbox, FormControlLabel, IconButton, InputLabel, each with at least the props of the specs/05 §7.1 table (`type`, `required`, `default` and `description` written to match MUI 9.6.0's types; IconButton `edge` with values `end`, `start` as the table lists, see specs/05 intro0), the per-component `domAttributeSets` of specs/05 §7.1, `slots`, at least one a11y note and one example.
   - `inheritsFrom` is the JSDoc parent only when that name is in the fixture `exports` (I-1); otherwise `null`.
   - Examples follow specs/08 §6 item 4 and typecheck.
-  - Formatting (PQ-1): 2-space indentation, with each Prop, Slot and Example object on one line.
+  - Formatting (specs/05 intro): 2-space indentation, with each Prop, Slot and Example object on one line.
 - `tests/data/examples.test.ts` with the AC-DATA-4 test for fixture component examples (uses FR-006).
 
 Out of scope:
