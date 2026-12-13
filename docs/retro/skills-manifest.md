@@ -30,7 +30,7 @@ Pinned by commit SHA in `.github/workflows/` (the SHA is the version).
 |---|---|---|
 | Orchestrator | Opus 5.5 | `claude.yml` `--model` |
 | Reviewer, planner | Opus 5.5 | agent front matter |
-| Builder | Haiku 5.5 by default, Sonnet 5.5 for `high`-tier tasks | `builder.md`, routing in specs/11 §11 |
+| Builder | Haiku 5.5 by default, Sonnet 5.5 for tasks scoring 5 to 10 | `builder.md`, routing in specs/11 §11 |
 
 ## Plugins, skills and MCP servers installed
 

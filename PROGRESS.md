@@ -128,32 +128,32 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 ## Routing Ledger
 (One row per merged task, added with its PROGRESS.md change. Source `backfill` rows are the baseline in specs/baselines/builder-routing-backtest.md. FR-014 has Rounds `n/a`: its PR has no reviewer comment, so reports skip it. Rules: specs/11 §11.)
 
-| ID | PR | Builder | Score | Tier | Rounds | Needs human | Source |
-|----|----|---------|-------|------|--------|-------------|--------|
-| FR-001 | #9 | sonnet | 2 | medium | 1 | no | backfill |
-| FR-002 | #16 | haiku | 5 | high | 2 | no | backfill |
-| FR-003 | #17 | haiku | 0 | low | 2 | no | backfill |
-| FR-004 | #13 | haiku | 1 | low | 2 | no | backfill |
-| FR-005 | #10 | sonnet | 5 | high | 2 | no | backfill |
-| FR-006 | #11 | sonnet | 0 | low | 2 | no | backfill |
-| FR-007 | #14 | haiku | 1 | low | 2 | no | backfill |
-| FR-008 | #18 | haiku | 1 | low | 2 | no | backfill |
-| FR-009 | #19 | haiku | 1 | low | 2 | no | backfill |
-| FR-010 | #15 | haiku | 0 | low | 1 | no | backfill |
-| FR-011 | #20 | haiku | 5 | high | 2 | no | backfill |
-| FR-014 | #21 | haiku | 1 | low | n/a | no | backfill |
-| FR-015 | #23 | haiku | 1 | low | 2 | no | backfill |
-| FR-016 | #33 | haiku | 2 | medium | 2 | no | backfill |
-| FR-018 | #27 | haiku | 4 | high | 3 | no | backfill |
-| FR-019 | #32 | haiku | 4 | high | 3 | no | backfill |
-| FR-030 | #35 | haiku | 3 | medium | 2 | no | backfill |
-| FR-031 | #40 | haiku | 3 | medium | 2 | no | backfill |
-| FR-032 | #41 | haiku | 1 | low | 2 | no | backfill |
-| FR-033 | #31 | haiku | 1 | low | 2 | no | backfill |
-| FR-034 | #34 | haiku | 3 | medium | 2 | no | backfill |
-| FR-047 | #42 | haiku | 2 | medium | 1 | no | backfill |
-| FR-048 | #43 | haiku | 1 | low | 2 | no | backfill |
-| FR-049 | #44 | haiku | 3 | medium | 1 | no | backfill |
+| ID | PR | Builder | Score | Rounds | Needs human | Source |
+|----|----|---------|-------|--------|-------------|--------|
+| FR-001 | #9 | sonnet | 3 | 1 | no | backfill |
+| FR-002 | #16 | haiku | 6 | 2 | no | backfill |
+| FR-003 | #17 | haiku | 1 | 2 | no | backfill |
+| FR-004 | #13 | haiku | 2 | 2 | no | backfill |
+| FR-005 | #10 | sonnet | 6 | 2 | no | backfill |
+| FR-006 | #11 | sonnet | 1 | 2 | no | backfill |
+| FR-007 | #14 | haiku | 2 | 2 | no | backfill |
+| FR-008 | #18 | haiku | 2 | 2 | no | backfill |
+| FR-009 | #19 | haiku | 2 | 2 | no | backfill |
+| FR-010 | #15 | haiku | 1 | 1 | no | backfill |
+| FR-011 | #20 | haiku | 6 | 2 | no | backfill |
+| FR-014 | #21 | haiku | 2 | n/a | no | backfill |
+| FR-015 | #23 | haiku | 2 | 2 | no | backfill |
+| FR-016 | #33 | haiku | 3 | 2 | no | backfill |
+| FR-018 | #27 | haiku | 5 | 3 | no | backfill |
+| FR-019 | #32 | haiku | 5 | 3 | no | backfill |
+| FR-030 | #35 | haiku | 4 | 2 | no | backfill |
+| FR-031 | #40 | haiku | 4 | 2 | no | backfill |
+| FR-032 | #41 | haiku | 2 | 2 | no | backfill |
+| FR-033 | #31 | haiku | 2 | 2 | no | backfill |
+| FR-034 | #34 | haiku | 4 | 2 | no | backfill |
+| FR-047 | #42 | haiku | 3 | 1 | no | backfill |
+| FR-048 | #43 | haiku | 2 | 2 | no | backfill |
+| FR-049 | #44 | haiku | 4 | 1 | no | backfill |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)

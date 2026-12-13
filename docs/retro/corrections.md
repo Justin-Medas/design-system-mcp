@@ -46,7 +46,7 @@ Full text and answers: PROGRESS.md "Answered Questions".
 | 2026-12-13 | #38 | Loop runs hourly with up to 6 tasks a run | Every 4 hours, up to 3 | specs/12 ADR-26, §2 row 18 |
 | 2026-12-13 | #39 | FR-018 and FR-019 approved after merge as provisional | n/a | PROGRESS.md |
 | 2026-12-13 | #45 | TypeScript 7.0.2 Dependabot bump reverted: it breaks `npm ci` | ADR-02 pins TypeScript 6.0.3 | specs/12 ADR-02 |
-| 2026-12-13 | (this PR) | Builder routed by task tier (Haiku default, Sonnet for `high`) | One builder model for every task | specs/12 ADR-27, specs/11 §11 |
+| 2026-12-13 | (this PR) | Builder routed by a 1 to 10 task score (Haiku for 1 to 4, Sonnet for 5 to 10) | One builder model for every task | specs/12 ADR-27, specs/11 §11 |
 
 ## 3. Anomalies to look at in the retro
 

@@ -180,11 +180,11 @@ None.
 
 ## 11. Builder routing
 
-Which model builds a task depends on the task's tier (ADR-27). The tier comes from the requirement file alone, so the orchestrator can compute it before building.
+Which model builds a task depends on its score from 1 to 10 (ADR-27). The orchestrator computes the score from the requirement file before it starts the builder.
 
 ### 11.1 Score
 
-Add the points for every signal that applies. The inputs are the sections of the requirement file.
+The score runs from 1 to 10. Start at 1 and add the points of every signal that applies. The inputs are the sections of the requirement file.
 
 | Signal | Points |
 |---|---|
@@ -195,22 +195,22 @@ Add the points for every signal that applies. The inputs are the sections of the
 | **Size**: the Size estimate is above 200 | 1 |
 | **ACs**: 6 or more criteria (bullets that start with `- **AC-` or `- **FR-`) | 1 |
 
-Tier: score 0 to 1 is `low`, 2 to 3 is `medium`, 4 or more is `high`.
+The highest possible score is 10. The score is known before the builder starts, because it comes from the requirement file alone.
 
 ### 11.2 Routing
 
-| Tier | Builder |
+| Score | Builder |
 |---|---|
-| `low`, `medium` | Haiku 5.5 (the default in `.claude/agents/builder.md`) |
-| `high` | Sonnet 5.5 |
+| 1 to 4 | Haiku 5.5 (the default in `.claude/agents/builder.md`) |
+| 5 to 10 | Sonnet 5.5 |
 
-The orchestrator passes the model when it starts the builder. Fix rounds for a task use the same model as the first build. The effort stays `low` in both cases. The reviewer and the escalation rules (CLAUDE.md) do not change. `low` and `medium` route the same way; the split exists so the checkpoints can show whether `medium` needs Sonnet.
+The orchestrator passes the model when it starts the builder. Fix rounds for a task use the same model as the first build. The effort stays `low` in both cases. The reviewer and the escalation rules (CLAUDE.md) do not change. The cut-off of 5 is the back-test's: scores of 5 and above averaged 2.50 rounds on Haiku, 4 and below averaged 1.81.
 
-Until `scripts/routing-score.mjs` is merged (FR-065), the orchestrator applies the table by hand and writes the score and tier in the ledger row.
+Until `scripts/routing-score.mjs` is merged (FR-065), the orchestrator applies the table by hand and writes the score in the ledger row.
 
 ### 11.3 Ledger
 
-`PROGRESS.md` has a `Routing Ledger` section with one row per merged task: ID, PR, Builder (`haiku` or `sonnet`), Score, Tier, Rounds, Needs human (`yes` or `no`), Source. The orchestrator adds the row in the same commit as the task's other `PROGRESS.md` changes (§10). `Source` is `routed` for tasks built after this section merged and `backfill` for the rows copied from `specs/baselines/builder-routing-backtest.md`. Rounds counts reviewer runs up to and including the APPROVE, as in the Tasks table. `n/a` is allowed for a task whose PR has no reviewer comment; reports leave such rows out of every average.
+`PROGRESS.md` has a `Routing Ledger` section with one row per merged task: ID, PR, Builder (`haiku` or `sonnet`), Score (1 to 10), Rounds, Needs human (`yes` or `no`), Source. The orchestrator adds the row in the same commit as the task's other `PROGRESS.md` changes (§10). `Source` is `routed` for tasks built after this section merged and `backfill` for the rows copied from `specs/baselines/builder-routing-backtest.md`. Rounds counts reviewer runs up to and including the APPROVE, as in the Tasks table. `n/a` is allowed for a task whose PR has no reviewer comment; reports leave such rows out of every average.
 
 ### 11.4 Checkpoints
 
@@ -218,10 +218,10 @@ Until `scripts/routing-score.mjs` is merged (FR-065), the orchestrator applies t
 
 | Group | Needs at least | `keep` when | Otherwise |
 |---|---|---|---|
-| `high` tier, built by Sonnet | 4 tasks | average rounds at most 2.0 and no needs-human | `adjust` |
-| `low` and `medium` tiers, built by Haiku | 8 tasks | average rounds at most 2.4 and no needs-human | `adjust` |
+| Score 5 to 10, built by Sonnet | 4 tasks | average rounds at most 2.0 and no needs-human | `adjust` |
+| Score 1 to 4, built by Haiku | 8 tasks | average rounds at most 2.4 and no needs-human | `adjust` |
 
-Below the minimum, the verdict is `insufficient-data`. The thresholds are set from the back-test baseline (`high` on Haiku averaged 2.50 rounds; `low` and `medium` averaged 1.81). An `adjust` verdict makes the orchestrator add an Open Question to `PROGRESS.md` with the numbers. It never changes the routing itself: moving the tier cut-offs, a task between models or back to one model is a `spec-change` PR that cites the report.
+Below the minimum, the verdict is `insufficient-data`. The thresholds are set from the back-test baseline (scores 5 to 10 on Haiku averaged 2.50 rounds; scores 1 to 4 averaged 1.81). An `adjust` verdict makes the orchestrator add an Open Question to `PROGRESS.md` with the numbers. It never changes the routing itself: moving the score cut-off, a task between models or back to one model is a `spec-change` PR that cites the report.
 
 Rounds and needs-human labels are the only quality measures here. They do not capture builder cost, which GitHub does not show. Justin can add that from Console usage when he reviews a checkpoint.
 
@@ -234,7 +234,7 @@ At the end of the project Justin runs a retro to turn this project into a reusab
 | File | Holds | Written by |
 |---|---|---|
 | `docs/retro/task-log.md` | One metrics row and one rework-notes block per merged task | Orchestrator, in the task's PR (run-next-task step 5.4.1) |
-| `PROGRESS.md` Routing Ledger | Builder, score, tier and rounds per task (§11.3) | Orchestrator, in the same commit |
+| `PROGRESS.md` Routing Ledger | Builder, score and rounds per task (§11.3) | Orchestrator, in the same commit |
 | `docs/retro/corrections.md` | Questions raised and answered, direction changes, anomalies | Whoever records the answer or redirect, in the same PR |
 | `docs/retro/skills-manifest.md` | The agents, commands, workflows and actions the project relies on, with source and version | Planner or Justin, in the PR that adds or changes one |
 | `docs/retro/README.md` | What each Phase 6 question reads, what is not recorded, where the session transcripts are | Justin |

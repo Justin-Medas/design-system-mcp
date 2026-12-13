@@ -133,8 +133,8 @@ A requirement is done only when every criterion it cites has a test whose name s
 
 | ID | Criterion | Track |
 |---|---|---|
-| AC-RT-1 | The scorer returns the score and tier listed in `specs/baselines/builder-routing-backtest.md` for each of the six fixture requirement files named in FR-065 | A |
-| AC-RT-2 | Each signal in `11` §11.1 is tested at its boundary (Files 3, 4, 6 and 7; Refs 3 and 4; Size 200 and 201; ACs 5 and 6; Gated by each listed path prefix and by Review `human`), and the tier at each cut-off (1, 2, 3 and 4) | A |
+| AC-RT-1 | The scorer returns the score and builder listed in `specs/baselines/builder-routing-backtest.md` for each of the six fixture requirement files named in FR-065 | A |
+| AC-RT-2 | Each signal in `11` §11.1 is tested at its boundary (Files 3, 4, 6 and 7; Refs 3 and 4; Size 200 and 201; ACs 5 and 6; Gated by each listed path prefix and by Review `human`), and the builder on each side of the cut-off (scores 4 and 5) | A |
 | AC-RT-3 | The report's verdict is tested at each threshold in `11` §11.4: below the minimum task count, exactly at the average limit, just over it, and one needs-human row; `backfill` rows never count toward a verdict | A |
 | AC-RT-4 | Both scripts print the same bytes for the same input and use no clock | A |
 | AC-RT-5 | `retro:check` reports a gap for each case in `11` §12.6: a merged or provisional task with no task-log row, one with no ledger row, a task-log row for a task that is not merged or provisional, a task with 2 or more rounds and no rework notes, and a blank cell | A |
