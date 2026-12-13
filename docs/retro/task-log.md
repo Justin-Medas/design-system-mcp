@@ -41,6 +41,7 @@ Columns:
 | FR-049 | #44 | haiku | opus | 1 | 0 | no | 4 | 300 | 1628 | 49128957177 | not measured |
 | FR-065 | #49 | sonnet | opus | 2 | 2 | yes | 83 | 300 | 1075 | local | not measured |
 | FR-066 | #53 | sonnet | opus | 2 | 0 | no | not measured | 250 | 331 | 49172033276 | not measured |
+| FR-017 | #55 | haiku | opus | 1 | 0 | no | not measured | 200 | 266 | 49172033276 | not measured |
 
 ## Rework notes
 
@@ -159,3 +160,5 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 
 ### FR-066 (#53): 1 findings in 1 REQUEST_CHANGES review(s)
 - `example-app/tsconfig.tsbuildinfo:1`: the PR adds a TypeScript build cache file. It is listed in `.gitignore`, so it had to be force-added, and FR-066's Scope does not in `[scope]`
+
+### FR-017 (#55): no REQUEST_CHANGES comment found

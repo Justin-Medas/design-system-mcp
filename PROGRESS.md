@@ -19,7 +19,7 @@
 | FR-014 | Data loader, integrity checks and indexes | A | merged | FR-009, FR-010, FR-011 | agent | #21 | 0 |
 | FR-015 | Tool errors and input-error mapping | A | merged | FR-001 | agent | #23 | 2 |
 | FR-016 | Server, registry and dispatcher | A | merged | FR-003, FR-014, FR-015 | agent | #33 | 2 |
-| FR-017 | stdio entry point | A | todo | FR-016 | agent | | 0 |
+| FR-017 | stdio entry point | A | merged | FR-016 | agent | #55 | 1 |
 | FR-018 | CI workflow and pull request template | A | merged | FR-002, FR-005 | human | #27 | 3 |
 | FR-019 | Dependabot, nightly and baseline update workflows | A | merged | FR-001 | human | #32 | 3 |
 | FR-020 | Snapshot generator command line | B | todo | FR-014, FR-018 | agent | | 0 |
@@ -161,9 +161,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-049 | #44 | haiku | 4 | 1 | no | backfill |
 | FR-065 | #49 | sonnet | 7 | 2 | yes | routed |
 | FR-066 | #53 | sonnet | 6 | 2 | no | routed |
+| FR-017 | #55 | haiku | 2 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-017 (#55): `src/index.ts` is the stdio entry point: config, `loadData`, data errors to stderr as `design-system-mcp: data error in <file>: <path>: <message>` with exit 1, then stdio connect and an `info` ready line.
+  SIGINT, SIGTERM and stdin close call `server.close()` and exit 0; unhandled rejections and exceptions are logged at `error` without exiting.
+  Approved in round 1. `tests/contract/stdio.test.ts` spawns the built server; mutation has no score here, since specs/11 excludes `src/index.ts`.
 
 - 2026-12-13 FR-066 (#53): `scripts/check-retro-records.mjs` exports a pure `checkRecords({ progress, taskLog })` and a CLI that prints one `FR-NNN: message` line per gap of specs/11 §12.6 and exits 1 on any gap.
   The `retro:check` script runs it; fixtures in `tests/fixtures/retro/` cover a complete record set and each gap kind; `n/a` rounds and unfinished tasks need no rework notes or records.
