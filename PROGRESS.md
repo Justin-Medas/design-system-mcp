@@ -12,7 +12,7 @@
 | FR-007 | Example-code check helpers | A | merged | FR-001 | agent | #14 | 2 |
 | FR-008 | Component fixtures, part 1 | A | todo | FR-005, FR-006, FR-007 | agent | | 0 |
 | FR-009 | Component fixtures, part 2 | A | todo | FR-008 | agent | | 0 |
-| FR-010 | Token fixtures | A | todo | FR-005 | agent | | 0 |
+| FR-010 | Token fixtures | A | merged | FR-005 | agent | #15 | 1 |
 | FR-011 | Pattern schema and pattern fixtures | A | todo | FR-004, FR-005, FR-006, FR-007 | agent | | 0 |
 | FR-012 | validate_code result schema and code fixtures | A | todo | FR-010 | agent | | 0 |
 | FR-013 | Validator parser, AST walker and style-value traversal | A | todo | FR-012 | agent | | 0 |
@@ -123,6 +123,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-010 (#15): `tests/fixtures/data/tokens.json` holds the specs/05 §7.2 token paths for light and dark, with values read from MUI `createTheme()`.
+  Tests check the exact path lists, every value against the installed MUI, and that only palette differs between modes.
+  Usage strings are hand-written in the fixture, since curation/token-usage.json does not exist yet.
 
 - 2026-12-13 FR-007 (#14): `tests/helpers/example-checks.ts` checks example modules against specs/09 §3 rules 1, 2, 3 and 7.
   `muiNamedImports` lists the named MUI imports; `checkExampleModule` returns `{rule, message}` violations.
