@@ -67,6 +67,16 @@ describe('FR-015 tool results', () => {
       '{"error":{"code":"NO_MATCH","message":"nm","suggestions":["a"]}}',
     );
 
+    const noSuggestionsNoMatch = errorResult(new ToolError('NO_MATCH', 'nm'));
+    expect(noSuggestionsNoMatch.content[0]?.text).toBe(
+      '{"error":{"code":"NO_MATCH","message":"nm","suggestions":[]}}',
+    );
+
+    const noSuggestionsNotFound = errorResult(new ToolError('NOT_FOUND', 'm', { field: 'name' }));
+    expect(noSuggestionsNotFound.content[0]?.text).toBe(
+      '{"error":{"code":"NOT_FOUND","message":"m","field":"name","suggestions":[]}}',
+    );
+
     const many = errorResult(
       new ToolError('NO_MATCH', 'nm', {
         suggestions: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'],

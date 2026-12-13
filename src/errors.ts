@@ -72,11 +72,8 @@ export function errorResult(error: ToolError): ErrorResult {
   if (error.rule !== undefined && error.code === 'INVALID_INPUT') {
     body.rule = error.rule;
   }
-  if (
-    error.suggestions !== undefined &&
-    (error.code === 'NOT_FOUND' || error.code === 'NO_MATCH')
-  ) {
-    body.suggestions = error.suggestions.slice(0, MAX_SUGGESTIONS);
+  if (error.code === 'NOT_FOUND' || error.code === 'NO_MATCH') {
+    body.suggestions = (error.suggestions ?? []).slice(0, MAX_SUGGESTIONS);
   }
   return {
     isError: true,
