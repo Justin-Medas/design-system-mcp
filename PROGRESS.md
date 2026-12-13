@@ -51,7 +51,7 @@
 | FR-046 | Known-good and known-bad fixtures end to end | E | todo | FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-047 | Example app workspace, theme and routing | F | merged | FR-001, FR-018 | agent | #42 | 1 |
 | FR-048 | App shell and formatters | F | merged | FR-047 | agent | #43 | 2 |
-| FR-049 | Mock API | F | todo | FR-047 | agent | | 0 |
+| FR-049 | Mock API | F | merged | FR-047 | agent | #44 | 1 |
 | FR-050 | Login screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-051 | Accounts screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-052 | Trade screen | F | todo | FR-048, FR-049 | agent | | 0 |
@@ -125,6 +125,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-049 (#44): MSW 3.0.10 mock API in `example-app/src/mocks/` (login, accounts, portfolio, orders, 40 transactions) per specs/10 §3, started before render in `main.tsx`.
+  `example-app/src/api.ts` holds the types, fetch helpers and the documented `sort`, `page` and `pageSize` formats; transaction dates come from a fixed formula.
+  Approved in round 1. Mutation has no score here, since Stryker covers only root `src/`; reviewer note: `totalGainPct` 0.1831 vs 0.1826 computed (no spec value).
 
 - 2026-12-13 FR-048 (#43): `example-app/src/App.tsx` shell (AppBar "Example Bank", link Tabs with the current route selected, one `Container component="main"`, no shell on login).
   `example-app/src/format.ts` gives `formatCurrency`, `formatPercent` (two decimals) and `formatDate` (en-US, UTC, "Nov 30, 2026"); the specs name no date or percent format.
