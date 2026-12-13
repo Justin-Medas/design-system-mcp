@@ -14,7 +14,7 @@ Find merged PRs labeled `provisional` (`gh pr list --state merged --label provis
 ## 2. Resolve task status
 1. `git fetch origin`, then read PROGRESS.md from `origin/integration`. If it does not exist, there is no plan yet: unless an open PR from a `spec/plan-*` branch already exists, delegate to the planner sub-agent to write the plan. Either way, stop and go to Summary; Justin merges the plan PR.
 2. `gh pr list --state open --json number,headRefName,labels`. For each open PR on a `task/FR-NNN-*` branch: with `needs-human` the task is `blocked`; otherwise it is `in-review`. These override the file.
-3. A task is **ready** when its status is `todo`, it has no open PR, and every dependency is `merged` or `provisional`.
+3. A task is **ready** when its status is `todo`, it has no open PR, and every dependency is `merged` or `provisional`. When you run in GitHub Actions (`GITHUB_ACTIONS` is `true`), a task whose Scope lists files under `.github/workflows/` is not ready here, because the Claude app cannot push workflow files: leave it for a local run and name it in the Summary.
 4. If a task is `in-review` with no `needs-human` (a previous run stopped midway), resume it instead of starting a new one: if the reviewer already posted APPROVE on the latest commit and CI is green, go to step 5.4; otherwise go to step 4.
 
 ## 3. Pick and build
@@ -23,7 +23,9 @@ Find merged PRs labeled `provisional` (`gh pr list --state merged --label provis
 3. If the builder stops without a PR, record its reason: open a `chore/progress-<YYYY-MM-DD>` PR that adds the question to Open Questions and the task to Blocked (with the tasks it holds up), merge it after CI, and go to step 7.
 
 ## 4. CI
-1. Wait for checks: `gh pr checks <n> --watch --required`.
+Until `integration` has `.github/workflows/ci.yml`, there is no CI: wherever these steps say to wait for CI, skip it; the builder's local gate run stands in.
+
+1. Wait for checks: `gh pr checks <n> --watch`.
 2. If CI fails, send the failing job's log to a fresh builder run (requirement path, PR number, log). After three CI failures in a row on this task, go to step 6.
 3. If the PR body's `Visual-Changes` line names screenshots, add the label `update-baselines` and wait for the baseline workflow's commit and comment. That commit was pushed with `GITHUB_TOKEN`, so it does not start CI: check out the PR branch, push an empty commit with the subject `chore: run CI on new baselines` (`git commit --allow-empty`), then wait for CI again.
 
@@ -41,8 +43,8 @@ Add the label `needs-human` and assign the PR to Justin. Comment with the reason
 
 ## 7. Next, or report
 If you were asked to run more than one task, go back to step 2. When no task is ready:
-1. Write REPORT.md: tasks merged, provisional (waiting on Justin), and blocked (with the reason, the PR link, and the tasks each one holds up); open questions; anything a gate keeps flagging. Commit it through a `chore/report-<YYYY-MM-DD>` PR and merge it after CI. Scheduled runs come every few hours, so if REPORT.md on `integration` already lists the same merged, provisional and blocked tasks and the same open questions, skip this and only return the summary.
+1. Write REPORT.md: tasks merged, provisional (waiting on Justin), blocked (with the reason, the PR link, and the tasks each one holds up), and waiting for a local run; open questions; anything a gate keeps flagging. Commit it through a `chore/report-<YYYY-MM-DD>` PR and merge it after CI. Scheduled runs come every few hours, so if REPORT.md on `integration` already lists the same merged, provisional and blocked tasks and the same open questions, skip this and only return the summary.
 2. If every task is `merged` or `provisional`, and no PR from `integration` into `main` is open, open one titled "Release: integration into main", with REPORT.md's summary as its body, and assign it to Justin.
 
 ## Summary
-Return 5 lines or fewer: the task you ran and its outcome (merged, provisional or blocked, with the PR link), what is ready next, and anything that needs Justin.
+Return 5 lines or fewer: the task you ran and its outcome (merged, provisional or blocked, with the PR link), what is ready next, tasks waiting for a local run, and anything that needs Justin.
