@@ -18,7 +18,7 @@
 | FR-013 | Validator parser, AST walker and style-value traversal | A | todo | FR-012 | agent | | 0 |
 | FR-014 | Data loader, integrity checks and indexes | A | merged | FR-009, FR-010, FR-011 | agent | #21 | 0 |
 | FR-015 | Tool errors and input-error mapping | A | merged | FR-001 | agent | #23 | 2 |
-| FR-016 | Server, registry and dispatcher | A | todo | FR-003, FR-014, FR-015 | agent | | 0 |
+| FR-016 | Server, registry and dispatcher | A | merged | FR-003, FR-014, FR-015 | agent | #33 | 2 |
 | FR-017 | stdio entry point | A | todo | FR-016 | agent | | 0 |
 | FR-018 | CI workflow and pull request template | A | provisional | FR-002, FR-005 | human | #27 | 3 |
 | FR-019 | Dependabot, nightly and baseline update workflows | A | todo | FR-001 | human | | 0 |
@@ -127,6 +127,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-016 (#33): `src/registry.ts` (ToolDefinition, TOOL_ANNOTATIONS, empty TOOLS) and `src/server.ts` `createServer`, with tools/list computed once and input schemas from `z.toJSONSchema(..., { io: "input" })`.
+  `tools/call` is registered through `Protocol.prototype.setRequestHandler` (ADR-25), so non-object arguments get INVALID_INPUT `(root)`; dispatch follows specs/04 §5.3 steps 1 to 5.
+  Round 2 added tests for defaulted fields being optional, handlers receiving `ctx.data`, and the empty TOOLS default; `tests/helpers/memory-client.ts` connects in memory.
 
 - 2026-12-13 FR-033 (#31): `src/search/pattern-score.ts` `scorePatterns` scores and ranks patterns per specs/07 §4.2 to §4.5, with matchReason text and a code-point id tie-break.
   `src/data/indexes.ts` builds the per-pattern T, K and X term sets and normalized triggers once; `load.ts` passes the parsed patterns in.
