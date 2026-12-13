@@ -101,3 +101,14 @@ describe("buildIndexes", () => {
     );
   });
 });
+
+describe("pattern term sets", () => {
+  it("FR-033-2 pattern term sets T, K and X", () => {
+    const signIn = indexes.patternTerms.get("fixture-sign-in");
+    expect(signIn?.triggers).toEqual(["sign in", "log in", "login", "sign in form", "login page"]);
+    expect([...(signIn?.T ?? [])]).toEqual(["sign", "log", "login", "form"]);
+    expect([...(signIn?.K ?? [])]).toEqual(["auth", "password", "email", "credential"]);
+    expect([...(signIn?.X ?? [])]).toEqual(["centered", "card", "field", "primary", "submit", "button"]);
+    expect(indexes.patternTerms.size).toBe(3);
+  });
+});
