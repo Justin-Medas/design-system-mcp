@@ -77,7 +77,7 @@ design-system-mcp/
 ## 3. TypeScript and packaging
 
 - `package.json`: `"type": "module"`, `"bin": { "design-system-mcp": "dist/index.js" }`, `"files": ["dist", "data", "schemas", "README.md", "LICENSE"]`, `"engines": { "node": ">=24" }`, `"private": true` (not published in v1).
-- `tsconfig.json` (typecheck everything: `src`, `tests`, `scripts`, `evals`): `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `verbatimModuleSyntax`, `isolatedModules`, `module` and `moduleResolution` `nodenext`, `target` `es2023`, `resolveJsonModule`, `skipLibCheck`.
+- `tsconfig.json` (typecheck everything: `src`, `tests`, `scripts`, `evals`; the one exclusion is `tests/fixtures/code`, see `11` §2): `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `verbatimModuleSyntax`, `isolatedModules`, `module` and `moduleResolution` `nodenext`, `target` `es2023`, `resolveJsonModule`, `skipLibCheck`.
 - `tsconfig.build.json` extends it, includes only `src`, emits to `dist/` with declaration files off and source maps on.
 - `src/index.ts` starts with `#!/usr/bin/env node`. Relative imports use the `.js` extension (nodenext).
 - The example app is an npm workspace (`"workspaces": ["example-app"]`) with its own tsconfig (`10`).

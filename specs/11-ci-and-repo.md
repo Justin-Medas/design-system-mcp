@@ -34,7 +34,8 @@ Vitest config sets `passWithNoTests: true` so empty projects do not fail early i
 
 - `.nvmrc`: `26`.
 - `.gitignore`: `node_modules`, `dist`, `.cache`, `reports`, `coverage`, `test-results`, `playwright-report`, `evals/llm/results`, `example-app/dist`, `.env*`, `.DS_Store`.
-- `eslint.config.js`: flat config; `typescript-eslint` `recommendedTypeChecked` for `src`, `tests`, `scripts`, `evals`, `example-app/src`; `eqeqeq`; `@typescript-eslint/no-floating-promises`; the import and console rules of `04` §2. Ignores build output, reports and `example-app/public/mockServiceWorker.js`.
+- `eslint.config.js`: flat config; `typescript-eslint` `recommendedTypeChecked` for `src`, `tests`, `scripts`, `evals`, `example-app/src`; `eqeqeq`; `@typescript-eslint/no-floating-promises`; the import and console rules of `04` §2. Ignores build output, reports, `example-app/public/mockServiceWorker.js` and `tests/fixtures/code/**`.
+- Code fixtures outside lint and typecheck: `eslint.config.js` ignores `tests/fixtures/code/**` and `tsconfig.json` excludes it (`"exclude": ["tests/fixtures/code"]`). These files are deliberately bad input for the validator (`06` §12, `05` §7.4): `known-bad.tsx` imports a name it never uses and `parse-error.tsx` does not parse, and their exact text is part of the contract. This is the only approved exclusion from the lint and typecheck gates (Justin, OQ-7, 2026-12-13); it is not a gate weakening, and no other path may be added to either list without a `spec-change`. FR-012 makes the change to both files as FR-001 left them on `integration`. The fixtures stay covered by their own tests (FR-012, FR-046).
 - `.github/CODEOWNERS`: `/specs/`, `/.claude/`, `/CLAUDE.md`, `/.github/` owned by Justin. `PROGRESS.md`, `REPORT.md` and `data/` are not code-owned.
 - `.github/dependabot.yml`: `npm` at `/` weekly with minor and patch updates grouped; majors of `@mui/*` ignored (a MUI major is a planned PR, `08` §8); `github-actions` weekly.
 
