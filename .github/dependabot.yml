@@ -1,0 +1,23 @@
+# Dependency updates (specs/11 §2). npm minor and patch updates are grouped; MUI major
+# versions are a planned PR (specs/08 §8), so Dependabot ignores them.
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: "@mui/*"
+        update-types:
+          - version-update:semver-major
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
