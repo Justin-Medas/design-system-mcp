@@ -43,6 +43,10 @@ describe("components schema", () => {
   it("FR-005-1 accepts a valid file", () => {
     expect(ok(file())).toBe(true);
   });
+  it("FR-005-1 top-level domAttributeSets keys sorted", () => {
+    expect(ok(file({ domAttributeSets: { A: ["x"], B: ["x"] } }))).toBe(true);
+    expect(ok(file({ domAttributeSets: { B: ["x"], A: ["x"] } }))).toBe(false);
+  });
   it("FR-005-1 rejects a bad name", () => {
     expect(ok(withComp({ name: "button" }))).toBe(false);
   });
@@ -143,6 +147,10 @@ describe("tokens schema", () => {
     expect(t({ light: mode(), dark: withUsage("a".repeat(10)) })).toBe(true);
     expect(t({ light: mode(), dark: withUsage("a".repeat(200)) })).toBe(true);
     expect(t({ light: mode(), dark: withUsage("a".repeat(201)) })).toBe(false);
+    const dup = { ...mode(), palette: [tok({ path: "a.b" }), tok({ path: "a.b" })] };
+    expect(t({ light: mode(), dark: dup })).toBe(false);
+    const uniq = { ...mode(), palette: [tok({ path: "a.b" }), tok({ path: "a.c" })] };
+    expect(t({ light: mode(), dark: uniq })).toBe(true);
   });
 });
 

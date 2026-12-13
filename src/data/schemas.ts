@@ -109,7 +109,11 @@ export const ComponentsFile = z.object({
     componentCount: z.number().int(),
   }),
   exports: z.array(z.string()).superRefine(sortedUnique("exports")),
-  domAttributeSets: z.record(z.string(), z.array(z.string()).superRefine(sortedUnique("set"))),
+  domAttributeSets: z
+    .record(z.string(), z.array(z.string()).superRefine(sortedUnique("set")))
+    .refine((r) => Object.keys(r).every((k, i, a) => i === 0 || (a[i - 1] as string) < k), {
+      message: "domAttributeSets keys must be sorted in code-point order",
+    }),
   components: z.array(Component).min(1).superRefine(byName("components")),
 });
 
@@ -119,7 +123,12 @@ export const Token = z.object({
   usage: z.string().min(10).max(200),
 });
 
-const tokenList = z.array(Token).min(1);
+const tokenList = z
+  .array(Token)
+  .min(1)
+  .refine((l) => new Set(l.map((t) => t.path)).size === l.length, {
+    message: "token paths must be unique within a group",
+  });
 const groupsInOrder = z.custom<object>(
   (v) =>
     typeof v === "object" &&
