@@ -42,12 +42,13 @@ Checked against the npm registry on 2026-12-12. `package.json` pins exact versio
 | Node.js | 26.x in CI; `engines` `>=24` | everything |
 | `@modelcontextprotocol/sdk` | 1.32.2 | server runtime, tests, LLM eval harness |
 | `zod` | 4.6.7 | server runtime |
-| `@babel/parser`, `@babel/types` | 8.1.7, and the matching 8.x release of `@babel/types` | server runtime (`validate_code`) |
+| `@babel/parser`, `@babel/types` | `@babel/parser` 8.1.7; `@babel/types` 8.1.6 (the latest 8.x on 2026-12-13; there is no 8.1.7) | server runtime (`validate_code`) |
 | `typescript` | 6.0.3 | dev only: build, typecheck, generator, type tests |
 | `@mui/material`, `@mui/icons-material` | 9.6.0 | dev only for the server; runtime for the example app |
 | `@emotion/react`, `@emotion/styled` | latest 11.x | example app, typecheck sandbox |
 | `react`, `react-dom` | 19.3.1 | example app, typecheck sandbox |
 | `@types/react`, `@types/react-dom` | latest 19.x | generator, typecheck sandbox |
+| `@types/node` | 26.6.12 (matches Node 26) | dev only: typecheck of `src/`, `scripts/`, tests and evals |
 | `vitest` | 5.1.2 | tests |
 | `@stryker-mutator/core`, `@stryker-mutator/vitest-runner` | 10.1.1 | mutation testing |
 | `eslint` / `typescript-eslint` | 10.17.0 / 8.75.0 | lint |
