@@ -16,7 +16,7 @@
 | FR-011 | Pattern schema and pattern fixtures | A | merged | FR-004, FR-005, FR-006, FR-007 | agent | #20 | 2 |
 | FR-012 | validate_code result schema and code fixtures | A | todo | FR-010 | agent | | 0 |
 | FR-013 | Validator parser, AST walker and style-value traversal | A | todo | FR-012 | agent | | 0 |
-| FR-014 | Data loader, integrity checks and indexes | A | todo | FR-009, FR-010, FR-011 | agent | | 0 |
+| FR-014 | Data loader, integrity checks and indexes | A | merged | FR-009, FR-010, FR-011 | agent | #21 | 0 |
 | FR-015 | Tool errors and input-error mapping | A | todo | FR-001 | agent | | 0 |
 | FR-016 | Server, registry and dispatcher | A | todo | FR-003, FR-014, FR-015 | agent | | 0 |
 | FR-017 | stdio entry point | A | todo | FR-016 | agent | | 0 |
@@ -78,12 +78,12 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Blocked
 (Task, reason, and the tasks it holds up.)
 
-None.
+- **FR-012** waits on OQ-7 (the code fixtures fail lint and typecheck). Holds up FR-013, FR-040, FR-041 to FR-046 and, through them, the pattern tasks FR-035 to FR-039 and Track G.
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
-None open.
+- **OQ-7** (raised by the builder on FR-012, 2026-12-13): the code fixtures of specs/06 §12 (`tests/fixtures/code/*.tsx`, exact text required by FR-012 and specs/05 §7.4) fail the lint and typecheck gates, because `eslint.config.js` and `tsconfig.json` (which includes `tests`) cover them: ESLint reports `known-bad.tsx` 1:46 `'Buton'` unused (no-unused-vars) and a parsing error in `parse-error.tsx` 1:33; tsc reports `parse-error.tsx(1,34)` TS17002. These files are deliberately bad input. Options: (a) add `tests/fixtures/code/**` to the ESLint ignores and exclude it in `tsconfig.json` (a spec note in specs/04 or specs/11 saying so; the builder may not exclude files from a gate on its own); (b) give the fixtures a different extension (conflicts with specs/05 §7.4 and specs/06 §12); (c) another spec change. Needed before FR-012. Builder's work so far: `src/validate/issues.ts`, the three fixtures and expected JSON files, and tests for FR-012-1 to FR-012-3, all passing under Vitest.
 
 ## Answered Questions
 
@@ -123,6 +123,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-014 (#21): `src/data/load.ts` loads and validates components, tokens and patterns with the integrity checks I-1 to I-8; `src/data/indexes.ts` builds the lookup indexes.
+  Merged by Justin directly, without a loop review round; this entry records it after the fact.
+  Tests cover AC-DATA-2 (each integrity check), FR-014-1 (missing and invalid files), FR-014-2 and FR-014-3.
 
 - 2026-12-13 FR-011 (#20): `Pattern` Zod schema in `src/data/schemas.ts` (normalized unique triggers, reviewedBy/reviewedAt rule) and `schemas/pattern.schema.json`.
   Three draft pattern fixtures in `tests/fixtures/data/patterns/` with the specs/07 §4.6 scoring fields; their examples typecheck under AC-DATA-4.
