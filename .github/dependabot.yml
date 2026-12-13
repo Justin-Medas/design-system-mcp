@@ -1,5 +1,6 @@
 # Dependency updates (specs/11 §2). npm minor and patch updates are grouped; MUI major
-# versions are a planned PR (specs/08 §8), so Dependabot ignores them.
+# versions are a planned PR (specs/08 §8), so Dependabot ignores them. TypeScript stays
+# on 6 (specs/12 ADR-02), so Dependabot ignores its majors too.
 version: 2
 
 updates:
@@ -14,6 +15,9 @@ updates:
           - patch
     ignore:
       - dependency-name: "@mui/*"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "typescript"
         update-types:
           - version-update:semver-major
 
