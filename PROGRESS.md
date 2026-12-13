@@ -35,7 +35,7 @@
 | FR-030 | list_components tool | C | todo | FR-004, FR-016, FR-018 | agent | | 0 |
 | FR-031 | get_component tool | C | todo | FR-004, FR-016, FR-018 | agent | | 0 |
 | FR-032 | get_tokens tool | C | todo | FR-016, FR-018 | agent | | 0 |
-| FR-033 | Pattern scoring and ranking | D | todo | FR-004, FR-014, FR-018 | agent | | 0 |
+| FR-033 | Pattern scoring and ranking | D | merged | FR-004, FR-014, FR-018 | agent | #31 | 2 |
 | FR-034 | recommend_pattern tool | D | todo | FR-016, FR-033 | agent | | 0 |
 | FR-035 | Pattern: login | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-036 | Pattern: account overview | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
@@ -127,6 +127,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-033 (#31): `src/search/pattern-score.ts` `scorePatterns` scores and ranks patterns per specs/07 §4.2 to §4.5, with matchReason text and a code-point id tie-break.
+  `src/data/indexes.ts` builds the per-pattern T, K and X term sets and normalized triggers once; `load.ts` passes the parsed patterns in.
+  Round 2 added hand-built tie-order tests (reverse, prefix and case-only ids) and the trigger-with-no-terms matchReason case.
 
 - 2026-12-13 FR-018 (#27): `.github/workflows/ci.yml` with the seven jobs of specs/11 §3, SHA-pinned actions and `contents: read`; `.github/pull_request_template.md`; the `audit:prod` script.
   `tests/unit/ci/ci-workflow.test.ts` checks jobs, triggers, permissions and pins. The PR body links a failing and a passing run for lint, typecheck, schemas:check, vitest, node-24, mutation, audit:prod and gitleaks.
