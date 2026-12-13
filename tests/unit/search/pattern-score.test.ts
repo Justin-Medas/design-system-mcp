@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { resolve } from "node:path";
 import { loadData } from "../../../src/data/load.js";
-import { scorePatterns } from "../../../src/search/pattern-score.js";
+import { scorePatterns, type PatternTermSet } from "../../../src/search/pattern-score.js";
 
 const { indexes } = loadData(resolve("tests/fixtures/data"));
 const patterns = indexes.patternTerms;
@@ -20,6 +20,23 @@ describe("scorePatterns", () => {
       score: 17,
       matchReason: 'Matched trigger "table of records"; matching terms: card, record, table.',
     });
+  });
+
+  it("AC-RP-5 phrase form omits matching terms when none match", () => {
+    const termSets = new Map([
+      [
+        "fixture-view",
+        {
+          triggers: ["view"],
+          T: new Set<string>(),
+          K: new Set<string>(),
+          X: new Set<string>(),
+        },
+      ],
+    ]);
+    expect(scorePatterns("view", termSets)).toEqual([
+      { pattern: "fixture-view", score: 10, matchReason: 'Matched trigger "view".' },
+    ]);
   });
 
   it("AC-RP-5 no-phrase form of matchReason", () => {
@@ -90,7 +107,7 @@ describe("scorePatterns", () => {
   });
 
   it("FR-033-2 K excludes T and X excludes T and K", () => {
-    // "login" is a trigger token of sign-in, so it scores only as T (3), never also as K or X.
+    // "login" is a trigger of sign-in: it adds the phrase bonus (10) and scores only as T (3), not as K or X.
     expect(scorePatterns("login", patterns)).toEqual([
       { pattern: SIGN_IN, score: 13, matchReason: 'Matched trigger "login"; matching terms: login.' },
     ]);
@@ -102,5 +119,31 @@ describe("scorePatterns", () => {
 
   it("FR-033-3 ties sort by id", () => {
     expect(scorePatterns("card", patterns).map((r) => r.pattern)).toEqual([TABLE, SIGN_IN]);
+  });
+
+  it("FR-033-3 ties sort by id in code-point order whatever the insertion order", () => {
+    const tied = (): PatternTermSet => ({
+      triggers: [],
+      T: new Set(["card"]),
+      K: new Set<string>(),
+      X: new Set<string>(),
+    });
+    const reversed = new Map([
+      ["b", tied()],
+      ["a", tied()],
+    ]);
+    expect(scorePatterns("card", reversed).map((r) => r.pattern)).toEqual(["a", "b"]);
+
+    const prefix = new Map([
+      ["ab", tied()],
+      ["a", tied()],
+    ]);
+    expect(scorePatterns("card", prefix).map((r) => r.pattern)).toEqual(["a", "ab"]);
+
+    const caseOnly = new Map([
+      ["a", tied()],
+      ["B", tied()],
+    ]);
+    expect(scorePatterns("card", caseOnly).map((r) => r.pattern)).toEqual(["B", "a"]);
   });
 });
