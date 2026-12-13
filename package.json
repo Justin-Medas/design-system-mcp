@@ -1,0 +1,46 @@
+{
+  "name": "design-system-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for building correct Material UI screens",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": { "design-system-mcp": "dist/index.js" },
+  "files": ["dist", "data", "schemas", "README.md", "LICENSE"],
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "npm run build && vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:contract": "npm run build && vitest run --project contract",
+    "test:data": "vitest run --project data",
+    "test:evals": "vitest run --project evals"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7",
+    "@babel/parser": "8.1.7",
+    "@babel/types": "8.1.6"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "@mui/material": "9.6.0",
+    "@mui/icons-material": "9.6.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "26.6.12",
+    "vitest": "5.1.2",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "eslint": "10.17.0",
+    "typescript-eslint": "8.75.0",
+    "tsx": "4.23.16",
+    "fast-check": "4.11.0"
+  }
+}
