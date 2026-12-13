@@ -20,8 +20,8 @@
 | FR-015 | Tool errors and input-error mapping | A | merged | FR-001 | agent | #23 | 2 |
 | FR-016 | Server, registry and dispatcher | A | merged | FR-003, FR-014, FR-015 | agent | #33 | 2 |
 | FR-017 | stdio entry point | A | todo | FR-016 | agent | | 0 |
-| FR-018 | CI workflow and pull request template | A | provisional | FR-002, FR-005 | human | #27 | 3 |
-| FR-019 | Dependabot, nightly and baseline update workflows | A | provisional | FR-001 | human | #32 | 3 |
+| FR-018 | CI workflow and pull request template | A | merged | FR-002, FR-005 | human | #27 | 3 |
+| FR-019 | Dependabot, nightly and baseline update workflows | A | merged | FR-001 | human | #32 | 3 |
 | FR-020 | Snapshot generator command line | B | todo | FR-014, FR-018 | agent | | 0 |
 | FR-021 | Generator: TypeScript program, exports and component fields | B | todo | FR-005, FR-018 | agent | | 0 |
 | FR-022 | Generator: props, DOM attribute sets and slots | B | todo | FR-005, FR-018 | agent | | 0 |
@@ -74,9 +74,6 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 
 ## Human Review Queue
 (Provisional tasks waiting on Justin. He comments /approve or /reject <reason> on the PR.)
-
-- FR-018 (#27): CI workflow and pull request template. Review the AC-CI-1 evidence table in the PR body.
-- FR-019 (#32): Dependabot, nightly and baseline update workflows. `update-baselines.yml` first runs for real on FR-055's PR.
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
