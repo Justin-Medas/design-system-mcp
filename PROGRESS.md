@@ -11,7 +11,7 @@
 | FR-006 | TypeScript sandbox helper | A | merged | FR-001 | agent | #11 | 2 |
 | FR-007 | Example-code check helpers | A | merged | FR-001 | agent | #14 | 2 |
 | FR-008 | Component fixtures, part 1 | A | merged | FR-005, FR-006, FR-007 | agent | #18 | 2 |
-| FR-009 | Component fixtures, part 2 | A | todo | FR-008 | agent | | 0 |
+| FR-009 | Component fixtures, part 2 | A | merged | FR-008 | agent | #19 | 2 |
 | FR-010 | Token fixtures | A | merged | FR-005 | agent | #15 | 1 |
 | FR-011 | Pattern schema and pattern fixtures | A | todo | FR-004, FR-005, FR-006, FR-007 | agent | | 0 |
 | FR-012 | validate_code result schema and code fixtures | A | todo | FR-010 | agent | | 0 |
@@ -123,6 +123,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-009 (#19): `tests/fixtures/data/components.json` part 2 adds MenuItem, Select, Stack, TextField, Tooltip and Typography (13 components in all).
+  FR-009-1 asserts the specs/05 §7.1 lists exactly; Select and TextField keep `inheritsFrom: null` since their parents are not in exports (I-1).
+  Round 2 gave the MenuItem and Select examples a real InputLabel, so `labelId` points to an element.
 
 - 2026-12-13 FR-008 (#18): `tests/fixtures/data/components.json` part 1: meta, exports, DOM attribute sets and the first 7 components of specs/05 §7.1.
   Tests assert the §7.1 lists exactly, and AC-DATA-4 typechecks every component example.

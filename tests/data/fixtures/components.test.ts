@@ -24,7 +24,32 @@ const DOM_SETS = {
 
 const CATEGORIES: Record<string, string> = {
   Box: "layout", Button: "inputs", Card: "surfaces", Checkbox: "inputs", FormControlLabel: "inputs",
-  IconButton: "inputs", InputLabel: "inputs",
+  IconButton: "inputs", InputLabel: "inputs", MenuItem: "navigation", Select: "inputs", Stack: "layout",
+  TextField: "inputs", Tooltip: "data-display", Typography: "data-display",
+};
+
+const REQUIRED: Record<string, string[]> = {
+  FormControlLabel: ["control"],
+  Tooltip: ["children", "title"],
+};
+
+const SIX_NEW_CATEGORIES = ["MenuItem", "Select", "Stack", "TextField", "Tooltip", "Typography"];
+
+const ALL_PROPS_FOR_NEW: Record<string, string[]> = {
+  MenuItem: ["children", "disabled", "selected", "sx", "value"],
+  Select: ["children", "label", "labelId", "multiple", "onChange", "sx", "value", "variant"],
+  Stack: ["children", "direction", "divider", "spacing", "sx"],
+  TextField: ["autoComplete", "defaultValue", "error", "fullWidth", "helperText", "label", "multiline", "onChange", "placeholder", "required", "size", "slotProps", "sx", "type", "value", "variant"],
+  Tooltip: ["children", "placement", "title"],
+  Typography: ["align", "children", "color", "component", "gutterBottom", "noWrap", "sx", "variant"],
+};
+
+const NEW_VALUES: Record<string, Record<string, string[]>> = {
+  Select: { variant: ["filled", "outlined", "standard"] },
+  TextField: { size: ["medium", "small"], variant: ["filled", "outlined", "standard"] },
+  Typography: {
+    variant: ["body1", "body2", "button", "caption", "h1", "h2", "h3", "h4", "h5", "h6", "inherit", "overline", "subtitle1", "subtitle2"],
+  },
 };
 
 const PROPS: Record<string, string[]> = {
@@ -60,13 +85,19 @@ const DOM_ATTRIBUTE_SETS: Record<string, string[]> = {
   FormControlLabel: ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
   IconButton: ["AriaAttributes", "Attributes", "ButtonHTMLAttributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
   InputLabel: ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "LabelHTMLAttributes", "RefAttributes"],
+  MenuItem: ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+  Select: ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+  Stack: ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+  TextField: ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+  Tooltip: ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+  Typography: ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
 };
 
 describe("components fixture", () => {
   it("FR-008-1 components fixture parses with the schema", () => {
     const result = ComponentsFile.safeParse(raw);
     expect(result.success).toBe(true);
-    expect(fixture.meta).toEqual({ muiVersion: "9.6.0", generatorVersion: 1, componentCount: 7 });
+    expect(fixture.meta).toEqual({ muiVersion: "9.6.0", generatorVersion: 1, componentCount: 13 });
     expect(fixture.components.map((c) => c.name)).toEqual(Object.keys(CATEGORIES));
   });
 
@@ -79,12 +110,36 @@ describe("components fixture", () => {
       const names = component.props.map((p) => p.name);
       expect(names, component.name).toEqual(expect.arrayContaining(PROPS[component.name] ?? []));
       expect(component.props.filter((p) => p.required).map((p) => p.name), component.name).toEqual(
-        component.name === "FormControlLabel" ? ["control"] : [],
+        REQUIRED[component.name] ?? [],
       );
       for (const [propName, values] of Object.entries(VALUES[component.name] ?? {})) {
         expect(component.props.find((p) => p.name === propName)?.values, `${component.name}.${propName}`).toEqual(
           values,
         );
+      }
+    }
+  });
+
+  it("FR-009-1 all 13 fixture components match specs/05 §7.1", () => {
+    expect(fixture.meta.componentCount).toBe(13);
+    expect(fixture.components.map((c) => c.name)).toEqual(Object.keys(CATEGORIES));
+    const byName = Object.fromEntries(fixture.components.map((c) => [c.name, c]));
+    for (const name of SIX_NEW_CATEGORIES) {
+      const component = byName[name];
+      expect(component?.category, name).toBe(CATEGORIES[name]);
+      expect(component?.domAttributeSets, name).toEqual(DOM_ATTRIBUTE_SETS[name]);
+      const names = component?.props.map((p) => p.name) ?? [];
+      expect(names, name).toEqual(expect.arrayContaining(ALL_PROPS_FOR_NEW[name] ?? []));
+      expect(component?.props.filter((p) => p.required).map((p) => p.name), name).toEqual(REQUIRED[name] ?? []);
+      for (const [propName, values] of Object.entries(NEW_VALUES[name] ?? {})) {
+        expect(component?.props.find((p) => p.name === propName)?.values, `${name}.${propName}`).toEqual(values);
+      }
+    }
+    expect(byName.Tooltip?.props.find((p) => p.name === "children")?.required).toBe(true);
+    expect(byName.Tooltip?.props.find((p) => p.name === "title")?.required).toBe(true);
+    for (const name of SIX_NEW_CATEGORIES) {
+      for (const example of byName[name]?.examples ?? []) {
+        expect(checkExampleModule(example.code, { exportName: "Example", maxLines: 40 }), `${name}: ${example.title}`).toEqual([]);
       }
     }
   });
