@@ -62,10 +62,12 @@ describe("other workflows", () => {
   });
 
   it("FR-019-1 update-baselines uploads before and after images in one artifact", () => {
-    expect(baselines).toContain('mkdir -p "$RUNNER_TEMP/baseline-images/before" "$RUNNER_TEMP/baseline-images/after"');
-    expect(baselines).toContain('cp "$src" "$RUNNER_TEMP/baseline-images/before/$name.png"');
-    expect(baselines).toContain('cp "$src" "$RUNNER_TEMP/baseline-images/after/$name.png"');
-    expect(baselines).toContain("path: ${{ runner.temp }}/baseline-images");
+    // Workspace-relative folder: the job runs in a container, so runner.temp is a host path.
+    expect(baselines).toContain('mkdir -p "baseline-images/before" "baseline-images/after"');
+    expect(baselines).toContain('cp "$src" "baseline-images/before/$name.png"');
+    expect(baselines).toContain('cp "$src" "baseline-images/after/$name.png"');
+    expect(baselines).toContain("path: baseline-images\n          if-no-files-found: error");
+    expect(baselines).not.toContain("runner.temp");
   });
 
   it("FR-019-1 update-baselines pushes to the head ref through env, not an inline expression", () => {
@@ -79,7 +81,7 @@ describe("other workflows", () => {
     }
   });
 
-  it("FR-019-2 nightly still runs mutate:all and npm audit after a failed eval:llm step", () => {
+  it("FR-019-1 nightly still runs mutate:all and npm audit after a failed eval:llm step", () => {
     const steps = nightly.split("\n      - name: ").slice(1);
     for (const name of ["mutate:all (report only)", "npm audit (full, warning only)"]) {
       const step = steps.find((s) => s.startsWith(name));

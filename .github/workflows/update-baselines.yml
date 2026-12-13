@@ -63,10 +63,10 @@ jobs:
         env:
           NAMES: ${{ steps.names.outputs.names }}
         run: |
-          mkdir -p "$RUNNER_TEMP/baseline-images/before" "$RUNNER_TEMP/baseline-images/after"
+          mkdir -p "baseline-images/before" "baseline-images/after"
           for name in ${NAMES//,/ }; do
             src="example-app/tests/__screenshots__/$name.png"
-            if [ -f "$src" ]; then cp "$src" "$RUNNER_TEMP/baseline-images/before/$name.png"; fi
+            if [ -f "$src" ]; then cp "$src" "baseline-images/before/$name.png"; fi
           done
       - name: Update the declared screenshots
         id: update
@@ -84,7 +84,7 @@ jobs:
         run: |
           for name in ${NAMES//,/ }; do
             src="example-app/tests/__screenshots__/$name.png"
-            if [ -f "$src" ]; then cp "$src" "$RUNNER_TEMP/baseline-images/after/$name.png"; fi
+            if [ -f "$src" ]; then cp "$src" "baseline-images/after/$name.png"; fi
           done
       - name: Commit and push the updated baselines
         id: push
@@ -110,8 +110,8 @@ jobs:
         if: steps.push.outputs.pushed == 'true'
         with:
           name: baseline-before-after
-          path: ${{ runner.temp }}/baseline-images
-          if-no-files-found: ignore
+          path: baseline-images
+          if-no-files-found: error
       - name: Comment on the PR with the run link
         if: steps.push.outputs.pushed == 'true'
         env:
