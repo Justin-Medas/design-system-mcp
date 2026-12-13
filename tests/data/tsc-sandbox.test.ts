@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { SANDBOX_TSCONFIG, sandboxCompilerOptions, typecheckFiles } from "../helpers/tsc-sandbox.js";
+import { SANDBOX_TSCONFIG, sandboxCompilerOptions, collectDiagnostics, typecheckFiles } from "../helpers/tsc-sandbox.js";
 
 const valid = `import Button from "@mui/material/Button";
 import { Stack } from "@mui/material";
@@ -53,4 +53,21 @@ describe("tsc sandbox", () => {
       noEmit: true,
     });
   }, 60000);
+
+  it("FR-006-4 config errors without a file position throw", () => {
+    const out = "error TS5023: Unknown compiler option 'bogus'.\n";
+    expect(() => collectDiagnostics(1, out, "", "/x/dir", { "A.tsx": [] })).toThrow(/TS5023/);
+  });
+
+  it("FR-006-5 errors in non-input files throw and non-zero exit with no diagnostics throws", () => {
+    const out = "dir/Other.ts(1,1): error TS2304: Cannot find name 'x'.\n";
+    expect(() => collectDiagnostics(2, out, "", "/x/dir", { "A.tsx": [] })).toThrow(/TS2304/);
+    expect(() => collectDiagnostics(1, "", "boom", "/x/dir", { "A.tsx": [] })).toThrow(/boom/);
+  });
+
+  it("FR-006-6 clean exit with empty output yields no diagnostics", () => {
+    const r = { "A.tsx": [] };
+    collectDiagnostics(0, "", "", "/x/dir", r);
+    expect(r).toEqual({ "A.tsx": [] });
+  });
 });

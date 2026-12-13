@@ -26,6 +26,37 @@ export async function sandboxCompilerOptions(): Promise<Record<string, unknown>>
 
 const DIAG = /^(.+?)\((\d+),(\d+)\): error TS\d+: ([\s\S]*)$/;
 
+/** Fills result from tsc output; throws if tsc failed in a way that was not attributed to an input file. */
+export function collectDiagnostics(
+  code: number,
+  stdout: string,
+  stderr: string,
+  dir: string,
+  result: Record<string, Diagnostic[]>,
+): void {
+  let attributed = 0;
+  let unattributed = 0;
+  for (const entry of stdout.split(/\r?\n(?=\S)/)) {
+    if (!/error TS\d+:/.test(entry)) continue;
+    const m = DIAG.exec(entry);
+    if (!m) {
+      unattributed++;
+      continue;
+    }
+    const file = path.relative(dir, path.resolve(root, m[1] as string)).split(path.sep).join("/");
+    const list = result[file];
+    if (list) {
+      attributed++;
+      list.push({ file, line: Number(m[2]), column: Number(m[3]), message: (m[4] as string).trim() });
+    } else {
+      unattributed++;
+    }
+  }
+  if (unattributed > 0 || (code !== 0 && attributed === 0)) {
+    throw new Error(`tsc reported errors not attributed to an input file (exit ${code}):\n${stdout}\n${stderr}`);
+  }
+}
+
 /** Typechecks the given files (name -> source); returns diagnostics grouped by file name. */
 export async function typecheckFiles(
   files: Record<string, string>,
@@ -47,21 +78,23 @@ export async function typecheckFiles(
     await writeFile(path.join(dir, "tsconfig.json"), JSON.stringify(tsconfig));
     const tsc = path.join(root, "node_modules", "typescript", "bin", "tsc");
     let stdout = "";
+    let stderr = "";
+    let code: unknown = 0;
     try {
-      await run(process.execPath, [tsc, "--noEmit", "-p", dir, "--pretty", "false"], { cwd: root });
+      await run(process.execPath, [tsc, "--noEmit", "-p", dir, "--pretty", "false"], {
+        cwd: root,
+        maxBuffer: 64 * 1024 * 1024,
+      });
     } catch (e) {
-      stdout = (e as { stdout?: string }).stdout ?? "";
-    }
-    const entries = stdout.split(/\r?\n(?=\S)/);
-    for (const entry of entries) {
-      const m = DIAG.exec(entry);
-      if (!m) continue;
-      const file = path.relative(dir, path.resolve(root, m[1] as string)).split(path.sep).join("/");
-      const list = result[file];
-      if (list) {
-        list.push({ file, line: Number(m[2]), column: Number(m[3]), message: (m[4] as string).trim() });
+      const err = e as { stdout?: string; stderr?: string; code?: unknown; killed?: boolean; signal?: unknown };
+      stdout = err.stdout ?? "";
+      stderr = err.stderr ?? "";
+      code = err.code;
+      if (err.killed || err.signal || typeof code !== "number") {
+        throw new Error(`tsc did not run properly (code ${String(code)}):\n${stdout}\n${stderr}`);
       }
     }
+    collectDiagnostics(code === 0 ? 0 : (code as number), stdout, stderr, dir, result);
     return result;
   } finally {
     await rm(dir, { recursive: true, force: true });
