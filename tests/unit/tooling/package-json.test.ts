@@ -16,7 +16,7 @@ describe("package.json", () => {
     expect(pkg.bin).toEqual({ "design-system-mcp": "dist/index.js" });
     expect(pkg.files).toEqual(["dist", "data", "schemas", "README.md", "LICENSE"]);
     expect(pkg.engines).toEqual({ node: ">=24" });
-    expect(pkg.workspaces).toBeUndefined();
+    expect(pkg.workspaces).toEqual(["example-app"]);
     expect(Object.keys(pkg.dependencies).sort()).toEqual(
       ["@babel/parser", "@babel/types", "@modelcontextprotocol/sdk", "zod"],
     );
@@ -31,7 +31,7 @@ describe("package.json", () => {
     ]);
     expect(pkg.scripts).toEqual({
       build: "tsc -p tsconfig.build.json",
-      typecheck: "tsc -p tsconfig.json --noEmit",
+      typecheck: "tsc -p tsconfig.json --noEmit && npm run typecheck -w example-app --if-present",
       lint: "eslint .",
       test: "npm run build && vitest run",
       "test:unit": "vitest run --project unit",
@@ -45,6 +45,10 @@ describe("package.json", () => {
       "mutate:all": "stryker run",
       "guard:baselines": "node scripts/check-baseline-guard.mjs",
       "audit:prod": "npm audit --omit=dev --audit-level=high",
+      "app:dev": "npm run dev -w example-app",
+      "app:build": "npm run build -w example-app",
+      "test:visual": "npm run test:visual -w example-app",
+      "test:visual:docker": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.66.0-noble sh -c \"npm ci && npm run test:visual\"",
     });
   });
 });
