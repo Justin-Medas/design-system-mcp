@@ -9,7 +9,7 @@
 | FR-004 | Text normalization and did-you-mean | A | merged | FR-001 | agent | #13 | 2 |
 | FR-005 | Data schemas and JSON Schema generation | A | merged | FR-001 | agent | #10 | 2 |
 | FR-006 | TypeScript sandbox helper | A | merged | FR-001 | agent | #11 | 2 |
-| FR-007 | Example-code check helpers | A | todo | FR-001 | agent | | 0 |
+| FR-007 | Example-code check helpers | A | merged | FR-001 | agent | #14 | 2 |
 | FR-008 | Component fixtures, part 1 | A | todo | FR-005, FR-006, FR-007 | agent | | 0 |
 | FR-009 | Component fixtures, part 2 | A | todo | FR-008 | agent | | 0 |
 | FR-010 | Token fixtures | A | todo | FR-005 | agent | | 0 |
@@ -123,6 +123,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-007 (#14): `tests/helpers/example-checks.ts` checks example modules against specs/09 §3 rules 1, 2, 3 and 7.
+  `muiNamedImports` lists the named MUI imports; `checkExampleModule` returns `{rule, message}` violations.
+  Round 2 added tests for allowed Math/Date calls, `new Map()`/`new Set()`, mixed default-and-named imports and deep icon paths.
 
 - 2026-12-13 FR-004 (#13): `src/search/normalize.ts` gives normalize, stem, tokenize and the stopword list; `src/search/did-you-mean.ts` suggests names by OSA distance.
   Suggestions are ranked by distance with a stable code-point tie-break; keys ignore case and punctuation.
