@@ -150,11 +150,11 @@ describe("dispatcher over the in-memory transport", () => {
     expect(result.structuredContent).toEqual({ mui: "9.6.0" });
   });
 
-  it("FR-016-1 without tools the registry default lists nothing", async () => {
+  it("FR-016-1 without tools the registry default lists only recommend_pattern", async () => {
     const { client } = await connect();
 
     const listed = await client.listTools();
-    expect(listed.tools).toEqual([]);
+    expect(listed.tools.map((tool) => tool.name)).toEqual(["recommend_pattern"]);
   });
 
   it("FR-016-1 tools/list shape and order", async () => {
