@@ -37,6 +37,9 @@ describe("package.json", () => {
       "test:unit": "vitest run --project unit",
       "test:contract": "npm run build && vitest run --project contract",
       "test:data": "vitest run --project data",
+      schemas: "tsx scripts/generate-schemas.ts",
+      "schemas:check": "tsx scripts/generate-schemas.ts --check",
+      check: "npm run lint && npm run typecheck && npm run schemas:check && npm test",
       "test:evals": "vitest run --project evals",
     });
   });
