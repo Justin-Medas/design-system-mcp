@@ -68,6 +68,24 @@ const notFound: ToolDefinition = {
   },
 };
 
+const withDefault: ToolDefinition = {
+  name: "withDefault",
+  title: "With default",
+  description: "Has a defaulted field.",
+  input: z.object({ text: z.string().min(1), limit: z.number().default(5) }),
+  output: z.object({ text: z.string(), limit: z.number() }),
+  handler: (input) => ({ text: input.text, limit: input.limit }),
+};
+
+const readsData: ToolDefinition = {
+  name: "readsData",
+  title: "Reads data",
+  description: "Returns the MUI version from ctx.data.",
+  input: z.object({ text: z.string().min(1), limit: z.number().default(5) }),
+  output: z.object({ mui: z.string() }),
+  handler: (_input, ctx) => ({ mui: ctx.data.components.meta.muiVersion }),
+};
+
 let open: MemoryConnection | undefined;
 
 async function connect(tools?: readonly ToolDefinition[], logger?: Logger): Promise<MemoryConnection> {
@@ -115,6 +133,28 @@ describe("dispatcher over the in-memory transport", () => {
 
     const next = await callToolRaw(client, "echo", { text: "again" });
     expect(next.structuredContent).toEqual({ echoed: "again" });
+  });
+
+  it("FR-016-1 tools/list inputSchema treats defaulted fields as optional", async () => {
+    const { client } = await connect([withDefault]);
+
+    const listed = await client.listTools();
+    expect(listed.tools[0]?.inputSchema.required).toEqual(["text"]);
+  });
+
+  it("FR-016-3 handler receives parsed input and ctx.data", async () => {
+    const { client } = await connect([readsData]);
+
+    const result = await callToolRaw(client, "readsData", { text: "hi" });
+    expect(result.isError).toBeUndefined();
+    expect(result.structuredContent).toEqual({ mui: "9.6.0" });
+  });
+
+  it("FR-016-1 without tools the registry default lists nothing", async () => {
+    const { client } = await connect();
+
+    const listed = await client.listTools();
+    expect(listed.tools).toEqual([]);
   });
 
   it("FR-016-1 tools/list shape and order", async () => {
