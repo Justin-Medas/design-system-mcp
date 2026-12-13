@@ -427,6 +427,5 @@
     "meta",
     "modes"
   ],
-  "additionalProperties": false,
-  "$comment": "FR-018 evidence: deliberate schema drift (reverted next)"
+  "additionalProperties": false
 }
