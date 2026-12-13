@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createLogger } from "../../src/logger.js";
 
 function capture(): { chunks: string[]; stream: { write(chunk: string): unknown } } {
@@ -49,5 +49,27 @@ describe("logger", () => {
     log.info("i");
     log.debug("d");
     expect(out.chunks).toEqual(["design-system-mcp [info] i\n"]);
+  });
+});
+
+describe("logger default stream", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("FR-003-1 without a stream, lines go to console.error and never to stdout", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const stdoutSpy = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    const log = createLogger("info");
+    log.error("e1");
+    log.warn("w1");
+    log.info("i1");
+    log.debug("d1");
+    expect(errorSpy.mock.calls).toEqual([
+      ["design-system-mcp [error] e1"],
+      ["design-system-mcp [warn] w1"],
+      ["design-system-mcp [info] i1"],
+    ]);
+    expect(stdoutSpy).not.toHaveBeenCalled();
   });
 });

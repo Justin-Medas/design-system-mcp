@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { resolveConfig } from "../../src/config.js";
 
 const MODULE_URL = "file:///pkg/dist/index.js";
@@ -43,6 +43,14 @@ describe("config", () => {
   });
 
   it("FR-003-2 configuration reads only its arguments", () => {
+    vi.stubEnv("DS_MCP_LOG_LEVEL", "debug");
+    vi.stubEnv("DS_MCP_DATA_DIR", "/from/process");
+    try {
+      const cfg = resolveConfig({}, CWD, MODULE_URL);
+      expect(cfg).toEqual({ dataDir: "/pkg/data", logLevel: "warn", warnings: [] });
+    } finally {
+      vi.unstubAllEnvs();
+    }
     const env = { DS_MCP_LOG_LEVEL: "info", DS_MCP_DATA_DIR: "/only/this" };
     const cfg = resolveConfig(env, CWD, MODULE_URL);
     expect(cfg).toEqual({ dataDir: "/only/this", logLevel: "info", warnings: [] });
