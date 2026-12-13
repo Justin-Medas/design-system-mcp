@@ -23,7 +23,7 @@
 | FR-018 | CI workflow and pull request template | A | merged | FR-002, FR-005 | human | #27 | 3 |
 | FR-019 | Dependabot, nightly and baseline update workflows | A | merged | FR-001 | human | #32 | 3 |
 | FR-020 | Snapshot generator command line | B | todo | FR-014, FR-018 | agent | | 0 |
-| FR-021 | Generator: TypeScript program, exports and component fields | B | todo | FR-005, FR-018 | agent | | 0 |
+| FR-021 | Generator: TypeScript program, exports and component fields | B | merged | FR-005, FR-018 | agent | #59 | 1 |
 | FR-022 | Generator: props, DOM attribute sets and slots | B | todo | FR-005, FR-018 | agent | | 0 |
 | FR-023 | Generator: tokens and token-usage rules | B | todo | FR-005, FR-018 | agent | | 0 |
 | FR-024 | Curation: inputs components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
@@ -163,9 +163,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-065 | #49 | sonnet | 7 | 2 | yes | routed |
 | FR-066 | #53 | sonnet | 6 | 2 | no | routed |
 | FR-017 | #55 | haiku | 2 | 1 | no | routed |
+| FR-021 | #59 | sonnet | 5 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-021 (#59): `scripts/snapshot/program.ts` `buildProgram(curation, root)` builds the TypeScript program over MUI 9.6.0 and returns exports, `muiVersion`, the component fields of specs/08 §4, the `__Props_<Name>` types, the checker and sorted problems.
+  A curated name that MUI does not export, or one with no `<Name>Props` type, is reported as a problem in the exact specs/08 §2 wording.
+  Approved in round 1; the reviewer ran it over all 68 curated names with 0 problems. Mutation has no score here, since Stryker covers only `src/`.
 
 - 2026-12-13 FR-017 (#55): `src/index.ts` is the stdio entry point: config, `loadData`, data errors to stderr as `design-system-mcp: data error in <file>: <path>: <message>` with exit 1, then stdio connect and an `info` ready line.
   SIGINT, SIGTERM and stdin close call `server.close()` and exit 0; unhandled rejections and exceptions are logged at `error` without exiting.
