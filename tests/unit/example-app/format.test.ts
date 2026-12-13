@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { formatCurrency, formatDate, formatPercent } from "../../../example-app/src/format.js";
+import { describe, expect, it, vi } from "vitest";
+import { formatCurrency, formatPercent } from "../../../example-app/src/format.js";
 
 describe("format", () => {
   it("FR-048-2 currency format", () => {
@@ -7,12 +7,16 @@ describe("format", () => {
     expect(formatCurrency(-12.5)).toBe("-$12.50");
   });
 
-  it("FR-048-3 dates are formatted in UTC", () => {
+  it("FR-048-3 dates are formatted in UTC", async () => {
     const previous = process.env.TZ;
     process.env.TZ = "America/New_York";
     try {
-      expect(formatDate("2026-11-30")).toBe("Nov 30, 2026");
-      expect(formatDate("2026-12-01T00:30:00Z")).toBe("Dec 1, 2026");
+      // Intl.DateTimeFormat fixes its time zone when created, so load the module under New York time.
+      expect(new Date("2026-11-30").getDate()).toBe(29);
+      vi.resetModules();
+      const { formatDate: formatDateInNewYork } = await import("../../../example-app/src/format.js");
+      expect(formatDateInNewYork("2026-11-30")).toBe("Nov 30, 2026");
+      expect(formatDateInNewYork("2026-12-01T00:30:00Z")).toBe("Dec 1, 2026");
     } finally {
       process.env.TZ = previous;
     }
