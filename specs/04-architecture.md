@@ -77,7 +77,7 @@ design-system-mcp/
 ## 3. TypeScript and packaging
 
 - `package.json`: `"type": "module"`, `"bin": { "design-system-mcp": "dist/index.js" }`, `"files": ["dist", "data", "schemas", "README.md", "LICENSE"]`, `"engines": { "node": ">=24" }`, `"private": true` (not published in v1).
-- `tsconfig.json` (typecheck everything: `src`, `tests`, `scripts`, `evals`): `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `verbatimModuleSyntax`, `isolatedModules`, `module` and `moduleResolution` `nodenext`, `target` `es2023`, `resolveJsonModule`, `skipLibCheck`.
+- `tsconfig.json` (typecheck everything: `src`, `tests`, `scripts`, `evals`; the one exclusion is `tests/fixtures/code`, see `11` §2): `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `verbatimModuleSyntax`, `isolatedModules`, `module` and `moduleResolution` `nodenext`, `target` `es2023`, `resolveJsonModule`, `skipLibCheck`.
 - `tsconfig.build.json` extends it, includes only `src`, emits to `dist/` with declaration files off and source maps on.
 - `src/index.ts` starts with `#!/usr/bin/env node`. Relative imports use the `.js` extension (nodenext).
 - The example app is an npm workspace (`"workspaces": ["example-app"]`) with its own tsconfig (`10`).
@@ -126,7 +126,9 @@ Computed once in `createServer` and returned as is. For each tool, in `TOOLS` or
 
 ### 5.3 `tools/call`
 
-The handler is registered with the server's own request schema, `z.object({ method: z.literal("tools/call"), params: z.object({ name: z.string(), arguments: z.unknown().optional() }).passthrough() })`, not the SDK's `CallToolRequestSchema`. The SDK's schema rejects arguments that are not an object with its own JSON-RPC error before any handler runs; with this schema they reach step 2 and get `INVALID_INPUT` with `field: "(root)"` (`01` §3.2). If SDK 1.32.2 cannot register a handler this way, the builder stops and reports it.
+The handler is registered with the server's own request schema, `z.object({ method: z.literal("tools/call"), params: z.object({ name: z.string(), arguments: z.unknown().optional() }).passthrough() })`, not the SDK's `CallToolRequestSchema`, so arguments that are not an object reach step 2 and get `INVALID_INPUT` with `field: "(root)"` (`01` §3.2).
+
+How (`12` ADR-25): in SDK 1.32.2, `Server.setRequestHandler` wraps every `tools/call` handler in a check against the SDK's `CallToolRequestSchema` and throws `McpError` -32602 "Invalid tools/call request" before the handler runs, whatever schema is passed. So `createServer` registers `tools/call` through the base class method, bypassing that override: `Protocol.prototype.setRequestHandler.call(server, CallRequestSchema, dispatch)`, with `Protocol` imported from `@modelcontextprotocol/sdk/shared/protocol.js` and `CallRequestSchema` the schema above. The base method still checks that the `tools` capability is declared (it is, §5) and parses the request with the given schema. It also skips the SDK's `CallToolResultSchema` check of the result; steps 4 and 5 already guarantee the result shape. All other handlers (`tools/list`) use `server.setRequestHandler` as usual. This relies on SDK internals: the SDK is exact-pinned at 1.32.2 (`package.json`, `specs/README.md`), and any SDK upgrade must re-run AC-SRV-5, AC-SRV-7 and FR-016-3 and pass them before it merges.
 
 1. Look up the tool by exact name. Not found: throw `McpError(ErrorCode.InvalidParams, "Unknown tool: <name>")`. This is the only case that produces a JSON-RPC error instead of a tool result.
 2. `input.safeParse(params.arguments ?? {})`. On failure: return the `INVALID_INPUT` error result built from the first Zod issue (`01` §3.2).
