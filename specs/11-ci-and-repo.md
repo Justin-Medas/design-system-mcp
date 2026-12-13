@@ -65,10 +65,12 @@ CodeQL runs through GitHub's default setup, not in `ci.yml`.
 - **`claude.yml`**: the Claude Code GitHub Action (`anthropics/claude-code-action`, pinned SHA) that runs the agent loop unattended (ADR-22). It is written during setup, not by a task, because the loop cannot build the workflow it runs in.
   - Triggers: `schedule` every 4 hours (`0 */4 * * *`), running `/run-next-task` for up to 3 tasks; `workflow_dispatch` with input `tasks` (integer, default 3); and `@claude` mentions in issue and PR comments, only when the comment's author is `Justin-Medas` (a job-level `if:`). Mentions from anyone else are ignored.
   - Scheduled runs use the workflow file on the default branch, `integration` (§6).
-  - Concurrency group `agent-loop` with `cancel-in-progress: false`, so only one orchestrator runs at a time and at most one run waits.
+  - The loop job has concurrency group `agent-loop` with `cancel-in-progress: false`, so only one orchestrator runs at a time and at most one run waits. Mention runs have their own group per issue or PR.
   - `timeout-minutes: 330` on the job (under GitHub's 6-hour limit), so a stuck run ends on its own.
-  - Permissions: `contents: write`, `pull-requests: write`, `issues: write`, `actions: read`.
-  - Claude sign-in from the secret in §8.
+  - Permissions: `contents: write`, `pull-requests: write`, `issues: write`, `actions: read`, and `id-token: write` (the Claude GitHub App's sign-in uses GitHub's OIDC token).
+  - Claude sign-in from the secret in §8. The orchestrator runs with `--model claude-opus-5-5`; each sub-agent uses the model in its own prompt file.
+  - Claude runs in the action's default auto mode, where a safety review decides tool calls no rule covers, with narrow allow rules for the loop's routine `git` and `gh pr` commands. Actions are pinned to commit SHAs (§3).
+  - The Claude GitHub App cannot create or change files under `.github/workflows/`. In Actions the orchestrator skips tasks whose scope includes them; Justin runs those with `/run-next-task` locally, where his token can push workflow files.
   - It MUST push and open PRs with the Claude GitHub App's token (the action's default once the app is installed), not `GITHUB_TOKEN`, because events created with `GITHUB_TOKEN` do not start other workflows and CI would never run on agent PRs.
   - To stop the loop: `gh workflow disable claude.yml`; to restart it: `gh workflow enable claude.yml`.
 
