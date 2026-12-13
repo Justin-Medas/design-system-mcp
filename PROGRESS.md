@@ -21,7 +21,7 @@
 | FR-016 | Server, registry and dispatcher | A | merged | FR-003, FR-014, FR-015 | agent | #33 | 2 |
 | FR-017 | stdio entry point | A | todo | FR-016 | agent | | 0 |
 | FR-018 | CI workflow and pull request template | A | provisional | FR-002, FR-005 | human | #27 | 3 |
-| FR-019 | Dependabot, nightly and baseline update workflows | A | todo | FR-001 | human | | 0 |
+| FR-019 | Dependabot, nightly and baseline update workflows | A | provisional | FR-001 | human | #32 | 3 |
 | FR-020 | Snapshot generator command line | B | todo | FR-014, FR-018 | agent | | 0 |
 | FR-021 | Generator: TypeScript program, exports and component fields | B | todo | FR-005, FR-018 | agent | | 0 |
 | FR-022 | Generator: props, DOM attribute sets and slots | B | todo | FR-005, FR-018 | agent | | 0 |
@@ -76,6 +76,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 (Provisional tasks waiting on Justin. He comments /approve or /reject <reason> on the PR.)
 
 - FR-018 (#27): CI workflow and pull request template. Review the AC-CI-1 evidence table in the PR body.
+- FR-019 (#32): Dependabot, nightly and baseline update workflows. `update-baselines.yml` first runs for real on FR-055's PR.
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
@@ -127,6 +128,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-019 (#32): `.github/dependabot.yml` (npm and github-actions weekly, minor and patch grouped, `@mui/*` majors ignored), `nightly.yml` (06:00 UTC, eval:llm, mutate:all, audit) and `update-baselines.yml`.
+  `update-baselines.yml` validates names against specs/10 §5, runs Playwright in `example-app`, stages only the declared PNGs, and uploads before and after images from `baseline-images/`.
+  Rounds 1 and 2 fixed the Playwright config path, name filtering, a branch-name script injection, nightly steps after a failed eval, and the container artifact path; round 3 approved.
 
 - 2026-12-13 FR-034 (#34): `src/tools/recommend-pattern.ts` (strict input, trimmed need 3 to 500, limit 1 to 5 default 3) returns ranked patterns per specs/01 §7 and specs/07 §4, registered in TOOLS.
   NO_MATCH lists every pattern id sorted, or says "No patterns are available."; `ToolDefinition.handler` uses method syntax so typed tools fit TOOLS.
