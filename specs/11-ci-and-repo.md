@@ -24,6 +24,8 @@
 | `guard:baselines` | `node scripts/check-baseline-guard.mjs` |
 | `check` | `npm run lint && npm run typecheck && npm run schemas:check && npm test` |
 
+Until `example-app/` exists, `typecheck` is `tsc -p tsconfig.json --noEmit` and `package.json` has no `workspaces` field, because npm 11 exits 1 with "No workspaces found" even with `--if-present`. The task that creates `example-app/` adds both.
+
 These are the commands for the CLAUDE.md "Commands" section: Install `npm ci`; Test (all) `npm test`; Lint `npm run lint && npm run typecheck`; Mutation `npm run mutate:changed`; Evals `npm run test:evals` (deterministic) and `npm run eval:llm` (LLM-judged, needs `ANTHROPIC_API_KEY`).
 
 Vitest config sets `passWithNoTests: true` so empty projects do not fail early in the build.
@@ -40,7 +42,7 @@ Vitest config sets `passWithNoTests: true` so empty projects do not fail early i
 
 Triggers: `pull_request` to `integration` or `main`; `push` to `integration` or `main`. Top-level `permissions: contents: read`. Concurrency group `ci-${{ github.ref }}` with cancel-in-progress. Every third-party action is pinned to a commit SHA (Dependabot keeps them current). Node from `.nvmrc` with npm caching.
 
-**Bootstrapping rule**: a job whose input does not exist yet (no `data/components.json`, no `example-app/package.json`, no `evals/llm/run.ts`) prints a `::notice::` saying why and exits 0. Once the input exists, the job is enforced. This lets Track A merge CI before the tracks that feed it.
+**Bootstrapping rule**: a job whose input does not exist yet (no `data/components.json`, no `example-app/package.json`, no `specs/baselines/llm-eval-baseline.json`) prints a `::notice::` saying why and exits 0. Once the input exists, the job is enforced. This lets Track A merge CI before the tracks that feed it.
 
 | Job | Runs on | Steps | Fails when |
 |---|---|---|---|
@@ -50,7 +52,7 @@ Triggers: `pull_request` to `integration` or `main`; `push` to `integration` or 
 | `visual` | PR and push | In container `mcr.microsoft.com/playwright:v1.66.0-noble`: `npm ci`, `test:visual` (bootstrapping rule); uploads `test-results` on failure | screenshot diff, axe `serious`/`critical` violation, console error |
 | `baseline-guard` | PR | full history; `guard:baselines -- --base origin/${{ github.base_ref }}` with the PR body in env `PR_BODY` | `10` §6 rules |
 | `security` | PR and push | `audit:prod`; `npm audit --audit-level=high` as a warning only; `gitleaks/gitleaks-action` on full history | high or critical in production dependencies; any secret found |
-| `evals-llm` | PR | If no changed file matches `src/`, `data/`, `evals/llm/`, `specs/baselines/` or `package-lock.json`: notice and exit 0. Else `eval:llm -- --compare specs/baselines/llm-eval-baseline.json` with `ANTHROPIC_API_KEY`; writes the result table to `$GITHUB_STEP_SUMMARY`; uploads `evals/llm/results` | `03` §5 thresholds, or any hard fail |
+| `evals-llm` | PR | If `specs/baselines/llm-eval-baseline.json` does not exist (bootstrapping rule: no paid run before the baseline), or no changed file matches `src/`, `data/`, `evals/llm/`, `specs/baselines/` or `package-lock.json`: notice and exit 0. Else `eval:llm -- --compare specs/baselines/llm-eval-baseline.json` with `ANTHROPIC_API_KEY`; writes the result table to `$GITHUB_STEP_SUMMARY`; uploads `evals/llm/results` | `03` §5 thresholds, or any hard fail |
 
 Every job always runs (path filtering happens inside the job, never with `on.paths`), so required checks never stay pending.
 
@@ -58,7 +60,7 @@ CodeQL runs through GitHub's default setup, not in `ci.yml`.
 
 ## 4. Other workflows
 
-- **`nightly.yml`**: `schedule` daily at 06:00 UTC and `workflow_dispatch`, on `integration`. Runs `eval:llm -- --compare` (full run regardless of paths), `mutate:all` with `--thresholds.break 0` (report only), and the full `npm audit`. Uploads all reports.
+- **`nightly.yml`**: `schedule` daily at 06:00 UTC and `workflow_dispatch`, on `integration`. Runs `eval:llm -- --compare` (full run regardless of paths, once the baseline file exists), `mutate:all` with `--thresholds.break 0` (report only), and the full `npm audit`. Uploads all reports.
 - **`update-baselines.yml`**: `10` §6.
 - **`claude.yml`**: the Claude Code GitHub Action (`anthropics/claude-code-action`, pinned SHA) that runs the agent loop unattended (ADR-22). It is written during setup, not by a task, because the loop cannot build the workflow it runs in.
   - Triggers: `schedule` every 4 hours (`0 */4 * * *`), running `/run-next-task` for up to 3 tasks; `workflow_dispatch` with input `tasks` (integer, default 3); and `@claude` mentions in issue and PR comments, only when the comment's author is `Justin-Medas` (a job-level `if:`). Mentions from anyone else are ignored.

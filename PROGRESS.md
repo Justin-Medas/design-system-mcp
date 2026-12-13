@@ -1,0 +1,118 @@
+# Progress
+
+## Tasks
+| ID | Title | Track | Status | Depends on | Review | PR | Rounds |
+|----|-------|-------|--------|------------|--------|----|--------|
+| FR-001 | Package, TypeScript, lint and test tooling | A | todo | none | agent | | 0 |
+| FR-002 | Mutation testing and baseline guard scripts | A | todo | FR-001 | agent | | 0 |
+| FR-003 | Logger and configuration | A | todo | FR-001 | agent | | 0 |
+| FR-004 | Text normalization and did-you-mean | A | todo | FR-001 | agent | | 0 |
+| FR-005 | Data schemas and JSON Schema generation | A | todo | FR-001 | agent | | 0 |
+| FR-006 | TypeScript sandbox helper | A | todo | FR-001 | agent | | 0 |
+| FR-007 | Example-code check helpers | A | todo | FR-001 | agent | | 0 |
+| FR-008 | Component fixtures, part 1 | A | todo | FR-005, FR-006, FR-007 | agent | | 0 |
+| FR-009 | Component fixtures, part 2 | A | todo | FR-008 | agent | | 0 |
+| FR-010 | Token fixtures | A | todo | FR-005 | agent | | 0 |
+| FR-011 | Pattern schema and pattern fixtures | A | todo | FR-004, FR-005, FR-006, FR-007 | agent | | 0 |
+| FR-012 | validate_code result schema and code fixtures | A | todo | FR-010 | agent | | 0 |
+| FR-013 | Validator parser, AST walker and style-value traversal | A | todo | FR-012 | agent | | 0 |
+| FR-014 | Data loader, integrity checks and indexes | A | todo | FR-009, FR-010, FR-011 | agent | | 0 |
+| FR-015 | Tool errors and input-error mapping | A | todo | FR-001 | agent | | 0 |
+| FR-016 | Server, registry and dispatcher | A | todo | FR-003, FR-014, FR-015 | agent | | 0 |
+| FR-017 | stdio entry point | A | todo | FR-016 | agent | | 0 |
+| FR-018 | CI workflow and pull request template | A | todo | FR-002, FR-005 | human | | 0 |
+| FR-019 | Dependabot, nightly and baseline update workflows | A | todo | FR-001 | human | | 0 |
+| FR-020 | Snapshot generator command line | B | todo | FR-014, FR-018 | agent | | 0 |
+| FR-021 | Generator: TypeScript program, exports and component fields | B | todo | FR-005, FR-018 | agent | | 0 |
+| FR-022 | Generator: props, DOM attribute sets and slots | B | todo | FR-005, FR-018 | agent | | 0 |
+| FR-023 | Generator: tokens and token-usage rules | B | todo | FR-005, FR-018 | agent | | 0 |
+| FR-024 | Curation: inputs components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
+| FR-025 | Curation: data display components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
+| FR-026 | Curation: feedback and surfaces components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
+| FR-027 | Curation: navigation and layout components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
+| FR-028 | Generate and commit the snapshot | B | todo | FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027 | agent | | 0 |
+| FR-029 | Type parity and token parity | B | todo | FR-028 | agent | | 0 |
+| FR-030 | list_components tool | C | todo | FR-004, FR-016, FR-018 | agent | | 0 |
+| FR-031 | get_component tool | C | todo | FR-004, FR-016, FR-018 | agent | | 0 |
+| FR-032 | get_tokens tool | C | todo | FR-016, FR-018 | agent | | 0 |
+| FR-033 | Pattern scoring and ranking | D | todo | FR-004, FR-014, FR-018 | agent | | 0 |
+| FR-034 | recommend_pattern tool | D | todo | FR-016, FR-033 | agent | | 0 |
+| FR-035 | Pattern: login | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
+| FR-036 | Pattern: account overview | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
+| FR-037 | Pattern: trade entry | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
+| FR-038 | Pattern: transaction history | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
+| FR-039 | Pattern: portfolio dashboard | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
+| FR-040 | Validator pipeline and bindings | E | todo | FR-013, FR-014, FR-018 | agent | | 0 |
+| FR-041 | validate_code tool and unknown-component rule | E | todo | FR-004, FR-016, FR-040 | agent | | 0 |
+| FR-042 | unknown-prop and invalid-variant rules | E | todo | FR-004, FR-040 | agent | | 0 |
+| FR-043 | hardcoded-color rule | E | todo | FR-040 | agent | | 0 |
+| FR-044 | hardcoded-spacing rule | E | todo | FR-040 | agent | | 0 |
+| FR-045 | Accessibility rules | E | todo | FR-040 | agent | | 0 |
+| FR-046 | Known-good and known-bad fixtures end to end | E | todo | FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
+| FR-047 | Example app workspace, theme and routing | F | todo | FR-001, FR-018 | agent | | 0 |
+| FR-048 | App shell and formatters | F | todo | FR-047 | agent | | 0 |
+| FR-049 | Mock API | F | todo | FR-047 | agent | | 0 |
+| FR-050 | Login screen | F | todo | FR-048, FR-049 | agent | | 0 |
+| FR-051 | Accounts screen | F | todo | FR-048, FR-049 | agent | | 0 |
+| FR-052 | Trade screen | F | todo | FR-048, FR-049 | agent | | 0 |
+| FR-053 | Transactions screen | F | todo | FR-048, FR-049 | agent | | 0 |
+| FR-054 | Dashboard screen | F | todo | FR-048, FR-049 | agent | | 0 |
+| FR-055 | Visual and accessibility tests, first baselines and screen validation | F | todo | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | | 0 |
+| FR-056 | stdio contract for all five tools | G | todo | FR-017, FR-030, FR-031, FR-032, FR-034, FR-041 | agent | | 0 |
+| FR-057 | Component and fixture examples validate clean | G | todo | FR-028, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
+| FR-058 | Deterministic eval suite | G | todo | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
+| FR-059 | Pattern-wide ranking and validator performance | G | todo | FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
+| FR-060 | LLM eval config, cases, prompts and scoring | G | todo | FR-001, FR-018 | agent | | 0 |
+| FR-061 | LLM eval build loop | G | todo | FR-006, FR-018 | agent | | 0 |
+| FR-062 | LLM eval judge and runner | G | todo | FR-060, FR-061 | agent | | 0 |
+| FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-062 | human | | 0 |
+| FR-064 | README and client setup docs | H | todo | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | | 0 |
+
+Status values: todo, in-progress, in-review, provisional, merged, blocked.
+A dependency is satisfied by merged or provisional.
+In-flight status (in-progress, in-review, blocked) is read from open PRs and labels, not from this file (specs/11 §10).
+
+## Human Review Queue
+(Provisional tasks waiting on Justin. He comments /approve or /reject <reason> on the PR.)
+
+## Blocked
+(Task, reason, and the tasks it holds up.)
+
+## Open Questions
+(Questions the builder or planner could not resolve. Justin answers these.)
+
+None open.
+
+## Answered Questions
+
+### From specs/12 §3 (Justin, 2026-12-12: keep every default)
+- **OQ-1** (specs/12 §3): The plan names the repo `design-system-mcp`; this folder is `ui-component-mcp`. Which name for the GitHub repo and the server? Default: `design-system-mcp`. (Planner note: the GitHub repository is already named `design-system-mcp`, and FR-001 and FR-016 use that name.)
+- **OQ-2** (specs/12 §3, specs/03 §4): LLM evals cost real money on each qualifying PR. Keep them on PRs after seeing the first run's cost, or move them to nightly only? Default: PRs touching relevant paths, plus nightly. (FR-063's PR reports the first run's cost.)
+- **OQ-3** (specs/12 §3): License for the repo? Default: MIT. (FR-001 adds `LICENSE`; FR-064 states it.)
+- **OQ-4** (specs/12 §3): Publish to npm later so users can run `npx design-system-mcp`? Default: not in v1.
+- **OQ-5** (specs/12 §3, specs/03 §3.2): Should the eval builder model be Opus 5.5 instead of Sonnet 5.5? Default: Sonnet 5.5.
+
+### Raised by the planner (2026-12-12), answered by Justin the same day
+
+Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 before any handler runs. specs/04 §5.3 now registers `tools/call` with the server's own request schema, so such arguments get `INVALID_INPUT` with field `(root)`; FR-016 stops and reports if the SDK does not allow that.
+- **PQ-1** Fixture JSON formatting vs the 300-line task size (specs/05 intro and §7; planner size rule). specs/05 asks for 2-space JSON, so fully expanded fixtures would take about 600 lines for the 13 fixture components. Options: (a) 2-space indent, with each Prop, Token, Slot and Example object on one line, and the component fixture split across FR-008 and FR-009 (the plan assumes this); (b) fully expanded JSON split into about four fixture tasks. Needed before FR-008. **Answer (Justin, 2026-12-12):** (a). specs/05 now allows one object per line in hand-written fixtures.
+- **PQ-2** The `typecheck` script of specs/11 §1 (`... && npm run typecheck -w example-app --if-present`) fails while `example-app/` does not exist: npm 11.19.1 exits 1 with "No workspaces found" even with `--if-present` (checked in a scratch project). specs/11 §1, specs/04 §3. Options: (a) FR-001 uses only `tsc -p tsconfig.json --noEmit` with no `workspaces` field, and FR-047 adds both (the plan assumes this); (b) FR-001 adds a stub `example-app/package.json`, which ends the visual job's bootstrapping early (specs/11 §3); (c) change specs/11 §1. Needed before FR-001. **Answer (Justin, 2026-12-12):** (a). specs/11 §1 now says so.
+- **PQ-3** No task depends on the CI task FR-018, so the orchestrator (run-next-task step 3.1, lowest ready ID) may build it only after other ready Track A tasks, and tracks B to H may start before CI exists. Options: (a) leave as is (the plan assumes this); (b) add FR-018 to the dependencies of the first task of each of tracks B to H (FR-020 to FR-027, FR-030 to FR-033, FR-040, FR-047, FR-060, FR-061), which does not lengthen any chain; (c) an orchestrator rule that Track A finishes first. Code-owned path (.claude/) for (c). **Answer (Justin, 2026-12-12):** (b). FR-018 is now a dependency of FR-020 to FR-027, FR-030 to FR-033, FR-040, FR-047, FR-060 and FR-061; no chain got longer. FR-018 writes a workflow file, so it needs a local run.
+- **PQ-4** AC-CI-1 asks for a failing run for every gate of specs/02 §2, but when FR-018 lands the snapshot, visual and LLM eval gates run in bootstrapping mode (specs/11 §3), and Dependabot and CodeQL are not run-based (specs/02 §1.12, §2). Options: (a) FR-018 shows failing and passing runs for the gates that have inputs and lists the others; FR-028, FR-055 and FR-062 show the first enforced runs (the plan assumes this); (b) defer AC-CI-1 to a task after FR-062. **Answer (Justin, 2026-12-12):** (a). specs/02 AC-CI-1 now says so.
+- **PQ-5** Input schemas in `tools/list`: specs/01 §1 says `z.toJSONSchema(schema, { io: "input" })`, while specs/04 §5.2 says `z.toJSONSchema(input)`. With defaults such as `mode` and `limit` these give different schemas. Options: `io: "input"`, or the default output mode. Needed before FR-016. **Answer (Justin, 2026-12-12):** `io: "input"`. specs/04 §5.2 fixed to match specs/01 §1.
+- **PQ-6** The specs/01 §3.2 message template gives `'(root)' must be a object.` for non-object arguments. Options: keep the template output literally, or write "an object". Needed before FR-015. **Answer (Justin, 2026-12-12):** Write "an object". specs/01 §3.2 table updated.
+- **PQ-7** `validate_code` trimming (specs/01 §2 rule 2 and §8; specs/06 §1). Trimming string inputs would move every issue position. Options: (a) validate the code as sent, trimming only for the `min_length` check, with `max_bytes` measured on the original; (b) validate the trimmed code. Needed before FR-041. **Answer (Justin, 2026-12-12):** (a). specs/01 §2 rule 2 now says so; FR-041-3 tests it.
+- **PQ-8** Spacing rounding of halfway values (specs/06 §9.3, "round to the nearest 0.5"): 10px is 1.25 and 6px is 0.75. Options: half up (`Math.round(x * 2) / 2`, 1.5 and 1), half to even, or half down. Needed before FR-044. **Answer (Justin, 2026-12-12):** Half up (`Math.round(x * 2) / 2`). specs/06 §9.3 updated; FR-044-3 tests it.
+- **PQ-9** AC-GEN-4 expects "the message of 08 §2", but specs/08 §2 gives no message text. Options: (a) add the exact text to specs/08 §2; (b) the test checks exit code 1, that nothing is written, and that stderr names the curation file and the component. Needed before FR-021 and FR-028. **Answer (Justin, 2026-12-12):** (a). The exact lines are now in specs/08 §2.
+- **PQ-10** IconButton `edge`: the fixture table in specs/05 §7.1 lists `values: ["end", "start"]`, but MUI declares `edge?: 'start' | 'end' | false` (in v5 to v7; the builder should confirm for 9.6.0), and the boolean member makes the union open under specs/08 §4.4, so the generator would give no `values`. Options: (a) keep the fixture values (fixture and snapshot differ); (b) remove `values` from the fixture; (c) change specs/08 §4.4 to ignore `false` in unions. The plan: FR-008 follows specs/05 §7.1, and FR-022-2 skips `edge`. Needed before FR-022. **Answer (Justin, 2026-12-12):** (c). specs/08 §4.4 ignores a `false` member; FR-022-2 now covers `edge`.
+- **PQ-11** `get_component` NOT_FOUND details (specs/01 §5): is `<input>` in the message the trimmed raw input (`<Buton />`) or the stripped name (`Buton`)? Is the exports check for uncurated names case-insensitive, and is `<Name>` written in the export's spelling? Needed before FR-031. **Answer (Justin, 2026-12-12):** The name after the matching steps (`Buton`). The exports check is case-insensitive and quotes the export's spelling. specs/01 §5 updated.
+- **PQ-12** Test locations for the example app (specs/02 §1.10 names none; specs/04 §9; specs/10 §1). The plan assumes: AC-APP-1 and AC-APP-5 in `tests/data/example-app.test.ts`; AC-APP-2 and AC-APP-3 in `example-app/tests/visual.spec.ts`; AC-APP-4 in `example-app/tests/a11y.spec.ts`; AC-APP-6 and per-screen behavior in more Playwright specs (`api.spec.ts`, `<screen>.spec.ts`, `routing.spec.ts`, `shell.spec.ts`); formatters in `tests/unit/example-app/format.test.ts`. Other options: test the MSW handlers with `msw/node` in Vitest, or add a fifth Vitest project. Needed before FR-047. **Answer (Justin, 2026-12-12):** The planner's locations.
+- **PQ-13** The dashboard screen inside the shell (specs/10 §2 and §4; specs/09 §2.5): the pattern has its own AppBar and `Container component="main"`, but the shell already provides an AppBar and the `main` landmark, so a literal copy nests two `main` landmarks (an axe finding under AC-APP-4). Options: (a) the screen leaves out the pattern's AppBar and `main`; (b) the screen renders a second AppBar and a non-`main` Container. Needed before FR-054. **Answer (Justin, 2026-12-12):** (a). specs/10 §2 updated.
+- **PQ-14** AC-VC-8 is assigned to Track E, but it needs the five pattern examples, and the patterns depend on the validator (specs/02 §1.8; specs/README.md planning notes; specs/09 §3). Also, five concatenated modules cut at 20 KB probably give a parse error (duplicate imports and default exports, a cut in mid-code), which makes the timing trivial. Options: (a) FR-059, after the patterns, with a snippet built to still parse (the plan assumes this); (b) a different realistic snippet in Track E. **Answer (Justin, 2026-12-12):** (a). specs/02 moves AC-VC-8 to Track G with a snippet that parses; FR-059 says how to build it.
+- **PQ-15** AC-RP-7 belongs to "the last pattern task" (specs/02 §1.7), but the five pattern tasks run in parallel. Options: (a) FR-059 owns it (the plan assumes this); (b) one pattern task depends on the other four, which makes a chain of 5 after Track A. **Answer (Justin, 2026-12-12):** (a). specs/02 moves AC-RP-7 to Track G.
+- **PQ-16** The `evals-llm` job is enforced as soon as `evals/llm/run.ts` exists (specs/11 §3), so every qualifying PR runs a paid live eval, and a hard fail fails the PR, even before the baseline exists (specs/03 §5; OQ-2). Options: (a) FR-062 waits for all tools, the whole validator and the snapshot, but not the patterns (the plan assumes this); (b) keep the job bootstrapped until `specs/baselines/llm-eval-baseline.json` exists (spec change); (c) FR-062 also waits for the patterns, which makes a chain of 5. **Answer (Justin, 2026-12-12):** (b). specs/11 §3 keeps `evals-llm` and the nightly eval bootstrapped until the baseline exists. FR-062 now depends only on FR-060 and FR-061.
+- **PQ-17** Visual-Changes PRs and the CI wait (specs/10 §6; .claude/commands/run-next-task.md step 4): the orchestrator waits for CI and counts failures before it adds `update-baselines` in step 4.3. FR-055's PR (the first baselines) fails the visual job until the workflow has run, which can count toward the three-failure escalation. Options: (a) add the label before waiting on CI; (b) do not count visual failures until the baselines are updated. Code-owned path (.claude/). Needed before FR-055. **Answer (Justin, 2026-12-12):** (a). run-next-task now adds the label before it waits on CI.
+- **PQ-18** The baseline task FR-063 vs the builder prompt (specs/03 §5): .claude/agents/builder.md forbids running `npm run eval:llm` and touching specs/, and run-next-task never merges `spec-change` PRs, so the task's PROGRESS.md entry is not added at merge time. Options: (a) Justin runs the eval and opens the PR; (b) amend builder.md for this one task; (c) a `workflow_dispatch` job that runs the eval and uploads the baseline as an artifact. Needed before FR-063. **Answer (Justin, 2026-12-12):** (a). Justin runs FR-063 (specs/03 §5); its file has a Runner section and the loop skips it.
+
+## Log
+(One entry per completed task: date, ID, 3-line summary.)

@@ -122,9 +122,11 @@ Every tool carries the annotations `{ readOnlyHint: true, destructiveHint: false
 
 ### 5.2 `tools/list`
 
-Computed once in `createServer` and returned as is. For each tool, in `TOOLS` order: `name`, `title`, `description`, `inputSchema: z.toJSONSchema(input)`, `outputSchema: z.toJSONSchema(output)`, `annotations`. Both schemas MUST have `"type": "object"` at the root.
+Computed once in `createServer` and returned as is. For each tool, in `TOOLS` order: `name`, `title`, `description`, `inputSchema: z.toJSONSchema(input, { io: "input" })` (fields with defaults show as optional, `01` §1), `outputSchema: z.toJSONSchema(output)`, `annotations`. Both schemas MUST have `"type": "object"` at the root.
 
 ### 5.3 `tools/call`
+
+The handler is registered with the server's own request schema, `z.object({ method: z.literal("tools/call"), params: z.object({ name: z.string(), arguments: z.unknown().optional() }).passthrough() })`, not the SDK's `CallToolRequestSchema`. The SDK's schema rejects arguments that are not an object with its own JSON-RPC error before any handler runs; with this schema they reach step 2 and get `INVALID_INPUT` with `field: "(root)"` (`01` §3.2). If SDK 1.32.2 cannot register a handler this way, the builder stops and reports it.
 
 1. Look up the tool by exact name. Not found: throw `McpError(ErrorCode.InvalidParams, "Unknown tool: <name>")`. This is the only case that produces a JSON-RPC error instead of a tool result.
 2. `input.safeParse(params.arguments ?? {})`. On failure: return the `INVALID_INPUT` error result built from the first Zod issue (`01` §3.2).

@@ -199,7 +199,7 @@ Answer with the final file in a single ```tsx code block and nothing after it.
 | Suite | When |
 |---|---|
 | Deterministic | Every CI run (`quality` job) |
-| LLM-judged | PRs that change `src/`, `data/`, `evals/llm/`, `specs/baselines/` or `package-lock.json` (`11` §3); nightly on `integration` |
+| LLM-judged | PRs that change `src/`, `data/`, `evals/llm/`, `specs/baselines/` or `package-lock.json` (`11` §3); nightly on `integration`; both only once the baseline file exists |
 
 ## 5. Baseline and thresholds
 
@@ -212,7 +212,7 @@ Answer with the final file in a single ```tsx code block and nothing after it.
     "cases": { "J-01": 0.0, "J-02": 0.0, "J-03": 0.0, "J-04": 0.0, "J-05": 0.0 }, "average": 0.0 }
   ```
 
-- Recorded from the first run of the full suite with zero hard fails, with `npm run eval:llm -- --record-baseline`, in a `spec-change` PR that Justin merges (task G3).
+- Recorded by Justin on his own machine, because it is a paid run and the builder agent never runs `eval:llm`: the first run of the full suite with zero hard fails, with `npm run eval:llm -- --record-baseline`, committed in a `spec-change` PR that he merges (task G3). The agent loop does not build this task.
 - `--compare <file>` fails (exit 1) when: any case hard-fails; or the run score is below `average - 0.3`; or the models or efforts in `config.json` differ from the baseline's (message: re-record the baseline in a `spec-change` PR).
 - Any `inconclusive` case makes the run exit 2 with the message `inconclusive: model refused twice`; CI shows it as a failure distinct from a score drop.
 - With no baseline file, `--compare` prints the results, notes that no baseline exists, and fails only on hard fails.

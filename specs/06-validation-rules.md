@@ -140,7 +140,7 @@ One issue per literal.
 
 - Position: the literal node.
 - Message: `Hard-coded spacing '<literal text>'. Use theme spacing.`
-- Fix (from `src/validate/spacing.ts`): take every px number in the literal (numeric literals count as px), divide by 8, round to the nearest 0.5. With one value `n`: `Use theme spacing <n> (for example sx={{ p: <n> }}), which is <n*8>px.` With several: `Use theme.spacing(<n1>, <n2>, ...).` If any value was not a multiple of 4, prefix `Nearest theme spacing: ` and drop the "which is" clause.
+- Fix (from `src/validate/spacing.ts`): take every px number in the literal (numeric literals count as px), divide by 8, round to the nearest 0.5 with halves rounded up (`Math.round(x * 2) / 2`: 10px gives 1.5, 6px gives 1). With one value `n`: `Use theme spacing <n> (for example sx={{ p: <n> }}), which is <n*8>px.` With several: `Use theme.spacing(<n1>, <n2>, ...).` If any value was not a multiple of 4, prefix `Nearest theme spacing: ` and drop the "which is" clause.
 
 ## 10. `a11y-missing-label` (error)
 
