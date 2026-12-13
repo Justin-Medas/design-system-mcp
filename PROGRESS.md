@@ -32,7 +32,7 @@
 | FR-027 | Curation: navigation and layout components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
 | FR-028 | Generate and commit the snapshot | B | todo | FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027 | agent | | 0 |
 | FR-029 | Type parity and token parity | B | todo | FR-028 | agent | | 0 |
-| FR-030 | list_components tool | C | todo | FR-004, FR-016, FR-018 | agent | | 0 |
+| FR-030 | list_components tool | C | merged | FR-004, FR-016, FR-018 | agent | #35 | 2 |
 | FR-031 | get_component tool | C | todo | FR-004, FR-016, FR-018 | agent | | 0 |
 | FR-032 | get_tokens tool | C | todo | FR-016, FR-018 | agent | | 0 |
 | FR-033 | Pattern scoring and ranking | D | merged | FR-004, FR-014, FR-018 | agent | #31 | 2 |
@@ -125,6 +125,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-030 (#35): `src/tools/list-components.ts` (specs/01 §4 text, strict input) and `src/search/component-filter.ts` (`filterComponents`, `splitCamel` per specs/07 §5), registered first in TOOLS.
+  Results are filtered by category and query words over name parts and keywords, then sorted by name in code-point order.
+  Round 2 added a reversed-input sort test with a code-point vs locale pair, full error-body assertions for AC-SRV-6 and a keyword-join case.
 
 - 2026-12-13 FR-019 (#32): `.github/dependabot.yml` (npm and github-actions weekly, minor and patch grouped, `@mui/*` majors ignored), `nightly.yml` (06:00 UTC, eval:llm, mutate:all, audit) and `update-baselines.yml`.
   `update-baselines.yml` validates names against specs/10 §5, runs Playwright in `example-app`, stages only the declared PNGs, and uploads before and after images from `baseline-images/`.

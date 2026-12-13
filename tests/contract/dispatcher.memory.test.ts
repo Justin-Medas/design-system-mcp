@@ -154,7 +154,7 @@ describe("dispatcher over the in-memory transport", () => {
     const { client } = await connect();
 
     const listed = await client.listTools();
-    expect(listed.tools.map((tool) => tool.name)).toEqual(["recommend_pattern"]);
+    expect(listed.tools.map((tool) => tool.name)).toEqual(["list_components", "recommend_pattern"]);
   });
 
   it("FR-016-1 tools/list shape and order", async () => {
