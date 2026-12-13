@@ -79,11 +79,13 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 (Task, reason, and the tasks it holds up.)
 
 - **FR-012** waits on OQ-7 (the code fixtures fail lint and typecheck). Holds up FR-013, FR-040, FR-041 to FR-046 and, through them, the pattern tasks FR-035 to FR-039 and Track G.
+- **FR-016** waits on OQ-8 (the SDK rejects non-object `arguments` before our handler runs). Holds up FR-017, FR-030, FR-031, FR-032, FR-034, FR-041 and, through them, FR-056, FR-058, FR-059 and FR-064.
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
 - **OQ-7** (raised by the builder on FR-012, 2026-12-13): the code fixtures of specs/06 §12 (`tests/fixtures/code/*.tsx`, exact text required by FR-012 and specs/05 §7.4) fail the lint and typecheck gates, because `eslint.config.js` and `tsconfig.json` (which includes `tests`) cover them: ESLint reports `known-bad.tsx` 1:46 `'Buton'` unused (no-unused-vars) and a parsing error in `parse-error.tsx` 1:33; tsc reports `parse-error.tsx(1,34)` TS17002. These files are deliberately bad input. Options: (a) add `tests/fixtures/code/**` to the ESLint ignores and exclude it in `tsconfig.json` (a spec note in specs/04 or specs/11 saying so; the builder may not exclude files from a gate on its own); (b) give the fixtures a different extension (conflicts with specs/05 §7.4 and specs/06 §12); (c) another spec change. Needed before FR-012. Builder's work so far: `src/validate/issues.ts`, the three fixtures and expected JSON files, and tests for FR-012-1 to FR-012-3, all passing under Vitest.
+- **OQ-8** (raised by the builder on FR-016, 2026-12-13): specs/04 §5.3 registers `tools/call` with the server's own request schema so non-object `arguments` get `INVALID_INPUT` with field `(root)`, and says FR-016 stops if the SDK does not allow that. It does not: in SDK 1.32.2, `Server.setRequestHandler` (dist/esm/server/index.js, about lines 95 to 115) wraps every `tools/call` handler with the SDK's own `CallToolRequestSchema` check and throws McpError -32602 "Invalid tools/call request" before the handler runs, so FR-016-3 fails (AC-SRV-5, AC-SRV-7, FR-016-1, FR-016-2 and FR-016-4 pass). Options: (a) register through the base `Protocol.prototype.setRequestHandler` with the custom schema (works in the builder's test, but relies on SDK internals and may break on upgrade); (b) accept the SDK's -32602 for non-object arguments and change specs/01 §3.2, specs/04 §5.3 and FR-016-3; (c) change the SDK version (dependency change). Needed before FR-016.
 
 ## Answered Questions
 
