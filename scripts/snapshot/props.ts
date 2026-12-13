@@ -26,8 +26,8 @@ export interface ExtractedProps {
 }
 
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
-const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
-const cut = (s: string, max: number) => (s.length > max ? s.slice(0, max - 1) + "…" : s);
+export const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
+export const cut = (s: string, max: number) => (s.length > max ? s.slice(0, max - 1) + "…" : s);
 
 const inDir = (d: ts.Declaration, dir: string) => d.getSourceFile().fileName.includes(dir);
 
@@ -72,8 +72,8 @@ function buildProp(checker: ts.TypeChecker, symbol: ts.Symbol, decl: ts.Declarat
     type = annotation
       ? collapse(annotation.getText())
       : checker.typeToString(t, undefined, ts.TypeFormatFlags.NoTruncation);
-    type = cut(type, 300);
   }
+  type = cut(type, 300);
   const prop: PropEntry = {
     name: symbol.getName(),
     type,

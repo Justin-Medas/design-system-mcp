@@ -1,6 +1,10 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import ts from "typescript";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildProgram, type SnapshotProgram } from "../../../scripts/snapshot/program.js";
-import { extractProps, mergeDomAttributeSets, type ExtractedProps } from "../../../scripts/snapshot/props.js";
+import { collapse, cut, extractProps, mergeDomAttributeSets, type ExtractedProps } from "../../../scripts/snapshot/props.js";
 
 const entry = {
   category: "inputs",
@@ -9,7 +13,18 @@ const entry = {
   a11yNotes: ["note"],
   examples: [],
 };
-const names = ["Box", "Button", "FormControlLabel", "IconButton", "TextField", "Tooltip", "Typography"];
+const names = [
+  "Box",
+  "Button",
+  "Checkbox",
+  "FormControlLabel",
+  "IconButton",
+  "InputBase",
+  "Select",
+  "TextField",
+  "Tooltip",
+  "Typography",
+];
 
 let snap: SnapshotProgram;
 const out: Record<string, ExtractedProps> = {};
@@ -49,7 +64,29 @@ describe("generator props", () => {
     const edge = prop("IconButton", "edge");
     expect(edge?.values).toEqual(["end", "start"]);
     expect(edge?.type).toBe("'end' | 'start' | false");
-    expect(prop("Typography", "variant")?.values).toContain("subtitle2");
+    const table: [string, string, string[]][] = [
+      ["Button", "color", ["error", "info", "inherit", "primary", "secondary", "success", "warning"]],
+      ["Button", "size", ["large", "medium", "small"]],
+      ["Button", "variant", ["contained", "outlined", "text"]],
+      ["Checkbox", "color", ["default", "error", "info", "primary", "secondary", "success", "warning"]],
+      ["FormControlLabel", "labelPlacement", ["bottom", "end", "start", "top"]],
+      ["IconButton", "color", ["default", "error", "info", "inherit", "primary", "secondary", "success", "warning"]],
+      ["IconButton", "edge", ["end", "start"]],
+      ["IconButton", "size", ["large", "medium", "small"]],
+      ["Select", "variant", ["filled", "outlined", "standard"]],
+      ["TextField", "size", ["medium", "small"]],
+      ["TextField", "variant", ["filled", "outlined", "standard"]],
+      [
+        "Typography",
+        "variant",
+        ["body1", "body2", "button", "caption", "h1", "h2", "h3", "h4", "h5", "h6", "inherit", "overline", "subtitle1", "subtitle2"],
+      ],
+    ];
+    for (const [c, p, v] of table) {
+      expect(prop(c, p)?.values, `${c}.${p}`).toEqual(v);
+      const q = v.map((x) => `'${x}'`).join(" | ");
+      expect(prop(c, p)?.type, `${c}.${p}`).toBe(c === "IconButton" && p === "edge" ? `${q} | false` : q);
+    }
     expect(prop("Button", "disabled")?.values).toBeUndefined();
     expect(prop("Button", "disabled")?.type).toBe("boolean | undefined");
     expect(prop("Button", "href")?.values).toBeUndefined();
@@ -80,11 +117,49 @@ describe("generator props", () => {
     expect(prop("Button", "disabled")?.default).toBe("false");
     expect(prop("Button", "href")?.default).toBeUndefined();
     expect(prop("Button", "sx")?.type).toBe("SxProps<Theme> | undefined");
-    const all = names.flatMap((n) => out[n]?.props ?? []);
-    expect(all.some((p) => p.description.endsWith("…") && p.description.length === 500)).toBe(
-      all.some((p) => p.description.length === 500),
+    const focus = prop("Button", "focusVisibleClassName");
+    const sym = snap.checker
+      .getPropertiesOfType(snap.propsTypes.get("Button") as never)
+      .find((x) => x.getName() === "focusVisibleClassName") as ts.Symbol;
+    const full = collapse(ts.displayPartsToString(sym.getDocumentationComment(snap.checker)));
+    expect(full.length).toBeGreaterThan(500);
+    expect(focus?.description.length).toBe(500);
+    expect(focus?.description.endsWith("…")).toBe(true);
+    expect(focus?.description.slice(0, 499)).toBe(full.slice(0, 499));
+    expect(cut("a".repeat(300), 300)).toBe("a".repeat(300));
+    expect(cut("a".repeat(301), 300)).toBe("a".repeat(299) + "…");
+    expect(collapse("  a \n\t b  ")).toBe("a b");
+    const dep = prop("InputBase", "disableInjectingGlobalStyles");
+    expect(dep?.deprecated).toBe(true);
+    expect(dep?.deprecationNote).toBe(
+      "The keyframes are injected with the input styles, so there is no longer a style sheet per input to avoid. This prop will be removed in a future major release. See [Migrating from deprecated APIs](/material-ui/migration/migrating-from-deprecated-apis/) for more details.",
     );
-    expect(all.filter((p) => p.deprecated).every((p) => p.deprecated === true)).toBe(true);
+    const plain = prop("Button", "variant");
+    expect("deprecated" in (plain as object)).toBe(false);
+    expect("deprecationNote" in (plain as object)).toBe(false);
+  });
+
+  it("FR-022-1 FR-022-4 a property declared outside MUI and React is a prop and its type is cut", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fr022-"));
+    const file = path.join(dir, "mini.ts");
+    const long = Array.from({ length: 60 }, (_, i) => `"v${i}x"`).join(" | ");
+    fs.writeFileSync(file, `export interface P { own?: { a: ${long} }; req: number }\nexport const x: P = { req: 1 };\n`);
+    const program = ts.createProgram([file], { strict: true, noEmit: true });
+    const checker = program.getTypeChecker();
+    const sf = program.getSourceFile(file) as ts.SourceFile;
+    const decl = sf.statements.find(ts.isInterfaceDeclaration) as ts.InterfaceDeclaration;
+    const res = extractProps(checker, checker.getTypeAtLocation(decl), sf);
+    fs.rmSync(dir, { recursive: true });
+    expect(res.attributes).toEqual({});
+    expect(res.domAttributeSets).toEqual([]);
+    expect(res.props.map((p) => p.name)).toEqual(["own", "req"]);
+    const own = res.props[0];
+    expect(own?.type.length).toBe(300);
+    expect(own?.type.endsWith("…")).toBe(true);
+    expect(own?.type.startsWith("{ a: ")).toBe(true);
+    expect(own?.required).toBe(false);
+    expect(res.props[1]?.type).toBe("number");
+    expect(res.props[1]?.required).toBe(true);
   });
 
   it("FR-022-5 slots", () => {
@@ -92,9 +167,8 @@ describe("generator props", () => {
     expect(slots.length).toBeGreaterThan(0);
     const sn = slots.map((s) => s.name);
     expect(sn).toEqual([...sn].sort());
-    expect(sn).toContain("input");
-    expect(sn).toContain("root");
-    expect(slots.find((s) => s.name === "root")?.description.length).toBeGreaterThan(0);
+    expect(sn).toEqual(["formHelperText", "htmlInput", "input", "inputLabel", "root", "select"]);
+    expect(slots.find((s) => s.name === "input")?.description).toBe("The component that renders the input.");
     expect(out.Box?.slots).toEqual([]);
   });
 
