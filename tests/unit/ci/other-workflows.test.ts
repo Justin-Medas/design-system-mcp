@@ -22,7 +22,7 @@ describe("other workflows", () => {
     expect(nightly).toContain("workflow_dispatch:");
     expect(nightly).toContain("npm run eval:llm -- --compare specs/baselines/llm-eval-baseline.json");
     expect(nightly).toContain("npm run mutate:all -- --thresholds.break 0");
-    expect(nightly).toMatch(/- name: npm audit[^\n]*\n\s+run: npm audit\n\s+continue-on-error: true/);
+    expect(nightly).toMatch(/- name: npm audit[^\n]*\n\s+if: [^\n]*\n\s+run: npm audit\n\s+continue-on-error: true/);
 
     // Update baselines: label-triggered only, exact permissions, pinned image, commit subject, label removal.
     expect(baselines).toContain("on:\n  pull_request:\n    types: [labeled]");
@@ -40,5 +40,54 @@ describe("other workflows", () => {
         expect(line).toMatch(/@[0-9a-f]{40} # v\S+$/);
       }
     }
+  });
+
+  it("FR-019-1 update-baselines runs the visual spec in example-app with an anchored grep on declared names", () => {
+    expect(baselines).toContain("working-directory: example-app");
+    expect(baselines).toContain("npx playwright test tests/visual.spec.ts --update-snapshots --grep \"$pattern\"");
+    expect(baselines).toContain('pattern="AC-APP-3 ($(printf \'%s\' "$NAMES" | tr \',\' \'|\')) matches"');
+    expect(baselines).not.toContain("npx playwright test --update-snapshots");
+  });
+
+  it("FR-019-1 update-baselines validates names against the six specs/10 section 5 screenshots", () => {
+    expect(baselines).toContain("for allowed in login accounts trade transactions dashboard dashboard-dark; do");
+    expect(baselines).toContain("which is not one of the screenshots in specs/10 §5");
+    expect(baselines).toContain("exit 1");
+  });
+
+  it("FR-019-1 update-baselines stages only the declared screenshot files", () => {
+    expect(baselines).toContain('path="example-app/tests/__screenshots__/$name.png"');
+    expect(baselines).toContain('git add -- "$path"');
+    expect(baselines).not.toContain("git add -A");
+  });
+
+  it("FR-019-1 update-baselines uploads before and after images in one artifact", () => {
+    expect(baselines).toContain('mkdir -p "$RUNNER_TEMP/baseline-images/before" "$RUNNER_TEMP/baseline-images/after"');
+    expect(baselines).toContain('cp "$src" "$RUNNER_TEMP/baseline-images/before/$name.png"');
+    expect(baselines).toContain('cp "$src" "$RUNNER_TEMP/baseline-images/after/$name.png"');
+    expect(baselines).toContain("path: ${{ runner.temp }}/baseline-images");
+  });
+
+  it("FR-019-1 update-baselines pushes to the head ref through env, not an inline expression", () => {
+    expect(baselines).toContain("HEAD_REF: ${{ github.event.pull_request.head.ref }}");
+    expect(baselines).toContain('git push origin "HEAD:$HEAD_REF"');
+    expect(baselines).not.toContain("HEAD:${{");
+    // Outside env entries and the job's own ref, group and if keys, no github.event value is interpolated.
+    const allowed = /^\s*([A-Z_]+: \$\{\{ github\.event|ref: \$\{\{ github\.event|group: baselines-|if: github\.event\.label|if: \$\{\{ github\.event)/;
+    for (const line of baselines.split("\n").filter((l) => l.includes("github.event"))) {
+      expect(line).toMatch(allowed);
+    }
+  });
+
+  it("FR-019-2 nightly still runs mutate:all and npm audit after a failed eval:llm step", () => {
+    const steps = nightly.split("\n      - name: ").slice(1);
+    for (const name of ["mutate:all (report only)", "npm audit (full, warning only)"]) {
+      const step = steps.find((s) => s.startsWith(name));
+      expect(step).toBeDefined();
+      expect(step).toContain("if: ${{ !cancelled() }}");
+    }
+    const evalStep = steps.find((s) => s.startsWith("eval:llm"));
+    expect(evalStep).toBeDefined();
+    expect(evalStep).not.toContain("continue-on-error");
   });
 });

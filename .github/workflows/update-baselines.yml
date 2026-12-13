@@ -31,27 +31,72 @@ jobs:
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Install dependencies
         run: npm ci
-      - name: Update the declared screenshots
-        id: update
+      - name: Validate the declared screenshot names
+        id: names
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
           line=$(printf '%s\n' "$PR_BODY" | grep -m1 '^Visual-Changes:' | tr -d '\r' || true)
-          names=$(printf '%s' "$line" | sed 's/^Visual-Changes: *//' | sed 's/ *, */,/g; s/ *$//')
-          if [ -z "$names" ] || [ "$names" = "none" ]; then
+          raw=$(printf '%s' "$line" | sed 's/^Visual-Changes: *//; s/ *$//')
+          if [ -z "$raw" ] || [ "$raw" = "none" ]; then
             echo "::notice::Visual-Changes declares no screenshots; nothing to update"
             echo "names=" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          npx playwright test --update-snapshots --grep "$(printf '%s' "$names" | tr ',' '|')"
-          echo "names=$names" >> "$GITHUB_OUTPUT"
+          valid=""
+          IFS=',' read -ra parts <<< "$raw"
+          for part in "${parts[@]}"; do
+            name=$(printf '%s' "$part" | sed 's/^ *//; s/ *$//')
+            known=false
+            for allowed in login accounts trade transactions dashboard dashboard-dark; do
+              if [ "$name" = "$allowed" ]; then known=true; fi
+            done
+            if [ "$known" != true ]; then
+              echo "::error::Visual-Changes names '$name', which is not one of the screenshots in specs/10 §5 (login, accounts, trade, transactions, dashboard, dashboard-dark)"
+              exit 1
+            fi
+            valid="${valid:+$valid,}$name"
+          done
+          echo "names=$valid" >> "$GITHUB_OUTPUT"
+      - name: Copy the before images
+        if: steps.names.outputs.names != ''
+        env:
+          NAMES: ${{ steps.names.outputs.names }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/baseline-images/before" "$RUNNER_TEMP/baseline-images/after"
+          for name in ${NAMES//,/ }; do
+            src="example-app/tests/__screenshots__/$name.png"
+            if [ -f "$src" ]; then cp "$src" "$RUNNER_TEMP/baseline-images/before/$name.png"; fi
+          done
+      - name: Update the declared screenshots
+        id: update
+        if: steps.names.outputs.names != ''
+        working-directory: example-app
+        env:
+          NAMES: ${{ steps.names.outputs.names }}
+        run: |
+          pattern="AC-APP-3 ($(printf '%s' "$NAMES" | tr ',' '|')) matches"
+          npx playwright test tests/visual.spec.ts --update-snapshots --grep "$pattern"
+      - name: Copy the after images
+        if: steps.names.outputs.names != ''
+        env:
+          NAMES: ${{ steps.names.outputs.names }}
+        run: |
+          for name in ${NAMES//,/ }; do
+            src="example-app/tests/__screenshots__/$name.png"
+            if [ -f "$src" ]; then cp "$src" "$RUNNER_TEMP/baseline-images/after/$name.png"; fi
+          done
       - name: Commit and push the updated baselines
         id: push
-        if: steps.update.outputs.names != ''
+        if: steps.names.outputs.names != ''
         env:
-          NAMES: ${{ steps.update.outputs.names }}
+          NAMES: ${{ steps.names.outputs.names }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
-          git add -A -- example-app/tests/__screenshots__
+          for name in ${NAMES//,/ }; do
+            path="example-app/tests/__screenshots__/$name.png"
+            if [ -f "$path" ]; then git add -- "$path"; fi
+          done
           if git diff --cached --quiet; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             echo "::notice::no baseline pixels changed"
@@ -59,20 +104,20 @@ jobs:
           fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "chore(baselines): update $NAMES"
-          git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          git push origin "HEAD:$HEAD_REF"
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: steps.push.outputs.pushed == 'true'
         with:
           name: baseline-before-after
-          path: example-app/tests/__screenshots__
+          path: ${{ runner.temp }}/baseline-images
           if-no-files-found: ignore
       - name: Comment on the PR with the run link
         if: steps.push.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          NAMES: ${{ steps.update.outputs.names }}
+          NAMES: ${{ steps.names.outputs.names }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           gh pr comment "$PR_NUMBER" --body "Baselines updated for $NAMES. Before and after images: $RUN_URL (artifact baseline-before-after)."
