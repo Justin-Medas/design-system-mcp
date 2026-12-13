@@ -40,6 +40,7 @@ Columns:
 | FR-048 | #43 | haiku | opus | 2 | 0 | no | 7 | 150 | 123 | 49128957177 | not measured |
 | FR-049 | #44 | haiku | opus | 1 | 0 | no | 4 | 300 | 1628 | 49128957177 | not measured |
 | FR-065 | #49 | sonnet | opus | 2 | 2 | yes | 83 | 300 | 1075 | local | not measured |
+| FR-066 | #53 | sonnet | opus | 2 | 0 | no | not measured | 250 | 331 | 49172033276 | not measured |
 
 ## Rework notes
 
@@ -155,3 +156,6 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 ### FR-065 (#49): 2 findings in 1 REQUEST_CHANGES review(s)
 - scripts/routing-report.mjs:118-131 (`inGroup` in `buildReport`) puts rows in a group by Score alone. specs/11 §11.4 defines the groups as "Score 5 to 10, built by Sonnet" and `[spec-match]`
 - example-app/tsconfig.tsbuildinfo (new file) is a TypeScript build artifact from a local `tsc -b`. FR-065's Scope does not list it, and it should not be committed. Remove `[scope]`
+
+### FR-066 (#53): 1 findings in 1 REQUEST_CHANGES review(s)
+- `example-app/tsconfig.tsbuildinfo:1`: the PR adds a TypeScript build cache file. It is listed in `.gitignore`, so it had to be force-added, and FR-066's Scope does not in `[scope]`
