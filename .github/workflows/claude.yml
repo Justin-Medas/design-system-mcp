@@ -1,18 +1,18 @@
-# The agent loop (specs/11 §4). Runs /run-next-task every 4 hours from `integration`, the default branch.
+# The agent loop (specs/11 §4). Runs /run-next-task hourly, up to 6 tasks a run, from `integration`, the default branch.
 # Stop it:  gh workflow disable claude.yml
 # Restart:  gh workflow enable claude.yml
-# Run now:  gh workflow run claude.yml -f tasks=3
+# Run now:  gh workflow run claude.yml -f tasks=6
 name: Agent loop
 
 on:
   schedule:
-    - cron: "0 */4 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
     inputs:
       tasks:
         description: How many tasks to run
         type: number
-        default: 3
+        default: 6
   issue_comment:
     types: [created]
   pull_request_review_comment:
@@ -68,7 +68,7 @@ jobs:
           additional_permissions: |
             actions: read
           prompt: |
-            /run-next-task Run up to ${{ inputs.tasks || 3 }} tasks in this run.
+            /run-next-task Run up to ${{ inputs.tasks || 6 }} tasks in this run.
           # Auto mode (the action's default) runs a safety review on tool calls no rule covers.
           # These narrow rules let the loop's routine git and gh steps skip that review.
           claude_args: |
