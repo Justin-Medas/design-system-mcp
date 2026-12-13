@@ -4,7 +4,7 @@
 | ID | Title | Track | Status | Depends on | Review | PR | Rounds |
 |----|-------|-------|--------|------------|--------|----|--------|
 | FR-001 | Package, TypeScript, lint and test tooling | A | merged | none | agent | #9 | 1 |
-| FR-002 | Mutation testing and baseline guard scripts | A | todo | FR-001 | agent | | 0 |
+| FR-002 | Mutation testing and baseline guard scripts | A | merged | FR-001 | agent | #16 | 2 |
 | FR-003 | Logger and configuration | A | todo | FR-001 | agent | | 0 |
 | FR-004 | Text normalization and did-you-mean | A | merged | FR-001 | agent | #13 | 2 |
 | FR-005 | Data schemas and JSON Schema generation | A | merged | FR-001 | agent | #10 | 2 |
@@ -123,6 +123,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-002 (#16): `stryker.config.mjs`, `scripts/mutate-changed.mjs` and `scripts/check-baseline-guard.mjs`, with the `mutate:changed`, `mutate:all` and `guard:baselines` scripts.
+  With `STRYKER=1`, Vitest runs only the unit and in-memory contract tests; mutate:changed skips cleanly when no src/ file changed.
+  Round 2 matched the changed-file listing to specs/11 §5 (`--diff-filter=AM`, renames left out) and fixed the PR body format.
 
 - 2026-12-13 FR-010 (#15): `tests/fixtures/data/tokens.json` holds the specs/05 §7.2 token paths for light and dark, with values read from MUI `createTheme()`.
   Tests check the exact path lists, every value against the installed MUI, and that only palette differs between modes.

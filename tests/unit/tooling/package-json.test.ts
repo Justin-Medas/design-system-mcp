@@ -41,6 +41,9 @@ describe("package.json", () => {
       "schemas:check": "tsx scripts/generate-schemas.ts --check",
       check: "npm run lint && npm run typecheck && npm run schemas:check && npm test",
       "test:evals": "vitest run --project evals",
+      "mutate:changed": "node scripts/mutate-changed.mjs",
+      "mutate:all": "stryker run",
+      "guard:baselines": "node scripts/check-baseline-guard.mjs",
     });
   });
 });
