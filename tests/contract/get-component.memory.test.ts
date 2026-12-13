@@ -82,6 +82,7 @@ describe("get_component against the fixtures", () => {
       " Button ",
       "@mui/material/Button",
       "<Button />",
+      "<Button>",
     ];
     for (const form of forms) {
       const output = await getComponent(client, { name: form });
@@ -265,5 +266,17 @@ describe("get_component against the fixtures", () => {
     expect((await notFound(client, { name: "buttonbase" })).message).toBe(
       "'ButtonBase' is exported by @mui/material but is not documented by this server. Use list_components to see available components.",
     );
+    expect((await notFound(client, { name: "Butto" })).message).toBe(
+      "No component named 'Butto'. Did you mean: Button, IconButton?",
+    );
+  });
+
+  it("AC-SRV-6 get_component the next valid call succeeds", async () => {
+    const client = await connect();
+    const invalid = await callToolRaw(client, "get_component", {});
+    expect(invalid.isError).toBe(true);
+    const valid = await callToolRaw(client, "get_component", { name: "Button" });
+    expect(valid.isError).toBeUndefined();
+    expect(valid.structuredContent).toEqual(expect.objectContaining({ name: "Button" }));
   });
 });
