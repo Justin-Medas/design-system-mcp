@@ -10,7 +10,7 @@
 | FR-005 | Data schemas and JSON Schema generation | A | merged | FR-001 | agent | #10 | 2 |
 | FR-006 | TypeScript sandbox helper | A | merged | FR-001 | agent | #11 | 2 |
 | FR-007 | Example-code check helpers | A | merged | FR-001 | agent | #14 | 2 |
-| FR-008 | Component fixtures, part 1 | A | todo | FR-005, FR-006, FR-007 | agent | | 0 |
+| FR-008 | Component fixtures, part 1 | A | merged | FR-005, FR-006, FR-007 | agent | #18 | 2 |
 | FR-009 | Component fixtures, part 2 | A | todo | FR-008 | agent | | 0 |
 | FR-010 | Token fixtures | A | merged | FR-005 | agent | #15 | 1 |
 | FR-011 | Pattern schema and pattern fixtures | A | todo | FR-004, FR-005, FR-006, FR-007 | agent | | 0 |
@@ -123,6 +123,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-008 (#18): `tests/fixtures/data/components.json` part 1: meta, exports, DOM attribute sets and the first 7 components of specs/05 §7.1.
+  Tests assert the §7.1 lists exactly, and AC-DATA-4 typechecks every component example.
+  Round 2 matched the fixture to the MUI 9.6.0 typings: Checkbox inherits ButtonBase, the missing slots, quoted defaults and first Demos links.
 
 - 2026-12-13 FR-003 (#17): `src/logger.ts` writes `design-system-mcp [<level>] <message>` lines at or above the set level, to a given stream or to stderr through `console.error`.
   `src/config.ts` `resolveConfig(env, cwd, moduleUrl)` resolves the data dir and log level, falling back to `warn` with a warning.

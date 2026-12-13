@@ -1,0 +1,179 @@
+{
+  "$schema": "../../../schemas/components.schema.json",
+  "meta": { "muiVersion": "9.6.0", "generatorVersion": 1, "componentCount": 7 },
+  "exports": [
+    "Box", "Button", "ButtonBase", "ButtonProps", "Card", "Checkbox", "CssBaseline", "FormControlLabel", "IconButton", "InputLabel", "MenuItem", "Paper", "Select", "Stack", "TextField", "TextFieldProps", "ThemeProvider", "Tooltip", "Typography", "createTheme", "styled", "useTheme"
+  ],
+  "domAttributeSets": {
+    "AriaAttributes": ["aria-describedby", "aria-label", "aria-labelledby", "aria-live"],
+    "Attributes": ["key"],
+    "ButtonHTMLAttributes": ["disabled", "form", "name", "type", "value"],
+    "DOMAttributes": ["children", "onBlur", "onChange", "onClick", "onFocus", "onKeyDown"],
+    "HTMLAttributes": ["className", "hidden", "id", "lang", "role", "style", "tabIndex", "title"],
+    "LabelHTMLAttributes": ["form", "htmlFor"],
+    "RefAttributes": ["ref"]
+  },
+  "components": [
+    {
+      "name": "Box",
+      "import": "import Box from '@mui/material/Box';",
+      "category": "layout",
+      "summary": "A generic container that applies theme-aware system props and styles.",
+      "keywords": ["container", "wrapper", "div"],
+      "docsUrl": "https://mui.com/material-ui/react-box/",
+      "inheritsFrom": null,
+      "props": [
+        { "name": "children", "type": "React.ReactNode", "required": false, "description": "The content rendered inside the box." },
+        { "name": "component", "type": "React.ElementType", "required": false, "description": "The element or component used for the root node." },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [],
+      "a11yNotes": ["Use a semantic component prop such as main or section when the box holds page content."],
+      "examples": [
+        { "title": "Padded surface", "code": "import { Box } from \"@mui/material\";\nexport default function Example() {\n  return <Box sx={{ p: 2, bgcolor: \"background.paper\", borderRadius: 1 }}>Content</Box>;\n}\n" }
+      ]
+    },
+    {
+      "name": "Button",
+      "import": "import Button from '@mui/material/Button';",
+      "category": "inputs",
+      "summary": "A control that triggers an action when the user clicks or taps it.",
+      "keywords": ["cta", "action", "submit"],
+      "docsUrl": "https://mui.com/material-ui/react-button-group/",
+      "inheritsFrom": "ButtonBase",
+      "props": [
+        { "name": "children", "type": "React.ReactNode", "required": false, "description": "The content of the button." },
+        { "name": "color", "type": "'error' | 'info' | 'inherit' | 'primary' | 'secondary' | 'success' | 'warning'", "required": false, "default": "'primary'", "description": "The color of the component from the theme palette.", "values": ["error", "info", "inherit", "primary", "secondary", "success", "warning"] },
+        { "name": "disabled", "type": "boolean", "required": false, "default": "false", "description": "If true, the button is disabled." },
+        { "name": "endIcon", "type": "React.ReactNode", "required": false, "description": "An element placed after the children." },
+        { "name": "fullWidth", "type": "boolean", "required": false, "default": "false", "description": "If true, the button takes the full width of its container." },
+        { "name": "href", "type": "string", "required": false, "description": "The URL to link to; renders an anchor element." },
+        { "name": "size", "type": "'large' | 'medium' | 'small'", "required": false, "default": "'medium'", "description": "The size of the button.", "values": ["large", "medium", "small"] },
+        { "name": "startIcon", "type": "React.ReactNode", "required": false, "description": "An element placed before the children." },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." },
+        { "name": "variant", "type": "'contained' | 'outlined' | 'text'", "required": false, "default": "'text'", "description": "The variant to use.", "values": ["contained", "outlined", "text"] }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "ButtonHTMLAttributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [],
+      "a11yNotes": ["Give an icon-only button an aria-label that names the action.", "Use a visible text label whenever the space allows it."],
+      "examples": [
+        { "title": "Primary action with icon", "code": "import { Button } from \"@mui/material\";\nimport AddIcon from \"@mui/icons-material/Add\";\nexport default function Example() {\n  return (\n    <Button variant=\"contained\" color=\"primary\" startIcon={<AddIcon />}>\n      Add item\n    </Button>\n  );\n}\n" }
+      ]
+    },
+    {
+      "name": "Card",
+      "import": "import Card from '@mui/material/Card';",
+      "category": "surfaces",
+      "summary": "A surface that groups related content and actions about a single subject.",
+      "keywords": ["panel", "tile", "surface"],
+      "docsUrl": "https://mui.com/material-ui/react-card/",
+      "inheritsFrom": "Paper",
+      "props": [
+        { "name": "children", "type": "React.ReactNode", "required": false, "description": "The content of the card." },
+        { "name": "raised", "type": "boolean", "required": false, "default": "false", "description": "If true, the card uses a larger elevation shadow." },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [],
+      "a11yNotes": ["Give a card that acts as a link one clear heading so that screen readers can name it."],
+      "examples": [
+        { "title": "Card with padding", "code": "import { Card } from \"@mui/material\";\nexport default function Example() {\n  return <Card sx={{ p: 2 }}>Card content</Card>;\n}\n" }
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "import": "import Checkbox from '@mui/material/Checkbox';",
+      "category": "inputs",
+      "summary": "A control that lets the user select one or more options from a set.",
+      "keywords": ["tick", "toggle", "multi select"],
+      "docsUrl": "https://mui.com/material-ui/react-checkbox/",
+      "inheritsFrom": "ButtonBase",
+      "props": [
+        { "name": "checked", "type": "boolean", "required": false, "description": "If true, the component is checked." },
+        { "name": "color", "type": "'default' | 'error' | 'info' | 'primary' | 'secondary' | 'success' | 'warning'", "required": false, "default": "'primary'", "description": "The color of the component from the theme palette.", "values": ["default", "error", "info", "primary", "secondary", "success", "warning"] },
+        { "name": "defaultChecked", "type": "boolean", "required": false, "description": "The default checked state for uncontrolled use." },
+        { "name": "disabled", "type": "boolean", "required": false, "default": "false", "description": "If true, the checkbox is disabled." },
+        { "name": "onChange", "type": "(event: React.ChangeEvent<HTMLInputElement>, checked: boolean) => void", "required": false, "description": "Callback fired when the state is changed." },
+        { "name": "slotProps", "type": "CheckboxSlotPropsOverrides", "required": false, "description": "Props passed to each slot." },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [
+        { "name": "input", "description": "The component that renders the input slot." },
+        { "name": "root", "description": "The component that renders the root slot." }
+      ],
+      "a11yNotes": ["Pair every Checkbox with a visible label, either through FormControlLabel or an aria-label."],
+      "examples": [
+        { "title": "Checked by default", "code": "import { Checkbox } from \"@mui/material\";\nexport default function Example() {\n  return <Checkbox defaultChecked color=\"primary\" />;\n}\n" }
+      ]
+    },
+    {
+      "name": "FormControlLabel",
+      "import": "import FormControlLabel from '@mui/material/FormControlLabel';",
+      "category": "inputs",
+      "summary": "A wrapper that pairs a control such as a Checkbox with a text label.",
+      "keywords": ["label", "checkbox label", "option"],
+      "docsUrl": "https://mui.com/material-ui/react-checkbox/",
+      "inheritsFrom": null,
+      "props": [
+        { "name": "control", "type": "React.ReactElement", "required": true, "description": "A control element such as a Checkbox." },
+        { "name": "disabled", "type": "boolean", "required": false, "description": "If true, the control and label are disabled." },
+        { "name": "label", "type": "React.ReactNode", "required": false, "description": "The text or element used as the label." },
+        { "name": "labelPlacement", "type": "'bottom' | 'end' | 'start' | 'top'", "required": false, "default": "'end'", "description": "The position of the label relative to the control.", "values": ["bottom", "end", "start", "top"] },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [
+        { "name": "typography", "description": "The component that renders the label. This is unused if `disableTypography` is true." }
+      ],
+      "a11yNotes": ["Keep the label text short and specific so that it names the option for assistive technology."],
+      "examples": [
+        { "title": "Labelled checkbox", "code": "import { Checkbox, FormControlLabel } from \"@mui/material\";\nexport default function Example() {\n  return <FormControlLabel control={<Checkbox color=\"primary\" />} label=\"Accept terms\" />;\n}\n" }
+      ]
+    },
+    {
+      "name": "IconButton",
+      "import": "import IconButton from '@mui/material/IconButton';",
+      "category": "inputs",
+      "summary": "A button that shows only an icon and triggers an action when activated.",
+      "keywords": ["icon", "toolbar", "close"],
+      "docsUrl": "https://mui.com/material-ui/react-button/",
+      "inheritsFrom": "ButtonBase",
+      "props": [
+        { "name": "children", "type": "React.ReactNode", "required": false, "description": "The icon to display inside the button." },
+        { "name": "color", "type": "'default' | 'error' | 'info' | 'inherit' | 'primary' | 'secondary' | 'success' | 'warning'", "required": false, "default": "'default'", "description": "The color of the component from the theme palette.", "values": ["default", "error", "info", "inherit", "primary", "secondary", "success", "warning"] },
+        { "name": "disabled", "type": "boolean", "required": false, "default": "false", "description": "If true, the button is disabled." },
+        { "name": "edge", "type": "'end' | 'start' | false", "required": false, "default": "false", "description": "If given, the button is aligned to the edge of its container.", "values": ["end", "start"] },
+        { "name": "size", "type": "'large' | 'medium' | 'small'", "required": false, "default": "'medium'", "description": "The size of the button.", "values": ["large", "medium", "small"] },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "ButtonHTMLAttributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [],
+      "a11yNotes": ["Give every IconButton an aria-label that names the action.", "Keep the icon-only target at least 24 by 24 pixels."],
+      "examples": [
+        { "title": "Close icon button", "code": "import { IconButton } from \"@mui/material\";\nimport CloseIcon from \"@mui/icons-material/Close\";\nexport default function Example() {\n  return (\n    <IconButton edge=\"end\" size=\"small\" aria-label=\"Close dialog\">\n      <CloseIcon />\n    </IconButton>\n  );\n}\n" }
+      ]
+    },
+    {
+      "name": "InputLabel",
+      "import": "import InputLabel from '@mui/material/InputLabel';",
+      "category": "inputs",
+      "summary": "A label that describes the input it belongs to and can float above it.",
+      "keywords": ["field label", "form label"],
+      "docsUrl": "https://mui.com/material-ui/react-number-field/",
+      "inheritsFrom": null,
+      "props": [
+        { "name": "children", "type": "React.ReactNode", "required": false, "description": "The text of the label." },
+        { "name": "shrink", "type": "boolean", "required": false, "description": "If true, the label is shrunk and floats above the input." },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "LabelHTMLAttributes", "RefAttributes"],
+      "slots": [],
+      "a11yNotes": ["Make the label text describe the expected value so that screen readers announce it with the input."],
+      "examples": [
+        { "title": "Shrunk label", "code": "import { InputLabel } from \"@mui/material\";\nexport default function Example() {\n  return <InputLabel shrink>Email</InputLabel>;\n}\n" }
+      ]
+    }
+  ]
+}
