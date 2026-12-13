@@ -254,6 +254,7 @@ describe("get_component against the fixtures", () => {
     expect(listed.tools.map((t) => t.name)).toEqual([
       "list_components",
       "get_component",
+      "get_tokens",
       "recommend_pattern",
     ]);
   });
