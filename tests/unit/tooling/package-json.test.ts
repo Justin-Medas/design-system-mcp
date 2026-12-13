@@ -45,6 +45,7 @@ describe("package.json", () => {
       "mutate:all": "stryker run",
       "guard:baselines": "node scripts/check-baseline-guard.mjs",
       "routing:score": "node scripts/routing-score.mjs",
+      "retro:check": "node scripts/check-retro-records.mjs",
       "routing:report": "node scripts/routing-report.mjs",
       "audit:prod": "npm audit --omit=dev --audit-level=high",
       "app:dev": "npm run dev -w example-app",

@@ -38,6 +38,7 @@
     "guard:baselines": "node scripts/check-baseline-guard.mjs",
     "routing:score": "node scripts/routing-score.mjs",
     "routing:report": "node scripts/routing-report.mjs",
+    "retro:check": "node scripts/check-retro-records.mjs",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
     "app:dev": "npm run dev -w example-app",
     "app:build": "npm run build -w example-app",
