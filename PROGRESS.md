@@ -7,7 +7,7 @@
 | FR-002 | Mutation testing and baseline guard scripts | A | todo | FR-001 | agent | | 0 |
 | FR-003 | Logger and configuration | A | todo | FR-001 | agent | | 0 |
 | FR-004 | Text normalization and did-you-mean | A | todo | FR-001 | agent | | 0 |
-| FR-005 | Data schemas and JSON Schema generation | A | todo | FR-001 | agent | | 0 |
+| FR-005 | Data schemas and JSON Schema generation | A | merged | FR-001 | agent | #10 | 2 |
 | FR-006 | TypeScript sandbox helper | A | todo | FR-001 | agent | | 0 |
 | FR-007 | Example-code check helpers | A | todo | FR-001 | agent | | 0 |
 | FR-008 | Component fixtures, part 1 | A | todo | FR-005, FR-006, FR-007 | agent | | 0 |
@@ -123,6 +123,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-005 (#10): Zod schemas for components, tokens, patterns and the snapshot in `src/data/schemas.ts`.
+  `scripts/generate-schemas.ts` writes `schemas/*.schema.json`; the `schemas`, `schemas:check` and `check` scripts are added.
+  Round 2 fixed the AC-DATA-1 test, which import side effects made always pass, and added the key-order and unique-path rules.
 
 - 2026-12-13 FR-001 (#9): Package scaffold with exact dependency pins, scripts, tsconfigs, .nvmrc and MIT LICENSE.
   ESLint config enforces the folder import boundaries and no-console; Vitest has the four projects.
