@@ -1,6 +1,6 @@
 {
   "$schema": "../../../schemas/components.schema.json",
-  "meta": { "muiVersion": "9.6.0", "generatorVersion": 1, "componentCount": 7 },
+  "meta": { "muiVersion": "9.6.0", "generatorVersion": 1, "componentCount": 13 },
   "exports": [
     "Box", "Button", "ButtonBase", "ButtonProps", "Card", "Checkbox", "CssBaseline", "FormControlLabel", "IconButton", "InputLabel", "MenuItem", "Paper", "Select", "Stack", "TextField", "TextFieldProps", "ThemeProvider", "Tooltip", "Typography", "createTheme", "styled", "useTheme"
   ],
@@ -173,6 +173,153 @@
       "a11yNotes": ["Make the label text describe the expected value so that screen readers announce it with the input."],
       "examples": [
         { "title": "Shrunk label", "code": "import { InputLabel } from \"@mui/material\";\nexport default function Example() {\n  return <InputLabel shrink>Email</InputLabel>;\n}\n" }
+      ]
+    },
+    {
+      "name": "MenuItem",
+      "import": "import MenuItem from '@mui/material/MenuItem';",
+      "category": "navigation",
+      "summary": "An option inside a menu or select list that the user can choose.",
+      "keywords": ["option", "menu entry", "list item"],
+      "docsUrl": "https://mui.com/material-ui/react-menu/",
+      "inheritsFrom": "ButtonBase",
+      "props": [
+        { "name": "children", "type": "React.ReactNode", "required": false, "description": "The content of the menu item." },
+        { "name": "disabled", "type": "boolean", "required": false, "description": "If true, the menu item is disabled." },
+        { "name": "selected", "type": "boolean", "required": false, "description": "If true, the menu item is highlighted as selected." },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." },
+        { "name": "value", "type": "unknown", "required": false, "description": "The value that the parent Select uses when this item is chosen." }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [],
+      "a11yNotes": ["Give each option visible text so that screen readers announce the choice."],
+      "examples": [
+        { "title": "Option inside a select", "code": "import { InputLabel, MenuItem, Select } from \"@mui/material\";\nexport default function Example() {\n  return (\n    <Select value=\"monthly\" labelId=\"frequency-label\" label=\"Frequency\">\n      <MenuItem value=\"monthly\">Monthly</MenuItem>\n      <MenuItem value=\"yearly\">Yearly</MenuItem>\n    </Select>\n  );\n}\n" }
+      ]
+    },
+    {
+      "name": "Select",
+      "import": "import Select from '@mui/material/Select';",
+      "category": "inputs",
+      "summary": "A control that lets the user choose one value from a list of options.",
+      "keywords": ["dropdown", "picker", "options"],
+      "docsUrl": "https://mui.com/material-ui/react-select/",
+      "inheritsFrom": null,
+      "props": [
+        { "name": "children", "type": "React.ReactNode", "required": false, "description": "The option elements that populate the select." },
+        { "name": "label", "type": "React.ReactNode", "required": false, "description": "The label of the select, rendered by the outlined variant." },
+        { "name": "labelId", "type": "string", "required": false, "description": "The id of the element that labels the select." },
+        { "name": "multiple", "type": "boolean", "required": false, "description": "If true, the user can select multiple values." },
+        { "name": "onChange", "type": "(event: SelectChangeEvent<unknown>, child: React.ReactNode) => void", "required": false, "description": "Callback fired when the selected value changes." },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." },
+        { "name": "value", "type": "unknown", "required": false, "description": "The selected value." },
+        { "name": "variant", "type": "'filled' | 'outlined' | 'standard'", "required": false, "description": "The variant to use.", "values": ["filled", "outlined", "standard"] }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [],
+      "a11yNotes": ["Pair every Select with a visible label and set labelId so that assistive technology names it.", "Keep option text specific so that the choice is clear when announced."],
+      "examples": [
+        { "title": "Outlined select", "code": "import { InputLabel, MenuItem, Select } from \"@mui/material\";\nexport default function Example() {\n  return (\n    <Select value=\"monthly\" labelId=\"frequency-label\" label=\"Frequency\" variant=\"outlined\">\n      <MenuItem value=\"monthly\">Monthly</MenuItem>\n      <MenuItem value=\"yearly\">Yearly</MenuItem>\n    </Select>\n  );\n}\n" }
+      ]
+    },
+    {
+      "name": "Stack",
+      "import": "import Stack from '@mui/material/Stack';",
+      "category": "layout",
+      "summary": "A one-dimensional layout that stacks its children with consistent spacing.",
+      "keywords": ["row", "column", "spacing"],
+      "docsUrl": "https://mui.com/material-ui/react-stack/",
+      "inheritsFrom": null,
+      "props": [
+        { "name": "children", "type": "React.ReactNode", "required": false, "description": "The elements to lay out in the stack." },
+        { "name": "direction", "type": "ResponsiveStyleValue<'column' | 'column-reverse' | 'row' | 'row-reverse'>", "required": false, "description": "The direction of the stacked children." },
+        { "name": "divider", "type": "React.ReactNode", "required": false, "description": "An element inserted between each child." },
+        { "name": "spacing", "type": "ResponsiveStyleValue<number | string>", "required": false, "description": "The gap between children, in theme spacing units." },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [],
+      "a11yNotes": ["Keep the visual order of a Stack the same as its reading order so that screen readers follow it."],
+      "examples": [
+        { "title": "Row with spacing", "code": "import { Button, Stack } from \"@mui/material\";\nexport default function Example() {\n  return (\n    <Stack direction=\"row\" spacing={2}>\n      <Button variant=\"contained\">Save</Button>\n      <Button variant=\"text\">Cancel</Button>\n    </Stack>\n  );\n}\n" }
+      ]
+    },
+    {
+      "name": "TextField",
+      "import": "import TextField from '@mui/material/TextField';",
+      "category": "inputs",
+      "summary": "A composed control that pairs a text input with its label and helper text.",
+      "keywords": ["input", "text box", "form field"],
+      "docsUrl": "https://mui.com/material-ui/react-text-field/",
+      "inheritsFrom": null,
+      "props": [
+        { "name": "autoComplete", "type": "string", "required": false, "description": "The autocomplete hint passed to the input element." },
+        { "name": "defaultValue", "type": "unknown", "required": false, "description": "The default value for uncontrolled use." },
+        { "name": "error", "type": "boolean", "required": false, "description": "If true, the input is displayed in an error state." },
+        { "name": "fullWidth", "type": "boolean", "required": false, "description": "If true, the input takes the full width of its container." },
+        { "name": "helperText", "type": "React.ReactNode", "required": false, "description": "The helper text placed below the input." },
+        { "name": "label", "type": "React.ReactNode", "required": false, "description": "The label of the input." },
+        { "name": "multiline", "type": "boolean", "required": false, "description": "If true, the input becomes a textarea." },
+        { "name": "onChange", "type": "React.ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>", "required": false, "description": "Callback fired when the value changes." },
+        { "name": "placeholder", "type": "string", "required": false, "description": "The short hint shown while the input is empty." },
+        { "name": "required", "type": "boolean", "required": false, "description": "If true, the label is displayed as required." },
+        { "name": "size", "type": "'medium' | 'small'", "required": false, "description": "The size of the text field.", "values": ["medium", "small"] },
+        { "name": "slotProps", "type": "TextFieldSlotPropsOverrides", "required": false, "description": "Props passed to each slot." },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." },
+        { "name": "type", "type": "React.InputHTMLAttributes<unknown>['type']", "required": false, "description": "The type of the input element, such as text or email." },
+        { "name": "value", "type": "unknown", "required": false, "description": "The value of the input element for controlled use." },
+        { "name": "variant", "type": "'filled' | 'outlined' | 'standard'", "required": false, "description": "The variant to use.", "values": ["filled", "outlined", "standard"] }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [],
+      "a11yNotes": ["Always pass a label so that the input has an accessible name.", "Use helperText to explain the expected format instead of placeholder text alone."],
+      "examples": [
+        { "title": "Required email field", "code": "import { TextField } from \"@mui/material\";\nexport default function Example() {\n  return <TextField label=\"Email\" type=\"email\" required fullWidth variant=\"outlined\" />;\n}\n" }
+      ]
+    },
+    {
+      "name": "Tooltip",
+      "import": "import Tooltip from '@mui/material/Tooltip';",
+      "category": "data-display",
+      "summary": "A short text hint that appears when the user hovers over or focuses an element.",
+      "keywords": ["hint", "popup text", "help text"],
+      "docsUrl": "https://mui.com/material-ui/react-tooltip/",
+      "inheritsFrom": null,
+      "props": [
+        { "name": "children", "type": "React.ReactElement<unknown, any>", "required": true, "description": "The element that the tooltip describes." },
+        { "name": "placement", "type": "PopperProps['placement']", "required": false, "description": "The placement of the tooltip relative to its child." },
+        { "name": "title", "type": "React.ReactNode", "required": true, "description": "The text or element shown inside the tooltip." }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [],
+      "a11yNotes": ["Do not put essential information only in a tooltip, because keyboard and touch users may not reach it.", "Keep the title short and describe the action of the child element."],
+      "examples": [
+        { "title": "Tooltip on an icon button", "code": "import { Button, Tooltip } from \"@mui/material\";\nexport default function Example() {\n  return (\n    <Tooltip title=\"Copy link\" placement=\"top\">\n      <Button variant=\"outlined\">Copy</Button>\n    </Tooltip>\n  );\n}\n" }
+      ]
+    },
+    {
+      "name": "Typography",
+      "import": "import Typography from '@mui/material/Typography';",
+      "category": "data-display",
+      "summary": "A component that applies the theme typography styles to text.",
+      "keywords": ["text", "heading", "paragraph"],
+      "docsUrl": "https://mui.com/material-ui/react-typography/",
+      "inheritsFrom": null,
+      "props": [
+        { "name": "align", "type": "'center' | 'inherit' | 'justify' | 'left' | 'right'", "required": false, "description": "Sets the text alignment." },
+        { "name": "children", "type": "React.ReactNode", "required": false, "description": "The content of the component." },
+        { "name": "color", "type": "string", "required": false, "description": "The color of the text, from the theme palette or a CSS color." },
+        { "name": "component", "type": "React.ElementType", "required": false, "description": "The element or component used for the root node." },
+        { "name": "gutterBottom", "type": "boolean", "required": false, "description": "If true, the text has a bottom margin." },
+        { "name": "noWrap", "type": "boolean", "required": false, "description": "If true, the text does not wrap and overflow is hidden with an ellipsis." },
+        { "name": "sx", "type": "SxProps<Theme>", "required": false, "description": "The system prop that accepts theme-aware style overrides." },
+        { "name": "variant", "type": "'body1' | 'body2' | 'button' | 'caption' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'inherit' | 'overline' | 'subtitle1' | 'subtitle2'", "required": false, "description": "The variant that sets the typography style.", "values": ["body1", "body2", "button", "caption", "h1", "h2", "h3", "h4", "h5", "h6", "inherit", "overline", "subtitle1", "subtitle2"] }
+      ],
+      "domAttributeSets": ["AriaAttributes", "Attributes", "DOMAttributes", "HTMLAttributes", "RefAttributes"],
+      "slots": [],
+      "a11yNotes": ["Use a heading variant together with a semantic component such as h2 so that the page outline is correct."],
+      "examples": [
+        { "title": "Section heading", "code": "import { Typography } from \"@mui/material\";\nexport default function Example() {\n  return (\n    <Typography variant=\"h5\" component=\"h2\" gutterBottom>\n      Payment schedule\n    </Typography>\n  );\n}\n" }
       ]
     }
   ]
