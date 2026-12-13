@@ -204,6 +204,10 @@ describe("pattern schema", () => {
   it("FR-011-1 accepts a valid draft pattern", () => {
     expect(patternOk()).toBe(true);
   });
+  it("FR-011-1 accepts a pattern with a leading $schema string", () => {
+    const withSchema = { $schema: "../../schemas/pattern.schema.json", ...pattern() };
+    expect(Pattern.safeParse(withSchema).success).toBe(true);
+  });
   it("FR-011-1 accepts an approved pattern with reviewedBy and reviewedAt", () => {
     expect(patternOk(approved)).toBe(true);
   });

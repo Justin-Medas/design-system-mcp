@@ -184,6 +184,7 @@ const patternNote = z.string().min(10).max(300);
 
 export const Pattern = z
   .object({
+    ...schemaKey,
     id: z.string().regex(/^[a-z][a-z0-9-]{1,39}$/),
     name: z.string().min(3).max(60),
     summary: z.string().min(20).max(240),
