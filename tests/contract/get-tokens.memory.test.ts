@@ -180,6 +180,25 @@ describe("get_tokens against the fixtures", () => {
     });
   }
 
+  it("AC-SRV-6 get_tokens the next valid call succeeds", async () => {
+    const client = await connect();
+    const bad = await callToolRaw(client, "get_tokens", { group: "colors" });
+    expect(bad.isError).toBe(true);
+    expect(await getTokens(client, { group: "shape" })).toEqual({
+      group: "shape",
+      mode: "light",
+      muiVersion: "9.6.0",
+      tokens: [
+        {
+          group: "shape",
+          path: "shape.borderRadius",
+          value: data.tokens.modes.light.shape[0]?.value,
+          usage: data.tokens.modes.light.shape[0]?.usage,
+        },
+      ],
+    });
+  });
+
   it("AC-SRV-8 get_tokens success and error results", async () => {
     const client = await connect();
     const ok = await callToolRaw(client, "get_tokens", { group: "spacing" });
