@@ -6,7 +6,7 @@
 | FR-001 | Package, TypeScript, lint and test tooling | A | merged | none | agent | #9 | 1 |
 | FR-002 | Mutation testing and baseline guard scripts | A | todo | FR-001 | agent | | 0 |
 | FR-003 | Logger and configuration | A | todo | FR-001 | agent | | 0 |
-| FR-004 | Text normalization and did-you-mean | A | todo | FR-001 | agent | | 0 |
+| FR-004 | Text normalization and did-you-mean | A | merged | FR-001 | agent | #13 | 2 |
 | FR-005 | Data schemas and JSON Schema generation | A | merged | FR-001 | agent | #10 | 2 |
 | FR-006 | TypeScript sandbox helper | A | merged | FR-001 | agent | #11 | 2 |
 | FR-007 | Example-code check helpers | A | todo | FR-001 | agent | | 0 |
@@ -123,6 +123,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-004 (#13): `src/search/normalize.ts` gives normalize, stem, tokenize and the stopword list; `src/search/did-you-mean.ts` suggests names by OSA distance.
+  Suggestions are ranked by distance with a stable code-point tie-break; keys ignore case and punctuation.
+  Round 2 added tests for single-character words, the end-anchored stem exception and both halves of the transposition check.
 
 - 2026-12-13 FR-006 (#11): `tests/helpers/tsc-sandbox.ts` typechecks files in a unique, removed run folder under `.cache/tsc-sandbox/`.
   `evals/llm/sandbox/tsconfig.json` holds the sandbox compiler options; diagnostics are reported with file, line and column.
