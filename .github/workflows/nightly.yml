@@ -4,7 +4,7 @@ name: Nightly
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "17 6 * * *" # minute 17, not 0: specs/11 §4
   workflow_dispatch:
 
 permissions:

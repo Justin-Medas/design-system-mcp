@@ -1,4 +1,5 @@
-# The agent loop (specs/11 §4). Runs /run-next-task hourly, up to 6 tasks a run, from `integration`, the default branch.
+# The agent loop (specs/11 §4). Runs /run-next-task hourly at minute 17, up to 6 tasks a run, from `integration`, the default branch.
+# Not minute 0: GitHub delays or drops scheduled runs at the start of the hour, and no minute-0 run ever started here (ADR-26).
 # Stop it:  gh workflow disable claude.yml
 # Restart:  gh workflow enable claude.yml
 # Run now:  gh workflow run claude.yml -f tasks=6
@@ -6,7 +7,7 @@ name: Agent loop
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       tasks:
@@ -35,10 +36,14 @@ jobs:
       actions: read
       id-token: write # the Claude GitHub App's sign-in uses the OIDC token (when the loop's own app is not set up)
     steps:
+      # No persisted GITHUB_TOKEN (ADR-29): git must push with the action's app token, or CI never runs on
+      # the pushed commits. checkout v7 keeps its token in a file git loads through includeIf, which the
+      # action does not remove, so a persisted token would win over the action's own.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: integration
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
@@ -121,6 +126,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false # ADR-29, as in the loop job
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
