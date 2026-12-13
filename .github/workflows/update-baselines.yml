@@ -1,0 +1,84 @@
+# Visual baseline update (specs/10 §6 item 3, ADR-15). Runs only when the orchestrator adds the
+# update-baselines label to a PR. Baselines are written only inside the pinned Playwright image, only
+# for the names declared in the PR's Visual-Changes line, and pushed with this workflow's GITHUB_TOKEN.
+name: Update baselines
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: baselines-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  update-baselines:
+    if: github.event.label.name == 'update-baselines'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - name: Allow git in the container workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Install dependencies
+        run: npm ci
+      - name: Update the declared screenshots
+        id: update
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          line=$(printf '%s\n' "$PR_BODY" | grep -m1 '^Visual-Changes:' | tr -d '\r' || true)
+          names=$(printf '%s' "$line" | sed 's/^Visual-Changes: *//' | sed 's/ *, */,/g; s/ *$//')
+          if [ -z "$names" ] || [ "$names" = "none" ]; then
+            echo "::notice::Visual-Changes declares no screenshots; nothing to update"
+            echo "names=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          npx playwright test --update-snapshots --grep "$(printf '%s' "$names" | tr ',' '|')"
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+      - name: Commit and push the updated baselines
+        id: push
+        if: steps.update.outputs.names != ''
+        env:
+          NAMES: ${{ steps.update.outputs.names }}
+        run: |
+          git add -A -- example-app/tests/__screenshots__
+          if git diff --cached --quiet; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::no baseline pixels changed"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore(baselines): update $NAMES"
+          git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.push.outputs.pushed == 'true'
+        with:
+          name: baseline-before-after
+          path: example-app/tests/__screenshots__
+          if-no-files-found: ignore
+      - name: Comment on the PR with the run link
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          NAMES: ${{ steps.update.outputs.names }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body "Baselines updated for $NAMES. Before and after images: $RUN_URL (artifact baseline-before-after)."
+      - name: Remove the update-baselines label
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr edit "$PR_NUMBER" --remove-label update-baselines
