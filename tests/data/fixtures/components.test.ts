@@ -89,6 +89,36 @@ describe("components fixture", () => {
     }
   });
 
+  it("FR-008-2 inheritsFrom, docsUrl, slots and defaults match the MUI 9.6.0 typings", () => {
+    const byName = Object.fromEntries(fixture.components.map((c) => [c.name, c]));
+    expect(byName.Button?.inheritsFrom).toBe("ButtonBase");
+    expect(byName.Button?.docsUrl).toBe("https://mui.com/material-ui/react-button-group/");
+    expect(byName.Checkbox?.inheritsFrom).toBe("ButtonBase");
+    expect(byName.IconButton?.inheritsFrom).toBe("ButtonBase");
+    expect(byName.Card?.inheritsFrom).toBe("Paper");
+    expect(byName.InputLabel?.docsUrl).toBe("https://mui.com/material-ui/react-number-field/");
+    expect(byName.Checkbox?.slots).toEqual([
+      { name: "input", description: "The component that renders the input slot." },
+      { name: "root", description: "The component that renders the root slot." },
+    ]);
+    expect(byName.FormControlLabel?.slots).toEqual([
+      {
+        name: "typography",
+        description: "The component that renders the label. This is unused if `disableTypography` is true.",
+      },
+    ]);
+    const defaults = (component: string, prop: string) =>
+      byName[component]?.props.find((p) => p.name === prop)?.default;
+    expect(defaults("Button", "color")).toBe("'primary'");
+    expect(defaults("Button", "size")).toBe("'medium'");
+    expect(defaults("Button", "variant")).toBe("'text'");
+    expect(defaults("Button", "disabled")).toBe("false");
+    expect(defaults("Checkbox", "color")).toBe("'primary'");
+    expect(defaults("IconButton", "color")).toBe("'default'");
+    expect(defaults("IconButton", "edge")).toBe("false");
+    expect(defaults("FormControlLabel", "labelPlacement")).toBe("'end'");
+  });
+
   it("FR-008-3 fixture examples follow the example module rules", () => {
     for (const component of fixture.components) {
       for (const example of component.examples) {
