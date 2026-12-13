@@ -20,7 +20,7 @@
 | FR-015 | Tool errors and input-error mapping | A | merged | FR-001 | agent | #23 | 2 |
 | FR-016 | Server, registry and dispatcher | A | todo | FR-003, FR-014, FR-015 | agent | | 0 |
 | FR-017 | stdio entry point | A | todo | FR-016 | agent | | 0 |
-| FR-018 | CI workflow and pull request template | A | todo | FR-002, FR-005 | human | | 0 |
+| FR-018 | CI workflow and pull request template | A | provisional | FR-002, FR-005 | human | #27 | 3 |
 | FR-019 | Dependabot, nightly and baseline update workflows | A | todo | FR-001 | human | | 0 |
 | FR-020 | Snapshot generator command line | B | todo | FR-014, FR-018 | agent | | 0 |
 | FR-021 | Generator: TypeScript program, exports and component fields | B | todo | FR-005, FR-018 | agent | | 0 |
@@ -75,6 +75,8 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Human Review Queue
 (Provisional tasks waiting on Justin. He comments /approve or /reject <reason> on the PR.)
 
+- FR-018 (#27): CI workflow and pull request template. Review the AC-CI-1 evidence table in the PR body.
+
 ## Blocked
 (Task, reason, and the tasks it holds up.)
 
@@ -125,6 +127,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-018 (#27): `.github/workflows/ci.yml` with the seven jobs of specs/11 §3, SHA-pinned actions and `contents: read`; `.github/pull_request_template.md`; the `audit:prod` script.
+  `tests/unit/ci/ci-workflow.test.ts` checks jobs, triggers, permissions and pins. The PR body links a failing and a passing run for lint, typecheck, schemas:check, vitest, node-24, mutation, audit:prod and gitleaks.
+  Rounds 1 and 2 asked for the AC-CI-1 evidence and a real below-70 mutation failure; round 3 approved. snapshot:check, visual, baseline-guard and evals-llm are bootstrapped until FR-028, FR-047, FR-055 and FR-062/FR-063.
 
 - 2026-12-13 FR-015 (#23): `src/errors.ts` with `ErrorCode`, `ToolError`, `successResult`, `errorResult` (per-code fields, suggestions capped at 10) and the INTERNAL error helpers.
   `invalidInputFromZod(error, args, schema)` maps the first Zod issue to every specs/01 §3.2 row plus `(root)`; a `max_bytes` issue uses params `{ rule, limit, bytes }`.
