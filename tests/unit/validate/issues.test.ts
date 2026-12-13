@@ -31,6 +31,12 @@ describe("FR-012-1 result schema accepts the expected files and rejects bad resu
     expect(ValidationResult.safeParse(withIssue(knownBad(), 0, { rule: "no-such-rule" })).success).toBe(false);
     expect(ValidationResult.safeParse(withIssue(knownBad(), 0, { severity: "warning" })).success).toBe(false);
     expect(ValidationResult.safeParse(withIssue(knownBad(), 1, { severity: "error" })).success).toBe(false);
+    const wrongSeverity = Issue.safeParse({ rule: "unknown-prop", severity: "warning", line: 1, column: 1, message: "x" });
+    expect(wrongSeverity.success).toBe(false);
+    expect(wrongSeverity.error?.issues.map((i) => i.path)).toEqual([["severity"]]);
+    const wrongSeverityError = Issue.safeParse({ rule: "hardcoded-color", severity: "error", line: 1, column: 1, message: "x" });
+    expect(wrongSeverityError.success).toBe(false);
+    expect(wrongSeverityError.error?.issues.map((i) => i.path)).toEqual([["severity"]]);
     expect(ValidationResult.safeParse(withIssue(knownBad(), 0, { line: 0 })).success).toBe(false);
     expect(ValidationResult.safeParse(withIssue(knownBad(), 0, { column: 0 })).success).toBe(false);
     expect(ValidationResult.safeParse({ ...knownBad(), errorCount: 4 }).success).toBe(false);

@@ -40,7 +40,7 @@
       "severity": "error",
       "line": 7,
       "column": 29,
-      "message": "<Button> does not accept prop 'colour'.",
+      "message": "Button does not accept prop 'colour'.",
       "fix": "Did you mean 'color'?"
     },
     {
@@ -48,7 +48,7 @@
       "severity": "error",
       "line": 8,
       "column": 7,
-      "message": "<TextField> has no accessible label.",
+      "message": "TextField has no accessible label.",
       "fix": "Add a label prop, for example label=\"Email\"."
     },
     {
