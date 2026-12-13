@@ -80,9 +80,13 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Blocked
 (Task, reason, and the tasks it holds up.)
 
+- FR-013: waits for OQ-9 (leftover branch over the size limit). Holds up FR-040, and through it FR-041 to FR-046, the patterns FR-035 to FR-039, FR-055 to FR-059 and FR-064.
+
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
+
+- **OQ-9** (raised by the builder on FR-013, 2026-12-13): `origin/task/FR-013-validator-parser-walker-style` already has a commit with no PR (2fb8fbc, claude[bot], 2026-12-13 20:17 UTC, from an earlier run that stopped). It adds 442 lines in 6 files (`src/validate/parse.ts`, `walk.ts`, `style.ts` and their tests), against the requirement's Size of ~230 and the ~300-line limit (CLAUDE.md rule 5). It is cut from FR-012 (513d3c5) and is behind `integration`. The builder did not run the gates on it or change it. Options: (a) keep the commit, rebase it and send it to review with an exception to the size limit; (b) delete the branch and have a builder redo FR-013 from `integration` within the size; (c) split FR-013 (for example, style traversal into its own task; spec change). Needed before FR-013.
 
 
 ## Answered Questions
