@@ -241,6 +241,6 @@ export function loadData(dir: string): DataSet {
     components,
     tokens,
     patterns: patterns.map((p) => p.pattern),
-    indexes: buildIndexes({ components }),
+    indexes: buildIndexes({ components }, patterns.map((p) => p.pattern)),
   });
 }
