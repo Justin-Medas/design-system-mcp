@@ -18,6 +18,7 @@ Full text and answers: PROGRESS.md "Answered Questions".
 | OQ-6 | builder (FR-001) | 2026-12-13 | @types/node is not in the README "Pinned versions" table or in FR-001's dependency list, but src/version.ts reads package.json with node:fs, src/ind | C |
 | OQ-7 | builder (FR-012) | 2026-12-13 | the code fixtures of specs/06 §12 (tests/fixtures/code/*.tsx, exact text required by FR-012 and specs/05 §7.4) fail the lint and typecheck gates, be | D |
 | OQ-8 | builder (FR-016) | 2026-12-13 | specs/04 §5.3 registers tools/call with the server's own request schema so non-object arguments get INVALID_INPUT with field (root), and says FR-016 | C |
+| OQ-9 | builder (FR-013) | 2026-12-13 | origin/task/FR-013-validator-parser-walker-style already has a commit with no PR (2fb8fbc, claude[bot], 2026-12-13 20:17 UTC, from an earlier run th | E |
 | PQ-1 | planner | 2026-12-12 | Fixture JSON formatting vs the 300-line task size (specs/05 intro and §7; planner size rule). | D |
 | PQ-2 | planner | 2026-12-12 | The typecheck script of specs/11 §1 (... | C |
 | PQ-3 | planner | 2026-12-12 | No task depends on the CI task FR-018, so the orchestrator (run-next-task step 3.1, lowest ready ID) may build it only after other ready Track A tasks | E |
@@ -54,6 +55,7 @@ Full text and answers: PROGRESS.md "Answered Questions".
 - FR-014 merged with no reviewer comment on its PR (`gh pr view 21`), so its round count of 0 in PROGRESS.md is not a review result.
 - The planner's `Size` estimates were below actual changed lines on most tasks (see task-log.md); CLAUDE.md asks for about 300 lines or fewer.
 - Three builder-raised questions (OQ-6, OQ-7, OQ-8) each blocked a task until Justin answered; they are the cost of a spec that did not match the tools' real behavior.
+- A loop run pushed FR-013's branch (2fb8fbc, 2026-12-13 20:17 UTC) and stopped without opening a PR or recording why, so FR-013 stayed `todo` until a later builder found the branch and raised OQ-9. Justin kept the commit and waived the ~300-line limit for FR-013 only. Cause of the stop not checked.
 
 ## 4. Entries added after this file was created
 
