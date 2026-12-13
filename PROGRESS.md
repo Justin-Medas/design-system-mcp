@@ -13,7 +13,7 @@
 | FR-008 | Component fixtures, part 1 | A | merged | FR-005, FR-006, FR-007 | agent | #18 | 2 |
 | FR-009 | Component fixtures, part 2 | A | merged | FR-008 | agent | #19 | 2 |
 | FR-010 | Token fixtures | A | merged | FR-005 | agent | #15 | 1 |
-| FR-011 | Pattern schema and pattern fixtures | A | todo | FR-004, FR-005, FR-006, FR-007 | agent | | 0 |
+| FR-011 | Pattern schema and pattern fixtures | A | merged | FR-004, FR-005, FR-006, FR-007 | agent | #20 | 2 |
 | FR-012 | validate_code result schema and code fixtures | A | todo | FR-010 | agent | | 0 |
 | FR-013 | Validator parser, AST walker and style-value traversal | A | todo | FR-012 | agent | | 0 |
 | FR-014 | Data loader, integrity checks and indexes | A | todo | FR-009, FR-010, FR-011 | agent | | 0 |
@@ -123,6 +123,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-011 (#20): `Pattern` Zod schema in `src/data/schemas.ts` (normalized unique triggers, reviewedBy/reviewedAt rule) and `schemas/pattern.schema.json`.
+  Three draft pattern fixtures in `tests/fixtures/data/patterns/` with the specs/07 §4.6 scoring fields; their examples typecheck under AC-DATA-4.
+  Round 2 added the `$schema` key to the Pattern schema so pattern files that start with `$schema` pass JSON Schema validation.
 
 - 2026-12-13 FR-009 (#19): `tests/fixtures/data/components.json` part 2 adds MenuItem, Select, Stack, TextField, Tooltip and Typography (13 components in all).
   FR-009-1 asserts the specs/05 §7.1 lists exactly; Select and TextField keep `inheritsFrom: null` since their parents are not in exports (I-1).

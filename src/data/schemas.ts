@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { normalize } from "../search/normalize.js";
 
 export const Category = z.enum([
   "inputs",
@@ -169,9 +170,56 @@ export const TokenUsageFile = z.object({
   rules: z.array(z.object({ match: z.string().min(1), usage: z.string().min(10).max(200) })),
 });
 
+const patternUnique = (what: string) => (items: string[], ctx: z.core.$RefinementCtx<string[]>) => {
+  if (new Set(items).size !== items.length) {
+    ctx.addIssue({ code: "custom", message: `${what} must be unique` });
+  }
+};
+const patternTrigger = z
+  .string()
+  .min(2)
+  .max(60)
+  .refine((t) => normalize(t) === t, { message: "trigger must be normalized (normalize(t) === t)" });
+const patternNote = z.string().min(10).max(300);
+
+export const Pattern = z
+  .object({
+    ...schemaKey,
+    id: z.string().regex(/^[a-z][a-z0-9-]{1,39}$/),
+    name: z.string().min(3).max(60),
+    summary: z.string().min(20).max(240),
+    status: z.enum(["draft", "approved"]),
+    triggers: z.array(patternTrigger).min(5).max(20).superRefine(patternUnique("triggers")),
+    keywords: z
+      .array(z.string().regex(/^[a-z0-9]{2,30}$/))
+      .min(3)
+      .max(20)
+      .superRefine(patternUnique("keywords")),
+    components: z
+      .array(z.string().regex(/^[A-Z][A-Za-z0-9]*$/))
+      .min(1)
+      .max(30)
+      .superRefine(patternUnique("components")),
+    layoutNotes: z.array(patternNote).min(3).max(10),
+    a11yNotes: z.array(patternNote).min(3).max(10),
+    exampleCode: z.string().min(1).max(12000),
+    reviewedBy: z.string().min(1).optional(),
+    reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  })
+  .superRefine((p, ctx) => {
+    const reviewed = p.reviewedBy !== undefined || p.reviewedAt !== undefined;
+    if (p.status === "approved" && (p.reviewedBy === undefined || p.reviewedAt === undefined)) {
+      ctx.addIssue({ code: "custom", message: "approved patterns need reviewedBy and reviewedAt" });
+    }
+    if (p.status === "draft" && reviewed) {
+      ctx.addIssue({ code: "custom", message: "draft patterns must not have reviewedBy or reviewedAt" });
+    }
+  });
+
 export const SCHEMA_FILES = {
   "components.schema.json": ComponentsFile,
   "tokens.schema.json": TokensFile,
   "curation.schema.json": CurationFile,
   "token-usage.schema.json": TokenUsageFile,
+  "pattern.schema.json": Pattern,
 } as const;

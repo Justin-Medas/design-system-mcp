@@ -1,0 +1,38 @@
+{
+  "id": "fixture-order-form",
+  "name": "Order form",
+  "summary": "A compact form to choose an instrument, side, quantity and order type before submitting.",
+  "status": "draft",
+  "triggers": [
+    "order form",
+    "place an order",
+    "buy or sell",
+    "order entry",
+    "new order"
+  ],
+  "keywords": [
+    "quantity",
+    "trade",
+    "side",
+    "instrument"
+  ],
+  "components": [
+    "Button",
+    "InputLabel",
+    "MenuItem",
+    "Select",
+    "Stack",
+    "TextField"
+  ],
+  "layoutNotes": [
+    "Arrange the fields in one column inside a Stack with consistent spacing.",
+    "Place the submit button last so the order is confirmed after all fields.",
+    "Keep the form narrow so the values are easy to scan."
+  ],
+  "a11yNotes": [
+    "Give every select a visible InputLabel linked with labelId.",
+    "Mark the quantity as required so the form reports missing input.",
+    "Use a real form element so Enter submits the order."
+  ],
+  "exampleCode": "import { useState } from 'react';\nimport { Button, InputLabel, MenuItem, Select, Stack, TextField } from '@mui/material';\n\nexport default function FixtureOrderFormPattern() {\n  const [instrument, setInstrument] = useState('AAPL');\n  const [side, setSide] = useState('buy');\n  const [quantity, setQuantity] = useState('');\n\n  return (\n    <form onSubmit={(event) => event.preventDefault()}>\n      <Stack spacing={2}>\n        <InputLabel id=\"order-instrument-label\">Instrument</InputLabel>\n        <Select\n          labelId=\"order-instrument-label\"\n          value={instrument}\n          onChange={(event) => setInstrument(event.target.value)}\n        >\n          <MenuItem value=\"AAPL\">AAPL</MenuItem>\n          <MenuItem value=\"MSFT\">MSFT</MenuItem>\n        </Select>\n        <InputLabel id=\"order-side-label\">Side</InputLabel>\n        <Select labelId=\"order-side-label\" value={side} onChange={(event) => setSide(event.target.value)}>\n          <MenuItem value=\"buy\">Buy</MenuItem>\n          <MenuItem value=\"sell\">Sell</MenuItem>\n        </Select>\n        <TextField\n          label=\"Quantity\"\n          type=\"number\"\n          value={quantity}\n          onChange={(event) => setQuantity(event.target.value)}\n          required\n        />\n        <Button type=\"submit\" variant=\"contained\">\n          Place order\n        </Button>\n      </Stack>\n    </form>\n  );\n}"
+}
