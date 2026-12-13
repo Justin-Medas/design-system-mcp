@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { ComponentsFile } from "./schemas.js";
+import { tokenize } from "../search/normalize.js";
 
 type ComponentsData = z.output<typeof ComponentsFile>;
 export type Component = ComponentsData["components"][number];
@@ -11,9 +12,44 @@ export interface Indexes {
   readonly exportNames: ReadonlySet<string>;
   readonly propsByComponent: ReadonlyMap<string, ReadonlyMap<string, Prop>>;
   readonly allowedAttributes: ReadonlyMap<string, ReadonlySet<string>>;
+  readonly patternTerms: ReadonlyMap<string, PatternTerms>;
 }
 
-export function buildIndexes(data: { readonly components: ComponentsData }): Indexes {
+/** specs/07 §4.1: normalized triggers in declared order, and the T, K and X token sets of one pattern. */
+export interface PatternTerms {
+  readonly triggers: readonly string[];
+  readonly T: ReadonlySet<string>;
+  readonly K: ReadonlySet<string>;
+  readonly X: ReadonlySet<string>;
+}
+
+/** The fields of a pattern file that scoring reads. */
+export interface PatternTermSource {
+  readonly id: string;
+  readonly name: string;
+  readonly summary: string;
+  readonly triggers: readonly string[];
+  readonly keywords: readonly string[];
+}
+
+/** specs/07 §4.1 term sets, built once at load. Triggers are already normalized (05 §3). */
+export function buildPatternTerms(patterns: readonly PatternTermSource[]): Map<string, PatternTerms> {
+  const terms = new Map<string, PatternTerms>();
+  for (const pattern of patterns) {
+    const T = new Set(pattern.triggers.flatMap((t) => tokenize(t)));
+    const K = new Set(pattern.keywords.flatMap((k) => tokenize(k)).filter((w) => !T.has(w)));
+    const X = new Set(
+      tokenize(`${pattern.name} ${pattern.summary}`).filter((w) => !T.has(w) && !K.has(w)),
+    );
+    terms.set(pattern.id, { triggers: [...pattern.triggers], T, K, X });
+  }
+  return terms;
+}
+
+export function buildIndexes(
+  data: { readonly components: ComponentsData },
+  patterns: readonly PatternTermSource[] = [],
+): Indexes {
   const file = data.components;
   const componentByLowerName = new Map<string, Component>();
   const propsByComponent = new Map<string, Map<string, Prop>>();
@@ -42,5 +78,6 @@ export function buildIndexes(data: { readonly components: ComponentsData }): Ind
     exportNames: new Set(file.exports),
     propsByComponent,
     allowedAttributes,
+    patternTerms: buildPatternTerms(patterns),
   };
 }

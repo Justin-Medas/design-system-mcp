@@ -18,7 +18,7 @@
 | FR-013 | Validator parser, AST walker and style-value traversal | A | todo | FR-012 | agent | | 0 |
 | FR-014 | Data loader, integrity checks and indexes | A | merged | FR-009, FR-010, FR-011 | agent | #21 | 0 |
 | FR-015 | Tool errors and input-error mapping | A | merged | FR-001 | agent | #23 | 2 |
-| FR-016 | Server, registry and dispatcher | A | todo | FR-003, FR-014, FR-015 | agent | | 0 |
+| FR-016 | Server, registry and dispatcher | A | merged | FR-003, FR-014, FR-015 | agent | #33 | 2 |
 | FR-017 | stdio entry point | A | todo | FR-016 | agent | | 0 |
 | FR-018 | CI workflow and pull request template | A | provisional | FR-002, FR-005 | human | #27 | 3 |
 | FR-019 | Dependabot, nightly and baseline update workflows | A | todo | FR-001 | human | | 0 |
@@ -35,8 +35,8 @@
 | FR-030 | list_components tool | C | todo | FR-004, FR-016, FR-018 | agent | | 0 |
 | FR-031 | get_component tool | C | todo | FR-004, FR-016, FR-018 | agent | | 0 |
 | FR-032 | get_tokens tool | C | todo | FR-016, FR-018 | agent | | 0 |
-| FR-033 | Pattern scoring and ranking | D | todo | FR-004, FR-014, FR-018 | agent | | 0 |
-| FR-034 | recommend_pattern tool | D | todo | FR-016, FR-033 | agent | | 0 |
+| FR-033 | Pattern scoring and ranking | D | merged | FR-004, FR-014, FR-018 | agent | #31 | 2 |
+| FR-034 | recommend_pattern tool | D | merged | FR-016, FR-033 | agent | #34 | 2 |
 | FR-035 | Pattern: login | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-036 | Pattern: account overview | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-037 | Pattern: trade entry | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
@@ -127,6 +127,18 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-034 (#34): `src/tools/recommend-pattern.ts` (strict input, trimmed need 3 to 500, limit 1 to 5 default 3) returns ranked patterns per specs/01 §7 and specs/07 §4, registered in TOOLS.
+  NO_MATCH lists every pattern id sorted, or says "No patterns are available."; `ToolDefinition.handler` uses method syntax so typed tools fit TOOLS.
+  Round 2 added an out-of-order AC-RP-4 case, a default-limit need matching all three fixtures, AC-RP-3 rejections and AC-SRV-6 follow-up valid calls.
+
+- 2026-12-13 FR-016 (#33): `src/registry.ts` (ToolDefinition, TOOL_ANNOTATIONS, empty TOOLS) and `src/server.ts` `createServer`, with tools/list computed once and input schemas from `z.toJSONSchema(..., { io: "input" })`.
+  `tools/call` is registered through `Protocol.prototype.setRequestHandler` (ADR-25), so non-object arguments get INVALID_INPUT `(root)`; dispatch follows specs/04 §5.3 steps 1 to 5.
+  Round 2 added tests for defaulted fields being optional, handlers receiving `ctx.data`, and the empty TOOLS default; `tests/helpers/memory-client.ts` connects in memory.
+
+- 2026-12-13 FR-033 (#31): `src/search/pattern-score.ts` `scorePatterns` scores and ranks patterns per specs/07 §4.2 to §4.5, with matchReason text and a code-point id tie-break.
+  `src/data/indexes.ts` builds the per-pattern T, K and X term sets and normalized triggers once; `load.ts` passes the parsed patterns in.
+  Round 2 added hand-built tie-order tests (reverse, prefix and case-only ids) and the trigger-with-no-terms matchReason case.
 
 - 2026-12-13 FR-018 (#27): `.github/workflows/ci.yml` with the seven jobs of specs/11 §3, SHA-pinned actions and `contents: read`; `.github/pull_request_template.md`; the `audit:prod` script.
   `tests/unit/ci/ci-workflow.test.ts` checks jobs, triggers, permissions and pins. The PR body links a failing and a passing run for lint, typecheck, schemas:check, vitest, node-24, mutation, audit:prod and gitleaks.
