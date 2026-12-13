@@ -17,8 +17,8 @@ describe("other workflows", () => {
     expect(dependabot).toContain("minor-and-patch:\n        update-types:\n          - minor\n          - patch");
     expect(dependabot).toContain('dependency-name: "@mui/*"\n        update-types:\n          - version-update:semver-major');
 
-    // Nightly: daily 06:00 UTC cron and manual dispatch.
-    expect(nightly).toContain('- cron: "0 6 * * *"');
+    // Nightly: daily 06:17 UTC cron and manual dispatch.
+    expect(nightly).toContain('- cron: "17 6 * * *"');
     expect(nightly).toContain("workflow_dispatch:");
     expect(nightly).toContain("npm run eval:llm -- --compare specs/baselines/llm-eval-baseline.json");
     expect(nightly).toContain("npm run mutate:all -- --thresholds.break 0");

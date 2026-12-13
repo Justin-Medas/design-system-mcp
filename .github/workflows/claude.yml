@@ -1,4 +1,5 @@
-# The agent loop (specs/11 §4). Runs /run-next-task hourly, up to 6 tasks a run, from `integration`, the default branch.
+# The agent loop (specs/11 §4). Runs /run-next-task hourly at minute 17, up to 6 tasks a run, from `integration`, the default branch.
+# Not minute 0: GitHub delays or drops scheduled runs at the start of the hour, and no minute-0 run ever started here (ADR-26).
 # Stop it:  gh workflow disable claude.yml
 # Restart:  gh workflow enable claude.yml
 # Run now:  gh workflow run claude.yml -f tasks=6
@@ -6,7 +7,7 @@ name: Agent loop
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       tasks:

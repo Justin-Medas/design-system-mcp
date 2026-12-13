@@ -64,11 +64,12 @@ CodeQL runs through GitHub's default setup, not in `ci.yml`.
 
 ## 4. Other workflows
 
-- **`nightly.yml`**: `schedule` daily at 06:00 UTC and `workflow_dispatch`, on `integration`. Runs `eval:llm -- --compare` (full run regardless of paths, once the baseline file exists), `mutate:all` with `--thresholds.break 0` (report only), and the full `npm audit`. Uploads all reports.
+- **`nightly.yml`**: `schedule` daily at 06:17 UTC and `workflow_dispatch`, on `integration`. Runs `eval:llm -- --compare` (full run regardless of paths, once the baseline file exists), `mutate:all` with `--thresholds.break 0` (report only), and the full `npm audit`. Uploads all reports.
 - **`update-baselines.yml`**: `10` §6.
 - **`claude.yml`**: the Claude Code GitHub Action (`anthropics/claude-code-action`, pinned SHA) that runs the agent loop unattended (ADR-22). It is written during setup, not by a task, because the loop cannot build the workflow it runs in.
-  - Triggers: `schedule` hourly (`0 * * * *`), running `/run-next-task` for up to 6 tasks; `workflow_dispatch` with input `tasks` (integer, default 6); and `@claude` mentions in issue and PR comments, only when the comment's author is `Justin-Medas` (a job-level `if:`). Mentions from anyone else are ignored.
+  - Triggers: `schedule` hourly at minute 17 (`17 * * * *`), running `/run-next-task` for up to 6 tasks; `workflow_dispatch` with input `tasks` (integer, default 6); and `@claude` mentions in issue and PR comments, only when the comment's author is `Justin-Medas` (a job-level `if:`). Mentions from anyone else are ignored.
   - Scheduled runs use the workflow file on the default branch, `integration` (§6).
+  - No cron in this repository runs at minute 0. GitHub names the start of every hour as a time of high load, when scheduled runs can be delayed and queued ones dropped, and advises another minute. With `0 * * * *` no scheduled run ever started (ADR-26).
   - The loop job has concurrency group `agent-loop` with `cancel-in-progress: false`, so only one orchestrator runs at a time and at most one run waits. Mention runs have their own group per issue or PR.
   - Hourly runs of up to 6 tasks keep the loop busy back to back without overlap (ADR-26): a run that starts while another is running waits in the `agent-loop` group, and GitHub keeps only one pending run, so later cron starts replace it instead of piling up. A run that finds nothing ready only returns the summary (`run-next-task` step 7), so an idle hour is cheap. Once every task is `merged` or `provisional`, Justin can stop the schedule with `gh workflow disable claude.yml`.
   - `timeout-minutes: 330` on the job (under GitHub's 6-hour limit), so a stuck run ends on its own.
