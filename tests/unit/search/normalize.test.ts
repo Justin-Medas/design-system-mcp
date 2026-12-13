@@ -14,6 +14,7 @@ describe("normalize and tokenize", () => {
       "row",
     ]);
     expect(tokenize("these those I a")).toEqual([]);
+    expect(tokenize("x ray chart")).toEqual(["ray", "chart"]);
     expect(tokenize("")).toEqual([]);
   });
 
@@ -26,5 +27,6 @@ describe("normalize and tokenize", () => {
     expect(stem("status")).toBe("status");
     expect(stem("analysis")).toBe("analysis");
     expect(stem("gas")).toBe("gas");
+    expect(stem("issues")).toBe("issue");
   });
 });

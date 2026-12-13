@@ -11,6 +11,7 @@ const BUTTON_PROPS = [
 
 describe("didYouMean", () => {
   it("FR-004-4 specs/07 §3 examples", () => {
+    expect(didYouMean("text-field", ["TextField"])).toEqual(["TextField"]);
     expect(didYouMean("Buton", COMPONENTS)).toEqual(["Button"]);
     expect(didYouMean("Txtfield", COMPONENTS)).toEqual(["TextField"]);
     expect(didYouMean("colour", BUTTON_PROPS)).toEqual(["color"]);
@@ -31,6 +32,10 @@ describe("didYouMean", () => {
     expect(didYouMean("fie", ["TextField"])).toEqual([]);
     // Transposition costs 1: "bacd" is one transposition away and "xbcd" one substitution.
     expect(didYouMean("abcd", ["badc", "xbcd", "bacd"])).toEqual(["bacd", "xbcd", "badc"]);
+    // Transposition keeps "abcdef" within 2 of "badcef" (two swaps); Levenshtein would need 4.
+    expect(didYouMean("abcdef", ["xadcef"])).toEqual([]);
+    expect(didYouMean("abcdef", ["badcef"])).toEqual(["badcef"]);
+    expect(didYouMean("abcdef", ["bxcdef", "abxyef"])).toEqual(["abxyef", "bxcdef"]);
     // Prefix matches come first among equal distances, then code-point order.
     expect(didYouMean("abc", ["abb", "abcd"])).toEqual(["abcd", "abb"]);
     // Distance first, even when the prefix rule keeps a farther candidate.
