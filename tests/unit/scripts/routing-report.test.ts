@@ -36,6 +36,39 @@ function rows(
   );
 }
 
+describe("routing-report group membership", () => {
+  it("AC-RT-3 does not count a haiku-built score 5 routed row in the Sonnet group", () => {
+    const r = buildReport(
+      ledger(["| FR-1 | #1 | haiku | 5 | 1 | no | routed |"]),
+    );
+    expect(r.groups.sonnet.tasks).toBe(0);
+    expect(r.groups.haiku.tasks).toBe(0);
+  });
+
+  it("AC-RT-3 baseline uses only haiku-built backfill rows", () => {
+    const r = buildReport(
+      ledger([
+        "| FR-1 | #1 | haiku | 2 | 2 | no | backfill |",
+        "| FR-2 | #2 | sonnet | 2 | 6 | no | backfill |",
+        "| FR-3 | #3 | haiku | 6 | 3 | no | backfill |",
+        "| FR-4 | #4 | sonnet | 6 | 9 | no | backfill |",
+      ]),
+    );
+    expect(r.backfill.haiku).toEqual({ tasks: 1, avgRounds: 2, needsHuman: 0 });
+    expect(r.backfill.sonnet).toEqual({
+      tasks: 1,
+      avgRounds: 3,
+      needsHuman: 0,
+    });
+  });
+
+  it("AC-RT-3 real ledger baseline is 17 at 1.82 and 4 at 2.50", () => {
+    const out = formatReport(buildReport(readFileSync("PROGRESS.md", "utf8")));
+    expect(out).toMatch(/\| 17 \| 1\.82 \|/);
+    expect(out).toMatch(/\| 4 \| 2\.50 \|/);
+  });
+});
+
 describe("routing-report", () => {
   it("AC-RT-3 reports insufficient-data below the minimum", () => {
     const r = buildReport(ledger([...rows(3, 6, [5]), ...rows(7, 2, [5])]));
@@ -136,8 +169,8 @@ describe("routing-report", () => {
       needsHuman: 0,
     });
     expect(r.backfill.haiku).toEqual({
-      tasks: 2,
-      avgRounds: 1.5,
+      tasks: 1,
+      avgRounds: 2,
       needsHuman: 0,
     });
     const many = buildReport(
@@ -217,7 +250,7 @@ describe("routing-report", () => {
       "| Group | Tasks | Avg rounds | Needs human | Verdict | Baseline tasks | Baseline avg rounds |",
       "|---|---|---|---|---|---|---|",
       "| Score 5 to 10 (Sonnet) | 0 | n/a | 0 | insufficient-data | 1 | 3.00 |",
-      "| Score 1 to 4 (Haiku) | 2 | 1.50 | 1 | insufficient-data | 2 | 1.50 |",
+      "| Score 1 to 4 (Haiku) | 2 | 1.50 | 1 | insufficient-data | 1 | 2.00 |",
       "",
     ].join("\n");
     expect(formatReport(buildReport(text))).toBe(expected);

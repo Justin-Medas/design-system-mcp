@@ -117,8 +117,10 @@ export function buildReport(ledgerText) {
   const backfill = rows.filter((row) => row.source === "backfill");
   const report = { groups: {}, backfill: {} };
   for (const [name, group] of Object.entries(GROUPS)) {
-    const inGroup = (row) =>
+    const inRange = (row) =>
       name === "sonnet" ? row.score >= 5 : row.score <= 4;
+    const builder = name === "sonnet" ? "sonnet" : "haiku";
+    const inGroup = (row) => inRange(row) && row.builder === builder;
     const summary = summarize(routed.filter(inGroup));
     report.groups[name] = {
       tasks: summary.tasks,
@@ -126,7 +128,9 @@ export function buildReport(ledgerText) {
       needsHuman: summary.needsHuman,
       verdict: verdict(group, summary),
     };
-    const base = summarize(backfill.filter(inGroup));
+    const base = summarize(
+      backfill.filter((row) => inRange(row) && row.builder === "haiku"),
+    );
     report.backfill[name] = {
       tasks: base.tasks,
       avgRounds: base.avgRounds,
