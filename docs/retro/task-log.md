@@ -1,0 +1,147 @@
+# Task log
+
+One row per merged task, written by the orchestrator in the task's own PR (specs/11 §12). Backfilled rows come from GitHub (PR comments, timestamps, workflow runs) as of 2026-12-13 and are marked in the Source column of the Routing Ledger in PROGRESS.md.
+
+Columns:
+- **Builder / Reviewer**: the model that built and reviewed.
+- **Rounds**: reviewer runs up to and including APPROVE.
+- **CI failed runs**: failed `ci.yml` runs on the task branch. Includes deliberate-violation runs (FR-018 and FR-019 push them as AC-CI-1 evidence), so read it with the rework notes.
+- **Escalated**: `needs-human` label or `/reject` on the PR.
+- **Minutes**: PR created to merged.
+- **Planned / Actual lines**: Size from the requirement file; additions plus deletions on the PR (lockfiles and generated files count).
+- **Loop run**: GitHub Actions run id of `claude.yml` that was running when the PR merged, or `local` when none was.
+- **Cost**: `run` when the Loop run's summary has a Run metrics block (specs/11 §12.3): that cost covers every task the run built, not one task. `not measured` otherwise. Never an estimate. Every backfilled row is `not measured`: the runs before the Run metrics step merged kept no cost figure.
+
+| ID | PR | Builder | Reviewer | Rounds | CI failed runs | Escalated | Minutes | Planned lines | Actual lines | Loop run | Cost |
+|----|----|---------|----------|--------|----------------|-----------|---------|---------------|--------------|----------|------|
+| FR-001 | #9 | sonnet | opus | 1 | 0 | no | 1 | 300 | 8173 | 49064607497 | not measured |
+| FR-002 | #16 | haiku | opus | 2 | 0 | no | 3 | 300 | 356 | 49068916203 | not measured |
+| FR-003 | #17 | haiku | opus | 2 | 0 | no | 2 | 200 | 203 | 49068916203 | not measured |
+| FR-004 | #13 | haiku | opus | 2 | 0 | no | 5 | 220 | 186 | 49068916203 | not measured |
+| FR-005 | #10 | sonnet | opus | 2 | 0 | no | 2 | 300 | 1259 | 49064607497 | not measured |
+| FR-006 | #11 | sonnet | opus | 2 | 0 | no | 3 | 150 | 190 | 49064607497 | not measured |
+| FR-007 | #14 | haiku | opus | 2 | 0 | no | 4 | 220 | 239 | 49068916203 | not measured |
+| FR-008 | #18 | haiku | opus | 2 | 0 | no | 3 | 260 | 332 | 49068916203 | not measured |
+| FR-009 | #19 | haiku | opus | 2 | 0 | no | 3 | 180 | 216 | 49068916203 | not measured |
+| FR-010 | #15 | haiku | opus | 1 | 0 | no | 1 | 160 | 179 | 49068916203 | not measured |
+| FR-011 | #20 | haiku | opus | 2 | 0 | no | 3 | 240 | 501 | 49068916203 | not measured |
+| FR-014 | #21 | haiku | opus | n/a | 0 | no | 304 | 300 | 644 | local | not measured |
+| FR-015 | #23 | haiku | opus | 2 | 0 | no | 3 | 240 | 434 | 49100639936 | not measured |
+| FR-016 | #33 | haiku | opus | 2 | 1 | no | 6 | 290 | 435 | 49124202735 | not measured |
+| FR-018 | #27 | haiku | opus | 3 | 8 | no | 64 | 260 | 284 | local | not measured |
+| FR-019 | #32 | haiku | opus | 3 | 0 | no | 27 | 200 | 304 | 49124202735 | not measured |
+| FR-030 | #35 | haiku | opus | 2 | 3 | no | 36 | 280 | 505 | 49128957177 | not measured |
+| FR-031 | #40 | haiku | opus | 2 | 0 | no | 7 | 250 | 417 | 49128957177 | not measured |
+| FR-032 | #41 | haiku | opus | 2 | 0 | no | 6 | 200 | 306 | 49128957177 | not measured |
+| FR-033 | #31 | haiku | opus | 2 | 1 | no | 8 | 220 | 268 | 49124202735 | not measured |
+| FR-034 | #34 | haiku | opus | 2 | 1 | no | 7 | 260 | 468 | 49124202735 | not measured |
+| FR-047 | #42 | haiku | opus | 1 | 0 | no | 4 | 300 | 594 | 49128957177 | not measured |
+| FR-048 | #43 | haiku | opus | 2 | 0 | no | 7 | 150 | 123 | 49128957177 | not measured |
+| FR-049 | #44 | haiku | opus | 1 | 0 | no | 4 | 300 | 1628 | 49128957177 | not measured |
+
+## Rework notes
+
+What the reviewer asked to change, one line per finding, copied from the PR comment (first 170 characters). Category is one of the reviewer's check names (`tests-that-bite`, `spec-match`, `scope`, `gates`, `boundaries`, `contradictions`, `visual`, `pr-body`, `other`). Backfilled findings are `[unclassified]`: the retro classifies them. From now on the reviewer tags each finding (`.claude/agents/reviewer.md`).
+
+### FR-001 (#9): no REQUEST_CHANGES comment found
+
+### FR-002 (#16): 2 findings in 1 REQUEST_CHANGES review(s)
+- `scripts/mutate-changed.mjs:30` (and the comment at line 9): changed files are listed with `git diff --name-status --no-renames <base>...HEAD`. specs/11 §5 step 2 says `g `[unclassified]`
+- PR body (specs/11 §9): the AC table has to use the template's columns, `| AC | Test file | Test name |`, with one row per test. The Requirement line has to read `FR-002: `[unclassified]`
+
+### FR-003 (#17): 2 findings in 1 REQUEST_CHANGES review(s)
+- src/logger.ts:17: `createLogger(level: LogLevel, stream: LogStream)` makes the stream required. The requirement Scope says `createLogger(level, stream?)`, and specs/04 §7 `[unclassified]`
+- tests/unit/config.test.ts:44-49: `FR-003-2 configuration reads only its arguments` does not test what FR-003-2 states ("a custom environment object decides the result wha `[unclassified]`
+
+### FR-004 (#13): 3 findings in 1 REQUEST_CHANGES review(s)
+- `tests/unit/search/normalize.test.ts:10-18` (FR-004-2): no test checks that single-character words are dropped. The only single-character words in the test are `i` and `a `[unclassified]`
+- `tests/unit/search/normalize.test.ts:21-29` (FR-004-3): no test checks the end anchor of the `ss|us|is` exception. The mutant `/(ss|us|is)/` (no `$`) at `src/search/norma `[unclassified]`
+- `tests/unit/search/did-you-mean.test.ts:32-33` (FR-004-5, "an adjacent transposition costs 1"): the test checks that a swap gets the discount, but not that only a true ad `[unclassified]`
+
+### FR-005 (#10): 4 findings in 1 REQUEST_CHANGES review(s)
+- scripts/generate-schemas.ts:27-33: the CLI code runs at module top level, so any `import` of this file runs it. tests/data/schemas.test.ts:4 imports `render` from it. Und `[unclassified]`
+- src/data/schemas.ts:110: top-level `domAttributeSets` only checks that each value is sorted and unique. specs/05 §1 also requires "Keys sorted". The requirement says to a `[unclassified]`
+- src/data/schemas.ts:115-121 and 123: `Token.path` must be "Unique within its group and mode" (specs/05 §2). Nothing checks this. This is a single-file rule, so it is in F `[unclassified]`
+- PR body: the AC table lists `tests/data/schemas.test.ts` for AC-DATA-1, but that test cannot fail as written (item 1). Update the body after the fix. The other points mat `[unclassified]`
+
+### FR-006 (#11): 1 findings in 1 REQUEST_CHANGES review(s)
+- tests/helpers/tsc-sandbox.ts:50-63 drops diagnostics and tsc failures without any warning. `[unclassified]`
+
+### FR-007 (#14): 4 findings in 1 REQUEST_CHANGES review(s)
+- `tests/unit/helpers/example-checks.test.ts:63-77` (helper `tests/helpers/example-checks.ts:93-104`). Survivors `t.isIdentifier(callee.property, {})` and `t.isIdentifier(c `[unclassified]`
+- `tests/unit/helpers/example-checks.test.ts:63-77` (helper `:107`). Survivor `t.isIdentifier(node.callee, {})` means `new Map()` or `new Set()` with no arguments could be `[unclassified]`
+- `tests/unit/helpers/example-checks.test.ts:48-61` (helper `:71` and `:75`). Survivors `.some` -> `.every` mean a mixed import is never tested. The mixed forms are `import `[unclassified]`
+- `tests/unit/helpers/example-checks.test.ts:48-61` (helper `:74`). The `^` and `$` anchors on the icon-path regex both survive. Without the anchors, `@mui/icons-material/e `[unclassified]`
+
+### FR-008 (#18): 4 findings in 1 REQUEST_CHANGES review(s)
+- `tests/fixtures/data/components.json:88` (Checkbox `inheritsFrom: null`): `node_modules/@mui/material/Checkbox/Checkbox.d.ts:129` says `inherits [ButtonBase API]`, and `B `[unclassified]`
+- `tests/fixtures/data/components.json:91,108,109,110` (Checkbox `slots: []`) and `:113` area (FormControlLabel `slots: []`): specs/05 §1.1 says `slots` is "empty array whe `[unclassified]`
+- `default` values drop the quotes MUI writes. specs/05 §1.2 says `default` is the "Text of the `@default` JSDoc tag, as written", and specs/08 §4.5 says "text of the `@def `[unclassified]`
+- `docsUrl` is not the first Demos link (specs/05 §1.1: "first 'Demos' link in the component's JSDoc"): `[unclassified]`
+
+### FR-009 (#19): 1 findings in 1 REQUEST_CHANGES review(s)
+- `tests/fixtures/data/components.json:197` (MenuItem, "Option inside a select") and `tests/fixtures/data/components.json:222` (Select, "Outlined select"): both import `Inp `[unclassified]`
+
+### FR-010 (#15): no REQUEST_CHANGES comment found
+
+### FR-011 (#20): 1 findings in 1 REQUEST_CHANGES review(s)
+- `src/data/schemas.ts:185-186`: the `Pattern` object does not spread `...schemaKey`, so `schemas/pattern.schema.json:100` has `"additionalProperties": false` and no `$sche `[unclassified]`
+
+### FR-014 (#21): no REQUEST_CHANGES comment found
+
+### FR-015 (#23): 2 findings in 1 REQUEST_CHANGES review(s)
+- src/errors.ts:75-80: `errorResult` leaves `suggestions` out of a `NOT_FOUND` or `NO_MATCH` body when the `ToolError` has none, so `errorResult(new ToolError('NOT_FOUND', `[unclassified]`
+- tests/unit/errors.test.ts:41: `FR-015-2 error result shape per code` does not test a `NOT_FOUND` or `NO_MATCH` error built without suggestions, so the defect in item 1 go `[unclassified]`
+
+### FR-016 (#33): 2 findings in 1 REQUEST_CHANGES review(s)
+- `src/server.ts:47`: nothing checks `inputSchema: z.toJSONSchema(tool.input, { io: "input" })`. The mutants `{ io: "" }` and `{}` both survive. specs/04 §5.2 and specs/01 `[unclassified]`
+- `src/server.ts:71`: nothing checks that handlers receive `{ data }`. The mutant `tool.handler(parsed.data, {})` survives. specs/04 §5.1 defines the handler as `(input, ct `[unclassified]`
+
+### FR-018 (#27): 3 findings in 2 REQUEST_CHANGES review(s)
+- **PR body, AC-CI-1 row and "Uncertain": AC-CI-1 is not met, and the reason given for leaving it pending is wrong. `[unclassified]`
+- **PR body, CI evidence table, `mutation` row: the linked run does not show what the row says.** The row says "untested `src/ci-evidence-violation.ts` (live mutants)". Run `[unclassified]`
+- **PR body, `baseline-guard` row and the third "Uncertain" item: this gate's input does not exist yet, so it belongs in the bootstrapped list, not under "Justin to decide" `[unclassified]`
+
+### FR-019 (#32): 13 findings in 2 REQUEST_CHANGES review(s)
+- `.github/workflows/update-baselines.yml:46`: `npx playwright test` runs from the repo root. The Playwright config lives at `example-app/playwright.config.ts` (specs/10 §5 `[unclassified]`
+- `.github/workflows/update-baselines.yml:46` and `:54`: spec 10 §6 item 3 says "`--update-snapshots` limited to the declared names" and "commits only those files". The cur `[unclassified]`
+- `.github/workflows/update-baselines.yml:64-69`: the spec says "uploads before and after images as an artifact". The artifact holds only the screenshots folder after the u `[unclassified]`
+- `.github/workflows/update-baselines.yml:62`: `git push origin "HEAD:${{ github.event.pull_request.head.ref }}"` puts the branch name straight into the shell script. Git a `[unclassified]`
+- `.github/workflows/nightly.yml:36-40`: if the `eval:llm` step fails (for example on a threshold regression), the `mutate:all` and `npm audit` steps are skipped. specs/11 `[unclassified]`
+- Playwright runs with `working-directory: example-app` on `tests/visual.spec.ts`. `[unclassified]`
+- Names are checked against the six specs/10 §5 names, and any other name fails the step with `exit 1`. The grep is anchored (`AC-APP-3 (a|b) matches`), so `dashboard` no l `[unclassified]`
+- The `before/` and `after/` copies are added. `[unclassified]`
+- The push goes to `HEAD:$HEAD_REF` through `env:`. No `${{ github.event.* }}` value is left inside a `run:` script; the only remaining uses are the `with: ref`, `concurren `[unclassified]`
+- nightly.yml has `if: ${{ !cancelled() }}` on `mutate:all` and `npm audit`. `[unclassified]`
+- `.github/workflows/update-baselines.yml:113-114`: the artifact path is `${{ runner.temp }}/baseline-images`, but this job runs in a `container:`. There, `$RUNNER_TEMP`, w `[unclassified]`
+- `tests/unit/ci/other-workflows.test.ts:82`: the test is named `FR-019-2 ...`, but the requirement defines only FR-019-1, and specs/02 has no FR-019-2. Test names must sta `[unclassified]`
+- PR body: the "Acceptance criteria and tests" table lists only the first test. Add the six tests added in 13d03c8 under FR-019-1, so the table matches the file. `[unclassified]`
+
+### FR-030 (#35): 2 findings in 1 REQUEST_CHANGES review(s)
+- `tests/unit/search/component-filter.test.ts` (and `tests/contract/list-components.memory.test.ts:56`): no test checks the sort. The fixture file already lists components `[unclassified]`
+- `tests/contract/list-components.memory.test.ts:180`: the non-object arguments case uses `toMatchObject` without `message`. AC-SRV-6 requires the `field`, `rule` and `mess `[unclassified]`
+
+### FR-031 (#40): 3 findings in 1 REQUEST_CHANGES review(s)
+- tests/contract/get-component.memory.test.ts:84-92 (AC-GC-1). specs/01 §5 says to strip "a trailing `/>` or `>`". No test checks the bare `>` branch at src/tools/get-compo `[unclassified]`
+- tests/contract/get-component.memory.test.ts:257-266 (FR-031-2). The spec message is `Did you mean: <s1>, <s2>?`, so the ", " separator is part of the exact text. Every te `[unclassified]`
+- tests/contract/get-component.memory.test.ts:150-232 (AC-SRV-6). AC-SRV-6 in specs/02 ends with "the next valid call succeeds". The get_component cases never make a valid `[unclassified]`
+
+### FR-032 (#41): 1 findings in 1 REQUEST_CHANGES review(s)
+- tests/contract/get-tokens.memory.test.ts:174 (after the AC-SRV-6 case loop). The AC-SRV-6 coverage for get_tokens has no test for the last clause of AC-SRV-6 in specs/02: `[unclassified]`
+
+### FR-033 (#31): 2 findings in 1 REQUEST_CHANGES review(s)
+- tests/unit/search/pattern-score.test.ts:103 (`FR-033-3 ties sort by id`): this test passes even if the id tie-break is wrong or missing. `loadData` returns patterns sorte `[unclassified]`
+- src/search/pattern-score.ts:54 (AC-RP-5, phrase form): no test covers the branch where a trigger matched and `terms` is empty. specs/07 §4.4 says the `; matching terms: . `[unclassified]`
+
+### FR-034 (#34): 4 findings in 1 REQUEST_CHANGES review(s)
+- tests/contract/recommend-pattern.memory.test.ts:149 (AC-RP-4, specs/01 §7 "suggestions = every pattern id, sorted"): the sort is not tested. The fixtures load in file-nam `[unclassified]`
+- tests/contract/recommend-pattern.memory.test.ts:137 (AC-RP-3 "limit defaults to 3"): the default case uses "card with a table of records", which matches only 2 fixture pa `[unclassified]`
+- tests/contract/recommend-pattern.memory.test.ts:137 (AC-RP-3 "rejects 0, 6 and 2.5"): the AC-RP-3 test has no rejection cases. They exist only under AC-SRV-6 names (line `[unclassified]`
+- tests/contract/recommend-pattern.memory.test.ts:276 (AC-SRV-6, specs/02: "...non-object arguments; the next valid call succeeds"): each AC-SRV-6 case checks the error but `[unclassified]`
+
+### FR-047 (#42): no REQUEST_CHANGES comment found
+
+### FR-048 (#43): 1 findings in 1 REQUEST_CHANGES review(s)
+- tests/unit/example-app/format.test.ts:10-18 (FR-048-3 dates are formatted in UTC): this test does not check the behavior it names. `example-app/src/format.ts:7` builds th `[unclassified]`
+
+### FR-049 (#44): no REQUEST_CHANGES comment found

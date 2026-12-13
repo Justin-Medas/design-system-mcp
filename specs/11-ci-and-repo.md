@@ -22,6 +22,9 @@
 | `test:visual:docker` | Runs `npm ci && npm run test:visual` inside `mcr.microsoft.com/playwright:v1.66.0-noble` with the repo mounted and `node_modules` in an anonymous volume, so the host's `node_modules` are untouched |
 | `audit:prod` | `npm audit --omit=dev --audit-level=high` |
 | `guard:baselines` | `node scripts/check-baseline-guard.mjs` |
+| `routing:score` | `node scripts/routing-score.mjs` |
+| `routing:report` | `node scripts/routing-report.mjs` |
+| `retro:check` | `node scripts/check-retro-records.mjs` |
 | `check` | `npm run lint && npm run typecheck && npm run schemas:check && npm test` |
 
 Until `example-app/` exists, `typecheck` is `tsc -p tsconfig.json --noEmit` and `package.json` has no `workspaces` field, because npm 11 exits 1 with "No workspaces found" even with `--if-present`. The task that creates `example-app/` adds both.
@@ -174,3 +177,87 @@ None.
 - Status that has no PR yet or that a PR cannot record (`in-progress`, `in-review`, `blocked`) is read from GitHub, not from the file: an open PR on `task/FR-XXX-*` without `needs-human` means `in-review`; with `needs-human` means `blocked`. The orchestrator command resolves status this way.
 - The Human Review Queue, Blocked and Open Questions sections are updated in the same task PRs, or in a small `chore/progress-<date>` PR when nothing else is merging.
 - Justin approves or rejects a provisional task by commenting `/approve` or `/reject <reason>` on its merged PR. Only comments from his GitHub login (named in CLAUDE.md) count; the orchestrator turns them into a `chore/approve-FR-NNN` PR or a planner fix task.
+
+## 11. Builder routing
+
+Which model builds a task depends on its score from 1 to 10 (ADR-27). The orchestrator computes the score from the requirement file before it starts the builder.
+
+### 11.1 Score
+
+The score runs from 1 to 10. Start at 1 and add the points of every signal that applies. The inputs are the sections of the requirement file.
+
+| Signal | Points |
+|---|---|
+| **Gated**: Review is `human`, or a path in Scope (above "Out of scope") starts with `.github`, `.claude`, `scripts/`, `specs/` or `CLAUDE` | 3 |
+| **Files**: the number of paths listed in Scope above "Out of scope" (bullets that start with a backticked path): 4 to 6 / 7 or more | 1 / 2 |
+| **Refs**: more than 3 `specs/NN` mentions in Spec references | 1 |
+| **Extends**: any acceptance criterion says "extends" | 1 |
+| **Size**: the Size estimate is above 200 | 1 |
+| **ACs**: 6 or more criteria (bullets that start with `- **AC-` or `- **FR-`) | 1 |
+
+The highest possible score is 10. The score is known before the builder starts, because it comes from the requirement file alone.
+
+### 11.2 Routing
+
+| Score | Builder |
+|---|---|
+| 1 to 4 | Haiku 5.5 (the default in `.claude/agents/builder.md`) |
+| 5 to 10 | Sonnet 5.5 |
+
+The orchestrator passes the model when it starts the builder. Fix rounds for a task use the same model as the first build. The effort stays `low` in both cases. The reviewer and the escalation rules (CLAUDE.md) do not change. The cut-off of 5 is the back-test's: scores of 5 and above averaged 2.50 rounds on Haiku, 4 and below averaged 1.81.
+
+Until `scripts/routing-score.mjs` is merged (FR-065), the orchestrator applies the table by hand and writes the score in the ledger row.
+
+### 11.3 Ledger
+
+`PROGRESS.md` has a `Routing Ledger` section with one row per merged task: ID, PR, Builder (`haiku` or `sonnet`), Score (1 to 10), Rounds, Needs human (`yes` or `no`), Source. The orchestrator adds the row in the same commit as the task's other `PROGRESS.md` changes (§10). `Source` is `routed` for tasks built after this section merged and `backfill` for the rows copied from `specs/baselines/builder-routing-backtest.md`. Rounds counts reviewer runs up to and including the APPROVE, as in the Tasks table. `n/a` is allowed for a task whose PR has no reviewer comment; reports leave such rows out of every average.
+
+### 11.4 Checkpoints
+
+`npm run routing:report` reads the ledger and prints, for `routed` rows, the task count, the average rounds and the needs-human count per group, next to the `backfill` baseline. The orchestrator runs it when the ledger holds 10 more `routed` rows than at the last checkpoint, and puts the output in REPORT.md. A group's verdict:
+
+| Group | Needs at least | `keep` when | Otherwise |
+|---|---|---|---|
+| Score 5 to 10, built by Sonnet | 4 tasks | average rounds at most 2.0 and no needs-human | `adjust` |
+| Score 1 to 4, built by Haiku | 8 tasks | average rounds at most 2.4 and no needs-human | `adjust` |
+
+Below the minimum, the verdict is `insufficient-data`. The thresholds are set from the back-test baseline (scores 5 to 10 on Haiku averaged 2.50 rounds; scores 1 to 4 averaged 1.81). An `adjust` verdict makes the orchestrator add an Open Question to `PROGRESS.md` with the numbers. It never changes the routing itself: moving the score cut-off, a task between models or back to one model is a `spec-change` PR that cites the report.
+
+Rounds and needs-human labels are the only quality measures here. They do not capture builder cost, which GitHub does not show. Justin can add that from Console usage when he reviews a checkpoint.
+
+## 12. Retro records
+
+At the end of the project Justin runs a retro to turn this project into a reusable scaffold for autonomous builds. The retro reads the records below, so they are kept as the work happens. They follow the questions of the playbook's Phase 6 and its cost and rework fields.
+
+### 12.1 Files
+
+| File | Holds | Written by |
+|---|---|---|
+| `docs/retro/task-log.md` | One metrics row and one rework-notes block per merged task | Orchestrator, in the task's PR (run-next-task step 5.4.1) |
+| `PROGRESS.md` Routing Ledger | Builder, score and rounds per task (§11.3) | Orchestrator, in the same commit |
+| `docs/retro/corrections.md` | Questions raised and answered, direction changes, anomalies | Whoever records the answer or redirect, in the same PR |
+| `docs/retro/skills-manifest.md` | The agents, commands, workflows and actions the project relies on, with source and version | Planner or Justin, in the PR that adds or changes one |
+| `docs/retro/README.md` | What each Phase 6 question reads, what is not recorded, where the session transcripts are | Justin |
+
+### 12.2 Task log rows
+
+The orchestrator adds the row when it commits the task's `PROGRESS.md` change. The columns and their meaning are at the top of `docs/retro/task-log.md`. Builder and Reviewer are the models used. Loop run is `$GITHUB_RUN_ID` in the loop and `local` otherwise. Every `REQUEST_CHANGES` review adds its findings to the task's rework notes under `### FR-NNN (#PR)`, one line per finding, copied from the reviewer's comment, each with the reviewer's category tag. A field that cannot be measured says `not measured`, never an estimate.
+
+### 12.3 Run metrics
+
+The orchestrator cannot see its own cost, so the `loop` job of `claude.yml` writes it. After the run it adds a `Run metrics` block to the run summary: the result message's `total_cost_usd`, `num_turns`, `duration_ms`, `usage` and `modelUsage` (tokens and cost per model, which separates the builder, reviewer and orchestrator spend), and the run id. It copies those fields only: never tool output, prompts or transcripts, because the run page of a public repository is public. A missing field is `null`. The retro joins a task to its run through the Loop run column.
+
+GitHub keeps run summaries for 90 days by default. Justin copies the blocks into `docs/retro/run-metrics.md` before the retro if the project runs longer, or raises the repository's retention.
+
+### 12.4 Corrections
+
+`docs/retro/corrections.md` gets a row whenever Justin answers an open question, rejects a task, changes the plan or corrects an agent: the date, the PR or session, what was misunderstood, the intent, and the suggested interview theme. The orchestrator adds it in the PR that applies the answer. An agent that Justin corrects in a session adds it to the PR it is working on, or says so in its report when it has none.
+
+### 12.5 Transcripts
+
+Claude Code sessions run locally are stored under `~/.claude/projects/<project path>/` as JSON lines and are deleted after the cleanup period (`cleanupPeriodDays`). Justin exports them before the retro. The loop's own transcripts are not kept (§12.3): the PR comments, the task log and the run metrics are the record of what the loop did. `docs/retro/README.md` lists the local sessions that exist.
+
+### 12.6 Completeness check
+
+`npm run retro:check` (FR-066) reports a gap for each merged or provisional task that has no task-log row or no ledger row, each task-log row whose task is not merged or provisional, each task with 2 or more rounds and no rework notes, and each blank cell. The orchestrator runs it at step 7 and lists the gaps in REPORT.md. It is not a CI gate.
+

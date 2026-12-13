@@ -1,0 +1,61 @@
+# Corrections and mid-build decisions
+
+Raw material for the retro (playbook Phase 6): every place the specs or the plan were unclear, wrong or changed after work started, and what Justin decided. Rule going forward (CLAUDE.md): whenever Justin answers a question, rejects a task, or redirects the project, add a row in the same PR that records it. Columns follow the playbook's retro sections.
+
+"Suggested theme" is the discovery-interview theme (A purpose, B scope, C technology and constraints, D quality bar, E autonomy, F reference and taste) where the question would most naturally have been asked. It is a first guess made when this file was created; the retro confirms or changes it.
+
+## 1. Questions raised and answered
+
+Full text and answers: PROGRESS.md "Answered Questions".
+
+| ID | Raised by | Raised | Question (first sentence) | Suggested theme |
+|----|-----------|--------|---------------------------|-----------------|
+| OQ-1 | spec default (specs/12 §3) | 2026-12-12 | The plan names the repo design-system-mcp; this folder is ui-component-mcp. | B |
+| OQ-2 | spec default (specs/12 §3) | 2026-12-12 | LLM evals cost real money on each qualifying PR. | C |
+| OQ-3 | spec default (specs/12 §3) | 2026-12-12 | License for the repo? | C |
+| OQ-4 | spec default (specs/12 §3) | 2026-12-12 | Publish to npm later so users can run npx design-system-mcp? | B |
+| OQ-5 | spec default (specs/12 §3) | 2026-12-12 | Should the eval builder model be Opus 5.5 instead of Sonnet 5.5? | C |
+| OQ-6 | builder (FR-001) | 2026-12-13 | @types/node is not in the README "Pinned versions" table or in FR-001's dependency list, but src/version.ts reads package.json with node:fs, src/ind | C |
+| OQ-7 | builder (FR-012) | 2026-12-13 | the code fixtures of specs/06 §12 (tests/fixtures/code/*.tsx, exact text required by FR-012 and specs/05 §7.4) fail the lint and typecheck gates, be | D |
+| OQ-8 | builder (FR-016) | 2026-12-13 | specs/04 §5.3 registers tools/call with the server's own request schema so non-object arguments get INVALID_INPUT with field (root), and says FR-016 | C |
+| PQ-1 | planner | 2026-12-12 | Fixture JSON formatting vs the 300-line task size (specs/05 intro and §7; planner size rule). | D |
+| PQ-2 | planner | 2026-12-12 | The typecheck script of specs/11 §1 (... | C |
+| PQ-3 | planner | 2026-12-12 | No task depends on the CI task FR-018, so the orchestrator (run-next-task step 3.1, lowest ready ID) may build it only after other ready Track A tasks | E |
+| PQ-4 | planner | 2026-12-12 | AC-CI-1 asks for a failing run for every gate of specs/02 §2, but when FR-018 lands the snapshot, visual and LLM eval gates run in bootstrapping mode  | D |
+| PQ-5 | planner | 2026-12-12 | Input schemas in tools/list: specs/01 §1 says z.toJSONSchema(schema, { io: "input" }), while specs/04 §5.2 says z.toJSONSchema(input). | C |
+| PQ-6 | planner | 2026-12-12 | The specs/01 §3.2 message template gives '(root)' must be a object. | D |
+| PQ-7 | planner | 2026-12-12 | validate_code trimming (specs/01 §2 rule 2 and §8; specs/06 §1). | B |
+| PQ-8 | planner | 2026-12-12 | Spacing rounding of halfway values (specs/06 §9.3, "round to the nearest 0.5"): 10px is 1.25 and 6px is 0.75. | B |
+| PQ-9 | planner | 2026-12-12 | AC-GEN-4 expects "the message of 08 §2", but specs/08 §2 gives no message text. | D |
+| PQ-10 | planner | 2026-12-12 | IconButton edge: the fixture table in specs/05 §7.1 lists values: ["end", "start"], but MUI declares edge?: 'start' / 'end' / false (in v5 to v7; the  | C |
+| PQ-11 | planner | 2026-12-12 | get_component NOT_FOUND details (specs/01 §5): is <input> in the message the trimmed raw input (<Buton />) or the stripped name (Buton)? | B |
+| PQ-12 | planner | 2026-12-12 | Test locations for the example app (specs/02 §1.10 names none; specs/04 §9; specs/10 §1). | D |
+| PQ-13 | planner | 2026-12-12 | The dashboard screen inside the shell (specs/10 §2 and §4; specs/09 §2.5): the pattern has its own AppBar and Container component="main", but the shel | D |
+| PQ-14 | planner | 2026-12-12 | AC-VC-8 is assigned to Track E, but it needs the five pattern examples, and the patterns depend on the validator (specs/02 §1.8; specs/README.md plann | D |
+| PQ-15 | planner | 2026-12-12 | AC-RP-7 belongs to "the last pattern task" (specs/02 §1.7), but the five pattern tasks run in parallel. | D |
+| PQ-16 | planner | 2026-12-12 | The evals-llm job is enforced as soon as evals/llm/run.ts exists (specs/11 §3), so every qualifying PR runs a paid live eval, and a hard fail fails th | C |
+| PQ-17 | planner | 2026-12-12 | Visual-Changes PRs and the CI wait (specs/10 §6; .claude/commands/run-next-task.md step 4): the orchestrator waits for CI and counts failures before i | E |
+| PQ-18 | planner | 2026-12-12 | The baseline task FR-063 vs the builder prompt (specs/03 §5): .claude/agents/builder.md forbids running npm run eval:llm and touching specs/, and run- | E |
+
+## 2. Direction changes by Justin
+
+| Date | PR | Change | What the earlier plan assumed | Where it is recorded |
+|------|----|--------|-------------------------------|----------------------|
+| 2026-12-13 | #3 | The agent loop runs unattended in GitHub Actions | Runs started by hand or by an `@claude` mention | specs/12 ADR-22, §2 row 18 |
+| 2026-12-13 | #12 | Builder moves from Sonnet to Haiku, and an optional GitHub App may push workflow files | Builder on Sonnet at low effort | specs/12 ADR-23, ADR-24, §2 row 19 |
+| 2026-12-13 | #38 | Loop runs hourly with up to 6 tasks a run | Every 4 hours, up to 3 | specs/12 ADR-26, §2 row 18 |
+| 2026-12-13 | #39 | FR-018 and FR-019 approved after merge as provisional | n/a | PROGRESS.md |
+| 2026-12-13 | #45 | TypeScript 7.0.2 Dependabot bump reverted: it breaks `npm ci` | ADR-02 pins TypeScript 6.0.3 | specs/12 ADR-02 |
+| 2026-12-13 | (this PR) | Builder routed by a 1 to 10 task score (Haiku for 1 to 4, Sonnet for 5 to 10) | One builder model for every task | specs/12 ADR-27, specs/11 §11 |
+
+## 3. Anomalies to look at in the retro
+
+- FR-018 and FR-019 merged after 3 reviewer rounds with no `needs-human` label, although CLAUDE.md says to label a task that fails review twice. Cause not checked when this was written.
+- FR-014 merged with no reviewer comment on its PR (`gh pr view 21`), so its round count of 0 in PROGRESS.md is not a review result.
+- The planner's `Size` estimates were below actual changed lines on most tasks (see task-log.md); CLAUDE.md asks for about 300 lines or fewer.
+- Three builder-raised questions (OQ-6, OQ-7, OQ-8) each blocked a task until Justin answered; they are the cost of a spec that did not match the tools' real behavior.
+
+## 4. Entries added after this file was created
+
+| Date | Source (PR, comment or session) | What was misunderstood or changed | Correct intent | Suggested theme |
+|------|---------------------------------|-----------------------------------|----------------|-----------------|

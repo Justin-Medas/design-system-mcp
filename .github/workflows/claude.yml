@@ -85,6 +85,20 @@ jobs:
             echo
             jq -rs 'flatten | map(select(.type? == "result")) | last | .result // "No summary was returned."' "$EXECUTION_FILE"
           } >> "$GITHUB_STEP_SUMMARY"
+      # Retro records (specs/11 section 12.3): cost, turns and tokens per model only. Never tool output or transcripts.
+      - name: Run metrics
+        if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          {
+            echo
+            echo "## Run metrics"
+            echo
+            echo '```json'
+            jq -s 'flatten | map(select(.type? == "result")) | last // {} | {run_id: env.GITHUB_RUN_ID, total_cost_usd, num_turns, duration_ms, usage, modelUsage}' "$EXECUTION_FILE"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   mention:
     # Only Justin's comments start a run; the action also requires write access.
