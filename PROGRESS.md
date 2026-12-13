@@ -81,13 +81,14 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 (Task, reason, and the tasks it holds up.)
 
 - FR-013: waits for OQ-9 (leftover branch over the size limit). Holds up FR-040, and through it FR-041 to FR-046, the patterns FR-035 to FR-039, FR-055 to FR-059 and FR-064.
+- FR-020: waits for OQ-10 (diff over the size limit). Holds up FR-028, and through it FR-029, the patterns FR-035 to FR-039, FR-055, FR-057 to FR-059 and FR-063.
 
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
 - **OQ-9** (raised by the builder on FR-013, 2026-12-13): `origin/task/FR-013-validator-parser-walker-style` already has a commit with no PR (2fb8fbc, claude[bot], 2026-12-13 20:17 UTC, from an earlier run that stopped). It adds 442 lines in 6 files (`src/validate/parse.ts`, `walk.ts`, `style.ts` and their tests), against the requirement's Size of ~230 and the ~300-line limit (CLAUDE.md rule 5). It is cut from FR-012 (513d3c5) and is behind `integration`. The builder did not run the gates on it or change it. Options: (a) keep the commit, rebase it and send it to review with an exception to the size limit; (b) delete the branch and have a builder redo FR-013 from `integration` within the size; (c) split FR-013 (for example, style traversal into its own task; spec change). Needed before FR-013.
-
+- **OQ-10** (raised by the builder on FR-020, 2026-12-13): the builder stopped before opening a PR because the diff is 461 added lines (`scripts/snapshot/cli.ts` 188, `tests/unit/scripts/generator-cli.test.ts` 272, plus a stray `example-app/tsconfig.tsbuildinfo`), against the requirement's Size of ~200 and the ~300-line limit (CLAUDE.md rule 5). The work is pushed on `task/FR-020-generator-cli` (e60405e) with lint, typecheck and `npm test` green. This is the second size stop of the run (see OQ-9); merged tasks have gone over 300 before (FR-030 505, FR-034 468, mostly tests). Options: (a) accept PRs over ~300 lines when the excess is tests, and the loop opens the PR from the branch for review; (b) the builder trims the tests to fit; (c) split FR-020 (spec change). The builder also notes that `mutate:changed` covers only `src/` (specs/11 §5), so `scripts/` code gets no mutation score; this is as specified. Needed before FR-020.
 
 ## Answered Questions
 
