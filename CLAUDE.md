@@ -11,7 +11,7 @@ Goal: a local MCP server (TypeScript, stdio) that gives engineers working in Cla
 
 ## Roles
 - Orchestrator (Opus): runs /run-next-task, every 4 hours through .github/workflows/claude.yml or by hand. Picks the next ready task, delegates, merges. Never writes feature code itself.
-- builder (Sonnet, low effort): implements exactly one requirement with tests and opens a PR. Prompt: .claude/agents/builder.md.
+- builder (Haiku, low effort): implements exactly one requirement with tests and opens a PR. Prompt: .claude/agents/builder.md.
 - reviewer (Opus, fresh context): reviews one PR against its requirement and the specs it cites. Prompt: .claude/agents/reviewer.md.
 - planner (Opus): turns specs into requirement files and PROGRESS.md, and adds fix tasks. Prompt: .claude/agents/planner.md.
 

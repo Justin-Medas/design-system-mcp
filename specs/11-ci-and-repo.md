@@ -70,8 +70,8 @@ CodeQL runs through GitHub's default setup, not in `ci.yml`.
   - Permissions: `contents: write`, `pull-requests: write`, `issues: write`, `actions: read`, and `id-token: write` (the Claude GitHub App's sign-in uses GitHub's OIDC token).
   - Claude sign-in from the secret in §8. The orchestrator runs with `--model claude-opus-5-5`; each sub-agent uses the model in its own prompt file.
   - Claude runs in the action's default auto mode, where a safety review decides tool calls no rule covers, with narrow allow rules for the loop's routine `git` and `gh pr` commands. Actions are pinned to commit SHAs (§3).
-  - The Claude GitHub App cannot create or change files under `.github/workflows/`. In Actions the orchestrator skips tasks whose scope includes them; Justin runs those with `/run-next-task` locally, where his token can push workflow files.
-  - It MUST push and open PRs with the Claude GitHub App's token (the action's default once the app is installed), not `GITHUB_TOKEN`, because events created with `GITHUB_TOKEN` do not start other workflows and CI would never run on agent PRs.
+  - The Claude GitHub App cannot create or change files under `.github/workflows/`. When the loop's own GitHub App is set up (§8: variable `LOOP_APP_CLIENT_ID`, secret `LOOP_APP_PRIVATE_KEY`), a step mints a token from it with `actions/create-github-app-token` (pinned SHA), limited to this repository and to contents, pull requests, issues and workflows write plus actions, checks and statuses read. The action uses that token, a step sets `LOOP_CAN_PUSH_WORKFLOWS=true`, and the orchestrator runs tasks whose scope includes workflow files. A task may change only the workflow files its Scope lists, and never `claude.yml`; the reviewer and the orchestrator check this before merging (ADR-24). Without the variable the step is skipped, the action signs in through the Claude GitHub App, and the orchestrator skips those tasks; Justin runs them with `/run-next-task` locally, where his token can push workflow files.
+  - It MUST push and open PRs with a GitHub App token (the loop's own app, or the Claude GitHub App when that is not set up), not `GITHUB_TOKEN`, because events created with `GITHUB_TOKEN` do not start other workflows and CI would never run on agent PRs.
   - A last step copies the orchestrator's final summary, and nothing else, to the run's step summary, so each run's outcome shows on its page. Run pages are public, so tool output is never copied.
   - To stop the loop: `gh workflow disable claude.yml`; to restart it: `gh workflow enable claude.yml`.
 
@@ -139,6 +139,7 @@ The release PR from `integration` to `main` is opened by the orchestrator after 
 |---|---|---|
 | Claude sign-in for the agent loop: `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | `claude.yml` | `CLAUDE_CODE_OAUTH_TOKEN` comes from `claude setup-token` and uses Justin's Claude subscription, whose usage limits cap the loop's cost. With an API key instead, the spending limit below caps it. |
 | `ANTHROPIC_API_KEY` | `evals-llm` job, `nightly.yml` | API key from a Claude Console account; billed per run (`03` §3.7). The Console workspace holding it has a monthly spending limit. If `claude.yml` also uses an API key, it is this same secret. |
+| `LOOP_APP_PRIVATE_KEY` (with the repository variable `LOOP_APP_CLIENT_ID`, which is not secret) | `claude.yml` loop job | Optional. The loop's own GitHub App (§4, ADR-24): private, owned by Justin, installed on this repository only, with Contents, Issues, Pull requests and Workflows read and write, and Actions, Checks and Commit statuses read. Without it the loop skips tasks that change `.github/workflows/`. |
 
 There are no other secrets. The baseline workflow pushes with its own `GITHUB_TOKEN` (`10` §6).
 

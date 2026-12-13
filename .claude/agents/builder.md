@@ -1,7 +1,7 @@
 ---
 name: builder
 description: Implements exactly one requirement file with tests, runs every local gate, and opens a PR into integration. Also applies numbered review fixes or CI fixes to an existing PR.
-model: sonnet
+model: haiku
 effort: low
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---

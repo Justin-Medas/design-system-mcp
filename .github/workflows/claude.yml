@@ -33,7 +33,7 @@ jobs:
       pull-requests: write
       issues: write
       actions: read
-      id-token: write # the Claude GitHub App's sign-in uses the OIDC token
+      id-token: write # the Claude GitHub App's sign-in uses the OIDC token (when the loop's own app is not set up)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,9 +42,28 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
+      # The loop's own GitHub App (specs/11 §4, ADR-24) can push files under .github/workflows/,
+      # which the Claude GitHub App cannot. Without the LOOP_APP_CLIENT_ID variable this step is
+      # skipped and the action signs in through the Claude GitHub App, as before.
+      - id: app-token
+        if: vars.LOOP_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.LOOP_APP_CLIENT_ID }}
+          private-key: ${{ secrets.LOOP_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+          permission-workflows: write
+          permission-actions: read
+          permission-checks: read
+          permission-statuses: read
+      - if: steps.app-token.outputs.token != ''
+        run: echo "LOOP_CAN_PUSH_WORKFLOWS=true" >> "$GITHUB_ENV"
       - id: claude
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
+          github_token: ${{ steps.app-token.outputs.token }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           additional_permissions: |
             actions: read
