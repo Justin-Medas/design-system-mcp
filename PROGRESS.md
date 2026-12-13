@@ -78,10 +78,13 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Blocked
 (Task, reason, and the tasks it holds up.)
 
+- **FR-001** (2026-12-13): builder stopped before opening a PR; waits on OQ-6. Holds up every other task (FR-002 to FR-064 all depend on it directly or transitively).
+
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
-None open.
+- **OQ-6** (raised by the builder on FR-001, 2026-12-13): `@types/node` is not in the README "Pinned versions" table or in FR-001's dependency list, but `src/version.ts` reads `package.json` with `node:fs`, `src/index.ts` uses `process`, and tests use Node APIs; with `strict` on these do not typecheck without Node types. Options: (a) add `@types/node` (pinned, matching the Node major in `.nvmrc`) as a dev dependency in specs/README.md and FR-001 (spec change; builder recommends this); (b) hand-written ambient Node declarations in the repo (not recommended). Needed before FR-001.
+  Note: `@babel/types` 8.1.7 is not on the registry (latest 8.x is 8.1.6); the table already says "the matching 8.x release", so the builder pins 8.1.6 unless Justin says otherwise.
 
 ## Answered Questions
 
