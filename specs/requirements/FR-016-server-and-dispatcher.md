@@ -9,14 +9,14 @@ Add `createServer` with the tool registry, `tools/list` and the `tools/call` dis
 ## Spec references
 - specs/04 §5, §5.1, §5.2, §5.3
 - specs/01 §1, §2, §3
-- specs/12 ADR-04, ADR-05
+- specs/12 ADR-04, ADR-05, ADR-25
 
 ## Scope
 Create:
 - `src/registry.ts`: `ToolDefinition` (specs/04 §5.1), the shared annotations, and `TOOLS`, empty for now; each tool task adds its tool at its specs/01 §1 position.
 - `src/server.ts`: `createServer({ data, logger, tools? })` on the low-level SDK `Server`; server info from `src/version.ts`; capabilities `{ tools: { listChanged: false } }`; the `instructions` of specs/04 §5 with the snapshot's MUI version; `tools/list` computed once (specs/04 §5.2, input schemas with `io: "input"`); `tools/call` steps 1 to 5 of specs/04 §5.3.
 - `tests/helpers/memory-client.ts`: connects an SDK `Client` over `InMemoryTransport` to `createServer`, with helpers to call a tool and read an error body.
-- Note: with SDK 1.32.2, `setRequestHandler(CallToolRequestSchema, ...)` answers non-object `arguments` with JSON-RPC error -32603 before any handler runs (checked by the planner in a scratch install). specs/01 §3.2 requires `INVALID_INPUT` with `field: "(root)"` instead, so register `tools/call` with the request schema of specs/04 §5.3, whose `arguments` is `unknown`, so such arguments reach the dispatcher. If that is not possible, stop and report.
+- Registering `tools/call` (specs/04 §5.3, specs/12 ADR-25; OQ-8, answered by Justin on 2026-12-13): `Server.setRequestHandler` in SDK 1.32.2 rejects non-object `arguments` with -32602 before any handler runs, whatever schema it is given. Register `tools/call` through the base class instead: `Protocol.prototype.setRequestHandler.call(server, CallRequestSchema, dispatch)`, with `Protocol` from `@modelcontextprotocol/sdk/shared/protocol.js` and `CallRequestSchema` the specs/04 §5.3 schema, whose `arguments` is `unknown`. Register `tools/list` with `server.setRequestHandler` as usual. Do not change the SDK version.
 
 Out of scope:
 - The five tools (Tracks C, D and E) and the stdio entry (FR-017).
