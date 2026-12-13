@@ -17,7 +17,7 @@
 | FR-012 | validate_code result schema and code fixtures | A | todo | FR-010 | agent | | 0 |
 | FR-013 | Validator parser, AST walker and style-value traversal | A | todo | FR-012 | agent | | 0 |
 | FR-014 | Data loader, integrity checks and indexes | A | merged | FR-009, FR-010, FR-011 | agent | #21 | 0 |
-| FR-015 | Tool errors and input-error mapping | A | todo | FR-001 | agent | | 0 |
+| FR-015 | Tool errors and input-error mapping | A | merged | FR-001 | agent | #23 | 2 |
 | FR-016 | Server, registry and dispatcher | A | todo | FR-003, FR-014, FR-015 | agent | | 0 |
 | FR-017 | stdio entry point | A | todo | FR-016 | agent | | 0 |
 | FR-018 | CI workflow and pull request template | A | todo | FR-002, FR-005 | human | | 0 |
@@ -123,6 +123,10 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-015 (#23): `src/errors.ts` with `ErrorCode`, `ToolError`, `successResult`, `errorResult` (per-code fields, suggestions capped at 10) and the INTERNAL error helpers.
+  `invalidInputFromZod(error, args, schema)` maps the first Zod issue to every specs/01 §3.2 row plus `(root)`; a `max_bytes` issue uses params `{ rule, limit, bytes }`.
+  Round 2 made NOT_FOUND and NO_MATCH always carry `suggestions` (`[]` when none). Reviewer note: tools must always pass `field` for NOT_FOUND.
 
 - 2026-12-13 FR-014 (#21): `src/data/load.ts` loads and validates components, tokens and patterns with the integrity checks I-1 to I-8; `src/data/indexes.ts` builds the lookup indexes.
   Merged by Justin directly, without a loop review round; this entry records it after the fact.
