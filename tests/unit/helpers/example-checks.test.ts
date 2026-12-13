@@ -76,6 +76,34 @@ import { Zed } from "./local";
     expect(checkExampleModule(wrap("const d = new Date('2026-11-30');"), OPTIONS)).toEqual([]);
   });
 
+  it("FR-007-2 allows other Math, Date and member calls and new Map or Set", () => {
+    expect(checkExampleModule(wrap("const a = Math.round(1.5);"), OPTIONS)).toEqual([]);
+    expect(checkExampleModule(wrap("const b = Math.max(1, 2);"), OPTIONS)).toEqual([]);
+    expect(checkExampleModule(wrap("const c = Date.UTC(2026, 10, 30);"), OPTIONS)).toEqual([]);
+    expect(checkExampleModule(wrap("const d = x.now();"), OPTIONS)).toEqual([]);
+    expect(checkExampleModule(wrap("const e = x.random();"), OPTIONS)).toEqual([]);
+    expect(checkExampleModule(wrap("const m = new Map();"), OPTIONS)).toEqual([]);
+    expect(checkExampleModule(wrap("const s = new Set();"), OPTIONS)).toEqual([]);
+  });
+
+  it("FR-007-2 reports a mixed default and named MUI import once", () => {
+    expect(checkExampleModule(`import Default, { Button } from "@mui/material";\nexport default function LoginPattern() {\n  return null;\n}\n`, OPTIONS)).toEqual([
+      { rule: 2, message: 'default import from "@mui/material" is not allowed; use named imports' },
+    ]);
+  });
+
+  it("FR-007-2 reports a mixed default and named icon import once", () => {
+    expect(
+      checkExampleModule(`import AddIcon, { Other } from "@mui/icons-material/Add";\nexport default function LoginPattern() {\n  return null;\n}\n`, OPTIONS),
+    ).toEqual([{ rule: 2, message: 'named import from "@mui/icons-material/Add" is not allowed; use a default import' }]);
+  });
+
+  it("FR-007-2 reports a nested icon path as a disallowed import", () => {
+    expect(checkExampleModule(`import AddIcon from "@mui/icons-material/esm/Add";\nexport default function LoginPattern() {\n  return null;\n}\n`, OPTIONS)).toEqual([
+      { rule: 2, message: 'import from "@mui/icons-material/esm/Add" is not allowed' },
+    ]);
+  });
+
   it("FR-007-2 reports too many lines", () => {
     const module = "export default function LoginPattern() {\n  return null;\n}\n";
     expect(checkExampleModule(module, { exportName: "LoginPattern", maxLines: 3 })).toEqual([]);
