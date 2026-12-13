@@ -19,7 +19,7 @@ Find merged PRs labeled `provisional` (`gh pr list --state merged --label provis
 
 ## 3. Pick and build
 1. Among ready tasks, pick the one that the most other tasks list under "Depends on". Break ties by table order.
-2. Delegate to the builder sub-agent with only the requirement file path.
+2. Score the requirement file by specs/11 §11.1 (`npm run routing:score -- <requirement path>` once it exists; by hand before that). Delegate to the builder sub-agent with only the requirement file path, setting the Agent tool's `model` to `sonnet` for tier `high` and leaving it at the builder's default (Haiku) otherwise. Remember the score, tier and model: every fix round for this task uses the same model.
 3. If the builder stops without a PR, record its reason: open a `chore/progress-<YYYY-MM-DD>` PR that adds the question to Open Questions and the task to Blocked (with the tasks it holds up), merge it after CI, and go to step 7.
 
 ## 4. CI
@@ -34,7 +34,7 @@ Until `integration` has `.github/workflows/ci.yml`, there is no CI: wherever the
 2. `REQUEST_CHANGES`: if this was the first review round, send the numbered fixes to a fresh builder run (requirement path, PR number, fixes), go back to step 4, then review again. If it was the second round, go to step 6.
 3. `NEEDS_HUMAN`: go to step 6.
 4. `APPROVE`:
-   1. Check out the PR branch and commit the PROGRESS.md change for this task: status `merged` (Review `agent`) or `provisional` (Review `human`), the PR number, the round count, and a Log entry (date, ID, 3-line summary). For `provisional`, also add the task to the Human Review Queue. Push, and wait for CI again.
+   1. Check out the PR branch and commit the PROGRESS.md change for this task: status `merged` (Review `agent`) or `provisional` (Review `human`), the PR number, the round count, a Routing Ledger row (ID, PR, builder model, score, tier, rounds, needs human `no`, source `routed`) a task-log row and rework notes in `docs/retro/task-log.md` (specs/11 §12.2: builder and reviewer models, rounds, CI failed runs, `$GITHUB_RUN_ID`, and every finding of every `REQUEST_CHANGES` review with its category tag), and a Log entry (date, ID, 3-line summary). For `provisional`, also add the task to the Human Review Queue. Push, and wait for CI again.
    2. Check the changed files (`gh pr diff <n> --name-only`). If one is under `.github/workflows/` and the requirement's Scope does not list it, or it is `.github/workflows/claude.yml`, do not merge: go to step 6. If the branch is behind `integration`, run `gh pr update-branch <n>` and wait for CI. Then merge: `gh pr merge <n> --squash --delete-branch`. Never pass `--admin` or otherwise bypass branch rules. If the merge is still blocked, go to step 6. Never merge a PR labeled `spec-change`; only Justin merges those.
    3. For `provisional`, add the label `provisional`, assign the PR to Justin, and comment: "Merged as provisional. Comment /approve or /reject <reason>."
 
@@ -43,7 +43,7 @@ Add the label `needs-human` and assign the PR to Justin. Comment with the reason
 
 ## 7. Next, or report
 If you were asked to run more than one task, go back to step 2. When no task is ready:
-1. Write REPORT.md: tasks merged, provisional (waiting on Justin), blocked (with the reason, the PR link, and the tasks each one holds up), and waiting for a local run; open questions; anything a gate keeps flagging. Commit it through a `chore/report-<YYYY-MM-DD>` PR and merge it after CI. Scheduled runs come every few hours, so if REPORT.md on `integration` already lists the same merged, provisional and blocked tasks and the same open questions, skip this and only return the summary.
+1. Write REPORT.md: tasks merged, provisional (waiting on Justin), blocked (with the reason, the PR link, and the tasks each one holds up), and waiting for a local run; open questions; the output of `npm run routing:report` when the Routing Ledger has 10 more `routed` rows than at the last checkpoint (specs/11 §11.4), and for an `adjust` verdict an Open Question in PROGRESS.md with the numbers; the records gaps from `npm run retro:check` once it exists (specs/11 §12.6); anything a gate keeps flagging. Commit it through a `chore/report-<YYYY-MM-DD>` PR and merge it after CI. Scheduled runs come every few hours, so if REPORT.md on `integration` already lists the same merged, provisional and blocked tasks and the same open questions, skip this and only return the summary.
 2. If every task is `merged` or `provisional`, and no PR from `integration` into `main` is open, open one titled "Release: integration into main", with REPORT.md's summary as its body, and assign it to Justin.
 
 ## Summary

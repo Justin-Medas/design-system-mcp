@@ -67,6 +67,8 @@
 | FR-062 | LLM eval judge and runner | G | todo | FR-060, FR-061 | agent | | 0 |
 | FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-062 | human | | 0 |
 | FR-064 | README and client setup docs | H | todo | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | | 0 |
+| FR-065 | Builder routing score and report scripts | A | todo | FR-001 | agent | | 0 |
+| FR-066 | Retro records completeness check | A | todo | FR-001 | agent | | 0 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
@@ -122,6 +124,36 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 - **PQ-16** The `evals-llm` job is enforced as soon as `evals/llm/run.ts` exists (specs/11 §3), so every qualifying PR runs a paid live eval, and a hard fail fails the PR, even before the baseline exists (specs/03 §5; OQ-2). Options: (a) FR-062 waits for all tools, the whole validator and the snapshot, but not the patterns (the plan assumes this); (b) keep the job bootstrapped until `specs/baselines/llm-eval-baseline.json` exists (spec change); (c) FR-062 also waits for the patterns, which makes a chain of 5. **Answer (Justin, 2026-12-12):** (b). specs/11 §3 keeps `evals-llm` and the nightly eval bootstrapped until the baseline exists. FR-062 now depends only on FR-060 and FR-061.
 - **PQ-17** Visual-Changes PRs and the CI wait (specs/10 §6; .claude/commands/run-next-task.md step 4): the orchestrator waits for CI and counts failures before it adds `update-baselines` in step 4.3. FR-055's PR (the first baselines) fails the visual job until the workflow has run, which can count toward the three-failure escalation. Options: (a) add the label before waiting on CI; (b) do not count visual failures until the baselines are updated. Code-owned path (.claude/). Needed before FR-055. **Answer (Justin, 2026-12-12):** (a). run-next-task now adds the label before it waits on CI.
 - **PQ-18** The baseline task FR-063 vs the builder prompt (specs/03 §5): .claude/agents/builder.md forbids running `npm run eval:llm` and touching specs/, and run-next-task never merges `spec-change` PRs, so the task's PROGRESS.md entry is not added at merge time. Options: (a) Justin runs the eval and opens the PR; (b) amend builder.md for this one task; (c) a `workflow_dispatch` job that runs the eval and uploads the baseline as an artifact. Needed before FR-063. **Answer (Justin, 2026-12-12):** (a). Justin runs FR-063 (specs/03 §5); its file has a Runner section and the loop skips it.
+
+## Routing Ledger
+(One row per merged task, added with its PROGRESS.md change. Source `backfill` rows are the baseline in specs/baselines/builder-routing-backtest.md. FR-014 has Rounds `n/a`: its PR has no reviewer comment, so reports skip it. Rules: specs/11 §11.)
+
+| ID | PR | Builder | Score | Tier | Rounds | Needs human | Source |
+|----|----|---------|-------|------|--------|-------------|--------|
+| FR-001 | #9 | sonnet | 2 | medium | 1 | no | backfill |
+| FR-002 | #16 | haiku | 5 | high | 2 | no | backfill |
+| FR-003 | #17 | haiku | 0 | low | 2 | no | backfill |
+| FR-004 | #13 | haiku | 1 | low | 2 | no | backfill |
+| FR-005 | #10 | sonnet | 5 | high | 2 | no | backfill |
+| FR-006 | #11 | sonnet | 0 | low | 2 | no | backfill |
+| FR-007 | #14 | haiku | 1 | low | 2 | no | backfill |
+| FR-008 | #18 | haiku | 1 | low | 2 | no | backfill |
+| FR-009 | #19 | haiku | 1 | low | 2 | no | backfill |
+| FR-010 | #15 | haiku | 0 | low | 1 | no | backfill |
+| FR-011 | #20 | haiku | 5 | high | 2 | no | backfill |
+| FR-014 | #21 | haiku | 1 | low | n/a | no | backfill |
+| FR-015 | #23 | haiku | 1 | low | 2 | no | backfill |
+| FR-016 | #33 | haiku | 2 | medium | 2 | no | backfill |
+| FR-018 | #27 | haiku | 4 | high | 3 | no | backfill |
+| FR-019 | #32 | haiku | 4 | high | 3 | no | backfill |
+| FR-030 | #35 | haiku | 3 | medium | 2 | no | backfill |
+| FR-031 | #40 | haiku | 3 | medium | 2 | no | backfill |
+| FR-032 | #41 | haiku | 1 | low | 2 | no | backfill |
+| FR-033 | #31 | haiku | 1 | low | 2 | no | backfill |
+| FR-034 | #34 | haiku | 3 | medium | 2 | no | backfill |
+| FR-047 | #42 | haiku | 2 | medium | 1 | no | backfill |
+| FR-048 | #43 | haiku | 1 | low | 2 | no | backfill |
+| FR-049 | #44 | haiku | 3 | medium | 1 | no | backfill |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)

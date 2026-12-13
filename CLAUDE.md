@@ -11,7 +11,7 @@ Goal: a local MCP server (TypeScript, stdio) that gives engineers working in Cla
 
 ## Roles
 - Orchestrator (Opus): runs /run-next-task, hourly (up to 6 tasks a run) through .github/workflows/claude.yml or by hand. Picks the next ready task, delegates, merges. Never writes feature code itself.
-- builder (Haiku, low effort): implements exactly one requirement with tests and opens a PR. Prompt: .claude/agents/builder.md.
+- builder (Haiku, low effort; Sonnet for `high`-tier tasks, specs/11 §11): implements exactly one requirement with tests and opens a PR. Prompt: .claude/agents/builder.md.
 - reviewer (Opus, fresh context): reviews one PR against its requirement and the specs it cites. Prompt: .claude/agents/reviewer.md.
 - planner (Opus): turns specs into requirement files and PROGRESS.md, and adds fix tasks. Prompt: .claude/agents/planner.md.
 
@@ -32,6 +32,11 @@ Goal: a local MCP server (TypeScript, stdio) that gives engineers working in Cla
 8. Never hand-edit data/components.json or data/tokens.json. Change the generator or curation/ and run `npm run snapshot`.
 9. PROGRESS.md changes only through PRs (specs/11 §10). The orchestrator adds each task's PROGRESS.md entry to its PR just before merging.
 10. Never weaken a gate: no lowered thresholds, excluded files, skipped tests or disabled rules or checks. If a gate blocks you, stop and report it.
+
+## Retro records (details in specs/11 §12)
+- The orchestrator adds each task's row and rework notes to docs/retro/task-log.md in the task's PR. Builders and reviewers do not edit docs/retro/.
+- When Justin answers a question, rejects a task or changes the plan, record it in docs/retro/corrections.md in the PR that applies it.
+- Write `not measured` for anything you cannot measure. Never estimate a cost.
 
 ## Code constraints (details in specs/04)
 - src/ makes no network calls and no LLM calls, and writes nothing to stdout except MCP messages. Log through src/logger.ts (stderr).

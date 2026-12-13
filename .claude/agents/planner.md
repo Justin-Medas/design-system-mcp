@@ -60,6 +60,9 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
+## Routing Ledger
+(One row per merged task: ID, PR, Builder, Score, Tier, Rounds, Needs human, Source. Added by the orchestrator, specs/11 §11.3.)
+
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
 ```
