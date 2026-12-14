@@ -39,6 +39,12 @@ describe("a11y-missing-label", () => {
     ["props attribute not object", "<TextField inputProps={props} />"],
     ["props string attribute", "<TextField InputProps=\"x\" />"],
     ["props object with non aria key", "<TextField slotProps={{ htmlInput: { id: 'x' } }} />"],
+    ["Checkbox in icon attribute of labeled FormControlLabel", '<FormControlLabel label="x" icon={<Checkbox />} />'],
+    ["Checkbox in control of non FormControlLabel MUI parent", '<Button control={<Checkbox />} label="x" />'],
+    ["Slider in control of labeled FormControlLabel", "import { Slider } from '@mui/material';\n<FormControlLabel control={<Slider />} label=\"x\" />"],
+    ["label-like span with htmlFor is not a label", '<div><span htmlFor="q">Name</span><input id="q" /></div>'],
+    ["TextField with type hidden is not exempt", '<TextField type="hidden" />'],
+    ["select with type hidden is not exempt", '<select type="hidden" />'],
   ])("AC-VC-4 a11y-missing-label reported: %s", (_n, code) => {
     const issues = run(code);
     expect(issues).toHaveLength(1);
@@ -74,6 +80,7 @@ describe("a11y-missing-label", () => {
     ["input with id matching FormLabel htmlFor", `${IMPORTS}<div><FormLabel htmlFor="q">Name</FormLabel><input id="q" /></div>`],
     ["select inside a label", "<label>Name <select /></label>"],
     ["textarea inside a label", "<label>Name <textarea /></label>"],
+    ["props htmlInput aria-label beside other keys", "<TextField slotProps={{ htmlInput: { id: 'e', 'aria-label': 'Email' } }} />"],
   ])("AC-VC-4 a11y-missing-label not reported: %s", (_n, code) => {
     expect(run(code)).toEqual([]);
   });

@@ -21,6 +21,8 @@ describe("a11y-icon-button-label", () => {
     ["Tooltip with empty string title", "<Tooltip title={''}><IconButton /></Tooltip>"],
     ["Tooltip not MUI", "<Foo title=\"Delete\"><IconButton /></Foo>"],
     ["IconButton inside a plain element", '<Tooltip title="Delete"><div><IconButton /></div></Tooltip>'],
+    ["IconButton inside a non Tooltip MUI parent with title", '<Button title="Delete"><IconButton /></Button>'],
+    ["IconButton with non-literal expression child", "<IconButton>{icon}</IconButton>"],
   ])("AC-VC-4 a11y-icon-button-label reported: %s", (_n, code) => {
     const issues = run(code);
     expect(issues).toHaveLength(1);
