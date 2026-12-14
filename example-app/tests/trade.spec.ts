@@ -96,15 +96,6 @@ test("FR-052-2 validation, review step and edit", async ({ page }) => {
     "aria-pressed",
     "false",
   );
-  await side.getByRole("button", { name: "Buy" }).click();
-  await expect(side.getByRole("button", { name: "Buy" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect(side.getByRole("button", { name: "Sell" })).toHaveAttribute(
-    "aria-pressed",
-    "false",
-  );
 
   await quantity.fill("0");
   await quantity.blur();
@@ -138,7 +129,7 @@ test("FR-052-2 validation, review step and edit", async ({ page }) => {
   await review.click();
   await expect(page.getByText("Symbol: ACME", { exact: true })).toBeVisible();
   await expect(
-    page.getByText("Order side: Buy", { exact: true }),
+    page.getByText("Order side: Sell", { exact: true }),
   ).toBeVisible();
   await expect(page.getByText("Quantity: 10", { exact: true })).toBeVisible();
   await expect(
@@ -152,6 +143,10 @@ test("FR-052-2 validation, review step and edit", async ({ page }) => {
   await page.getByRole("button", { name: "Edit" }).click();
   await expect(page.getByRole("textbox", { name: "Symbol" })).toHaveValue(
     "ACME",
+  );
+  await expect(side.getByRole("button", { name: "Sell" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
   );
   await expect(quantity).toHaveValue("10");
   await expect(page.getByRole("combobox", { name: "Order type" })).toHaveText(
@@ -200,6 +195,10 @@ test("FR-052-3 limit order body includes the price as a number", async ({
   await expect(page.getByTestId("screen-ready")).toBeVisible();
 
   await page.getByRole("textbox", { name: "Symbol" }).fill("ACME");
+  await page
+    .getByRole("group", { name: "Order side" })
+    .getByRole("button", { name: "Sell" })
+    .click();
   await page.getByRole("spinbutton", { name: "Quantity" }).fill("10");
   await page.getByRole("combobox", { name: "Order type" }).click();
   await page.getByRole("option", { name: "Limit" }).click();
@@ -214,7 +213,7 @@ test("FR-052-3 limit order body includes the price as a number", async ({
   await page.getByRole("button", { name: "Place order" }).click();
   expect((await limitRequest).postDataJSON()).toEqual({
     symbol: "ACME",
-    side: "Buy",
+    side: "Sell",
     quantity: 10,
     type: "Limit",
     price: 25.5,
