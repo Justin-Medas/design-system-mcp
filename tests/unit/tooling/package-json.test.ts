@@ -24,7 +24,7 @@ describe("package.json", () => {
       expect(v).toMatch(/^\d+\.\d+\.\d+$/);
     }
     expect(Object.keys(pkg.devDependencies).sort()).toEqual([
-      "@emotion/react", "@emotion/styled", "@mui/icons-material", "@mui/material",
+      "@anthropic-ai/sdk", "@emotion/react", "@emotion/styled", "@mui/icons-material", "@mui/material",
       "@stryker-mutator/core", "@stryker-mutator/vitest-runner", "@types/node",
       "@types/react", "@types/react-dom", "eslint", "fast-check", "react", "react-dom",
       "tsx", "typescript", "typescript-eslint", "vitest",
