@@ -15,7 +15,7 @@
 | FR-010 | Token fixtures | A | merged | FR-005 | agent | #15 | 1 |
 | FR-011 | Pattern schema and pattern fixtures | A | merged | FR-004, FR-005, FR-006, FR-007 | agent | #20 | 2 |
 | FR-012 | validate_code result schema and code fixtures | A | merged | FR-010 | agent | #46 | 2 |
-| FR-013 | Validator parser, AST walker and style-value traversal | A | todo | FR-012 | agent | | 0 |
+| FR-013 | Validator parser, AST walker and style-value traversal | A | merged | FR-012 | agent | #57 | n/a |
 | FR-014 | Data loader, integrity checks and indexes | A | merged | FR-009, FR-010, FR-011 | agent | #21 | 0 |
 | FR-015 | Tool errors and input-error mapping | A | merged | FR-001 | agent | #23 | 2 |
 | FR-016 | Server, registry and dispatcher | A | merged | FR-003, FR-014, FR-015 | agent | #33 | 2 |
@@ -167,9 +167,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-017 | #55 | haiku | 2 | 1 | no | routed |
 | FR-021 | #59 | sonnet | 5 | 1 | no | routed |
 | FR-022 | #62 | sonnet | 6 | 2 | yes | routed |
+| FR-013 | #57 | haiku | 2 | n/a | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-013 (#57): `src/validate/parse.ts` parses TSX into an AST or one `parse-error` issue and never throws; `walk.ts` visits each node once with its ancestors; `style.ts` traverses every specs/06 §8.1 style-value form and gives the literal-string helper.
+  The commit (2fb8fbc) came from an earlier loop run that stopped without a PR; Justin kept it and waived the size limit for FR-013 only (OQ-9). Mutation 89.93%.
+  Merged by Justin directly, with no reviewer run and no escalation comment, so Rounds is `n/a` and the builder is Haiku (commit trailer); this entry records it after the fact.
 
 - 2026-12-13 FR-022 (#62): `scripts/snapshot/props.ts` `extractProps(checker, propsType, location)` returns a component's props (sorted, keys in specs/05 §1.2 order), DOM attribute sets and slots per specs/08 §4.2 to §4.5 and §4.7; `mergeDomAttributeSets` builds the sorted, unique top-level record.
   Round 1 made the tests bite (exact §7.1 values, the 500 and 300 cuts, InputBase deprecation, the outside-MUI fallback, TextField's slots) and cut every `type` at 300; round 2 asked for §1.2 key order.
