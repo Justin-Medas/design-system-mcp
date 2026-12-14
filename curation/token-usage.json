@@ -1,0 +1,28 @@
+{
+  "$schema": "../schemas/token-usage.schema.json",
+  "rules": [
+    { "match": "palette.common.*", "usage": "Pure black and white, for content that must not change with the theme mode." },
+    { "match": "palette.*.main", "usage": "Main color of this palette role, for filled buttons, links, icons and focused inputs." },
+    { "match": "palette.*.light", "usage": "Lighter variant of this palette role, for hover and secondary emphasis." },
+    { "match": "palette.*.dark", "usage": "Darker variant of this palette role, for hover and pressed states." },
+    { "match": "palette.*.contrastText", "usage": "Text and icon color to place on the main color of this palette role." },
+    { "match": "palette.*Channel", "usage": "Channel triplet of a palette color, for building rgba values in CSS variables." },
+    { "match": "palette.grey.*", "usage": "Neutral grey scale, for borders, disabled surfaces and subtle backgrounds." },
+    { "match": "palette.text.*", "usage": "Text colors for primary, secondary and disabled copy on surfaces." },
+    { "match": "palette.divider", "usage": "Color for divider lines and borders between sections." },
+    { "match": "palette.background.*", "usage": "Page and surface background colors; use Paper for raised surfaces." },
+    { "match": "palette.action.*", "usage": "Interaction state colors: hover, selected, disabled and focus overlays." },
+    { "match": "palette.*", "usage": "Theme palette color; read it through the sx color props or theme.palette." },
+    { "match": "spacing(*)", "usage": "Spacing step in pixels; use sx numbers or theme.spacing instead of literal pixels." },
+    { "match": "typography.h*", "usage": "Heading variant typography; set it with the Typography variant prop." },
+    { "match": "typography.subtitle*", "usage": "Subtitle variant typography; set it with the Typography variant prop." },
+    { "match": "typography.body*", "usage": "Body text variant typography; set it with the Typography variant prop." },
+    { "match": "typography.button.*", "usage": "Button label typography, applied by Button and other button components." },
+    { "match": "typography.caption.*", "usage": "Caption typography for small helper and supporting text." },
+    { "match": "typography.overline.*", "usage": "Overline typography for small uppercase labels above content." },
+    { "match": "typography.*", "usage": "Global typography setting such as font family, base size or font weight." },
+    { "match": "breakpoints.values.*", "usage": "Minimum viewport width in pixels where this breakpoint starts, for responsive sx values." },
+    { "match": "shape.*", "usage": "Default border radius in pixels, used by Paper, Button, Card and inputs." },
+    { "match": "shadows.*", "usage": "Elevation shadow; prefer the Paper or Card elevation prop over setting boxShadow." }
+  ]
+}
