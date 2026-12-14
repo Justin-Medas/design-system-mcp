@@ -54,7 +54,7 @@
 | FR-049 | Mock API | F | merged | FR-047 | agent | #44 | 1 |
 | FR-050 | Login screen | F | merged | FR-048, FR-049 | agent | #80 | 1 |
 | FR-051 | Accounts screen | F | merged | FR-048, FR-049 | agent | #81 | 2 |
-| FR-052 | Trade screen | F | todo | FR-048, FR-049 | agent | | 0 |
+| FR-052 | Trade screen | F | merged | FR-048, FR-049 | agent | #85 | 3 |
 | FR-053 | Transactions screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-054 | Dashboard screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-055 | Visual and accessibility tests, first baselines and screen validation | F | todo | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | | 0 |
@@ -82,6 +82,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 
 - FR-053: waits for OQ-14 (no source for the transaction Category). Holds up FR-055.
 - FR-054: waits for OQ-15 (holdings have no day change; allocation is by ticker, not asset class). Holds up FR-055.
+- FR-060: waits for OQ-16 (no prices for the LLM eval price table). Holds up FR-062, and through it FR-063.
 - FR-028: waits for OQ-13 (the generator gives Autocomplete no props). Holds up FR-029, FR-035, FR-036, FR-037, FR-038, FR-039, FR-055, FR-057, and through them FR-058, FR-059 and FR-063.
 
 ## Open Questions
@@ -90,6 +91,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 - **OQ-13** (raised by the builder on FR-028, 2026-12-14): `npm run snapshot` cannot write `data/` because Autocomplete gets no props. `scripts/snapshot/program.ts:44` (FR-021) writes `export type __Props_<N> = <N>Props;` for every curated component, as specs/08 §3 shows. In MUI 9.6.0 `AutocompleteProps<Value, Multiple, DisableClearable, FreeSolo, ...>` (`node_modules/@mui/material/Autocomplete/Autocomplete.d.ts:159`) has four type parameters with no defaults, so the bare alias is an error type, `extractProps` returns `[]`, and the output fails the schema (`components.3.props: Too small: expected array to have >=1 items`). The other 67 components extract props. FR-021's problem check did not catch it. Options: (a) specs/08 §3 gives generic props types explicit type arguments (for example `AutocompleteProps<unknown, boolean | undefined, boolean | undefined, boolean | undefined>`), with a fix task for FR-021's `program.ts`, and FR-021 reports a props type that resolves to an error type as a problem; (b) drop Autocomplete from the curated list (specs/08 §2 needs this question to be answered). The builder discarded its local work (`scripts/generate-snapshot.ts`, about 90 lines, and the `snapshot` and `snapshot:check` scripts) and pushed nothing. Needed before FR-028.
 - **OQ-14** (raised by the builder on FR-053, 2026-12-14): FR-053-1 and specs/09 §2.4 need a Category (Chip) column on the Transactions screen, but the `Transaction` type in specs/10 §3 and `example-app/src/api.ts` (FR-049) is `{ id, date, description, amount }`, and `example-app/src/mocks/data.ts` has no category. FR-053's Scope lists only `TransactionsScreen.tsx` and `tests/transactions.spec.ts`. Options: (a) add `category` to `Transaction` in specs/10 §3, `api.ts` and the mock rows, and add those files to FR-053's Scope (builder recommends this); (b) derive the category in the screen from the description with a fixed map (invents a mapping no spec gives); (c) a fixed placeholder Chip such as "Uncategorized". Also unspecified: the text of the visible result count (builder proposes "N transactions") and the Amount sign format (builder proposes `formatCurrency`, giving "-$5.00"). The builder pushed nothing. Needed before FR-053.
 - **OQ-15** (raised by the builder on FR-054, 2026-12-14): two gaps between FR-054 and the merged data. (1) FR-054-2 and specs/09 §2.5 need a per-holding "Day change" column, but `Holding` in `example-app/src/api.ts` (FR-049) is `{ symbol, name, quantity, price, value }` and the mock holdings have no day change (specs/10 §3 gives day change only for the whole portfolio). Options: (a) add `dayChange` to `Holding` in specs/10 §3, `api.ts` and `mocks/data.ts`, and add those files to FR-054's Scope; (b) show an em dash in that column; (c) drop the column from specs/09 §2.5 and FR-054-2. (2) FR-054-3 and specs/09 §2.5 want one LinearProgress per asset class (`aria-valuetext` such as `Stocks 62%`), but `allocation` in the mock data is keyed by ticker (ACME 32%, GLBX 12%, ...). Options: (a) label the bars by the allocation `label` as given (tickers) and change the example in FR-054-3 (builder's choice); (b) change the mock allocation to asset classes. Also unspecified: the sign format for FR-054-1 (builder proposes a leading "+" for gains, "-" for losses, ArrowUpward/ArrowDownward with `aria-hidden`). The builder pushed nothing. Needed before FR-054.
+- **OQ-16** (raised by the builder on FR-060, 2026-12-14): FR-060 puts in `evals/llm/config.json` "the price table that specs/03 §3.7 uses", but specs/03 §3.7 gives no prices. The only prices in the specs are in specs/12 ADR-23 (Haiku 5.5 $0.10 / $0.50, Sonnet 5.5 $2 / $10 per million input / output tokens). There is no price for Opus 5.5 (the judge) and none for cache reads or writes, and the builder must not invent prices. Options: (a) Justin gives the Sonnet 5.5, Opus 5.5 and cache prices in specs/03 §3.7; (b) leave the price table out of FR-060 and add it with the task that reports cost (FR-062); (c) ship the table with the models listed and prices `null`, so the report says `not measured`. The builder pushed nothing. Needed before FR-060.
 
 ## Answered Questions
 
@@ -189,9 +191,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-045 | #73 | haiku | 3 | 2 | yes | routed |
 | FR-024 | #76 | haiku | 2 | 2 | yes | routed |
 | FR-051 | #81 | haiku | 2 | 2 | no | routed |
+| FR-052 | #85 | haiku | 3 | 3 | yes | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-052 (#85): `example-app/src/screens/TradeScreen.tsx` renders the trade pattern of specs/09 §2.3 as a two-step Stepper: Symbol (uppercased), an exclusive "Order side" toggle, Quantity, a Market/Limit/Stop Select and a `$` price field only for Limit and Stop, then a review summary with Edit and Place order, which posts to `/api/orders` and focuses the success Alert.
+  `example-app/tests/trade.spec.ts` covers FR-052-1 to FR-052-3, including validation errors and the exact POST bodies of a Market Buy and a Limit Sell.
+  CI failed once: the FR-047-1 routing test expected the exact text "Trade", so it now uses `toContainText`. Rounds 1 and 2 asked for tests that bite; escalated after round 2 (reopened Sell finding), which Justin's session fixed in d3e2042; round 3 approved. No mutation score: Stryker covers only root `src/`.
 
 - 2026-12-14 FR-051 (#81): `example-app/src/screens/AccountsScreen.tsx` renders the account overview pattern of specs/09 §2.2: an `h1` "Accounts" with the total balance, and one card per account with the masked number (`Account ending in 1234`), current balance, available balance as secondary text, and "View details" and "Transfer" buttons named with the account.
   Skeletons show while loading; `example-app/tests/accounts.spec.ts` covers FR-051-1 to FR-051-3 (cards, balances by role, button names and navigation, two per row from md).
