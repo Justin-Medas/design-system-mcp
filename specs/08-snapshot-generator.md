@@ -94,7 +94,7 @@ From the JSDoc on the default export of `@mui/material/<N>` (follow the import a
 
 ### 4.7 Slots
 
-If the component has a `slots` prop: the property names of its non-nullable type, each with its JSDoc description (same rules as §4.5), sorted by name. Otherwise `[]`.
+If the component has a `slots` prop: the property names of its non-nullable type, each with its JSDoc description (same rules as §4.5, except the cut is at 300 characters, 299 plus `…`, the `05` §1.3 limit), sorted by name. Otherwise `[]`.
 
 ### 4.8 Curation merge
 

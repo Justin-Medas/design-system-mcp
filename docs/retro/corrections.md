@@ -20,6 +20,7 @@ Full text and answers: PROGRESS.md "Answered Questions".
 | OQ-8 | builder (FR-016) | 2026-12-13 | specs/04 §5.3 registers tools/call with the server's own request schema so non-object arguments get INVALID_INPUT with field (root), and says FR-016 | C |
 | OQ-9 | builder (FR-013) | 2026-12-13 | origin/task/FR-013-validator-parser-walker-style already has a commit with no PR (2fb8fbc, claude[bot], 2026-12-13 20:17 UTC, from an earlier run th | E |
 | OQ-10 | builder (FR-020) | 2026-12-13 | the builder stopped before opening a PR because the diff is 461 added lines (scripts/snapshot/cli.ts 188, tests/unit/scripts/generator-cli.test.ts 272, p | D |
+| OQ-11 | reviewer (FR-022) | 2026-12-13 | slot description limits conflict. | D |
 | PQ-1 | planner | 2026-12-12 | Fixture JSON formatting vs the 300-line task size (specs/05 intro and §7; planner size rule). | D |
 | PQ-2 | planner | 2026-12-12 | The typecheck script of specs/11 §1 (... | C |
 | PQ-3 | planner | 2026-12-12 | No task depends on the CI task FR-018, so the orchestrator (run-next-task step 3.1, lowest ready ID) may build it only after other ready Track A tasks | E |
