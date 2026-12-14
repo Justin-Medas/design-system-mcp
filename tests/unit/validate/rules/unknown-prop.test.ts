@@ -28,12 +28,30 @@ describe("unknown-prop", () => {
     ["ref", "<Button ref={r} />"],
     ["sx", "<Button sx={{}} />"],
     ["polymorphic component", "import { Link } from 'x';\n<Button component={Link} colour=\"x\" />"],
-    ["uncurated MUI export", "import { styled } from '@mui/material';\n<Styled colour=\"x\" />"],
+    ["uncurated MUI export", "import { Paper } from '@mui/material';\n<Paper colour=\"x\" />"],
     ["local component named Button", "function Button() { return null; }\n<Button colour=\"x\" />"],
     ["spread attribute only", "<Button {...p} />"],
     ["namespaced attribute", "<Button xlink:href=\"x\" />"],
+    ["unknown aria name is still not reported", "<Button aria-foo=\"x\" />"],
   ])("AC-VC-4 unknown-prop not reported: %s", (_n, code) => {
     expect(run(code)).toEqual([]);
+  });
+
+  it("FR-042-1 key, ref, children and aria-* are allowed without AriaAttributes", () => {
+    const props = [...(data.indexes.propsByComponent.get("Button")?.keys() ?? [])];
+    const narrow = {
+      ...data,
+      indexes: {
+        ...data.indexes,
+        allowedAttributes: new Map([["Button", new Set(props)]]),
+      },
+    };
+    const issues = validate(
+      "<Button key=\"a\" ref={r} children=\"x\" aria-foo=\"y\" colour=\"z\" />",
+      narrow,
+      [unknownProp],
+    ).issues;
+    expect(issues.map((i) => i.message)).toEqual(["Button does not accept prop 'colour'."]);
   });
 
   it("FR-042-1 position, message and fix", () => {

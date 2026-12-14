@@ -24,7 +24,10 @@ describe("invalid-variant", () => {
     ["allowed value", "<Button variant=\"text\" />"],
     ["prop without values", "<Button label=\"x\" />"],
     ["template with expression", "<Button variant={`${v}`} />"],
-    ["uncurated MUI export", "import { styled } from '@mui/material';\n<Styled variant=\"big\" />"],
+    ["uncurated MUI export", "import { Paper } from '@mui/material';\n<Paper variant=\"big\" />"],
+    ["spread attribute", "<Button {...p} variant=\"text\" />"],
+    ["valueless attribute", "<Button variant />"],
+    ["namespaced attribute", "<Button xlink:href=\"x\" />"],
     ["local component named Button", "function Button() { return null; }\n<Button variant=\"big\" />"],
   ])("AC-VC-4 invalid-variant not reported: %s", (_n, code) => {
     expect(run(code)).toEqual([]);

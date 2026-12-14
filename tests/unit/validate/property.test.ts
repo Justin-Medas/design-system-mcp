@@ -34,6 +34,8 @@ corpus.push(
   "<Button variant={`big`}>Go</Button>",
   '<Button size="huge">Go</Button>',
   "<Button component={Link} colour=\"x\" />",
+  "<Button {...p} variant=\"text\" />",
+  "<Button variant />",
 );
 
 interface Edit {
