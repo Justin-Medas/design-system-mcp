@@ -4,6 +4,7 @@ import {
   getDefaultEnvironment,
   StdioClientTransport,
 } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { typecheckFiles } from "../../tests/helpers/tsc-sandbox.js";
@@ -44,6 +45,7 @@ export interface McpToolClient {
 }
 
 export interface BuildInput {
+  caseId: string;
   prompt: string;
   systemPrompt: string;
   config: BuilderConfig;
@@ -161,7 +163,14 @@ async function converse(input: BuildInput): Promise<Conversation> {
   }
 }
 
-async function checkCode(mcp: McpToolClient, code: string): Promise<Outcome> {
+// A second file imports the default export. tsc reports TS1192 there when Screen has no default export.
+const DEFAULT_EXPORT_CHECK = "import Screen from './Screen';\nvoid Screen;\n";
+
+async function checkCode(
+  mcp: McpToolClient,
+  caseId: string,
+  code: string,
+): Promise<Outcome> {
   const result = await mcp.callTool({
     name: "validate_code",
     arguments: { code },
@@ -177,10 +186,20 @@ async function checkCode(mcp: McpToolClient, code: string): Promise<Outcome> {
   ) {
     return { status: "hard-fail", reason: "validation" };
   }
-  const diagnostics = await typecheckFiles({ "Screen.tsx": code });
+  const sandboxFile = path.join(
+    root,
+    ".cache",
+    "eval-sandbox",
+    caseId,
+    "Screen.tsx",
+  );
+  await mkdir(path.dirname(sandboxFile), { recursive: true });
+  await writeFile(sandboxFile, code);
+  const diagnostics = await typecheckFiles({
+    "Screen.tsx": code,
+    "check.ts": DEFAULT_EXPORT_CHECK,
+  });
   if (Object.values(diagnostics).flat().length > 0)
-    return { status: "hard-fail", reason: "typecheck" };
-  if (!/\bexport\s+default\b/.test(code))
     return { status: "hard-fail", reason: "typecheck" };
   return { status: "pass", code };
 }
@@ -196,5 +215,5 @@ export async function buildCase(input: BuildInput): Promise<Outcome> {
     return { status: "hard-fail", reason: "turn-limit" };
   const code = lastTsxBlock(conversation.text);
   if (code === undefined) return { status: "hard-fail", reason: "no-code" };
-  return checkCode(input.mcp, code);
+  return checkCode(input.mcp, input.caseId, code);
 }

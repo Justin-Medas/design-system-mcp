@@ -1,5 +1,7 @@
 import type Anthropic from "@anthropic-ai/sdk";
-import { describe, expect, it } from "vitest";
+import { rm, readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   buildCase,
   lastTsxBlock,
@@ -82,6 +84,14 @@ const config: BuilderConfig = {
 const GOOD = "export default function Screen() {\n  return null;\n}\n";
 const withCode = (code: string): string =>
   "Here it is.\n\n```tsx\n" + code + "```\n";
+const CASE_ID = "test-case";
+const sandboxDir = fileURLToPath(
+  new URL(`../../../.cache/eval-sandbox/${CASE_ID}`, import.meta.url),
+);
+
+afterEach(async () => {
+  await rm(sandboxDir, { recursive: true, force: true });
+});
 
 function run(
   replies: Reply[],
@@ -90,6 +100,7 @@ function run(
   const stub = anthropicStub(replies);
   const mcp = options.mcp ?? mcpStub([]);
   const outcome = buildCase({
+    caseId: CASE_ID,
     prompt: "Build a login screen.",
     systemPrompt: "SYS",
     config: { ...config, maxTurns: options.maxTurns ?? config.maxTurns },
@@ -179,6 +190,27 @@ describe("AC-EVAL-2 hard fails", () => {
     const named = "export function Screen() {\n  return null;\n}\n";
     const { outcome } = run([message("end_turn", withCode(named))]);
     expect(await outcome).toEqual({ status: "hard-fail", reason: "typecheck" });
+  });
+
+  it("AC-EVAL-2 hard fail typecheck when only a comment says export default", async () => {
+    const commented =
+      "// TODO export default later\nexport function Screen() {\n  return null;\n}\n";
+    const { outcome } = run([message("end_turn", withCode(commented))]);
+    expect(await outcome).toEqual({ status: "hard-fail", reason: "typecheck" });
+  });
+
+  it("AC-EVAL-2 an export specifier named default passes", async () => {
+    const specifier =
+      "function Screen() {\n  return null;\n}\nexport { Screen as default };\n";
+    const { outcome } = run([message("end_turn", withCode(specifier))]);
+    expect(await outcome).toEqual({ status: "pass", code: specifier });
+  });
+
+  it("AC-EVAL-2 writes the extracted code to the eval sandbox before the checks", async () => {
+    const { outcome } = run([message("end_turn", withCode(GOOD))]);
+    expect(await outcome).toEqual({ status: "pass", code: GOOD });
+    const written = await readFile(`${sandboxDir}/Screen.tsx`, "utf8");
+    expect(written).toBe(GOOD);
   });
 
   it("AC-EVAL-2 a refusal is retried once, then the case is inconclusive", async () => {
