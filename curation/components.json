@@ -1,6 +1,65 @@
 {
   "$schema": "../schemas/curation.schema.json",
   "components": {
+    "Alert": {
+      "category": "feedback",
+      "summary": "Shows a short message that reports the outcome of an action or the state of the page.",
+      "keywords": [
+        "notification",
+        "banner",
+        "message",
+        "warning"
+      ],
+      "a11yNotes": [
+        "Set severity so the meaning of the Alert is clear, and write the message so it reads correctly without the icon or the color.",
+        "An Alert with an action or onClose control needs that control to have an accessible name, such as an IconButton with aria-label."
+      ],
+      "examples": [
+        {
+          "title": "Success and dismissible error alerts",
+          "code": "import { Alert, AlertTitle, IconButton, Stack } from '@mui/material';\nimport CloseIcon from '@mui/icons-material/Close';\n\nexport default function Example() {\n  return (\n    <Stack spacing={2}>\n      <Alert severity=\"success\">Payment received. The balance was updated.</Alert>\n      <Alert\n        severity=\"error\"\n        action={\n          <IconButton aria-label=\"Close alert\" color=\"inherit\" size=\"small\">\n            <CloseIcon fontSize=\"inherit\" />\n          </IconButton>\n        }\n      >\n        <AlertTitle>Transfer failed</AlertTitle>\n        The destination account is closed.\n      </Alert>\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "AlertTitle": {
+      "category": "feedback",
+      "summary": "Adds a bold heading inside an Alert above its message.",
+      "keywords": [
+        "heading",
+        "alert heading",
+        "title"
+      ],
+      "a11yNotes": [
+        "Put AlertTitle directly inside Alert so the heading is announced together with the message.",
+        "Keep the title short and do not repeat it word for word in the message text."
+      ],
+      "examples": [
+        {
+          "title": "Alert with a title",
+          "code": "import { Alert, AlertTitle } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Alert severity=\"warning\">\n      <AlertTitle>Limit reached</AlertTitle>\n      You can send up to five transfers a day from this account.\n    </Alert>\n  );\n}"
+        }
+      ]
+    },
+    "AppBar": {
+      "category": "surfaces",
+      "summary": "Shows a bar across the top of the page that holds the product name, navigation and key actions.",
+      "keywords": [
+        "header",
+        "top bar",
+        "navigation bar",
+        "app header"
+      ],
+      "a11yNotes": [
+        "Keep the default header element of AppBar so screen reader users can jump to the banner landmark.",
+        "Give every icon-only button in an AppBar an aria-label that names its action, such as Open navigation menu."
+      ],
+      "examples": [
+        {
+          "title": "Static app bar with a menu button",
+          "code": "import { AppBar, IconButton, Toolbar, Typography } from '@mui/material';\nimport MenuIcon from '@mui/icons-material/Menu';\n\nexport default function Example() {\n  return (\n    <AppBar position=\"static\" color=\"primary\">\n      <Toolbar>\n        <IconButton edge=\"start\" color=\"inherit\" aria-label=\"Open navigation menu\" sx={{ mr: 2 }}>\n          <MenuIcon />\n        </IconButton>\n        <Typography variant=\"h6\" component=\"div\" sx={{ flexGrow: 1 }}>\n          Portfolio\n        </Typography>\n      </Toolbar>\n    </AppBar>\n  );\n}"
+        }
+      ]
+    },
     "Avatar": {
       "category": "data-display",
       "summary": "Represents a person or account with a picture, initials or an icon.",
@@ -39,6 +98,81 @@
         }
       ]
     },
+    "Card": {
+      "category": "surfaces",
+      "summary": "Groups related content, such as one account or one transaction, into a single bordered or raised box.",
+      "keywords": [
+        "panel",
+        "tile",
+        "container",
+        "box"
+      ],
+      "a11yNotes": [
+        "If the whole Card is a link or button, use CardActionArea for the click target so it is keyboard operable.",
+        "Give each Card a heading, through CardHeader or a Typography heading, so screen reader users can navigate to it."
+      ],
+      "examples": [
+        {
+          "title": "Account summary card",
+          "code": "import { Button, Card, CardActions, CardContent, CardHeader, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Card variant=\"outlined\">\n      <CardHeader title=\"Checking account\" subheader=\"Ending in 4821\" />\n      <CardContent>\n        <Typography variant=\"h5\" component=\"p\">$4,210.55</Typography>\n        <Typography variant=\"body2\" color=\"text.secondary\">Available balance</Typography>\n      </CardContent>\n      <CardActions>\n        <Button size=\"small\">View transactions</Button>\n      </CardActions>\n    </Card>\n  );\n}"
+        }
+      ]
+    },
+    "CardActions": {
+      "category": "surfaces",
+      "summary": "Holds the buttons of a Card, aligned along its bottom edge.",
+      "keywords": [
+        "card buttons",
+        "card footer",
+        "card actions"
+      ],
+      "a11yNotes": [
+        "Give each button in CardActions a label that names both the action and the item, such as Edit savings goal, when several Cards repeat the same button."
+      ],
+      "examples": [
+        {
+          "title": "Card with two actions",
+          "code": "import { Button, Card, CardActions, CardContent, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Card variant=\"outlined\">\n      <CardContent>\n        <Typography>Savings goal: $12,000</Typography>\n      </CardContent>\n      <CardActions>\n        <Button size=\"small\" color=\"primary\">Edit savings goal</Button>\n        <Button size=\"small\" color=\"error\">Remove savings goal</Button>\n      </CardActions>\n    </Card>\n  );\n}"
+        }
+      ]
+    },
+    "CardContent": {
+      "category": "surfaces",
+      "summary": "Holds the main body content of a Card with the standard padding.",
+      "keywords": [
+        "card body",
+        "card text",
+        "padding"
+      ],
+      "a11yNotes": [
+        "Use real heading elements or Typography variants inside CardContent rather than bold text, so the structure reaches assistive technology."
+      ],
+      "examples": [
+        {
+          "title": "Card body with a heading",
+          "code": "import { Card, CardContent, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Card variant=\"outlined\">\n      <CardContent>\n        <Typography variant=\"h6\" component=\"h2\">Upcoming payments</Typography>\n        <Typography variant=\"body2\" color=\"text.secondary\">Three payments are scheduled this week.</Typography>\n      </CardContent>\n    </Card>\n  );\n}"
+        }
+      ]
+    },
+    "CardHeader": {
+      "category": "surfaces",
+      "summary": "Shows the title, subtitle and optional action at the top of a Card.",
+      "keywords": [
+        "card title",
+        "card heading",
+        "subheader"
+      ],
+      "a11yNotes": [
+        "Keep the CardHeader title short and specific, because screen reader users hear it when they enter the Card.",
+        "Give the icon button in a CardHeader action an aria-label that names what it opens."
+      ],
+      "examples": [
+        {
+          "title": "Header with an options button",
+          "code": "import { Card, CardHeader, IconButton } from '@mui/material';\nimport MoreVertIcon from '@mui/icons-material/MoreVert';\n\nexport default function Example() {\n  return (\n    <Card variant=\"outlined\">\n      <CardHeader\n        title=\"Recent transfers\"\n        subheader=\"Last 30 days\"\n        action={\n          <IconButton aria-label=\"More transfer options\">\n            <MoreVertIcon />\n          </IconButton>\n        }\n      />\n    </Card>\n  );\n}"
+        }
+      ]
+    },
     "Chip": {
       "category": "data-display",
       "summary": "Shows a short label for a status, category or input value that the user can remove or activate.",
@@ -58,6 +192,102 @@
         }
       ]
     },
+    "CircularProgress": {
+      "category": "feedback",
+      "summary": "Shows a circular spinner while work is in progress, either of unknown length or with a known percentage.",
+      "keywords": [
+        "spinner",
+        "loading",
+        "busy",
+        "loader"
+      ],
+      "a11yNotes": [
+        "Give every CircularProgress an aria-label or sit it next to visible text that says what is loading.",
+        "Use a determinate CircularProgress with a value when the percentage is known, instead of an indeterminate spinner."
+      ],
+      "examples": [
+        {
+          "title": "Indeterminate and determinate spinners",
+          "code": "import { CircularProgress, Stack } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack direction=\"row\" spacing={2} sx={{ alignItems: 'center' }}>\n      <CircularProgress aria-label=\"Loading account balances\" />\n      <CircularProgress\n        variant=\"determinate\"\n        value={60}\n        color=\"secondary\"\n        aria-label=\"Upload 60 percent complete\"\n      />\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "Dialog": {
+      "category": "feedback",
+      "summary": "Shows content in a modal layer that must be answered or dismissed before the page can be used.",
+      "keywords": [
+        "modal",
+        "popup",
+        "confirm",
+        "confirmation",
+        "overlay"
+      ],
+      "a11yNotes": [
+        "Give every Dialog an accessible name by setting aria-labelledby to the id of its DialogTitle.",
+        "Provide a visible control that closes the Dialog, such as a Button in DialogActions, and keep the focus trap that MUI sets up."
+      ],
+      "examples": [
+        {
+          "title": "Confirmation dialog",
+          "code": "import { useState } from 'react';\nimport { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';\n\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <Stack sx={{ alignItems: 'flex-start' }}>\n      <Button variant=\"contained\" onClick={() => setOpen(true)}>Delete account</Button>\n      <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby=\"delete-title\">\n        <DialogTitle id=\"delete-title\">Delete this account?</DialogTitle>\n        <DialogContent dividers>\n          <Typography>This removes the account and its history. You cannot undo this.</Typography>\n        </DialogContent>\n        <DialogActions>\n          <Button onClick={() => setOpen(false)}>Cancel</Button>\n          <Button color=\"error\" variant=\"contained\" onClick={() => setOpen(false)}>Delete</Button>\n        </DialogActions>\n      </Dialog>\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "DialogActions": {
+      "category": "feedback",
+      "summary": "Holds the buttons of a Dialog, aligned along its bottom edge.",
+      "keywords": [
+        "dialog buttons",
+        "dialog footer",
+        "confirm buttons"
+      ],
+      "a11yNotes": [
+        "Put the primary action last and give each button a label that names the action, such as Save name instead of OK."
+      ],
+      "examples": [
+        {
+          "title": "Rename dialog actions",
+          "code": "import { Button, Dialog, DialogActions, DialogTitle } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Dialog open onClose={() => undefined} aria-labelledby=\"rename-title\">\n      <DialogTitle id=\"rename-title\">Rename statement</DialogTitle>\n      <DialogActions>\n        <Button>Cancel</Button>\n        <Button variant=\"contained\">Save name</Button>\n      </DialogActions>\n    </Dialog>\n  );\n}"
+        }
+      ]
+    },
+    "DialogContent": {
+      "category": "feedback",
+      "summary": "Holds the main text or form fields of a Dialog, scrolling when it is taller than the screen.",
+      "keywords": [
+        "dialog body",
+        "modal content",
+        "scroll"
+      ],
+      "a11yNotes": [
+        "Put long text in DialogContent so it can scroll without hiding the DialogActions buttons.",
+        "Keep the text in a Dialog short and plain, so the user can decide without reading a long page."
+      ],
+      "examples": [
+        {
+          "title": "Dialog body with dividers",
+          "code": "import { Dialog, DialogContent, DialogTitle, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Dialog open onClose={() => undefined} aria-labelledby=\"terms-title\">\n      <DialogTitle id=\"terms-title\">Account terms</DialogTitle>\n      <DialogContent dividers>\n        <Typography gutterBottom>Transfers settle within one business day.</Typography>\n        <Typography color=\"text.secondary\">Fees are listed on the fee schedule.</Typography>\n      </DialogContent>\n    </Dialog>\n  );\n}"
+        }
+      ]
+    },
+    "DialogTitle": {
+      "category": "feedback",
+      "summary": "Gives a Dialog its heading, rendered as a heading element.",
+      "keywords": [
+        "dialog heading",
+        "modal title",
+        "header"
+      ],
+      "a11yNotes": [
+        "Give DialogTitle an id and point the Dialog aria-labelledby at that id, so screen readers announce the dialog name when it opens."
+      ],
+      "examples": [
+        {
+          "title": "Titled dialog",
+          "code": "import { Dialog, DialogContent, DialogTitle, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Dialog open onClose={() => undefined} aria-labelledby=\"export-title\">\n      <DialogTitle id=\"export-title\">Export transactions</DialogTitle>\n      <DialogContent>\n        <Typography>The file includes the last 90 days of activity.</Typography>\n      </DialogContent>\n    </Dialog>\n  );\n}"
+        }
+      ]
+    },
     "Divider": {
       "category": "data-display",
       "summary": "Separates related content into sections or groups.",
@@ -74,6 +304,25 @@
         {
           "title": "Horizontal and vertical",
           "code": "import { Divider, Stack, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack spacing={2}>\n      <Typography variant=\"subtitle1\">Account</Typography>\n      <Divider />\n      <Stack direction=\"row\" spacing={2} sx={{ height: 24 }}>\n        <Typography variant=\"body2\">Checking</Typography>\n        <Divider orientation=\"vertical\" flexItem />\n        <Typography variant=\"body2\">Savings</Typography>\n      </Stack>\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "LinearProgress": {
+      "category": "feedback",
+      "summary": "Shows a horizontal bar for work in progress, either of unknown length or with a known percentage.",
+      "keywords": [
+        "progress bar",
+        "loading bar",
+        "busy",
+        "percent"
+      ],
+      "a11yNotes": [
+        "Label every LinearProgress with an aria-label or visible text that says what is in progress, because the bar alone does not say what is loading."
+      ],
+      "examples": [
+        {
+          "title": "Determinate and indeterminate bars",
+          "code": "import { LinearProgress, Stack, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack spacing={1}>\n      <Typography variant=\"body2\" color=\"text.secondary\">Importing transactions</Typography>\n      <LinearProgress variant=\"determinate\" value={40} aria-label=\"Importing transactions, 40 percent\" />\n      <LinearProgress color=\"secondary\" aria-label=\"Syncing accounts\" />\n    </Stack>\n  );\n}"
         }
       ]
     },
@@ -169,6 +418,64 @@
         {
           "title": "Primary and secondary text",
           "code": "import { List, ListItem, ListItemText, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <List dense>\n      <ListItem>\n        <ListItemText primary=\"Checking ending 4821\" secondary=\"Available balance\" />\n        <Typography variant=\"body2\">1,240.00</Typography>\n      </ListItem>\n      <ListItem>\n        <ListItemText primary=\"Savings ending 0937\" secondary=\"Interest rate 4.10%\" />\n      </ListItem>\n    </List>\n  );\n}"
+        }
+      ]
+    },
+    "Paper": {
+      "category": "surfaces",
+      "summary": "Provides a plain surface with a border or shadow that groups content on the page.",
+      "keywords": [
+        "surface",
+        "background",
+        "sheet",
+        "elevation"
+      ],
+      "a11yNotes": [
+        "A Paper has no meaning of its own, so give the section it holds a heading, or use a landmark element such as section, when it is a distinct part of the page."
+      ],
+      "examples": [
+        {
+          "title": "Outlined paper with a heading",
+          "code": "import { Paper, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Paper variant=\"outlined\" sx={{ p: 2 }}>\n      <Typography variant=\"h6\" component=\"h2\">Fees</Typography>\n      <Typography variant=\"body2\">Wire fees are charged per transfer.</Typography>\n    </Paper>\n  );\n}"
+        }
+      ]
+    },
+    "Skeleton": {
+      "category": "feedback",
+      "summary": "Shows a grey placeholder shape where content will appear while it loads.",
+      "keywords": [
+        "placeholder",
+        "loading state",
+        "shimmer"
+      ],
+      "a11yNotes": [
+        "Replace a Skeleton with an error message when loading fails, so the user does not wait on a placeholder that will never fill.",
+        "Mark the container that is loading with aria-busy instead of adding one message for each Skeleton."
+      ],
+      "examples": [
+        {
+          "title": "Placeholder for a loading summary",
+          "code": "import { Skeleton, Stack } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack spacing={1} aria-busy=\"true\" aria-label=\"Loading account summary\">\n      <Skeleton variant=\"text\" width=\"40%\" />\n      <Skeleton variant=\"rectangular\" width=\"100%\" height={96} />\n      <Skeleton variant=\"circular\" width={40} height={40} />\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "Snackbar": {
+      "category": "feedback",
+      "summary": "Shows a brief message near the edge of the screen that hides itself after a short time or when dismissed.",
+      "keywords": [
+        "toast",
+        "notification",
+        "snack",
+        "message bar"
+      ],
+      "a11yNotes": [
+        "Use a Snackbar only for messages that need no decision; put anything that needs a choice in a Dialog or an Alert.",
+        "Keep autoHideDuration long enough to read the message, and give any Snackbar action button a clear label."
+      ],
+      "examples": [
+        {
+          "title": "Saved message with an undo action",
+          "code": "import { useState } from 'react';\nimport { Button, Snackbar } from '@mui/material';\n\nexport default function Example() {\n  const [open, setOpen] = useState(true);\n  return (\n    <Snackbar\n      open={open}\n      autoHideDuration={6000}\n      onClose={() => setOpen(false)}\n      message=\"Transaction saved\"\n      anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}\n      action={\n        <Button color=\"secondary\" size=\"small\" onClick={() => setOpen(false)}>\n          Undo\n        </Button>\n      }\n    />\n  );\n}"
         }
       ]
     },
@@ -321,6 +628,25 @@
         {
           "title": "Sortable amount column",
           "code": "import { Table, TableBody, TableCell, TableHead, TableRow, TableSortLabel } from '@mui/material';\nimport { useState } from 'react';\n\nexport default function Example() {\n  const [direction, setDirection] = useState<'asc' | 'desc'>('asc');\n  return (\n    <Table aria-label=\"Transactions\">\n      <TableHead>\n        <TableRow>\n          <TableCell align=\"right\" sortDirection={direction}>\n            <TableSortLabel\n              active\n              direction={direction}\n              onClick={() => setDirection(direction === 'asc' ? 'desc' : 'asc')}\n            >\n              Amount\n            </TableSortLabel>\n          </TableCell>\n        </TableRow>\n      </TableHead>\n      <TableBody>\n        <TableRow>\n          <TableCell align=\"right\">-4.50</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}"
+        }
+      ]
+    },
+    "Toolbar": {
+      "category": "surfaces",
+      "summary": "Lays out the items of an AppBar or other bar in a row, with the standard height and padding.",
+      "keywords": [
+        "bar",
+        "app bar",
+        "row",
+        "header bar"
+      ],
+      "a11yNotes": [
+        "Order the items in a Toolbar so the most important action comes first, because keyboard users reach the items in reading order."
+      ],
+      "examples": [
+        {
+          "title": "Dense toolbar with an action",
+          "code": "import { Button, Toolbar, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Toolbar variant=\"dense\" disableGutters>\n      <Typography variant=\"subtitle1\" component=\"div\" sx={{ flexGrow: 1 }}>\n        Statements\n      </Typography>\n      <Button color=\"inherit\">Export</Button>\n    </Toolbar>\n  );\n}"
         }
       ]
     },
