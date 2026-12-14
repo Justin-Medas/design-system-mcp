@@ -137,6 +137,12 @@ describe("generator props", () => {
     const plain = prop("Button", "variant");
     expect("deprecated" in (plain as object)).toBe(false);
     expect("deprecationNote" in (plain as object)).toBe(false);
+    // Keys follow specs/05 §1.2 order (specs/08 §7).
+    expect(Object.keys(plain as object)).toEqual(["name", "type", "required", "default", "description", "values"]);
+    expect(Object.keys(dep as object)).toEqual([
+      "name", "type", "required", "default", "description", "deprecated", "deprecationNote",
+    ]);
+    expect(Object.keys(prop("Button", "href") as object)).toEqual(["name", "type", "required", "description"]);
   });
 
   it("FR-022-1 FR-022-4 a property declared outside MUI and React is a prop and its type is cut", () => {
@@ -170,6 +176,44 @@ describe("generator props", () => {
     expect(sn).toEqual(["formHelperText", "htmlInput", "input", "inputLabel", "root", "select"]);
     expect(slots.find((s) => s.name === "input")?.description).toBe("The component that renders the input.");
     expect(out.Box?.slots).toEqual([]);
+  });
+
+  it("FR-022-5 slot descriptions are cut at 300 characters", () => {
+    // No MUI 9.6.0 slot description is over 300 characters, so declare one under a node_modules/@mui/ path.
+    const words = (n: number) => Array.from({ length: n }, (_, i) => `w${i}`);
+    const long = words(120); // 489 characters once collapsed
+    const exact = "x".repeat(300);
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "fr022-"));
+    const dir = path.join(root, "node_modules", "@mui", "fake");
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.join(dir, "mini.ts");
+    fs.writeFileSync(
+      file,
+      [
+        "export interface P {",
+        "  /** The slots. */",
+        "  slots?: {",
+        `    /**\n     * ${long.slice(0, 60).join("   ")}\n     * ${long.slice(60).join(" \t ")}\n     */`,
+        "    big?: unknown;",
+        `    /** ${exact} */`,
+        "    edge?: unknown;",
+        "  };",
+        "}",
+        "",
+      ].join("\n"),
+    );
+    const program = ts.createProgram([file], { strict: true, noEmit: true });
+    const checker = program.getTypeChecker();
+    const sf = program.getSourceFile(file) as ts.SourceFile;
+    const decl = sf.statements.find(ts.isInterfaceDeclaration) as ts.InterfaceDeclaration;
+    const res = extractProps(checker, checker.getTypeAtLocation(decl), sf);
+    fs.rmSync(root, { recursive: true });
+    const full = long.join(" ");
+    expect(full.length).toBeGreaterThan(300);
+    expect(res.slots).toEqual([
+      { name: "big", description: full.slice(0, 299) + "…" },
+      { name: "edge", description: exact },
+    ]);
   });
 
   it("FR-022-6 merged attribute sets", () => {

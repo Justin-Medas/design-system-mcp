@@ -57,8 +57,9 @@ function closedValues(t: ts.Type): { values: string[]; hasFalse: boolean } | und
   return { values: [...new Set(values)].sort(compare), hasFalse };
 }
 
-function docs(checker: ts.TypeChecker, symbol: ts.Symbol): string {
-  return cut(collapse(ts.displayPartsToString(symbol.getDocumentationComment(checker))), 500);
+/** Collapsed JSDoc, cut at 500 for props (specs/08 §4.5) and 300 for slots (specs/08 §4.7). */
+function docs(checker: ts.TypeChecker, symbol: ts.Symbol, max: number): string {
+  return cut(collapse(ts.displayPartsToString(symbol.getDocumentationComment(checker))), max);
 }
 
 function buildProp(checker: ts.TypeChecker, symbol: ts.Symbol, decl: ts.Declaration, location: ts.Node): PropEntry {
@@ -74,15 +75,16 @@ function buildProp(checker: ts.TypeChecker, symbol: ts.Symbol, decl: ts.Declarat
       : checker.typeToString(t, undefined, ts.TypeFormatFlags.NoTruncation);
   }
   type = cut(type, 300);
+  const tags = symbol.getJsDocTags(checker);
+  const def = tags.find((x) => x.name === "default");
+  // Keys in specs/05 §1.2 order: name, type, required, default, description, values, deprecated, deprecationNote.
   const prop: PropEntry = {
     name: symbol.getName(),
     type,
     required: (symbol.flags & ts.SymbolFlags.Optional) === 0,
-    description: docs(checker, symbol),
+    ...(def ? { default: ts.displayPartsToString(def.text).trim() } : {}),
+    description: docs(checker, symbol, 500),
   };
-  const tags = symbol.getJsDocTags(checker);
-  const def = tags.find((x) => x.name === "default");
-  if (def) prop.default = ts.displayPartsToString(def.text).trim();
   if (closed) prop.values = closed.values;
   const dep = tags.find((x) => x.name === "deprecated");
   if (dep) {
@@ -107,7 +109,7 @@ export function extractProps(checker: ts.TypeChecker, propsType: ts.Type, locati
         const st = checker.getNonNullableType(checker.getTypeOfSymbolAtLocation(symbol, location));
         slots = checker
           .getPropertiesOfType(st)
-          .map((s) => ({ name: s.getName(), description: docs(checker, s) }))
+          .map((s) => ({ name: s.getName(), description: docs(checker, s, 300) }))
           .sort((a, b) => compare(a.name, b.name));
       }
       continue;

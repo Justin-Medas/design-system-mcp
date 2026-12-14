@@ -43,6 +43,7 @@ Columns:
 | FR-066 | #53 | sonnet | opus | 2 | 0 | no | not measured | 250 | 331 | 49172033276 | not measured |
 | FR-017 | #55 | haiku | opus | 1 | 0 | no | not measured | 200 | 266 | 49172033276 | not measured |
 | FR-021 | #59 | sonnet | opus | 1 | 0 | no | not measured | 240 | 216 | 49172033276 | not measured |
+| FR-022 | #62 | sonnet | opus | 2 | 0 | yes | not measured | 290 | 395 | local | not measured |
 
 ## Rework notes
 
@@ -165,3 +166,14 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 ### FR-017 (#55): no REQUEST_CHANGES comment found
 
 ### FR-021 (#59): no REQUEST_CHANGES comment found
+
+### FR-022 (#62): 9 findings in 2 REQUEST_CHANGES review(s)
+- tests/data/generator/props.test.ts:41-58 (and the component list at :12): FR-022-2 requires that "for every prop listed with values in the specs/05 §7.1 table, the extrac `[tests-that-bite]`
+- tests/data/generator/props.test.ts:84-86: this check cannot detect a broken description cut. If `cut` drops the `…` (for example `slice(0, max - 1)` without the suffix),  `[tests-that-bite]`
+- tests/data/generator/props.test.ts:67-88: nothing tests the type cut (299 characters plus `…` when over 300; FR-022-4, specs/08 §4.4). No prop on the tested components ha `[tests-that-bite]`
+- tests/data/generator/props.test.ts:75: the deprecation check is vacuous, because no prop on the tested components has `@deprecated`. FR-022-4 requires `deprecated` and `d `[tests-that-bite]`
+- tests/data/generator/props.test.ts:27-39: FR-022-1's third rule ("anything else is a prop") is never tested. That is the `decls[0]` fallback at scripts/snapshot/props.ts: `[tests-that-bite]`
+- tests/data/generator/props.test.ts:90-99: FR-022-5 checks only that `input` and `root` are present. Fix: assert TextField's full slot list exactly: `["formHelperText", "h `[tests-that-bite]`
+- scripts/snapshot/props.ts:69-76: the 300-character cut only runs on the no-values branch. specs/08 §4.4 applies "`type` longer than 300 characters is cut to 299 character `[spec-match]`
+- No code change in this PR; for the orchestrator. Slot `description` limits conflict. specs/08 §4.7 says slot descriptions follow "same rules as §4.5", which is a 500-char `[contradictions]`
+- scripts/snapshot/props.ts:83-98: the prop keys come out in the wrong order. The object literal sets `name, type, required, description`, and `default` is added after it ( `[spec-match]`
