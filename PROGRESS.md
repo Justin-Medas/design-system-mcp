@@ -25,7 +25,7 @@
 | FR-020 | Snapshot generator command line | B | merged | FR-014, FR-018 | agent | #74 | 2 |
 | FR-021 | Generator: TypeScript program, exports and component fields | B | merged | FR-005, FR-018 | agent | #59 | 1 |
 | FR-022 | Generator: props, DOM attribute sets and slots | B | merged | FR-005, FR-018 | agent | #62 | 2 |
-| FR-023 | Generator: tokens and token-usage rules | B | todo | FR-005, FR-018 | agent | | 0 |
+| FR-023 | Generator: tokens and token-usage rules | B | merged | FR-005, FR-018 | agent | #75 | 2 |
 | FR-024 | Curation: inputs components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
 | FR-025 | Curation: data display components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
 | FR-026 | Curation: feedback and surfaces components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
@@ -176,9 +176,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-043 | #69, #71 | haiku | 4 | 2 | no | routed |
 | FR-044 | #72 | haiku | 3 | 2 | no | routed |
 | FR-020 | #74 | haiku | 4 | 2 | no | routed |
+| FR-023 | #75 | sonnet | 5 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-023 (#75): `scripts/snapshot/tokens.ts` flattens the light and dark MUI themes into the six token groups of specs/08 §5 and gives each path the usage text of the first matching rule in `curation/token-usage.json` (23 rules, specific before broad; `*` matches one or more characters).
+  Every path with no matching rule is collected into `problems`; `buildTokenModes` returns the `modes` groups, and `meta` and the CLI wiring come with FR-028.
+  Round 2 narrowed the heading rule to `typography.h*.*`, so `typography.htmlFontSize` gets the global typography text, with a test for both. No mutation score: Stryker covers only `src/`.
 
 - 2026-12-14 FR-020 (#74): `scripts/snapshot/cli.ts` is the snapshot generator command line per specs/08 §1 and §7: it reads and schema-checks `curation/components.json` and `curation/token-usage.json`, runs the builders, checks the output with Zod and the FR-014 integrity checks, then writes (`$schema` first, 2-space JSON) or compares in check mode, with exit codes 0, 1 and 2.
   Resumed from the branch pushed by an earlier run (e60405e, OQ-10 (a)); the stray `tsbuildinfo` is gone. Wiring to `npm run snapshot` comes with FR-028.
