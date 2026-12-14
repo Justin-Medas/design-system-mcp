@@ -1,0 +1,381 @@
+{
+  "$schema": "../schemas/curation.schema.json",
+  "components": {
+    "Autocomplete": {
+      "category": "inputs",
+      "summary": "Text field with a filtered list of suggestions that the user can pick from or type into.",
+      "keywords": [
+        "combobox",
+        "typeahead",
+        "suggestions",
+        "search select"
+      ],
+      "a11yNotes": [
+        "Label the field with a TextField label so screen readers announce what the list is for.",
+        "Keep the option labels unique so that announced options can be told apart."
+      ],
+      "examples": [
+        {
+          "title": "Single select with suggestions",
+          "code": "import { useState } from \"react\";\nimport { Autocomplete, TextField } from \"@mui/material\";\n\nconst fruits = [\"Apple\", \"Banana\", \"Cherry\"];\n\nexport default function Example() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <Autocomplete\n      options={fruits}\n      value={value}\n      onChange={(_event, next) => setValue(next)}\n      sx={{ width: 300 }}\n      renderInput={(params) => <TextField {...params} label=\"Fruit\" />}\n    />\n  );\n}\n"
+        }
+      ]
+    },
+    "Button": {
+      "category": "inputs",
+      "summary": "Clickable control that starts an action, such as submitting a form or opening a dialog.",
+      "keywords": [
+        "cta",
+        "submit",
+        "action",
+        "press"
+      ],
+      "a11yNotes": [
+        "Use a text label that names the action, such as Save or Place order, not only an icon.",
+        "Do not use a Button for navigation; use a Link so the browser handles it."
+      ],
+      "examples": [
+        {
+          "title": "Contained and outlined buttons",
+          "code": "import { Button } from \"@mui/material\";\n\nexport default function Example() {\n  return (\n    <>\n      <Button variant=\"contained\" color=\"primary\" sx={{ mr: 2 }}>\n        Save\n      </Button>\n      <Button variant=\"outlined\" color=\"secondary\">\n        Cancel\n      </Button>\n    </>\n  );\n}\n"
+        }
+      ]
+    },
+    "Checkbox": {
+      "category": "inputs",
+      "summary": "Control that lets the user select or clear one independent option, or several options in a list.",
+      "keywords": [
+        "tick box",
+        "opt in",
+        "agree",
+        "multi select"
+      ],
+      "a11yNotes": [
+        "Give every Checkbox a visible label through FormControlLabel or an aria-label.",
+        "Do not rely on color alone to show the checked state."
+      ],
+      "examples": [
+        {
+          "title": "Checkbox with a label",
+          "code": "import { useState } from \"react\";\nimport { Checkbox, FormControlLabel } from \"@mui/material\";\n\nexport default function Example() {\n  const [checked, setChecked] = useState(false);\n  return (\n    <FormControlLabel\n      control={<Checkbox checked={checked} onChange={(event) => setChecked(event.target.checked)} />}\n      label=\"Accept the terms\"\n    />\n  );\n}\n"
+        }
+      ]
+    },
+    "FormControl": {
+      "category": "inputs",
+      "summary": "Wrapper that groups a label, an input and helper text and shares their state, such as error and required.",
+      "keywords": [
+        "field wrapper",
+        "form group",
+        "validation state"
+      ],
+      "a11yNotes": [
+        "Put the label and the input inside the same FormControl so that they stay associated.",
+        "Set error on the FormControl and show a FormHelperText that says how to fix the value."
+      ],
+      "examples": [
+        {
+          "title": "Select inside a form control",
+          "code": "import { useState } from \"react\";\nimport { FormControl, FormHelperText, InputLabel, MenuItem, Select } from \"@mui/material\";\n\nexport default function Example() {\n  const [plan, setPlan] = useState(\"\");\n  return (\n    <FormControl fullWidth error={plan === \"\"}>\n      <InputLabel id=\"plan-label\">Plan</InputLabel>\n      <Select labelId=\"plan-label\" value={plan} label=\"Plan\" onChange={(event) => setPlan(event.target.value)}>\n        <MenuItem value=\"basic\">Basic</MenuItem>\n        <MenuItem value=\"plus\">Plus</MenuItem>\n      </Select>\n      <FormHelperText>Choose a plan to continue.</FormHelperText>\n    </FormControl>\n  );\n}\n"
+        }
+      ]
+    },
+    "FormControlLabel": {
+      "category": "inputs",
+      "summary": "Pairs a control such as a Checkbox, Radio or Switch with a text label that is clickable.",
+      "keywords": [
+        "label",
+        "checkbox label",
+        "radio label",
+        "switch label"
+      ],
+      "a11yNotes": [
+        "Always pass a label, so that the wrapped control has an accessible name.",
+        "Keep the label short and state what checking the control does."
+      ],
+      "examples": [
+        {
+          "title": "Switch with a label",
+          "code": "import { useState } from \"react\";\nimport { FormControlLabel, Switch } from \"@mui/material\";\n\nexport default function Example() {\n  const [alerts, setAlerts] = useState(true);\n  return (\n    <FormControlLabel\n      control={<Switch checked={alerts} onChange={(event) => setAlerts(event.target.checked)} />}\n      label=\"Send trade alerts\"\n    />\n  );\n}\n"
+        }
+      ]
+    },
+    "FormHelperText": {
+      "category": "inputs",
+      "summary": "Short text under a form field that explains what to enter or why the value is wrong.",
+      "keywords": [
+        "hint",
+        "error message",
+        "field help",
+        "validation message"
+      ],
+      "a11yNotes": [
+        "Connect the helper text to its input with aria-describedby so screen readers read it with the field.",
+        "Write error text that says how to fix the value, not only that it is wrong."
+      ],
+      "examples": [
+        {
+          "title": "Helper text for an account number",
+          "code": "import { FormControl, FormHelperText, InputLabel, OutlinedInput } from \"@mui/material\";\n\nexport default function Example() {\n  return (\n    <FormControl error fullWidth>\n      <InputLabel htmlFor=\"account-number\">Account number</InputLabel>\n      <OutlinedInput id=\"account-number\" label=\"Account number\" />\n      <FormHelperText>Enter the 10-digit number on your statement.</FormHelperText>\n    </FormControl>\n  );\n}\n"
+        }
+      ]
+    },
+    "FormLabel": {
+      "category": "inputs",
+      "summary": "Label for a group of controls, such as a set of radio buttons, that is not tied to a single input.",
+      "keywords": [
+        "group label",
+        "legend",
+        "heading for radio group"
+      ],
+      "a11yNotes": [
+        "Name every RadioGroup with a FormLabel and aria-labelledby that points at it.",
+        "Make the label say what the user is choosing, for example Order type."
+      ],
+      "examples": [
+        {
+          "title": "Label for a radio group",
+          "code": "import { FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from \"@mui/material\";\n\nexport default function Example() {\n  return (\n    <FormControl>\n      <FormLabel id=\"order-type-label\">Order type</FormLabel>\n      <RadioGroup aria-labelledby=\"order-type-label\" defaultValue=\"market\">\n        <FormControlLabel value=\"market\" control={<Radio />} label=\"Market\" />\n        <FormControlLabel value=\"limit\" control={<Radio />} label=\"Limit\" />\n      </RadioGroup>\n    </FormControl>\n  );\n}\n"
+        }
+      ]
+    },
+    "IconButton": {
+      "category": "inputs",
+      "summary": "Button that shows only an icon, used for compact actions such as delete, edit or close.",
+      "keywords": [
+        "icon action",
+        "toolbar button",
+        "close button",
+        "delete"
+      ],
+      "a11yNotes": [
+        "Give every IconButton an aria-label that names the action, such as Delete transaction.",
+        "Show a Tooltip with the same text so that sighted users can see what the icon does."
+      ],
+      "examples": [
+        {
+          "title": "Delete icon with a name",
+          "code": "import { IconButton } from \"@mui/material\";\nimport DeleteIcon from \"@mui/icons-material/Delete\";\n\nexport default function Example() {\n  return (\n    <IconButton aria-label=\"Delete transaction\" color=\"error\" sx={{ p: 1 }}>\n      <DeleteIcon />\n    </IconButton>\n  );\n}\n"
+        }
+      ]
+    },
+    "InputAdornment": {
+      "category": "inputs",
+      "summary": "Text or an icon placed before or after an input to show its unit, currency or action.",
+      "keywords": [
+        "currency",
+        "prefix",
+        "suffix",
+        "unit"
+      ],
+      "a11yNotes": [
+        "Use an adornment for a unit or currency, and say the unit in the label as well.",
+        "Keep adornment icons decorative unless they are buttons, and name any button with aria-label."
+      ],
+      "examples": [
+        {
+          "title": "Currency prefix on an amount",
+          "code": "import { useState } from \"react\";\nimport { FormControl, InputAdornment, InputLabel, OutlinedInput } from \"@mui/material\";\n\nexport default function Example() {\n  const [amount, setAmount] = useState(\"\");\n  return (\n    <FormControl fullWidth>\n      <InputLabel htmlFor=\"amount\">Amount in USD</InputLabel>\n      <OutlinedInput\n        id=\"amount\"\n        label=\"Amount in USD\"\n        value={amount}\n        onChange={(event) => setAmount(event.target.value)}\n        startAdornment={<InputAdornment position=\"start\">$</InputAdornment>}\n      />\n    </FormControl>\n  );\n}\n"
+        }
+      ]
+    },
+    "InputLabel": {
+      "category": "inputs",
+      "summary": "Label text for an input inside a FormControl that moves when the input is focused or filled.",
+      "keywords": [
+        "field label",
+        "input title",
+        "placeholder replacement"
+      ],
+      "a11yNotes": [
+        "Set htmlFor to the id of the input so that the label names it for assistive technology.",
+        "Do not use placeholder text as the only label; it disappears when the user types."
+      ],
+      "examples": [
+        {
+          "title": "Label for a ticker field",
+          "code": "import { FormControl, InputLabel, OutlinedInput } from \"@mui/material\";\n\nexport default function Example() {\n  return (\n    <FormControl fullWidth>\n      <InputLabel htmlFor=\"ticker\">Ticker symbol</InputLabel>\n      <OutlinedInput id=\"ticker\" label=\"Ticker symbol\" />\n    </FormControl>\n  );\n}\n"
+        }
+      ]
+    },
+    "OutlinedInput": {
+      "category": "inputs",
+      "summary": "Text input with a border and a notch for its label, used as the base of most outlined form fields.",
+      "keywords": [
+        "text box",
+        "input field",
+        "multiline",
+        "outline"
+      ],
+      "a11yNotes": [
+        "Pair every OutlinedInput with an InputLabel whose htmlFor matches the input id.",
+        "Use multiline with minRows for free text, and keep the label visible while the user types."
+      ],
+      "examples": [
+        {
+          "title": "Multiline note",
+          "code": "import { useState } from \"react\";\nimport { FormControl, InputLabel, OutlinedInput } from \"@mui/material\";\n\nexport default function Example() {\n  const [note, setNote] = useState(\"\");\n  return (\n    <FormControl fullWidth>\n      <InputLabel htmlFor=\"order-note\">Order note</InputLabel>\n      <OutlinedInput\n        id=\"order-note\"\n        label=\"Order note\"\n        multiline\n        minRows={3}\n        value={note}\n        onChange={(event) => setNote(event.target.value)}\n      />\n    </FormControl>\n  );\n}\n"
+        }
+      ]
+    },
+    "Radio": {
+      "category": "inputs",
+      "summary": "Round control that lets the user pick exactly one option from a set of related options.",
+      "keywords": [
+        "option button",
+        "single choice",
+        "buy sell"
+      ],
+      "a11yNotes": [
+        "Give every Radio a visible label through FormControlLabel, and group related radios in a RadioGroup.",
+        "Keep the option labels short and specific, so each one is clear when announced."
+      ],
+      "examples": [
+        {
+          "title": "Buy or sell",
+          "code": "import { useState } from \"react\";\nimport { FormControlLabel, Radio } from \"@mui/material\";\n\nexport default function Example() {\n  const [side, setSide] = useState(\"buy\");\n  return (\n    <>\n      <FormControlLabel control={<Radio checked={side === \"buy\"} onChange={() => setSide(\"buy\")} />} label=\"Buy\" />\n      <FormControlLabel control={<Radio checked={side === \"sell\"} onChange={() => setSide(\"sell\")} />} label=\"Sell\" />\n    </>\n  );\n}\n"
+        }
+      ]
+    },
+    "RadioGroup": {
+      "category": "inputs",
+      "summary": "Container that groups Radio controls and manages which one is selected.",
+      "keywords": [
+        "radio set",
+        "choice group",
+        "term",
+        "option group"
+      ],
+      "a11yNotes": [
+        "Name the group with aria-labelledby pointing at a FormLabel.",
+        "Use RadioGroup only for a single choice; use Checkbox for several independent options."
+      ],
+      "examples": [
+        {
+          "title": "Loan term choice",
+          "code": "import { useState } from \"react\";\nimport { FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from \"@mui/material\";\n\nexport default function Example() {\n  const [term, setTerm] = useState(\"30\");\n  return (\n    <FormControl>\n      <FormLabel id=\"term-label\">Loan term</FormLabel>\n      <RadioGroup aria-labelledby=\"term-label\" value={term} onChange={(_event, next) => setTerm(next)}>\n        <FormControlLabel value=\"30\" control={<Radio />} label=\"30 years\" />\n        <FormControlLabel value=\"15\" control={<Radio />} label=\"15 years\" />\n      </RadioGroup>\n    </FormControl>\n  );\n}\n"
+        }
+      ]
+    },
+    "Select": {
+      "category": "inputs",
+      "summary": "Dropdown that lets the user choose one value from a fixed list of options.",
+      "keywords": [
+        "dropdown",
+        "picker",
+        "menu select",
+        "list box"
+      ],
+      "a11yNotes": [
+        "Add an InputLabel with an id and pass that id as labelId so the select has a name.",
+        "Use a Select for short fixed lists; use Autocomplete when the user needs to search."
+      ],
+      "examples": [
+        {
+          "title": "Plan dropdown",
+          "code": "import { useState } from \"react\";\nimport { FormControl, InputLabel, MenuItem, Select } from \"@mui/material\";\n\nexport default function Example() {\n  const [plan, setPlan] = useState(\"basic\");\n  return (\n    <FormControl fullWidth>\n      <InputLabel id=\"plan-select-label\">Plan</InputLabel>\n      <Select labelId=\"plan-select-label\" value={plan} label=\"Plan\" onChange={(event) => setPlan(event.target.value)}>\n        <MenuItem value=\"basic\">Basic</MenuItem>\n        <MenuItem value=\"plus\">Plus</MenuItem>\n      </Select>\n    </FormControl>\n  );\n}\n"
+        }
+      ]
+    },
+    "Slider": {
+      "category": "inputs",
+      "summary": "Control that lets the user pick a number inside a range by dragging a thumb or using the keyboard.",
+      "keywords": [
+        "range",
+        "dial",
+        "percentage",
+        "risk level"
+      ],
+      "a11yNotes": [
+        "Give every Slider an aria-label or aria-labelledby that says what it sets.",
+        "Show the chosen value as text as well, because a thumb position alone is hard to read."
+      ],
+      "examples": [
+        {
+          "title": "Risk tolerance from 0 to 100",
+          "code": "import { useState } from \"react\";\nimport { Slider } from \"@mui/material\";\n\nexport default function Example() {\n  const [risk, setRisk] = useState(40);\n  return (\n    <Slider\n      aria-label=\"Risk tolerance\"\n      value={risk}\n      min={0}\n      max={100}\n      valueLabelDisplay=\"auto\"\n      onChange={(_event, value) => setRisk(value as number)}\n      sx={{ width: 300 }}\n    />\n  );\n}\n"
+        }
+      ]
+    },
+    "Switch": {
+      "category": "inputs",
+      "summary": "On and off control for a setting that takes effect right away.",
+      "keywords": [
+        "toggle",
+        "on off",
+        "setting",
+        "enable"
+      ],
+      "a11yNotes": [
+        "Name every Switch with a visible label through FormControlLabel, or with aria-label.",
+        "Use a Switch for settings that apply at once; use a Checkbox for values that are submitted with a form."
+      ],
+      "examples": [
+        {
+          "title": "Live prices switch",
+          "code": "import { useState } from \"react\";\nimport { Switch } from \"@mui/material\";\n\nexport default function Example() {\n  const [live, setLive] = useState(false);\n  return <Switch aria-label=\"Live prices\" checked={live} onChange={(event) => setLive(event.target.checked)} />;\n}\n"
+        }
+      ]
+    },
+    "TextField": {
+      "category": "inputs",
+      "summary": "Single input field with a label, optional helper text and error state, combining the parts of a form field.",
+      "keywords": [
+        "text input",
+        "form field",
+        "email",
+        "textbox"
+      ],
+      "a11yNotes": [
+        "Always pass a label; a placeholder is not a label.",
+        "Use helperText to explain the expected format, and set error with helper text that says how to fix it."
+      ],
+      "examples": [
+        {
+          "title": "Email field with helper text",
+          "code": "import { useState } from \"react\";\nimport { TextField } from \"@mui/material\";\n\nexport default function Example() {\n  const [email, setEmail] = useState(\"\");\n  return (\n    <TextField\n      label=\"Email\"\n      type=\"email\"\n      helperText=\"We send statements here.\"\n      value={email}\n      onChange={(event) => setEmail(event.target.value)}\n      fullWidth\n      sx={{ mb: 2 }}\n    />\n  );\n}\n"
+        }
+      ]
+    },
+    "ToggleButton": {
+      "category": "inputs",
+      "summary": "Button that stays pressed or released to show an on or off state.",
+      "keywords": [
+        "toggle",
+        "pressed",
+        "favorite",
+        "watch"
+      ],
+      "a11yNotes": [
+        "Give a ToggleButton an aria-label when its text does not say what it toggles.",
+        "Show the selected state with the selected prop, not with color alone."
+      ],
+      "examples": [
+        {
+          "title": "Watch toggle",
+          "code": "import { useState } from \"react\";\nimport { ToggleButton } from \"@mui/material\";\n\nexport default function Example() {\n  const [watching, setWatching] = useState(false);\n  return (\n    <ToggleButton value=\"watch\" selected={watching} onChange={() => setWatching(!watching)} aria-label=\"Watch this stock\">\n      Watch\n    </ToggleButton>\n  );\n}\n"
+        }
+      ]
+    },
+    "ToggleButtonGroup": {
+      "category": "inputs",
+      "summary": "Row of ToggleButtons that share one value, such as a chart range or a view mode.",
+      "keywords": [
+        "segmented control",
+        "button group",
+        "chart range",
+        "view mode"
+      ],
+      "a11yNotes": [
+        "Name the group with aria-label so that screen readers say what the choices change.",
+        "Use exclusive for one choice; without it the group lets the user pick several values."
+      ],
+      "examples": [
+        {
+          "title": "Chart range",
+          "code": "import { useState } from \"react\";\nimport { ToggleButton, ToggleButtonGroup } from \"@mui/material\";\n\nexport default function Example() {\n  const [range, setRange] = useState(\"1M\");\n  return (\n    <ToggleButtonGroup\n      exclusive\n      aria-label=\"Chart range\"\n      value={range}\n      onChange={(_event, next) => {\n        if (next !== null) setRange(next);\n      }}\n    >\n      <ToggleButton value=\"1D\">1D</ToggleButton>\n      <ToggleButton value=\"1M\">1M</ToggleButton>\n      <ToggleButton value=\"1Y\">1Y</ToggleButton>\n    </ToggleButtonGroup>\n  );\n}\n"
+        }
+      ]
+    }
+  }
+}
