@@ -36,19 +36,13 @@ export interface PatternTermSource {
 }
 
 /** specs/07 §4.1 term sets, built once at load. Triggers are already normalized (05 §3). */
-export function buildPatternTerms(
-  patterns: readonly PatternTermSource[],
-): Map<string, PatternTerms> {
+export function buildPatternTerms(patterns: readonly PatternTermSource[]): Map<string, PatternTerms> {
   const terms = new Map<string, PatternTerms>();
   for (const pattern of patterns) {
     const T = new Set(pattern.triggers.flatMap((t) => tokenize(t)));
-    const K = new Set(
-      pattern.keywords.flatMap((k) => tokenize(k)).filter((w) => !T.has(w)),
-    );
+    const K = new Set(pattern.keywords.flatMap((k) => tokenize(k)).filter((w) => !T.has(w)));
     const X = new Set(
-      tokenize(`${pattern.name} ${pattern.summary}`).filter(
-        (w) => !T.has(w) && !K.has(w),
-      ),
+      tokenize(`${pattern.name} ${pattern.summary}`).filter((w) => !T.has(w) && !K.has(w)),
     );
     terms.set(pattern.id, { triggers: [...pattern.triggers], T, K, X });
   }

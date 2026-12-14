@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { resolve } from "node:path";
 import { loadData } from "../../../src/data/load.js";
+import { buildPaletteRgb } from "../../../src/data/indexes.js";
 
 const data = loadData(resolve("tests/fixtures/data"));
 const { indexes } = data;
@@ -128,5 +129,25 @@ describe("pattern term sets", () => {
     expect([...(signIn?.K ?? [])]).toEqual(["auth", "password", "email", "credential"]);
     expect([...(signIn?.X ?? [])]).toEqual(["centered", "card", "field", "primary", "submit", "button"]);
     expect(indexes.patternTerms.size).toBe(3);
+  });
+});
+
+describe("buildPaletteRgb", () => {
+  it("FR-043-4 excludes non-color values and alpha below 1", () => {
+    const tokens = {
+      modes: {
+        light: {
+          palette: [
+            { path: "palette.a", value: "#fff" },
+            { path: "palette.b", value: "not a color" },
+            { path: "palette.c", value: "rgba(0, 0, 0, 0.5)" },
+          ],
+        },
+      },
+    } as unknown as Parameters<typeof buildPaletteRgb>[0];
+    expect(buildPaletteRgb(tokens)).toStrictEqual([
+      { path: "palette.a", rgb: [255, 255, 255], value: "#fff" },
+    ]);
+    expect(buildPaletteRgb(undefined)).toStrictEqual([]);
   });
 });
