@@ -76,6 +76,12 @@ describe("FR-040-1 bindings follow the specs/06 §4 table", () => {
     expect(sorted(b.nonMui)).toEqual(["Bar", "Def", "NS"]);
   });
 
+  it("FR-040-1 a path that only contains @mui/material is an other import", () => {
+    const b = buildBindings(ast("import Lbl from 'x/@mui/material/Label';\nimport s from 'x/@mui/material/styles';"));
+    expect(b.named.size).toBe(0);
+    expect(sorted(b.nonMui)).toEqual(["Lbl", "s"]);
+  });
+
   it("FR-040-1 declarations of every listed kind are non-MUI, including destructuring", () => {
     const b = buildBindings(
       ast(
@@ -163,6 +169,10 @@ describe("FR-040-2 element name resolution rules", () => {
 
   it("FR-040-2 a name from another package is not MUI", () => {
     expect(resolveOpening("import { Button } from 'other-lib';\n<Button />")).toBeUndefined();
+  });
+
+  it("FR-040-2 a name that starts with neither a letter nor an uppercase letter is not MUI", () => {
+    expect(resolveOpening("<_foo />")).toBeUndefined();
   });
 
   it("FR-040-2 a namespaced JSX name is not MUI", () => {
