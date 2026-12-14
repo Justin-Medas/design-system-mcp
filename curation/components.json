@@ -98,6 +98,26 @@
         }
       ]
     },
+    "Box": {
+      "category": "layout",
+      "summary": "Groups content in a generic element that can be rendered as another HTML tag.",
+      "keywords": [
+        "wrapper",
+        "div",
+        "container",
+        "padding",
+        "flex"
+      ],
+      "a11yNotes": [
+        "Use Box with a component prop, such as component=\"section\" or component=\"main\", when the wrapper has a landmark meaning."
+      ],
+      "examples": [
+        {
+          "title": "Padded card-like wrapper",
+          "code": "import { Box, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Box\n      component=\"section\"\n      sx={{ p: 2, bgcolor: 'background.paper', borderRadius: 1 }}\n    >\n      <Typography variant=\"h6\" component=\"h2\">\n        Account summary\n      </Typography>\n      <Typography variant=\"body2\" color=\"text.secondary\">\n        Balances are updated after each settled payment.\n      </Typography>\n    </Box>\n  );\n}"
+        }
+      ]
+    },
     "Card": {
       "category": "surfaces",
       "summary": "Groups related content and actions about one subject, such as one account or one transaction.",
@@ -212,6 +232,26 @@
         }
       ]
     },
+    "Container": {
+      "category": "layout",
+      "summary": "Holds the main content of one page section, such as a form or a statement list.",
+      "keywords": [
+        "page width",
+        "max width",
+        "wrapper",
+        "layout",
+        "gutters"
+      ],
+      "a11yNotes": [
+        "Set component to main on the one Container that holds the page body, so the page has a single main landmark."
+      ],
+      "examples": [
+        {
+          "title": "Page body in a fixed-width container",
+          "code": "import { Container, Paper, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Container maxWidth=\"md\" component=\"main\">\n      <Paper sx={{ p: 3 }}>\n        <Typography variant=\"h5\" component=\"h1\" gutterBottom>\n          Loan application\n        </Typography>\n        <Typography variant=\"body1\" color=\"text.secondary\">\n          Review the details before you submit the application.\n        </Typography>\n      </Paper>\n    </Container>\n  );\n}"
+        }
+      ]
+    },
     "Dialog": {
       "category": "feedback",
       "summary": "Shows content in a modal layer that must be answered or dismissed before the page can be used.",
@@ -307,6 +347,46 @@
         }
       ]
     },
+    "Drawer": {
+      "category": "navigation",
+      "summary": "Shows navigation or secondary content in a panel that the user opens and closes.",
+      "keywords": [
+        "sidebar",
+        "side panel",
+        "navigation menu",
+        "hamburger",
+        "modal"
+      ],
+      "a11yNotes": [
+        "A temporary Drawer traps focus while it is open, so give the button that opens it an accessible name, and return focus to that button when the Drawer closes."
+      ],
+      "examples": [
+        {
+          "title": "Temporary navigation drawer",
+          "code": "import { useState } from 'react';\nimport { Drawer, IconButton, List, ListItemButton, ListItemText } from '@mui/material';\nimport MenuIcon from '@mui/icons-material/Menu';\n\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <IconButton aria-label=\"Open navigation\" onClick={() => setOpen(true)}>\n        <MenuIcon />\n      </IconButton>\n      <Drawer anchor=\"left\" open={open} onClose={() => setOpen(false)}>\n        <List sx={{ width: 240 }}>\n          <ListItemButton>\n            <ListItemText primary=\"Accounts\" />\n          </ListItemButton>\n          <ListItemButton>\n            <ListItemText primary=\"Payments\" />\n          </ListItemButton>\n        </List>\n      </Drawer>\n    </>\n  );\n}"
+        }
+      ]
+    },
+    "Grid": {
+      "category": "layout",
+      "summary": "Groups a set of related items, such as account cards, into one part of a page.",
+      "keywords": [
+        "columns",
+        "responsive",
+        "row",
+        "flex grid",
+        "layout"
+      ],
+      "a11yNotes": [
+        "Keep the reading order of the items the same as the visual order, because screen readers follow the DOM order."
+      ],
+      "examples": [
+        {
+          "title": "Two columns that stack on small screens",
+          "code": "import { Grid, Paper, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Grid container spacing={2}>\n      <Grid size={{ xs: 12, md: 6 }}>\n        <Paper sx={{ p: 2 }}>\n          <Typography variant=\"subtitle1\">Checking</Typography>\n          <Typography variant=\"h5\">$2,410.00</Typography>\n        </Paper>\n      </Grid>\n      <Grid size={{ xs: 12, md: 6 }}>\n        <Paper sx={{ p: 2 }}>\n          <Typography variant=\"subtitle1\">Savings</Typography>\n          <Typography variant=\"h5\">$8,035.50</Typography>\n        </Paper>\n      </Grid>\n    </Grid>\n  );\n}"
+        }
+      ]
+    },
     "LinearProgress": {
       "category": "feedback",
       "summary": "Shows that work is in progress, either of unknown length or with a known percentage.",
@@ -323,6 +403,26 @@
         {
           "title": "Determinate and indeterminate bars",
           "code": "import { LinearProgress, Stack, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack spacing={1}>\n      <Typography variant=\"body2\" color=\"text.secondary\">Importing transactions</Typography>\n      <LinearProgress variant=\"determinate\" value={40} aria-label=\"Importing transactions, 40 percent\" />\n      <LinearProgress color=\"secondary\" aria-label=\"Syncing accounts\" />\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "Link": {
+      "category": "navigation",
+      "summary": "Lets the user go to another page or trigger an action from a piece of text.",
+      "keywords": [
+        "anchor",
+        "hyperlink",
+        "href",
+        "url",
+        "a tag"
+      ],
+      "a11yNotes": [
+        "Write link text that makes sense out of context, such as \"View statement\" rather than \"Click here\"."
+      ],
+      "examples": [
+        {
+          "title": "Inline link in body text",
+          "code": "import { Link, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Typography variant=\"body2\">\n      Read the{' '}\n      <Link href=\"/terms\" underline=\"hover\">\n        terms of service\n      </Link>{' '}\n      before you continue.\n    </Typography>\n  );\n}"
         }
       ]
     },
@@ -421,6 +521,45 @@
         }
       ]
     },
+    "Menu": {
+      "category": "navigation",
+      "summary": "Lists actions the user can choose after opening a button or other control.",
+      "keywords": [
+        "dropdown",
+        "context menu",
+        "options",
+        "popover",
+        "actions"
+      ],
+      "a11yNotes": [
+        "Give the button that opens the Menu an aria-controls and aria-haspopup, and close the Menu when the user presses Escape."
+      ],
+      "examples": [
+        {
+          "title": "Actions menu anchored to a button",
+          "code": "import { useState } from 'react';\nimport { Button, Menu, MenuItem } from '@mui/material';\n\nexport default function Example() {\n  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);\n  const open = anchorEl !== null;\n  return (\n    <>\n      <Button\n        aria-haspopup=\"true\"\n        aria-controls={open ? 'statement-menu' : undefined}\n        aria-expanded={open ? 'true' : undefined}\n        onClick={(event) => setAnchorEl(event.currentTarget)}\n      >\n        Statements\n      </Button>\n      <Menu\n        id=\"statement-menu\"\n        anchorEl={anchorEl}\n        open={open}\n        onClose={() => setAnchorEl(null)}\n      >\n        <MenuItem onClick={() => setAnchorEl(null)}>Download PDF</MenuItem>\n        <MenuItem onClick={() => setAnchorEl(null)}>Email copy</MenuItem>\n      </Menu>\n    </>\n  );\n}"
+        }
+      ]
+    },
+    "MenuItem": {
+      "category": "navigation",
+      "summary": "Represents one choice inside a Menu or a Select list.",
+      "keywords": [
+        "option",
+        "list item",
+        "dropdown item",
+        "menu row"
+      ],
+      "a11yNotes": [
+        "Put the action name in the MenuItem text, because the text is what screen readers announce."
+      ],
+      "examples": [
+        {
+          "title": "Items inside a Menu",
+          "code": "import { MenuItem, MenuList } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <MenuList aria-label=\"Account actions\">\n      <MenuItem>Rename account</MenuItem>\n      <MenuItem disabled>Close account</MenuItem>\n      <MenuItem selected>Statements</MenuItem>\n    </MenuList>\n  );\n}"
+        }
+      ]
+    },
     "Paper": {
       "category": "surfaces",
       "summary": "Provides a surface that groups related content on the page.",
@@ -476,6 +615,105 @@
         {
           "title": "Saved message with an undo action",
           "code": "import { useState } from 'react';\nimport { Button, Snackbar } from '@mui/material';\n\nexport default function Example() {\n  const [open, setOpen] = useState(true);\n  return (\n    <Snackbar\n      open={open}\n      autoHideDuration={6000}\n      onClose={() => setOpen(false)}\n      message=\"Transaction saved\"\n      anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}\n      action={\n        <Button color=\"secondary\" size=\"small\" onClick={() => setOpen(false)}>\n          Undo\n        </Button>\n      }\n    />\n  );\n}"
+        }
+      ]
+    },
+    "Stack": {
+      "category": "layout",
+      "summary": "Groups a few related elements, such as form fields and their buttons, into one unit.",
+      "keywords": [
+        "flex",
+        "column",
+        "row",
+        "spacing",
+        "gap",
+        "vertical"
+      ],
+      "a11yNotes": [
+        "Stack only changes spacing and direction, so keep the children in the order they should be read."
+      ],
+      "examples": [
+        {
+          "title": "Vertical form fields with even spacing",
+          "code": "import { Button, Stack, TextField } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack spacing={2} sx={{ maxWidth: 360 }}>\n      <TextField id=\"transfer-amount\" label=\"Amount\" required />\n      <TextField id=\"transfer-memo\" label=\"Memo\" />\n      <Stack direction=\"row\" spacing={1} sx={{ justifyContent: 'flex-end' }}>\n        <Button variant=\"text\">Cancel</Button>\n        <Button variant=\"contained\">Transfer</Button>\n      </Stack>\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "Step": {
+      "category": "navigation",
+      "summary": "Marks one stage of a multi-step process inside a Stepper.",
+      "keywords": [
+        "wizard",
+        "stage",
+        "phase",
+        "progress",
+        "stage marker"
+      ],
+      "a11yNotes": [
+        "Make each StepLabel say what the step is for, and mark a step as optional with a label rather than only by color."
+      ],
+      "examples": [
+        {
+          "title": "Three steps of an application",
+          "code": "import { Step, StepLabel, Stepper } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stepper activeStep={1} alternativeLabel>\n      <Step completed>\n        <StepLabel>Personal details</StepLabel>\n      </Step>\n      <Step>\n        <StepLabel>Income</StepLabel>\n      </Step>\n      <Step>\n        <StepLabel>Review</StepLabel>\n      </Step>\n    </Stepper>\n  );\n}"
+        }
+      ]
+    },
+    "StepLabel": {
+      "category": "navigation",
+      "summary": "Shows the title, and optionally a description, of one Step.",
+      "keywords": [
+        "step title",
+        "step text",
+        "step caption",
+        "error step"
+      ],
+      "a11yNotes": [
+        "When a step has an error, set error on its StepLabel and include the error text in the label, so the state is not shown by color alone."
+      ],
+      "examples": [
+        {
+          "title": "Step label with an optional description",
+          "code": "import { Step, StepLabel, Stepper } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stepper activeStep={0} orientation=\"vertical\">\n      <Step>\n        <StepLabel optional=\"Optional\">Add a co-applicant</StepLabel>\n      </Step>\n      <Step>\n        <StepLabel error>Upload income proof, file missing</StepLabel>\n      </Step>\n    </Stepper>\n  );\n}"
+        }
+      ]
+    },
+    "Stepper": {
+      "category": "navigation",
+      "summary": "Shows the user where they are in a multi-step process.",
+      "keywords": [
+        "wizard",
+        "progress",
+        "steps",
+        "workflow",
+        "timeline"
+      ],
+      "a11yNotes": [
+        "Show the current step in text as well as in the Stepper, for example \"Step 2 of 3\", so the position is announced."
+      ],
+      "examples": [
+        {
+          "title": "Linear stepper with the current step",
+          "code": "import { Step, StepLabel, Stepper, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <>\n      <Typography variant=\"body2\" color=\"text.secondary\">\n        Step 2 of 3\n      </Typography>\n      <Stepper activeStep={1}>\n        <Step>\n          <StepLabel>Account</StepLabel>\n        </Step>\n        <Step>\n          <StepLabel>Funding</StepLabel>\n        </Step>\n        <Step>\n          <StepLabel>Confirm</StepLabel>\n        </Step>\n      </Stepper>\n    </>\n  );\n}"
+        }
+      ]
+    },
+    "Tab": {
+      "category": "navigation",
+      "summary": "Lets the user pick one of the views inside a Tabs control.",
+      "keywords": [
+        "tab button",
+        "section switch",
+        "segment",
+        "pane"
+      ],
+      "a11yNotes": [
+        "Give each Tab a text label that names the section it shows, because the label is the accessible name of the tab."
+      ],
+      "examples": [
+        {
+          "title": "Single tab with an icon",
+          "code": "import { Tab } from '@mui/material';\nimport AccountBalanceIcon from '@mui/icons-material/AccountBalance';\n\nexport default function Example() {\n  return <Tab icon={<AccountBalanceIcon />} iconPosition=\"start\" label=\"Accounts\" />;\n}"
         }
       ]
     },
@@ -628,6 +866,26 @@
         {
           "title": "Sortable amount column",
           "code": "import { Table, TableBody, TableCell, TableHead, TableRow, TableSortLabel } from '@mui/material';\nimport { useState } from 'react';\n\nexport default function Example() {\n  const [direction, setDirection] = useState<'asc' | 'desc'>('asc');\n  return (\n    <Table aria-label=\"Transactions\">\n      <TableHead>\n        <TableRow>\n          <TableCell align=\"right\" sortDirection={direction}>\n            <TableSortLabel\n              active\n              direction={direction}\n              onClick={() => setDirection(direction === 'asc' ? 'desc' : 'asc')}\n            >\n              Amount\n            </TableSortLabel>\n          </TableCell>\n        </TableRow>\n      </TableHead>\n      <TableBody>\n        <TableRow>\n          <TableCell align=\"right\">-4.50</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}"
+        }
+      ]
+    },
+    "Tabs": {
+      "category": "navigation",
+      "summary": "Switches between related views by showing one Tab at a time.",
+      "keywords": [
+        "tab bar",
+        "sections",
+        "switcher",
+        "views",
+        "panels"
+      ],
+      "a11yNotes": [
+        "Use Tabs only for switching between views of the same page, and give each Tab panel an id that the Tab references with aria-controls."
+      ],
+      "examples": [
+        {
+          "title": "Tabs that switch a panel",
+          "code": "import { useState } from 'react';\nimport { Box, Tab, Tabs, Typography } from '@mui/material';\n\nexport default function Example() {\n  const [value, setValue] = useState(0);\n  return (\n    <Box sx={{ width: 420 }}>\n      <Tabs value={value} onChange={(_event, next: number) => setValue(next)}>\n        <Tab label=\"Checking\" id=\"account-tab-0\" aria-controls=\"account-tabpanel\" />\n        <Tab label=\"Savings\" id=\"account-tab-1\" aria-controls=\"account-tabpanel\" />\n      </Tabs>\n      <Typography\n        role=\"tabpanel\"\n        id=\"account-tabpanel\"\n        aria-labelledby={`account-tab-${value}`}\n        sx={{ p: 2 }}\n      >\n        {value === 0 ? 'Checking balance: $2,410.00' : 'Savings balance: $8,035.50'}\n      </Typography>\n    </Box>\n  );\n}"
         }
       ]
     },
