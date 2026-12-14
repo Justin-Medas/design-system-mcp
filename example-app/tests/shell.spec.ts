@@ -22,7 +22,7 @@ test("FR-048-1 shell on every route except login", async ({ page }) => {
   await expect(page.getByRole("tab", { name: "Dashboard" })).toHaveAttribute("href", "#/dashboard");
 
   await page.goto(`${BASE}/#/login`);
-  await expect(page.getByTestId("screen-ready")).toHaveText("Login");
+  await expect(page.getByTestId("screen-ready")).toContainText("Sign in");
   await expect(page.getByRole("banner")).toHaveCount(0);
   await expect(page.getByRole("tab")).toHaveCount(0);
   await expect(page.getByRole("main")).toHaveCount(0);

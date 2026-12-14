@@ -22,14 +22,14 @@
 | FR-017 | stdio entry point | A | merged | FR-016 | agent | #55 | 1 |
 | FR-018 | CI workflow and pull request template | A | merged | FR-002, FR-005 | human | #27 | 3 |
 | FR-019 | Dependabot, nightly and baseline update workflows | A | merged | FR-001 | human | #32 | 3 |
-| FR-020 | Snapshot generator command line | B | todo | FR-014, FR-018 | agent | | 0 |
+| FR-020 | Snapshot generator command line | B | merged | FR-014, FR-018 | agent | #74 | 2 |
 | FR-021 | Generator: TypeScript program, exports and component fields | B | merged | FR-005, FR-018 | agent | #59 | 1 |
 | FR-022 | Generator: props, DOM attribute sets and slots | B | merged | FR-005, FR-018 | agent | #62 | 2 |
-| FR-023 | Generator: tokens and token-usage rules | B | todo | FR-005, FR-018 | agent | | 0 |
+| FR-023 | Generator: tokens and token-usage rules | B | merged | FR-005, FR-018 | agent | #75 | 2 |
 | FR-024 | Curation: inputs components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
-| FR-025 | Curation: data display components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
-| FR-026 | Curation: feedback and surfaces components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
-| FR-027 | Curation: navigation and layout components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
+| FR-025 | Curation: data display components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #77 | 2 |
+| FR-026 | Curation: feedback and surfaces components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #78 | 2 |
+| FR-027 | Curation: navigation and layout components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #79 | 2 |
 | FR-028 | Generate and commit the snapshot | B | todo | FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027 | agent | | 0 |
 | FR-029 | Type parity and token parity | B | todo | FR-028 | agent | | 0 |
 | FR-030 | list_components tool | C | merged | FR-004, FR-016, FR-018 | agent | #35 | 2 |
@@ -52,7 +52,7 @@
 | FR-047 | Example app workspace, theme and routing | F | merged | FR-001, FR-018 | agent | #42 | 1 |
 | FR-048 | App shell and formatters | F | merged | FR-047 | agent | #43 | 2 |
 | FR-049 | Mock API | F | merged | FR-047 | agent | #44 | 1 |
-| FR-050 | Login screen | F | todo | FR-048, FR-049 | agent | | 0 |
+| FR-050 | Login screen | F | merged | FR-048, FR-049 | agent | #80 | 1 |
 | FR-051 | Accounts screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-052 | Trade screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-053 | Transactions screen | F | todo | FR-048, FR-049 | agent | | 0 |
@@ -175,9 +175,39 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-042 | #68 | haiku | 3 | 3 | yes | routed |
 | FR-043 | #69, #71 | haiku | 4 | 2 | no | routed |
 | FR-044 | #72 | haiku | 3 | 2 | no | routed |
+| FR-020 | #74 | haiku | 4 | 2 | no | routed |
+| FR-023 | #75 | sonnet | 5 | 2 | no | routed |
+| FR-025 | #77 | haiku | 2 | 2 | no | routed |
+| FR-026 | #78 | haiku | 2 | 2 | no | routed |
+| FR-027 | #79 | haiku | 2 | 2 | no | routed |
+| FR-050 | #80 | haiku | 3 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-050 (#80): `example-app/src/screens/LoginScreen.tsx` renders the login pattern of specs/09 §2.1 (Card with an `h1` "Sign in", Email and Password fields, Remember me, submit, Forgot password link), posts to `/api/login` and moves to `#/dashboard` on success.
+  On a 401 an Alert with `role="alert"` appears above the fields and takes focus; `example-app/tests/login.spec.ts` covers FR-050-1 to FR-050-3.
+  CI failed once: the FR-047-1 and FR-048-1 placeholder tests expected the text "Login", so they now check for "Sign in". Approved in round 1. No mutation score: Stryker covers only root `src/`.
+
+- 2026-12-14 FR-027 (#79): `curation/components.json` gains the 13 navigation and layout entries of specs/08 §3 (Drawer, Link, Menu, MenuItem, Step, StepLabel, Stepper, Tab, Tabs, Box, Container, Grid, Stack), each with a summary, keywords, a11yNotes and one example per specs/08 §6.
+  `tests/data/curation/navigation-layout.test.ts` covers FR-027-1 to FR-027-4: names and categories, schema, and examples that typecheck and pass the example checks.
+  Round 1 replaced the Step and StepLabel keywords that repeated the name and linked the Tabs example's tabs and panel with id, aria-controls and aria-labelledby; the builder swept all 13 entries. Round 2 approved. No mutation score: no `src/` change.
+
+- 2026-12-14 FR-026 (#78): `curation/components.json` gains the 17 feedback and surfaces entries of specs/08 §3 (Alert, AlertTitle, CircularProgress, LinearProgress, Skeleton, Snackbar, Dialog and its parts, AppBar, Card and its parts, Paper, Toolbar), each with a summary, keywords, a11yNotes and examples per specs/08 §6.
+  `tests/data/curation/feedback-surfaces.test.ts` covers FR-026-1 to FR-026-4: names and categories, schema, and examples that typecheck and pass the example checks.
+  Round 1 replaced four keywords that repeated the name and four summaries that described looks; the builder swept all 17 entries for the same defects. Round 2 approved. No mutation score: no `src/` change.
+
+- 2026-12-14 FR-025 (#77): `curation/components.json` gains the 19 data display entries of specs/08 §3 (Avatar, Badge, Chip, Divider, List*, Table*, Tooltip, Typography and the rest), each with a summary, keywords, a11yNotes and one example per specs/08 §6.
+  `tests/data/curation/data-display.test.ts` covers FR-025-1 to FR-025-4: names and order, schema, and examples that typecheck and pass the example checks.
+  Round 1 removed keywords that repeat the name, summaries that describe looks, and non-a11y notes, and gave the Avatar example `role="img"`; the builder swept all 19 entries for the same defects. Round 2 approved. No mutation score: no `src/` change.
+
+- 2026-12-14 FR-023 (#75): `scripts/snapshot/tokens.ts` flattens the light and dark MUI themes into the six token groups of specs/08 §5 and gives each path the usage text of the first matching rule in `curation/token-usage.json` (23 rules, specific before broad; `*` matches one or more characters).
+  Every path with no matching rule is collected into `problems`; `buildTokenModes` returns the `modes` groups, and `meta` and the CLI wiring come with FR-028.
+  Round 2 narrowed the heading rule to `typography.h*.*`, so `typography.htmlFontSize` gets the global typography text, with a test for both. No mutation score: Stryker covers only `src/`.
+
+- 2026-12-14 FR-020 (#74): `scripts/snapshot/cli.ts` is the snapshot generator command line per specs/08 §1 and §7: it reads and schema-checks `curation/components.json` and `curation/token-usage.json`, runs the builders, checks the output with Zod and the FR-014 integrity checks, then writes (`$schema` first, 2-space JSON) or compares in check mode, with exit codes 0, 1 and 2.
+  Resumed from the branch pushed by an earlier run (e60405e, OQ-10 (a)); the stray `tsbuildinfo` is gone. Wiring to `npm run snapshot` comes with FR-028.
+  Round 2 added an FR-020-3 test with schema-invalid (valid JSON) curation files. No mutation score: Stryker covers only `src/`.
 
 - 2026-12-14 FR-044 (#72): `src/validate/rules/hardcoded-spacing.ts` reports px strings under the specs/06 §9.1 spacing keys in `sx`/`style` (and numbers in `style`), and px strings in spacing-key or `spacing` attributes of MUI elements, per specs/06 §9.2; `src/validate/spacing.ts` gives the §9.3 rounding (half up) and fix text.
   `forEachStyleValue` moved from hardcoded-color.ts to `src/validate/style.ts` unchanged; the rule joins `RULES` after hardcoded-color and the AC-VC-7 corpus.
