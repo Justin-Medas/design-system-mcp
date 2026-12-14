@@ -159,7 +159,7 @@ A requirement is done only when every criterion it cites has a test whose name s
 
 1. The builder prompt states up front that Stryker will mutate the changed code and weak tests fail the PR.
 2. A requirement that changes a screen on purpose names the screenshots it changes; its PR declares them in `Visual-Changes` and they are regenerated only by the baseline workflow (`10` §6).
-3. Two review rounds at most, then `needs-human`.
+3. Two review rounds at most, then `needs-human`. When every finding of round 2 is one that round 1 missed, on code the fix commits did not change (marked `(missed)`), the task gets one more fix round and a third, last review (`12` ADR-32).
 4. Agents merge to `integration` only; `main` needs Justin's approval.
 5. A task's PR changes only what its requirement needs, plus its `PROGRESS.md` entry (`11` §10).
 

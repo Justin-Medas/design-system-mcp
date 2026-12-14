@@ -45,8 +45,8 @@ flowchart TD
     B --> CI{"CI gates"}
     CI -- "fail: fix and retry<br/>(3rd failure: needs-human)" --> B
     CI -- pass --> R{"Reviewer<br/>fresh context"}
-    R -- "REQUEST_CHANGES<br/>(one fix round)" --> B
-    R -- "NEEDS_HUMAN or 2nd rejection" --> H["needs-human<br/>Justin takes over"]
+    R -- "REQUEST_CHANGES<br/>(fix round)" --> B
+    R -- "NEEDS_HUMAN or 2nd rejection<br/>(3rd if round 1 missed it)" --> H["needs-human<br/>Justin takes over"]
     R -- APPROVE --> M["Squash merge into integration"]
     M --> O
     M -. "release PR, Justin approves" .-> Main["main"]
@@ -67,7 +67,7 @@ flowchart TD
 - Every test that covers an acceptance criterion starts its name with the criterion's ID (`AC-VC-1 ...`), so each criterion can be traced to its test.
 - No agent ever weakens a gate: no lowered thresholds, skipped tests, excluded files or disabled rules. If a gate blocks an agent, it stops and reports.
 - If a requirement is ambiguous, the agent stops and asks instead of guessing. The question goes into PROGRESS.md, Justin answers it, and the answer reaches the specs through a `spec-change` PR.
-- Two failed reviews or three CI failures in a row get the `needs-human` label, and Justin takes over.
+- Two failed reviews or three CI failures in a row get the `needs-human` label, and Justin takes over. A second review that only finds what the first one missed gets one more fix round instead.
 
 **Where a human stays in the loop:** spec changes (only Justin merges `spec-change` PRs), the five financial patterns (merged as provisional until Justin comments `/approve` or `/reject`), the LLM eval baseline, visual baseline changes, `needs-human` PRs, and releases from `integration` to `main`.
 
