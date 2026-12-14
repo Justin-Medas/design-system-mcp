@@ -223,6 +223,43 @@ describe("generator CLI", () => {
     expect(readFileSync(join(out, "tokens.json"), "utf8")).toBe("old tokens\n");
   });
 
+  it("FR-020-3 schema-invalid curation files print every problem, exit 1 and write nothing", () => {
+    mkdirSync(out);
+    writeFileSync(join(out, "components.json"), "old components\n");
+    writeFileSync(join(out, "tokens.json"), "old tokens\n");
+    writeFileSync(
+      join(curation, "components.json"),
+      JSON.stringify({ components: { lowercase: {} } }),
+    );
+    writeFileSync(
+      join(curation, "token-usage.json"),
+      JSON.stringify({
+        rules: [{ match: "palette.primary.main", usage: "short" }],
+      }),
+    );
+
+    const buildComponents = vi.fn(() => ({ value: {}, problems: [] }));
+    const buildTokens = vi.fn(() => ({ value: {}, problems: [] }));
+    const { err, io } = collector();
+    const code = runGenerator(
+      ["--out", out, "--curation", curation],
+      { buildComponents, buildTokens },
+      io,
+    );
+
+    expect(code).toBe(1);
+    expect(buildComponents).not.toHaveBeenCalled();
+    expect(buildTokens).not.toHaveBeenCalled();
+    expect(err).toEqual([
+      "components.json: components.lowercase: Invalid key in record",
+      "token-usage.json: rules.0.usage: Too small: expected string to have >=10 characters",
+    ]);
+    expect(readFileSync(join(out, "components.json"), "utf8")).toBe(
+      "old components\n",
+    );
+    expect(readFileSync(join(out, "tokens.json"), "utf8")).toBe("old tokens\n");
+  });
+
   it("FR-020-4 curation folder is passed to the builders", () => {
     const components = { components: {} };
     const usage = {
