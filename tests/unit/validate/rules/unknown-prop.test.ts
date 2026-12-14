@@ -43,7 +43,7 @@ describe("unknown-prop", () => {
       ...data,
       indexes: {
         ...data.indexes,
-        allowedAttributes: new Map([["Button", new Set(props)]]),
+        allowedAttributes: new Map([["Button", new Set(props.filter((p) => p !== "children"))]]),
       },
     };
     const issues = validate(
