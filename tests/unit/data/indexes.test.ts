@@ -133,7 +133,7 @@ describe("pattern term sets", () => {
 });
 
 describe("buildPaletteRgb", () => {
-  it("FR-043-4 excludes non-color values and alpha below 1", () => {
+  it("FR-043-2 paletteRgb leaves out non-color values and alpha below 1", () => {
     const tokens = {
       modes: {
         light: {
