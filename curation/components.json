@@ -359,10 +359,10 @@
     },
     "ToggleButtonGroup": {
       "category": "inputs",
-      "summary": "Row of ToggleButtons that share one value, such as a chart range or a view mode.",
+      "summary": "Groups ToggleButtons that share one value, such as a chart range or a view mode.",
       "keywords": [
         "segmented control",
-        "button group",
+        "button bar",
         "chart range",
         "view mode"
       ],
