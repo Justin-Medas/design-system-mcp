@@ -56,6 +56,8 @@ Columns:
 | FR-026 | #78 | haiku | opus | 2 | 0 | no | 9 | 260 | 419 | 49260180810 | not measured |
 | FR-027 | #79 | haiku | opus | 2 | 0 | no | 8 | 210 | 342 | 49260180810 | not measured |
 | FR-050 | #80 | haiku | opus | 1 | 1 | no | 10 | 220 | 145 | 49260180810 | not measured |
+| FR-045 | #73 | haiku | opus | 2 | 0 | yes | 447 | 300 | 541 | local | not measured |
+| FR-024 | #76 | haiku | opus | 2 | 0 | yes | 159 | 280 | 452 | local | not measured |
 
 ## Rework notes
 
@@ -244,3 +246,25 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 
 ### FR-050 (#80): no REQUEST_CHANGES comment found
 - CI failed once (run 49267985466, visual): FR-047-1 and FR-048-1 asserted the login placeholder text "Login"; the fix checks for "Sign in" instead.
+
+### FR-045 (#73): 11 findings in 2 REQUEST_CHANGES review(s)
+- src/validate/rules/a11y-missing-label.ts:122. The mutant that drops `attribute.name.name !== "control"` survives. specs/06 §10.2 item 6 (FR-045-1) only counts a control t `[tests-that-bite]`
+- src/validate/rules/a11y-missing-label.ts:125. The mutant that drops `target.name !== "FormControlLabel"` survives. The existing negative case uses `<Foo>`, which is not M `[tests-that-bite]`
+- src/validate/rules/a11y-missing-label.ts:82. `isMui && CONTROL_TYPES.has(target.name)` mutated to `true` survives. Item 6 applies only to `Checkbox`, `Radio` and `Switch` `[tests-that-bite]`
+- src/validate/rules/a11y-missing-label.ts:139. `target.name === "label"` mutated to `true` survives. Item 7 only counts a `label` element, `InputLabel` or `FormLabel` with `[tests-that-bite]`
+- src/validate/rules/a11y-missing-label.ts:40. `target.kind === "intrinsic" && target.name === "input"` mutated to `true` (and to `||`) survives. specs/06 §10.1 exempts onl `[tests-that-bite]`
+- src/validate/rules/a11y-missing-label.ts:105. `.some` mutated to `.every` survives, because every item-4 test object has a single key. Item 4 says "containing ... a key". `[tests-that-bite]`
+- src/validate/rules/a11y-icon-button-label.ts:45. The mutant that drops `tooltip.name !== "Tooltip"` survives. specs/06 §11 item 4 (FR-045-2) requires a MUI `Tooltip`. Add `[tests-that-bite]`
+- src/validate/rules/a11y-icon-button-label.ts:54. `text !== undefined && ...` mutated to `true && ...` survives. Under that mutant a non-literal child crashes the rule. sp `[tests-that-bite]`
+- src/validate/rules/a11y-missing-label.ts:17-20. Replacing `"Input"`, `"OutlinedInput"`, `"FilledInput"` or `"InputBase"` with `""` survives. FR-045-1 says the rule checks `[tests-that-bite]`
+- src/validate/rules/a11y-missing-label.ts:140. `target?.kind === "mui" && (true)` and `: true` both survive. specs/06 §10.2 item 7 accepts only a `label` element, `InputLa `[tests-that-bite]`
+- Two guards that keep the rule from throwing have no test (AC-VC-7: validate never throws). `[boundaries]`
+- Escalated after round 2 (needs-human); Justin's session applied the round 2 fixes plus three more mutant-killing rows in 519e805 and merged. No reviewer run after that.
+
+### FR-024 (#76): 5 findings in 2 REQUEST_CHANGES review(s)
+- curation/components.json:87: FormControlLabel has the keyword `"label"`, and curation/components.json:344: ToggleButton has the keyword `"toggle"`. Both words are already `[spec-match]`
+- curation/components.json:208: OutlinedInput has the keyword `"outline"`, which is part of the name (`Outlined`). Search matches by substring (specs/07 §2), so this keywor `[spec-match]`
+- curation/components.json:203: the OutlinedInput summary "Text input with a border and a notch for its label, ..." says how the component looks. specs/08 §6 rule 1 says th `[spec-match]`
+- curation/components.json:223: the Radio summary starts with "Round control", which also describes how it looks (specs/08 §6 rule 1). Drop "Round", for example "Control th `[spec-match]`
+- curation/components.json:365 and :362: ToggleButtonGroup has the keyword `"button group"`. Every word in it is part of the name, and it is a substring of the splitCamel h `[spec-match]`
+- Escalated after round 2 (needs-human; the round 2 finding was one round 1 missed); Justin's session applied it in 053d188, resolved the curation merge conflict and merged. No reviewer run after that.
