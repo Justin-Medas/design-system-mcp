@@ -50,7 +50,8 @@ Columns:
 | FR-042 | #68 | haiku | opus | 3 | 0 | yes | not measured | 250 | 292 | local | not measured |
 | FR-043 | #69, #71 | haiku | opus | 2 | 0 | no | 197 | 290 | 471 | local | not measured |
 | FR-044 | #72 | haiku | opus | 2 | 0 | no | 14 | 230 | 379 | 49215559977 | not measured |
-| FR-020 | #74 | haiku | opus | 2 | 0 | no | 10 | 200 | 510 | 49215559977 | not measured |
+| FR-020 | #74 | haiku | opus | 2 | 0 | no | 7 | 200 | 510 | 49215559977 | not measured |
+| FR-023 | #75 | sonnet | opus | 2 | 0 | no | 8 | 250 | 297 | 49215559977 | not measured |
 
 ## Rework notes
 
@@ -219,3 +220,6 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 
 ### FR-020 (#74): 1 finding in 1 REQUEST_CHANGES review(s)
 - tests/unit/scripts/generator-cli.test.ts:209-218 covers the "invalid curation file" case of FR-020-3 only with malformed JSON (`{ not json`). Nothing exercises the curati `[tests-that-bite]`
+
+### FR-023 (#75): 1 finding in 1 REQUEST_CHANGES review(s)
+- curation/token-usage.json:16: the rule `typography.h*` also matches the top-level token `typography.htmlFontSize`, because `*` matches one or more characters. That token `[spec-match]`
