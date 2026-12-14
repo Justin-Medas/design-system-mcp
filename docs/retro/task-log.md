@@ -58,6 +58,7 @@ Columns:
 | FR-050 | #80 | haiku | opus | 1 | 1 | no | 10 | 220 | 145 | 49260180810 | not measured |
 | FR-045 | #73 | haiku | opus | 2 | 0 | yes | 447 | 300 | 541 | local | not measured |
 | FR-024 | #76 | haiku | opus | 2 | 0 | yes | 159 | 280 | 452 | local | not measured |
+| FR-051 | #81 | haiku | opus | 2 | 1 | no | 136 | 200 | 170 | 49290721473 | not measured |
 
 ## Rework notes
 
@@ -268,3 +269,9 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - curation/components.json:223: the Radio summary starts with "Round control", which also describes how it looks (specs/08 §6 rule 1). Drop "Round", for example "Control th `[spec-match]`
 - curation/components.json:365 and :362: ToggleButtonGroup has the keyword `"button group"`. Every word in it is part of the name, and it is a substring of the splitCamel h `[spec-match]`
 - Escalated after round 2 (needs-human; the round 2 finding was one round 1 missed); Justin's session applied it in 053d188, resolved the curation merge conflict and merged. No reviewer run after that.
+
+### FR-051 (#81): 3 findings in 1 REQUEST_CHANGES review(s)
+- example-app/tests/accounts.spec.ts:23-25: the test checks that `$4,218.55` and `$4,018.55` appear somewhere in the Everyday Checking card, but not which one is the curren `[tests-that-bite]`
+- example-app/tests/accounts.spec.ts:15-16: FR-051-1 requires "two account cards", but the test only looks up the two cards by name. A duplicated or extra card would still  `[tests-that-bite]`
+- example-app/src/screens/AccountsScreen.tsx:75-80: specs/09 §2.2 (which specs/10 §4 applies to this screen) says the card shows the "available balance as secondary text".  `[spec-match]`
+- CI failed once (run 49270174348, visual): the FR-047-1 routing test asserted the exact accounts placeholder text "Accounts"; the fix uses `toContainText`.

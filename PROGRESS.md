@@ -53,7 +53,7 @@
 | FR-048 | App shell and formatters | F | merged | FR-047 | agent | #43 | 2 |
 | FR-049 | Mock API | F | merged | FR-047 | agent | #44 | 1 |
 | FR-050 | Login screen | F | merged | FR-048, FR-049 | agent | #80 | 1 |
-| FR-051 | Accounts screen | F | todo | FR-048, FR-049 | agent | | 0 |
+| FR-051 | Accounts screen | F | merged | FR-048, FR-049 | agent | #81 | 2 |
 | FR-052 | Trade screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-053 | Transactions screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-054 | Dashboard screen | F | todo | FR-048, FR-049 | agent | | 0 |
@@ -183,9 +183,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-050 | #80 | haiku | 3 | 1 | no | routed |
 | FR-045 | #73 | haiku | 3 | 2 | yes | routed |
 | FR-024 | #76 | haiku | 2 | 2 | yes | routed |
+| FR-051 | #81 | haiku | 2 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-051 (#81): `example-app/src/screens/AccountsScreen.tsx` renders the account overview pattern of specs/09 §2.2: an `h1` "Accounts" with the total balance, and one card per account with the masked number (`Account ending in 1234`), current balance, available balance as secondary text, and "View details" and "Transfer" buttons named with the account.
+  Skeletons show while loading; `example-app/tests/accounts.spec.ts` covers FR-051-1 to FR-051-3 (cards, balances by role, button names and navigation, two per row from md).
+  CI failed once: the FR-047-1 routing test expected the exact text "Accounts", so it now uses `toContainText`. Round 1 made the tests check each balance by role and the card count, and made the available amount secondary text; round 2 approved. No mutation score: Stryker covers only root `src/`.
 
 - 2026-12-14 FR-045 (#73): `src/validate/rules/a11y-missing-label.ts` reports MUI and intrinsic form controls with no accessible label per specs/06 §10 (the seven label sources of §10.2, with the §10.3 fixes); `a11y-icon-button-label.ts` reports an IconButton with no aria-label, title, MUI Tooltip or text child per specs/06 §11.
   Both join `RULES` and the AC-VC-7 corpus; `a11y-shared.ts` holds the attribute lookup.
