@@ -32,7 +32,7 @@ Until `integration` has `.github/workflows/ci.yml`, there is no CI: wherever the
 
 ## 5. Review
 1. Delegate to the reviewer sub-agent with the PR number and the requirement file path.
-2. `REQUEST_CHANGES`: if this was the first review round, send the numbered fixes to a fresh builder run (requirement path, PR number, fixes), go back to step 4, then review again. If it was the second round, go to step 6.
+2. `REQUEST_CHANGES`: after round 1, send the numbered fixes to a fresh builder run (requirement path, PR number, fixes), go back to step 4, then review again. After round 2, do the same only if every finding is marked `(missed)`: round 1 overlooked it, and the builder did nothing wrong. If any round 2 finding is marked `(reopened)` or `(regression)`, or has no marker, go to step 6. After round 3, go to step 6 (specs/02 §3, ADR-32).
 3. `NEEDS_HUMAN`: go to step 6.
 4. `APPROVE`:
    1. Check out the PR branch and commit the PROGRESS.md change for this task: status `merged` (Review `agent`) or `provisional` (Review `human`), the PR number, the round count, a Routing Ledger row (ID, PR, builder model, score, rounds, needs human `yes` if the PR was ever labeled `needs-human` and `no` otherwise (specs/11 §11.3), source `routed`), a task-log row and rework notes in `docs/retro/task-log.md` (specs/11 §12.2: builder and reviewer models, rounds, CI failed runs, `$GITHUB_RUN_ID`, and every finding of every `REQUEST_CHANGES` review with its category tag), and a Log entry (date, ID, 3-line summary). For `provisional`, also add the task to the Human Review Queue. Push, and wait for CI again.

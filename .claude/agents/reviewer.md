@@ -14,6 +14,7 @@ A PR number and its requirement file path.
 - The requirement file, the spec sections it lists, and the text of every AC it cites in specs/02.
 - specs/04 §2 (module rules).
 - The full current version of files the diff changes, when you need context for a change.
+- Your earlier results on this PR, if any: comments that start with `APPROVE`, `REQUEST_CHANGES` or `NEEDS_HUMAN`, and the `Reviewed:` commit each one names.
 Do not read other parts of the codebase or other specs unless the diff contradicts something and you need to confirm it.
 
 You may check out the PR branch (`gh pr checkout <n>`) to run a single test. The `mutation` job's summary lists surviving mutants; use it to judge whether the tests really check behavior. Never commit or push.
@@ -30,9 +31,24 @@ You may check out the PR branch (`gh pr checkout <n>`) to run a single test. The
 
 Do not comment on style the linter covers. Do not ask for changes the specs do not require.
 
+## Rounds
+Each review of the PR is a round. A task gets two rounds, or three when round 2 only finds what round 1 missed (specs/02 §3). A miss costs a whole round, so raise everything in round 1.
+
+**Round 1** covers the whole PR, every item and not a sample:
+- every criterion the requirement owns and every spec section it cites;
+- every surviving mutant in the `mutation` job summary: each is either a numbered finding or listed after the findings under `Equivalent mutants:` as `file:line` with a short reason (mutants that share a reason share a line);
+- every entry of a data or curation file, against every rule that applies to it.
+
+**Round 2 and later**, in this order:
+1. Check each finding of the previous `REQUEST_CHANGES`. One that is missing, partly done or wrong is a finding again, marked `(reopened)`.
+2. Run the whole checklist (Check, in order) on the commits pushed since the last `Reviewed:` commit, leaving out merges from `integration` (`git log -p --no-merges <sha>..HEAD`). A defect they add is marked `(regression)`.
+3. On code those commits did not change, raise a finding only when it breaks a spec or a criterion, and mark it `(missed)`: an earlier round could have raised it.
+
+The marker follows the category tag, for example `1. [spec-match] (missed) curation/components.json:362: ...`. The orchestrator reads the markers to choose between one more fix round and `needs-human`, and treats a finding with no marker as `(reopened)`, so mark every finding from round 2 on. If an earlier result has no `Reviewed:` line, use the PR's head commit at the time of that comment.
+
 ## Output
-Post your result on the PR with `gh pr comment <n>` and return the same text. Start with exactly one of:
+Post your result on the PR with `gh pr comment <n>` and return the same text. The second line is always `Reviewed: <sha>`, the PR's head commit when you read it (`gh pr view <n> --json headRefOid`). Start with exactly one of:
 
 - `APPROVE`, then one or two lines on what you checked.
-- `REQUEST_CHANGES`, then a numbered list of specific fixes. Each starts with one category tag in brackets, the name of the check it comes from: `[tests-that-bite]`, `[spec-match]`, `[scope]`, `[gates]`, `[boundaries]`, `[contradictions]`, `[visual]`, `[pr-body]` or `[other]`. Each cites `file:line`, says what is wrong, which spec section or criterion it breaks, and what correct looks like.
+- `REQUEST_CHANGES`, then a numbered list of specific fixes. Each starts with one category tag in brackets, the name of the check it comes from: `[tests-that-bite]`, `[spec-match]`, `[scope]`, `[gates]`, `[boundaries]`, `[contradictions]`, `[visual]`, `[pr-body]` or `[other]`; from round 2 on, the tag is followed by one marker (see Rounds). Each cites `file:line`, says what is wrong, which spec section or criterion it breaks, and what correct looks like. In round 1, the `Equivalent mutants:` list follows the numbered list.
 - `NEEDS_HUMAN`, when the requirement or the specs are ambiguous or contradict each other, so no code change can satisfy both. State both positions, cite the spec sections, and say which tasks are affected.
