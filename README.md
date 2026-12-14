@@ -2,7 +2,83 @@
 
 A local [MCP](https://modelcontextprotocol.io) server that helps Claude Code and Claude Desktop build correct [Material UI](https://mui.com/material-ui/) (MUI 9.6.0) React screens. Claude agents write almost all of it, working in a loop that runs on its own.
 
-> **Status: under construction.** The agent loop is building the server now, one task at a time, so it can't be installed yet. Setup steps for Claude Code and Claude Desktop come with task FR-064. Live status is in [PROGRESS.md](PROGRESS.md).
+Live status of the build is in [PROGRESS.md](PROGRESS.md).
+
+## Requirements
+
+- Node.js 26 (recommended). Node.js 24 or later is the minimum supported version.
+- npm, which comes with Node.js.
+- Claude Code or Claude Desktop, to use the server.
+
+The server runs from a clone of this repository. It is not published to npm (OQ-4), so `npx` does not work.
+
+## Install and build
+
+```bash
+git clone https://github.com/Justin-Medas/design-system-mcp.git
+cd design-system-mcp
+npm ci && npm run build
+```
+
+`npm run build` writes the server to `dist/index.js`. The data files are read from `data/` in the clone.
+
+## Connect a client
+
+Use the absolute path to `dist/index.js` in your clone.
+
+Claude Code:
+
+```bash
+claude mcp add design-system -- node /absolute/path/to/design-system-mcp/dist/index.js
+```
+
+Claude Desktop, `claude_desktop_config.json`:
+
+```json
+{ "mcpServers": { "design-system": { "command": "node", "args": ["/absolute/path/to/design-system-mcp/dist/index.js"] } } }
+```
+
+Restart the client after you change its configuration.
+
+## Configuration
+
+The server reads two environment variables. It has no command-line flags in v1.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DS_MCP_DATA_DIR` | `<package root>/data` (the `data/` folder next to `dist/`) | Folder with the JSON snapshot. An absolute path, or a path relative to the current working directory |
+| `DS_MCP_LOG_LEVEL` | `warn` | One of `error`, `warn`, `info`, `debug`. Any other value logs a warning and uses `warn`. Logs go to stderr |
+
+## Development commands
+
+| Command | What it does |
+|---|---|
+| `npm ci` | Install dependencies from the lockfile |
+| `npm run build` | Compile the server to `dist/` |
+| `npm test` | Build, then run all Vitest projects |
+| `npm run test:unit` | Unit tests only |
+| `npm run test:contract` | Build, then contract tests through the SDK client |
+| `npm run test:data` | Data integrity and type parity tests |
+| `npm run test:evals` | Deterministic eval cases |
+| `npm run lint` | ESLint over the repository |
+| `npm run typecheck` | TypeScript for the server and the example app |
+| `npm run schemas` / `npm run schemas:check` | Regenerate or check the JSON Schemas |
+| `npm run snapshot` / `npm run snapshot:check` | Regenerate or check the data snapshot |
+| `npm run mutate:changed` | Mutation testing on the changed `src` files |
+| `npm run check` | Everything CI checks except mutation, visual and LLM evals |
+| `npm run eval:llm` | LLM-judged evals. Needs `ANTHROPIC_API_KEY` and costs money |
+
+## Example app
+
+`example-app/` is a React and MUI app that shows the five financial screen patterns over a mock API. Start it with:
+
+```bash
+npm run app:dev
+```
+
+Visual tests run in a pinned Playwright Docker image with `npm run test:visual:docker`.
+
+<!-- DEMO GIF: Justin records this last. Placeholder: replace this comment with the GIF. -->
 
 ## Why this exists
 
