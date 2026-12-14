@@ -44,6 +44,7 @@ Columns:
 | FR-017 | #55 | haiku | opus | 1 | 0 | no | not measured | 200 | 266 | 49172033276 | not measured |
 | FR-021 | #59 | sonnet | opus | 1 | 0 | no | not measured | 240 | 216 | 49172033276 | not measured |
 | FR-022 | #62 | sonnet | opus | 2 | 0 | yes | not measured | 290 | 395 | local | not measured |
+| FR-013 | #57 | haiku | none | n/a | 0 | no | 80 | 230 | 442 | local | not measured |
 
 ## Rework notes
 
@@ -177,3 +178,5 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - scripts/snapshot/props.ts:69-76: the 300-character cut only runs on the no-values branch. specs/08 §4.4 applies "`type` longer than 300 characters is cut to 299 character `[spec-match]`
 - No code change in this PR; for the orchestrator. Slot `description` limits conflict. specs/08 §4.7 says slot descriptions follow "same rules as §4.5", which is a 500-char `[contradictions]`
 - scripts/snapshot/props.ts:83-98: the prop keys come out in the wrong order. The object literal sets `name, type, required, description`, and `default` is added after it ( `[spec-match]`
+
+### FR-013 (#57): no REQUEST_CHANGES comment found
