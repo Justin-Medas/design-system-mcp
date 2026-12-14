@@ -51,8 +51,12 @@ export const hardcodedSpacing: Rule = {
       if (!value) return;
       forEachStyleValue(value, (node) => {
         if (node.type !== "ObjectExpression") return inspect(node, numbers);
+        // One level only: a nested object inside a responsive value is not inspected.
         for (const property of node.properties) {
-          if (property.type === "ObjectProperty") inspectValue(property.value, numbers);
+          if (property.type !== "ObjectProperty") continue;
+          forEachStyleValue(property.value, (leaf) => {
+            if (leaf.type !== "ObjectExpression") inspect(leaf, numbers);
+          });
         }
       });
     };
