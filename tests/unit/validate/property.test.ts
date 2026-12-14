@@ -13,6 +13,16 @@ const corpus = readdirSync("tests/fixtures/code")
   .sort()
   .map((file) => readFileSync(`tests/fixtures/code/${file}`, "utf8"));
 
+// FR-041: unknown-component case snippets (specs/06 §13).
+corpus.push(
+  "import { Buton } from '@mui/material';",
+  "import Buton from '@mui/material/Buton';",
+  "import { Button as B } from '@mui/material';",
+  "import type { Foo } from '@mui/material';",
+  "import { useTheme } from '@mui/material/styles';",
+  "<Buton />",
+);
+
 interface Edit {
   readonly at: number;
   readonly deleteCount: number;
@@ -40,7 +50,6 @@ describe("AC-VC-7 validate never throws and always returns a valid result", () =
       fc.property(fc.oneof(fc.string({ maxLength: 200 }), snippetArb), (code) => {
         const result = validate(code, data);
         expect(ValidationResult.safeParse(result).success).toBe(true);
-        expect(result.issues.every((issue) => issue.rule === "parse-error")).toBe(true);
       }),
       { numRuns: 500 },
     );

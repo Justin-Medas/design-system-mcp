@@ -43,7 +43,7 @@
 | FR-038 | Pattern: transaction history | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-039 | Pattern: portfolio dashboard | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-040 | Validator pipeline and bindings | E | merged | FR-013, FR-014, FR-018 | agent | #66 | 2 |
-| FR-041 | validate_code tool and unknown-component rule | E | todo | FR-004, FR-016, FR-040 | agent | | 0 |
+| FR-041 | validate_code tool and unknown-component rule | E | merged | FR-004, FR-016, FR-040 | agent | #67 | 2 |
 | FR-042 | unknown-prop and invalid-variant rules | E | todo | FR-004, FR-040 | agent | | 0 |
 | FR-043 | hardcoded-color rule | E | todo | FR-040 | agent | | 0 |
 | FR-044 | hardcoded-spacing rule | E | todo | FR-040 | agent | | 0 |
@@ -169,9 +169,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-022 | #62 | sonnet | 6 | 2 | yes | routed |
 | FR-013 | #57 | haiku | 2 | n/a | no | routed |
 | FR-040 | #66 | haiku | 2 | 2 | no | routed |
+| FR-041 | #67 | sonnet | 5 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-041 (#67): `src/validate/rules/unknown-component.ts` reports a non-curated MUI component per specs/06 §5 with a did-you-mean fix (curated names first, then exports), and is the first entry in `RULES`.
+  `src/tools/validate-code.ts` registers `validate_code` fifth in TOOLS (specs/01 §8): `min_length` on the trimmed code, `max_bytes` on the code as sent, and the code is validated unchanged (PQ-7).
+  Round 2 tested the suggestion order (`Paperr` from exports, `ButtonBas` curated first) and asserted the full AC-SRV-6 error bodies and the next valid call. Mutation 89.38%.
 
 - 2026-12-14 FR-040 (#66): `src/validate/bindings.ts` collects import bindings per specs/06 §4 (MUI root named imports, `@mui/material/<Name>` default imports, namespaces, everything else non-MUI) and resolves element names by the six rules with curated and exported flags.
   `src/validate/index.ts` gives `validate(code, data, rules)`, the `Rule` type, `RuleContext` and an empty `RULES` list; parse errors return per AC-VC-3, and AC-VC-7 is a fast-check property.

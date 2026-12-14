@@ -16,7 +16,7 @@ describe("FR-040-3 validate runs the pipeline with the rule list", () => {
     expect(result).toEqual(expected);
   });
 
-  it("FR-040-3 the default rule list is empty, so valid code has no issues", () => {
+  it("FR-040-3 valid code with no unknown imports has no issues", () => {
     expect(validate("<Button />", data)).toEqual({
       valid: true, errorCount: 0, warningCount: 0, issues: [], muiVersion: "9.6.0",
     });

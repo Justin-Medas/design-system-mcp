@@ -46,6 +46,7 @@ Columns:
 | FR-022 | #62 | sonnet | opus | 2 | 0 | yes | not measured | 290 | 395 | local | not measured |
 | FR-013 | #57 | haiku | none | n/a | 0 | no | 80 | 230 | 442 | local | not measured |
 | FR-040 | #66 | haiku | opus | 2 | 0 | no | not measured | 280 | 534 | 49186440318 | not measured |
+| FR-041 | #67 | sonnet | opus | 2 | 0 | no | not measured | 280 | 309 | 49186440318 | not measured |
 
 ## Rework notes
 
@@ -187,3 +188,7 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - src/validate/bindings.ts:62: no test covers a default import from the bare `@mui/material` root. The mutant `source === MUI && true` survives and would turn `import X fr `[tests-that-bite]`
 - src/validate/bindings.ts:21: no test needs the `$` anchor in `MUI_COMPONENT_PATH`, so the mutant without it survives. Add `import B from '@mui/material/Button/Button'` to t `[tests-that-bite]`
 - tests/unit/validate/bindings.test.ts:160: the test name says "is bound, not intrinsic", but the test asserts intrinsic. Rename it to match what it checks. `[other]`
+
+### FR-041 (#67): 2 findings in 1 REQUEST_CHANGES review(s)
+- tests/unit/validate/rules/unknown-component.test.ts:36 (the `FR-041-1 position, message and fix` test) does not test the suggestion order. FR-041-1 and specs/06 §5 say th `[tests-that-bite]`
+- tests/contract/validate-code.memory.test.ts:67-78 (`AC-SRV-6 validate_code <case>`) only checks `code`, `field` and `rule`, using `toMatchObject`. AC-SRV-6 (specs/02) als `[tests-that-bite]`
