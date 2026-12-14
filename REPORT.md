@@ -1,22 +1,40 @@
-# Report (2026-12-13)
+# Report (2026-12-14)
 
 ## Merged
-FR-001 to FR-011, FR-014 (#21, merged by Justin directly) and FR-015 (#23).
+50 of 66 tasks: FR-001 to FR-027, FR-030 to FR-034, FR-040 to FR-052, FR-056, FR-061, FR-064, FR-065 and FR-066. This run merged FR-046 (#90), FR-056 (#92) and FR-064 (#93), each after one round of fixes.
 
 ## Provisional (waiting on Justin)
 None.
 
 ## Blocked
-- **FR-012** validate_code result schema and code fixtures. The builder stopped before opening a PR. Reason: OQ-7. Holds up FR-013, FR-040, FR-041 to FR-046 and, through them, FR-035 to FR-039 and most of Track G.
-- **FR-016** Server, registry and dispatcher. The builder stopped before opening a PR. Reason: OQ-8. Holds up FR-017, FR-030, FR-031, FR-032, FR-034, FR-041 and, through them, FR-056, FR-058, FR-059 and FR-064.
+No task PR is open. Each of these builders stopped before opening a PR, and the task waits for Justin's answer in PROGRESS.md:
+- **FR-028** Generate and commit the snapshot. Reason: OQ-13 (the generator gives Autocomplete no props because `AutocompleteProps` has type parameters with no defaults). Holds up FR-029, FR-035 to FR-039, FR-055 and FR-057, and through them FR-058, FR-059 and FR-063.
+- **FR-053** Transactions screen. Reason: OQ-14 (no source for the transaction Category). Holds up FR-055.
+- **FR-054** Dashboard screen. Reason: OQ-15 (holdings have no day change; allocation is by ticker, not asset class). Holds up FR-055.
+- **FR-060** LLM eval config, cases, prompts and scoring. Reason: OQ-16 (no prices for the LLM eval price table). Holds up FR-062, and through it FR-063.
 
 ## Waiting for a local run
-- **FR-018** (CI workflow and PR template) and **FR-019** (Dependabot, nightly and baseline workflows) are ready but write `.github/workflows/`, which the Claude app cannot push. FR-018 holds up the first task of every track B to H (FR-020 to FR-027, FR-030 to FR-033, FR-040, FR-047, FR-060, FR-061), so it is the most valuable task to run locally.
-- **FR-063** (first live LLM eval run) has a Runner section naming Justin. Its dependencies are not met yet.
+- **FR-063** (first live LLM eval run) has a Runner section naming Justin. Its dependencies (FR-035 to FR-039, FR-062) are not met yet.
 
 ## Open questions
-- **OQ-7** (FR-012): the deliberately bad code fixtures of specs/06 §12 fail lint and typecheck because ESLint and `tsconfig.json` cover `tests/fixtures/code/`. Options: (a) ignore `tests/fixtures/code/**` in ESLint and exclude it in tsconfig, with a spec note; (b) change the fixture extension; (c) another spec change.
-- **OQ-8** (FR-016): SDK 1.32.2 validates `tools/call` params itself and answers non-object `arguments` with -32602 before the server's handler runs, so specs/04 §5.3 cannot be met as written. Options: (a) register through the base `Protocol` handler (relies on SDK internals); (b) accept -32602 and change specs/01 §3.2, specs/04 §5.3 and FR-016-3; (c) change the SDK version.
+- **OQ-13** (FR-028): give generic props types explicit type arguments in specs/08 §3 and fix FR-021, or drop Autocomplete from the curated list.
+- **OQ-14** (FR-053): where the Transactions screen's Category comes from.
+- **OQ-15** (FR-054): per-holding day change and the allocation grouping.
+- **OQ-16** (FR-060): the LLM eval price table.
+- **OQ-17** (routing checkpoint): both groups get the `adjust` verdict because of needs-human tasks, not rounds (see below).
+
+## Routing checkpoint
+First checkpoint: 24 `routed` rows in the ledger (`npm run routing:report`):
+
+| Group | Tasks | Avg rounds | Needs human | Verdict | Baseline tasks | Baseline avg rounds |
+|---|---|---|---|---|---|---|
+| Score 5 to 10 (Sonnet) | 6 | 1.83 | 2 | adjust | 4 | 2.50 |
+| Score 1 to 4 (Haiku) | 18 | 2.00 | 4 | adjust | 17 | 1.82 |
+
+Average rounds are within both thresholds (2.0 and 2.4). Each verdict is `adjust` only because the group has needs-human tasks: FR-065 and FR-022 on Sonnet, and FR-042, FR-045, FR-024 and FR-052 on Haiku.
+
+## Records
+`npm run retro:check` reports no gaps.
 
 ## Gates repeatedly flagging
-None. `integration` has no CI yet (FR-018), so builders' local gate runs stand in.
+None. Every merged task this run is test-only or docs-only, so `mutate:changed` had no changed source to mutate.
