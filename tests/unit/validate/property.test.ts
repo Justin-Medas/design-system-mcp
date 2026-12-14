@@ -21,6 +21,16 @@ corpus.push(
   "import type { Foo } from '@mui/material';",
   "import { useTheme } from '@mui/material/styles';",
   "<Buton />",
+  // FR-043: hardcoded-color case snippets (specs/06 §13).
+  "<Box sx={{ color: '#fff' }} />",
+  "<Box sx={{ '&:hover': { bgcolor: 'rgb(0, 0, 0)' } }} />",
+  "<div style={{ border: '1px solid #ccc' }} />",
+  "import { Typography } from '@mui/material';\n<Typography color=\"#333\" />",
+  "<Box sx={(t) => ({ color: '#fff' })} />",
+  "<Box sx={{ color: 'primary.main' }} />",
+  "<Box sx={{ color: theme.palette.primary.main }} />",
+  "<div className=\"#fff\" />",
+  "<Box sx={{ color: `${c}` }} />",
 );
 
 interface Edit {

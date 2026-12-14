@@ -3,6 +3,7 @@ import type { DataSet } from "../data/load.js";
 import { buildBindings, resolveElement, type Bindings, type ElementName } from "./bindings.js";
 import { finalize, type Issue, type ValidationResult } from "./issues.js";
 import { parse } from "./parse.js";
+import { hardcodedColor } from "./rules/hardcoded-color.js";
 import { unknownComponent } from "./rules/unknown-component.js";
 import { walk, type Visitor, type VisitorMap } from "./walk.js";
 
@@ -21,7 +22,7 @@ export interface Rule {
 }
 
 // The rules of FR-042 to FR-045 are added here later.
-export const RULES: readonly Rule[] = [unknownComponent];
+export const RULES: readonly Rule[] = [unknownComponent, hardcodedColor];
 
 // specs/06 §2: parse, bindings, one walk with every rule's visitors, finalize.
 // A rule that throws is not caught here (the tool maps it to INTERNAL).
