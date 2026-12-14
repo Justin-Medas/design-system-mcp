@@ -58,7 +58,7 @@
 | FR-053 | Transactions screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-054 | Dashboard screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-055 | Visual and accessibility tests, first baselines and screen validation | F | todo | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | | 0 |
-| FR-056 | stdio contract for all five tools | G | todo | FR-017, FR-030, FR-031, FR-032, FR-034, FR-041 | agent | | 0 |
+| FR-056 | stdio contract for all five tools | G | merged | FR-017, FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #92 | 2 |
 | FR-057 | Component and fixture examples validate clean | G | todo | FR-028, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-058 | Deterministic eval suite | G | todo | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-059 | Pattern-wide ranking and validator performance | G | todo | FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
@@ -194,9 +194,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-052 | #85 | haiku | 3 | 3 | yes | routed |
 | FR-061 | #89 | haiku | 3 | 2 | no | routed |
 | FR-046 | #90 | haiku | 1 | 2 | no | routed |
+| FR-056 | #92 | haiku | 2 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-056 (#92): `tests/contract/stdio.test.ts` adds AC-SRV-1: over stdio the server completes `initialize` (no error, exact `serverInfo`), and `tools/list` returns the five tools in order with exact titles and descriptions, object-root input and output schemas and the annotations of specs/04 §5.1.
+  The sample-arguments table now has one valid and one invalid input per tool, so the AC-SRV-4 session makes ten calls and checks every stdout line and the id sequence.
+  Round 1 asked for the `initialize` response to be asserted, not discarded; round 2 approved. Test-only PR, so mutation had no changed source to mutate.
 
 - 2026-12-14 FR-046 (#90): `tests/contract/validate-code-fixtures.memory.test.ts` calls `validate_code` through the in-memory MCP client on every `tests/fixtures/code/*.tsx` and compares `structuredContent` with its `.expected.json`.
   AC-VC-1 also checks the exact ordered (rule, line, column) list of known-bad; AC-VC-2 checks known-good; a `readdirSync` test fails if a fixture is added or skipped. No `.expected.json` needed correcting.

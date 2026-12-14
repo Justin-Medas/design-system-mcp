@@ -62,6 +62,7 @@ Columns:
 | FR-052 | #85 | haiku | opus | 3 | 1 | yes | 395 | 300 | 417 | local | not measured |
 | FR-061 | #89 | haiku | opus | 2 | 0 | no | 155 | 300 | 622 | local | not measured |
 | FR-046 | #90 | haiku | opus | 2 | 0 | no | 7 | 80 | 78 | 49381283577 | not measured |
+| FR-056 | #92 | haiku | opus | 2 | 0 | no | 6 | 120 | 92 | 49381283577 | not measured |
 
 ## Rework notes
 
@@ -294,3 +295,6 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 
 ### FR-046 (#90): 1 finding in 1 REQUEST_CHANGES review(s)
 - tests/contract/validate-code-fixtures.memory.test.ts:29-55: the Scope says the file calls `validate_code` on each `tests/fixtures/code/*.tsx`, but `parse-error.tsx` never went through the MCP client. `[spec-match]`
+
+### FR-056 (#92): 1 finding in 1 REQUEST_CHANGES review(s)
+- tests/contract/stdio.test.ts:120: the AC-SRV-1 test sent `initialize` but threw the response away, so it would still pass if initialize returned a JSON-RPC error; AC-SRV-1 requires the server to complete `initialize`. `[tests-that-bite]`
