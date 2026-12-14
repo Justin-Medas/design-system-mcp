@@ -26,7 +26,7 @@
 | FR-021 | Generator: TypeScript program, exports and component fields | B | merged | FR-005, FR-018 | agent | #59 | 1 |
 | FR-022 | Generator: props, DOM attribute sets and slots | B | merged | FR-005, FR-018 | agent | #62 | 2 |
 | FR-023 | Generator: tokens and token-usage rules | B | merged | FR-005, FR-018 | agent | #75 | 2 |
-| FR-024 | Curation: inputs components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
+| FR-024 | Curation: inputs components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #76 | 2 |
 | FR-025 | Curation: data display components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #77 | 2 |
 | FR-026 | Curation: feedback and surfaces components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #78 | 2 |
 | FR-027 | Curation: navigation and layout components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #79 | 2 |
@@ -47,7 +47,7 @@
 | FR-042 | unknown-prop and invalid-variant rules | E | merged | FR-004, FR-040 | agent | #68 | 3 |
 | FR-043 | hardcoded-color rule | E | merged | FR-040 | agent | #69, #71 | 2 |
 | FR-044 | hardcoded-spacing rule | E | merged | FR-040 | agent | #72 | 2 |
-| FR-045 | Accessibility rules | E | todo | FR-040 | agent | | 0 |
+| FR-045 | Accessibility rules | E | merged | FR-040 | agent | #73 | 2 |
 | FR-046 | Known-good and known-bad fixtures end to end | E | todo | FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-047 | Example app workspace, theme and routing | F | merged | FR-001, FR-018 | agent | #42 | 1 |
 | FR-048 | App shell and formatters | F | merged | FR-047 | agent | #43 | 2 |
@@ -181,9 +181,19 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-026 | #78 | haiku | 2 | 2 | no | routed |
 | FR-027 | #79 | haiku | 2 | 2 | no | routed |
 | FR-050 | #80 | haiku | 3 | 1 | no | routed |
+| FR-045 | #73 | haiku | 3 | 2 | yes | routed |
+| FR-024 | #76 | haiku | 2 | 2 | yes | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-045 (#73): `src/validate/rules/a11y-missing-label.ts` reports MUI and intrinsic form controls with no accessible label per specs/06 §10 (the seven label sources of §10.2, with the §10.3 fixes); `a11y-icon-button-label.ts` reports an IconButton with no aria-label, title, MUI Tooltip or text child per specs/06 §11.
+  Both join `RULES` and the AC-VC-7 corpus; `a11y-shared.ts` holds the attribute lookup.
+  Rounds 1 and 2 asked only for tests that kill surviving mutants. Escalated after round 2; Justin's session applied the round 2 fixes and three more (519e805) and merged it. Mutation 92.31%.
+
+- 2026-12-14 FR-024 (#76): `curation/components.json` gains the 19 inputs entries of specs/08 §3 (Button, Checkbox, FormControlLabel, OutlinedInput, Radio, Select, TextField, ToggleButton, ToggleButtonGroup and the rest), each with a summary, keywords, a11yNotes and examples per specs/08 §6.
+  Round 1 replaced keywords that repeat the name and summaries that describe looks; round 2 found one more (ToggleButtonGroup), which round 1 missed.
+  Escalated after round 2; Justin's session applied it (053d188), merged `integration` (union of the curation entries, 68 in all) and merged it. No mutation score: no `src/` change.
 
 - 2026-12-14 FR-050 (#80): `example-app/src/screens/LoginScreen.tsx` renders the login pattern of specs/09 §2.1 (Card with an `h1` "Sign in", Email and Password fields, Remember me, submit, Forgot password link), posts to `/api/login` and moves to `#/dashboard` on success.
   On a 401 an Alert with `role="alert"` appears above the fields and takes focus; `example-app/tests/login.spec.ts` covers FR-050-1 to FR-050-3.
