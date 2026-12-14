@@ -44,7 +44,7 @@
 | FR-039 | Pattern: portfolio dashboard | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-040 | Validator pipeline and bindings | E | merged | FR-013, FR-014, FR-018 | agent | #66 | 2 |
 | FR-041 | validate_code tool and unknown-component rule | E | merged | FR-004, FR-016, FR-040 | agent | #67 | 2 |
-| FR-042 | unknown-prop and invalid-variant rules | E | todo | FR-004, FR-040 | agent | | 0 |
+| FR-042 | unknown-prop and invalid-variant rules | E | merged | FR-004, FR-040 | agent | #68 | 3 |
 | FR-043 | hardcoded-color rule | E | todo | FR-040 | agent | | 0 |
 | FR-044 | hardcoded-spacing rule | E | todo | FR-040 | agent | | 0 |
 | FR-045 | Accessibility rules | E | todo | FR-040 | agent | | 0 |
@@ -170,9 +170,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-013 | #57 | haiku | 2 | n/a | no | routed |
 | FR-040 | #66 | haiku | 2 | 2 | no | routed |
 | FR-041 | #67 | sonnet | 5 | 2 | no | routed |
+| FR-042 | #68 | haiku | 3 | 3 | yes | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-042 (#68): `src/validate/rules/unknown-prop.ts` reports a prop a curated component does not accept per specs/06 §6, on the attribute name, with a did-you-mean fix over its props; `allowedAttributes`, `key`, `ref`, `children`, `data-*`, `aria-*` and namespaced names pass, and an element with `component` is skipped.
+  `src/validate/rules/invalid-variant.ts` reports a string-literal value outside the prop's listed values per specs/06 §7, with `Use '<best>'.` or the full list as the fix. Both join `RULES` and the AC-VC-7 corpus.
+  Rounds 1 and 2 made the tests bite (an uncurated export, `key`/`ref`/`children`/`aria-*` allowed in their own right, spread, valueless and namespaced attributes). Escalated after round 2 with one test line open; Justin's session applied it and round 3 approved. Mutation 91.05%.
 
 - 2026-12-14 FR-041 (#67): `src/validate/rules/unknown-component.ts` reports a non-curated MUI component per specs/06 §5 with a did-you-mean fix (curated names first, then exports), and is the first entry in `RULES`.
   `src/tools/validate-code.ts` registers `validate_code` fifth in TOOLS (specs/01 §8): `min_length` on the trimmed code, `max_bytes` on the code as sent, and the code is validated unchanged (PQ-7).

@@ -33,6 +33,21 @@ corpus.push(
   "<Box sx={{ color: `${c}` }} />",
 );
 
+// FR-042: unknown-prop and invalid-variant case snippets (specs/06 §13).
+corpus.push(
+  '<Button colour="x">Go</Button>',
+  '<Button variantt="text">Go</Button>',
+  "import { Button as B } from '@mui/material';\n<B colour=\"x\" />",
+  "import * as M from '@mui/material';\n<M.Button colour=\"x\" />",
+  '<Button variant="big">Go</Button>',
+  "<Button variant={'big'}>Go</Button>",
+  "<Button variant={`big`}>Go</Button>",
+  '<Button size="huge">Go</Button>',
+  "<Button component={Link} colour=\"x\" />",
+  "<Button {...p} variant=\"text\" />",
+  "<Button variant />",
+);
+
 interface Edit {
   readonly at: number;
   readonly deleteCount: number;
