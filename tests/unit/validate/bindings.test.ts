@@ -41,9 +41,26 @@ describe("FR-040-1 bindings follow the specs/06 §4 table", () => {
   });
 
   it("FR-040-1 default import from @mui/material/<Name>", () => {
-    const b = buildBindings(ast("import Btn from '@mui/material/Button';\nimport Fld from '@mui/material/TextField';"));
+    const b = buildBindings(
+      ast("import Btn from '@mui/material/Button';\nimport Fld from '@mui/material/TextField';\nimport B from '@mui/material/Button/Button';"),
+    );
     expect(Object.fromEntries(b.named)).toEqual({ Btn: "Button", Fld: "TextField" });
-    expect(sorted(b.nonMui)).toEqual([]);
+    expect(sorted(b.namespaces)).toEqual([]);
+    expect(sorted(b.nonMui)).toEqual(["B"]);
+  });
+
+  it("FR-040-1 named import from @mui/material/<Name> is non-MUI, default import is bound", () => {
+    const b = buildBindings(ast("import Button, { buttonClasses } from '@mui/material/Button';"));
+    expect(Object.fromEntries(b.named)).toEqual({ Button: "Button" });
+    expect(sorted(b.namespaces)).toEqual([]);
+    expect(sorted(b.nonMui)).toEqual(["buttonClasses"]);
+  });
+
+  it("FR-040-1 default import from the bare @mui/material root is non-MUI, not a namespace", () => {
+    const b = buildBindings(ast("import X from '@mui/material';"));
+    expect(b.named.size).toBe(0);
+    expect(sorted(b.namespaces)).toEqual([]);
+    expect(sorted(b.nonMui)).toEqual(["X"]);
   });
 
   it("FR-040-1 namespace import from @mui/material", () => {
@@ -157,7 +174,7 @@ describe("FR-040-2 element name resolution rules", () => {
     expect(resolveOpening("<input />")).toEqual({ kind: "intrinsic", name: "input" });
   });
 
-  it("FR-040-2 lowercase name imported from @mui/material is bound, not intrinsic", () => {
+  it("FR-040-2 lowercase name imported from @mui/material resolves as an intrinsic element", () => {
     expect(resolveOpening("import { Button } from '@mui/material';\n<button />")).toEqual({
       kind: "intrinsic", name: "button",
     });
