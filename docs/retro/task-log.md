@@ -55,6 +55,7 @@ Columns:
 | FR-025 | #77 | haiku | opus | 2 | 0 | no | 15 | 280 | 443 | 49260180810 | not measured |
 | FR-026 | #78 | haiku | opus | 2 | 0 | no | 9 | 260 | 419 | 49260180810 | not measured |
 | FR-027 | #79 | haiku | opus | 2 | 0 | no | 8 | 210 | 342 | 49260180810 | not measured |
+| FR-050 | #80 | haiku | opus | 1 | 1 | no | 10 | 220 | 145 | 49260180810 | not measured |
 
 ## Rework notes
 
@@ -240,3 +241,6 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 ### FR-027 (#79): 2 findings in 1 REQUEST_CHANGES review(s)
 - curation/components.json:650, :668: keywords repeat the component name (`step` for Step, `label` for StepLabel); specs/08 §6 rule 2 `[spec-match]`
 - curation/components.json:888: the Tabs example has a tabpanel with no id or aria-labelledby and tabs with no aria-controls, contradicting its own a11y note `[other]`
+
+### FR-050 (#80): no REQUEST_CHANGES comment found
+- CI failed once (run 49267985466, visual): FR-047-1 and FR-048-1 asserted the login placeholder text "Login"; the fix checks for "Sign in" instead.

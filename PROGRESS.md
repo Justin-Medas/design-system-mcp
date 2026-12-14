@@ -52,7 +52,7 @@
 | FR-047 | Example app workspace, theme and routing | F | merged | FR-001, FR-018 | agent | #42 | 1 |
 | FR-048 | App shell and formatters | F | merged | FR-047 | agent | #43 | 2 |
 | FR-049 | Mock API | F | merged | FR-047 | agent | #44 | 1 |
-| FR-050 | Login screen | F | todo | FR-048, FR-049 | agent | | 0 |
+| FR-050 | Login screen | F | merged | FR-048, FR-049 | agent | #80 | 1 |
 | FR-051 | Accounts screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-052 | Trade screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-053 | Transactions screen | F | todo | FR-048, FR-049 | agent | | 0 |
@@ -180,9 +180,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-025 | #77 | haiku | 2 | 2 | no | routed |
 | FR-026 | #78 | haiku | 2 | 2 | no | routed |
 | FR-027 | #79 | haiku | 2 | 2 | no | routed |
+| FR-050 | #80 | haiku | 3 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-050 (#80): `example-app/src/screens/LoginScreen.tsx` renders the login pattern of specs/09 §2.1 (Card with an `h1` "Sign in", Email and Password fields, Remember me, submit, Forgot password link), posts to `/api/login` and moves to `#/dashboard` on success.
+  On a 401 an Alert with `role="alert"` appears above the fields and takes focus; `example-app/tests/login.spec.ts` covers FR-050-1 to FR-050-3.
+  CI failed once: the FR-047-1 and FR-048-1 placeholder tests expected the text "Login", so they now check for "Sign in". Approved in round 1. No mutation score: Stryker covers only root `src/`.
 
 - 2026-12-14 FR-027 (#79): `curation/components.json` gains the 13 navigation and layout entries of specs/08 §3 (Drawer, Link, Menu, MenuItem, Step, StepLabel, Stepper, Tab, Tabs, Box, Container, Grid, Stack), each with a summary, keywords, a11yNotes and one example per specs/08 §6.
   `tests/data/curation/navigation-layout.test.ts` covers FR-027-1 to FR-027-4: names and categories, schema, and examples that typecheck and pass the example checks.
