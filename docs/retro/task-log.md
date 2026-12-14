@@ -45,6 +45,7 @@ Columns:
 | FR-021 | #59 | sonnet | opus | 1 | 0 | no | not measured | 240 | 216 | 49172033276 | not measured |
 | FR-022 | #62 | sonnet | opus | 2 | 0 | yes | not measured | 290 | 395 | local | not measured |
 | FR-013 | #57 | haiku | none | n/a | 0 | no | 80 | 230 | 442 | local | not measured |
+| FR-040 | #66 | haiku | opus | 2 | 0 | no | not measured | 280 | 534 | 49186440318 | not measured |
 
 ## Rework notes
 
@@ -180,3 +181,9 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - scripts/snapshot/props.ts:83-98: the prop keys come out in the wrong order. The object literal sets `name, type, required, description`, and `default` is added after it ( `[spec-match]`
 
 ### FR-013 (#57): no REQUEST_CHANGES comment found
+
+### FR-040 (#66): 4 findings in 1 REQUEST_CHANGES review(s)
+- src/validate/bindings.ts:64: no test covers a named import from a component subpath. The mutant `componentPath && true` survives, which would bind `import { buttonClasses }  `[tests-that-bite]`
+- src/validate/bindings.ts:62: no test covers a default import from the bare `@mui/material` root. The mutant `source === MUI && true` survives and would turn `import X fr `[tests-that-bite]`
+- src/validate/bindings.ts:21: no test needs the `$` anchor in `MUI_COMPONENT_PATH`, so the mutant without it survives. Add `import B from '@mui/material/Button/Button'` to t `[tests-that-bite]`
+- tests/unit/validate/bindings.test.ts:160: the test name says "is bound, not intrinsic", but the test asserts intrinsic. Rename it to match what it checks. `[other]`
