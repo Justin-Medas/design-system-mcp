@@ -47,6 +47,7 @@ Columns:
 | FR-013 | #57 | haiku | none | n/a | 0 | no | 80 | 230 | 442 | local | not measured |
 | FR-040 | #66 | haiku | opus | 2 | 0 | no | not measured | 280 | 534 | 49186440318 | not measured |
 | FR-041 | #67 | sonnet | opus | 2 | 0 | no | not measured | 280 | 309 | 49186440318 | not measured |
+| FR-042 | #68 | haiku | opus | 3 | 0 | yes | not measured | 250 | 292 | local | not measured |
 
 ## Rework notes
 
@@ -192,3 +193,9 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 ### FR-041 (#67): 2 findings in 1 REQUEST_CHANGES review(s)
 - tests/unit/validate/rules/unknown-component.test.ts:36 (the `FR-041-1 position, message and fix` test) does not test the suggestion order. FR-041-1 and specs/06 §5 say th `[tests-that-bite]`
 - tests/contract/validate-code.memory.test.ts:67-78 (`AC-SRV-6 validate_code <case>`) only checks `code`, `field` and `rule`, using `toMatchObject`. AC-SRV-6 (specs/02) als `[tests-that-bite]`
+
+### FR-042 (#68): 4 findings in 2 REQUEST_CHANGES review(s)
+- tests/unit/validate/rules/unknown-prop.test.ts:31 and tests/unit/validate/rules/invalid-variant.test.ts:27: the "uncurated MUI export" case renders `<Styled ...>`. `Style `[tests-that-bite]`
+- tests/unit/validate/rules/unknown-prop.test.ts:23-28: every fixture component includes AriaAttributes, Attributes, DOMAttributes and RefAttributes, so `aria-label`, `key` `[tests-that-bite]`
+- src/validate/rules/invalid-variant.ts:19 and :45: the guards for `JSXSpreadAttribute`, `JSXNamespacedName` and valueless attributes (`<Button variant />`) are never hit. `[boundaries]`
+- tests/unit/validate/rules/unknown-prop.test.ts:41-46: the "narrowed" `allowedAttributes` is built from all of Button's prop names. The fixture Button has a `children` pro `[tests-that-bite]`

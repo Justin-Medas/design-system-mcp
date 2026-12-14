@@ -3,7 +3,9 @@ import type { DataSet } from "../data/load.js";
 import { buildBindings, resolveElement, type Bindings, type ElementName } from "./bindings.js";
 import { finalize, type Issue, type ValidationResult } from "./issues.js";
 import { parse } from "./parse.js";
+import { invalidVariant } from "./rules/invalid-variant.js";
 import { unknownComponent } from "./rules/unknown-component.js";
+import { unknownProp } from "./rules/unknown-prop.js";
 import { walk, type Visitor, type VisitorMap } from "./walk.js";
 
 // What a rule gets when it is created (specs/06 §2).
@@ -20,8 +22,8 @@ export interface Rule {
   readonly visitors: (context: RuleContext) => VisitorMap;
 }
 
-// The rules of FR-042 to FR-045 are added here later.
-export const RULES: readonly Rule[] = [unknownComponent];
+// The rules of FR-043 to FR-045 are added here later.
+export const RULES: readonly Rule[] = [unknownComponent, unknownProp, invalidVariant];
 
 // specs/06 §2: parse, bindings, one walk with every rule's visitors, finalize.
 // A rule that throws is not caught here (the tool maps it to INTERNAL).
