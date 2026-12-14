@@ -49,6 +49,7 @@ Columns:
 | FR-041 | #67 | sonnet | opus | 2 | 0 | no | not measured | 280 | 309 | 49186440318 | not measured |
 | FR-042 | #68 | haiku | opus | 3 | 0 | yes | not measured | 250 | 292 | local | not measured |
 | FR-043 | #69, #71 | haiku | opus | 2 | 0 | no | 197 | 290 | 471 | local | not measured |
+| FR-044 | #72 | haiku | opus | 2 | 0 | no | 22 | 230 | 379 | 49215559977 | not measured |
 
 ## Rework notes
 
@@ -207,3 +208,10 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - tests/unit/validate/color.test.ts: the HSL conversion is only tested at hue 0 and hue 240, so the sector branches at src/validate/color.ts:96-97 have no coverage at all ( `[tests-that-bite]`
 - src/data/indexes.ts:65: the mutant `parsed !== undefined` -> `true` survives, so no test checks that palette tokens whose value is not a color are left out of `paletteRgb` `[tests-that-bite]`
 - src/data/indexes.ts:39-55: `buildPatternTerms` is reformatted with no change in behavior. The requirement does not need this (CLAUDE.md rule 5, no drive-by refactors). R `[scope]`
+
+### FR-044 (#72): 5 findings in 1 REQUEST_CHANGES review(s)
+- tests/unit/validate/rules/hardcoded-spacing.test.ts: no test has a px string inside `style`. The surviving mutant at src/validate/rules/hardcoded-spacing.ts:41 (`numbers  `[tests-that-bite]`
+- tests/unit/validate/rules/hardcoded-spacing.test.ts: no test covers numbers in an MUI attribute. The surviving mutant at src/validate/rules/hardcoded-spacing.ts:87 (`insp `[tests-that-bite]`
+- tests/unit/validate/rules/hardcoded-spacing.test.ts: the attribute path is tested only with `spacing="16px"`. These mutants survive: `[tests-that-bite]`
+- src/validate/rules/hardcoded-spacing.ts:7-17: every entry of `SPACING_KEYS` except `p`, `margin` and `padding` survives the empty-string mutation. specs/06 §9.1 gives an  `[tests-that-bite]`
+- src/validate/rules/hardcoded-spacing.ts:50-57: `inspectValue` calls itself on every nested `ObjectExpression`, so it searches to any depth under a spacing key. `<Box sx={ `[spec-match]`
