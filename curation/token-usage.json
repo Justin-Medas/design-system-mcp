@@ -14,7 +14,7 @@
     { "match": "palette.action.*", "usage": "Interaction state colors: hover, selected, disabled and focus overlays." },
     { "match": "palette.*", "usage": "Theme palette color; read it through the sx color props or theme.palette." },
     { "match": "spacing(*)", "usage": "Spacing step in pixels; use sx numbers or theme.spacing instead of literal pixels." },
-    { "match": "typography.h*", "usage": "Heading variant typography; set it with the Typography variant prop." },
+    { "match": "typography.h*.*", "usage": "Heading variant typography; set it with the Typography variant prop." },
     { "match": "typography.subtitle*", "usage": "Subtitle variant typography; set it with the Typography variant prop." },
     { "match": "typography.body*", "usage": "Body text variant typography; set it with the Typography variant prop." },
     { "match": "typography.button.*", "usage": "Button label typography, applied by Button and other button components." },
