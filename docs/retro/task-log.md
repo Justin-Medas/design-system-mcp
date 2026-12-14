@@ -52,6 +52,10 @@ Columns:
 | FR-044 | #72 | haiku | opus | 2 | 0 | no | 14 | 230 | 379 | 49215559977 | not measured |
 | FR-020 | #74 | haiku | opus | 2 | 0 | no | 7 | 200 | 510 | 49215559977 | not measured |
 | FR-023 | #75 | sonnet | opus | 2 | 0 | no | 8 | 250 | 297 | 49215559977 | not measured |
+| FR-025 | #77 | haiku | opus | 2 | 0 | no | 15 | 280 | 443 | 49260180810 | not measured |
+| FR-026 | #78 | haiku | opus | 2 | 0 | no | 9 | 260 | 419 | 49260180810 | not measured |
+| FR-027 | #79 | haiku | opus | 2 | 0 | no | 8 | 210 | 342 | 49260180810 | not measured |
+| FR-050 | #80 | haiku | opus | 1 | 1 | no | 10 | 220 | 145 | 49260180810 | not measured |
 
 ## Rework notes
 
@@ -223,3 +227,20 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 
 ### FR-023 (#75): 1 finding in 1 REQUEST_CHANGES review(s)
 - curation/token-usage.json:16: the rule `typography.h*` also matches the top-level token `typography.htmlFontSize`, because `*` matches one or more characters. That token `[spec-match]`
+
+### FR-025 (#77): 4 findings in 1 REQUEST_CHANGES review(s)
+- curation/components.json:312, :295, :143: keywords repeat the component name (`sort` for TableSortLabel, `row` for TableRow, `list icon` for ListItemIcon); specs/08 §6 item 2 `[spec-match]`
+- curation/components.json:6, :120: Avatar and ListItemButton summaries describe how the component looks, not what it is for (specs/08 §6 item 1) `[spec-match]`
+- curation/components.json:14 and the Avatar example: `aria-label` on a role-less div is ignored; add `role="img"` and say so in the a11y note (specs/08 §6 item 3) `[spec-match]`
+- curation/components.json:71, :280: Divider and TablePagination a11yNotes are about layout and page props, not accessibility (specs/08 §6 item 3) `[spec-match]`
+
+### FR-026 (#78): 2 findings in 1 REQUEST_CHANGES review(s)
+- curation/components.json:30, :127, :468, :638: keywords repeat the component name (`title` for AlertTitle, `card actions` for CardActions, `snack` for Snackbar, `bar` for Toolbar); specs/08 §6 rule 2 `[spec-match]`
+- curation/components.json:26, :103, :426, :445: AlertTitle, Card, Paper and Skeleton summaries describe how the component looks, not what it is for (specs/08 §6 rule 1) `[spec-match]`
+
+### FR-027 (#79): 2 findings in 1 REQUEST_CHANGES review(s)
+- curation/components.json:650, :668: keywords repeat the component name (`step` for Step, `label` for StepLabel); specs/08 §6 rule 2 `[spec-match]`
+- curation/components.json:888: the Tabs example has a tabpanel with no id or aria-labelledby and tabs with no aria-controls, contradicting its own a11y note `[other]`
+
+### FR-050 (#80): no REQUEST_CHANGES comment found
+- CI failed once (run 49267985466, visual): FR-047-1 and FR-048-1 asserted the login placeholder text "Login"; the fix checks for "Sign in" instead.
