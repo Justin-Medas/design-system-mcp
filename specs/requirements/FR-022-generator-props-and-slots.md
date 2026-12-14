@@ -23,7 +23,7 @@ Out of scope:
 - **FR-022-2**: For every prop listed with values in the specs/05 §7.1 table, the extracted `values` equal the table and `type` is those values as `'a' | 'b'` in code-point order, with ` | false` appended when the union has a `false` member (specs/08 §4.4; IconButton `edge` gives `'end' | 'start' | false` if 9.6.0 declares `'start' | 'end' | false`); a boolean prop, and a union containing `string`, `string & {}`, a number, `true` or `boolean`, have no `values`.
 - **FR-022-3**: `required` is true only without `ts.SymbolFlags.Optional`: FormControlLabel `control` and Tooltip `children` and `title` are required; Button `variant` is not.
 - **FR-022-4**: Without values, `type` is the declaration's annotation with whitespace runs collapsed (or `typeToString` with `NoTruncation`), cut to 299 characters plus `…` when longer than 300; `description` is the collapsed JSDoc, cut to 499 characters plus `…` when longer than 500; `default` is the trimmed `@default` text; `deprecated` and `deprecationNote` come from `@deprecated`.
-- **FR-022-5**: TextField's `slots` are the property names of its non-nullable `slots` type with their descriptions, sorted by name; Box has `slots: []`.
+- **FR-022-5**: TextField's `slots` are the property names of its non-nullable `slots` type with their descriptions, sorted by name; Box has `slots: []`. A slot `description` is the collapsed JSDoc cut to 299 characters plus `…` when longer than 300 (specs/08 §4.7, specs/05 §1.3; OQ-11).
 - **FR-022-6**: The merged top-level `domAttributeSets` has sorted keys and sorted, unique values.
 
 ## Tests
