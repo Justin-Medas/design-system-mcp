@@ -18,6 +18,10 @@ Full text and answers: PROGRESS.md "Answered Questions".
 | OQ-6 | builder (FR-001) | 2026-12-13 | @types/node is not in the README "Pinned versions" table or in FR-001's dependency list, but src/version.ts reads package.json with node:fs, src/ind | C |
 | OQ-7 | builder (FR-012) | 2026-12-13 | the code fixtures of specs/06 §12 (tests/fixtures/code/*.tsx, exact text required by FR-012 and specs/05 §7.4) fail the lint and typecheck gates, be | D |
 | OQ-8 | builder (FR-016) | 2026-12-13 | specs/04 §5.3 registers tools/call with the server's own request schema so non-object arguments get INVALID_INPUT with field (root), and says FR-016 | C |
+| OQ-9 | builder (FR-013) | 2026-12-13 | origin/task/FR-013-validator-parser-walker-style already has a commit with no PR (2fb8fbc, claude[bot], 2026-12-13 20:17 UTC, from an earlier run th | E |
+| OQ-10 | builder (FR-020) | 2026-12-13 | the builder stopped before opening a PR because the diff is 461 added lines (scripts/snapshot/cli.ts 188, tests/unit/scripts/generator-cli.test.ts 272, p | D |
+| OQ-11 | reviewer (FR-022) | 2026-12-13 | slot description limits conflict. | D |
+| OQ-12 | orchestrator (FR-043) | 2026-12-14 | Justin merged #69 at 04:36 UTC while the round 1 REQUEST_CHANGES fixes were still open, so `integration` has FR-043 without them. | E |
 | PQ-1 | planner | 2026-12-12 | Fixture JSON formatting vs the 300-line task size (specs/05 intro and §7; planner size rule). | D |
 | PQ-2 | planner | 2026-12-12 | The typecheck script of specs/11 §1 (... | C |
 | PQ-3 | planner | 2026-12-12 | No task depends on the CI task FR-018, so the orchestrator (run-next-task step 3.1, lowest ready ID) may build it only after other ready Track A tasks | E |
@@ -47,6 +51,7 @@ Full text and answers: PROGRESS.md "Answered Questions".
 | 2026-12-13 | #39 | FR-018 and FR-019 approved after merge as provisional | n/a | PROGRESS.md |
 | 2026-12-13 | #45 | TypeScript 7.0.2 Dependabot bump reverted: it breaks `npm ci` | ADR-02 pins TypeScript 6.0.3 | specs/12 ADR-02 |
 | 2026-12-13 | (this PR) | Builder routed by a 1 to 10 task score (Haiku for 1 to 4, Sonnet for 5 to 10) | One builder model for every task | specs/12 ADR-27, specs/11 §11 |
+| 2026-12-13 | (this PR) | The ~300-line task size counts source only (tests, fixtures, lockfiles and generated files do not count), and a builder continues a task branch an earlier run pushed with no PR | ~300 changed lines including tests, and every builder starts a new branch from `integration` | specs/12 ADR-30, ADR-31, §2 row 21; CLAUDE.md rule 5; builder.md; planner.md |
 
 ## 3. Anomalies to look at in the retro
 
@@ -54,6 +59,7 @@ Full text and answers: PROGRESS.md "Answered Questions".
 - FR-014 merged with no reviewer comment on its PR (`gh pr view 21`), so its round count of 0 in PROGRESS.md is not a review result.
 - The planner's `Size` estimates were below actual changed lines on most tasks (see task-log.md); CLAUDE.md asks for about 300 lines or fewer.
 - Three builder-raised questions (OQ-6, OQ-7, OQ-8) each blocked a task until Justin answered; they are the cost of a spec that did not match the tools' real behavior.
+- A loop run pushed FR-013's branch (2fb8fbc, 2026-12-13 20:17 UTC) and stopped without opening a PR or recording why, so FR-013 stayed `todo` until a later builder found the branch and raised OQ-9. Justin kept the commit and waived the ~300-line limit for FR-013 only. Cause of the stop not checked.
 
 ## 4. Entries added after this file was created
 
@@ -63,3 +69,6 @@ Full text and answers: PROGRESS.md "Answered Questions".
 | 2026-12-13 | #51 (local session) | FR-064 assumed the README would be written late in Track H, after the five tools merge, and its scope covered only setup docs. Justin needs a README now to share the project with coworkers, and it should explain the whole experiment (the agent loop, the quality gates, the retro), not only the server | `README.md` lands now with the project overview, through a `spec-change` PR. FR-064 extends it with the setup sections and keeps the overview, instead of creating the file | A |
 | 2026-12-13 | local session (after #48) | The loop never ran on its schedule: no `schedule` run ever started in the repository, in nine minute-0 slots of `claude.yml` from 04:00 to 21:00 UTC. Every loop run so far was started by hand | Crons at minute 17, as GitHub advises for scheduled workflows (ADR-26, specs/11 §4) | C |
 | 2026-12-13 | local session (after #48) | Loop `git push`es used the `GITHUB_TOKEN` that `actions/checkout` persisted, against specs/11 §4, so CI never ran on builder fix commits; FR-012 got through only by a later app-token commit, and FR-065 (#49) stopped approved but unmerged | Check out with `persist-credentials: false` so pushes use the app token (ADR-29) | C |
+| 2026-12-13 | (this PR) | `dependabot.yml` did not encode ADR-02, so Dependabot proposed TypeScript 7.0.2 twice (#37, reverted in #45 because it breaks `npm ci`; again as #60), and each one waited for Justin | Dependabot ignores `typescript` majors, as it does `@mui/*` majors (specs/11 §2, ADR-02) | C |
+| 2026-12-14 | #68 (local session) | FR-042 was escalated after review round 2 with one open finding: a one-line test change (leave `children` out of the narrowed `allowedAttributes`), while CI was green and the source had matched the specs since round 1. The two-round rule stops a task with a small residual test fix the same way as one with a real disagreement | Justin had his session apply the open fix, run the reviewer a third time and merge it, instead of answering a question or rejecting the task | E |
+| 2026-12-14 | #69, #71 (local session) | FR-043 was merged by Justin after review round 1 returned REQUEST_CHANGES with 5 findings (one a spec-match bug), before any fix round; the loop had stopped mid-task and a builder later pushed the fixes to the merged branch (8c9d605) | Justin: "I may have prematurely merged". OQ-12 (a): his session landed the round 1 fixes as #71, reviewed and approved as FR-043 round 2, then restarted the loop | E |

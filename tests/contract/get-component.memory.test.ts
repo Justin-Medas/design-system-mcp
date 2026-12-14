@@ -256,6 +256,7 @@ describe("get_component against the fixtures", () => {
       "get_component",
       "get_tokens",
       "recommend_pattern",
+      "validate_code",
     ]);
   });
 

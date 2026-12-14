@@ -42,6 +42,14 @@ Columns:
 | FR-065 | #49 | sonnet | opus | 2 | 2 | yes | 83 | 300 | 1075 | local | not measured |
 | FR-066 | #53 | sonnet | opus | 2 | 0 | no | not measured | 250 | 331 | 49172033276 | not measured |
 | FR-017 | #55 | haiku | opus | 1 | 0 | no | not measured | 200 | 266 | 49172033276 | not measured |
+| FR-021 | #59 | sonnet | opus | 1 | 0 | no | not measured | 240 | 216 | 49172033276 | not measured |
+| FR-022 | #62 | sonnet | opus | 2 | 0 | yes | not measured | 290 | 395 | local | not measured |
+| FR-013 | #57 | haiku | none | n/a | 0 | no | 80 | 230 | 442 | local | not measured |
+| FR-040 | #66 | haiku | opus | 2 | 0 | no | not measured | 280 | 534 | 49186440318 | not measured |
+| FR-041 | #67 | sonnet | opus | 2 | 0 | no | not measured | 280 | 309 | 49186440318 | not measured |
+| FR-042 | #68 | haiku | opus | 3 | 0 | yes | not measured | 250 | 292 | local | not measured |
+| FR-043 | #69, #71 | haiku | opus | 2 | 0 | no | 197 | 290 | 471 | local | not measured |
+| FR-044 | #72 | haiku | opus | 2 | 0 | no | 22 | 230 | 379 | 49215559977 | not measured |
 
 ## Rework notes
 
@@ -162,3 +170,48 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - `example-app/tsconfig.tsbuildinfo:1`: the PR adds a TypeScript build cache file. It is listed in `.gitignore`, so it had to be force-added, and FR-066's Scope does not in `[scope]`
 
 ### FR-017 (#55): no REQUEST_CHANGES comment found
+
+### FR-021 (#59): no REQUEST_CHANGES comment found
+
+### FR-022 (#62): 9 findings in 2 REQUEST_CHANGES review(s)
+- tests/data/generator/props.test.ts:41-58 (and the component list at :12): FR-022-2 requires that "for every prop listed with values in the specs/05 §7.1 table, the extrac `[tests-that-bite]`
+- tests/data/generator/props.test.ts:84-86: this check cannot detect a broken description cut. If `cut` drops the `…` (for example `slice(0, max - 1)` without the suffix),  `[tests-that-bite]`
+- tests/data/generator/props.test.ts:67-88: nothing tests the type cut (299 characters plus `…` when over 300; FR-022-4, specs/08 §4.4). No prop on the tested components ha `[tests-that-bite]`
+- tests/data/generator/props.test.ts:75: the deprecation check is vacuous, because no prop on the tested components has `@deprecated`. FR-022-4 requires `deprecated` and `d `[tests-that-bite]`
+- tests/data/generator/props.test.ts:27-39: FR-022-1's third rule ("anything else is a prop") is never tested. That is the `decls[0]` fallback at scripts/snapshot/props.ts: `[tests-that-bite]`
+- tests/data/generator/props.test.ts:90-99: FR-022-5 checks only that `input` and `root` are present. Fix: assert TextField's full slot list exactly: `["formHelperText", "h `[tests-that-bite]`
+- scripts/snapshot/props.ts:69-76: the 300-character cut only runs on the no-values branch. specs/08 §4.4 applies "`type` longer than 300 characters is cut to 299 character `[spec-match]`
+- No code change in this PR; for the orchestrator. Slot `description` limits conflict. specs/08 §4.7 says slot descriptions follow "same rules as §4.5", which is a 500-char `[contradictions]`
+- scripts/snapshot/props.ts:83-98: the prop keys come out in the wrong order. The object literal sets `name, type, required, description`, and `default` is added after it ( `[spec-match]`
+
+### FR-013 (#57): no REQUEST_CHANGES comment found
+
+### FR-040 (#66): 4 findings in 1 REQUEST_CHANGES review(s)
+- src/validate/bindings.ts:64: no test covers a named import from a component subpath. The mutant `componentPath && true` survives, which would bind `import { buttonClasses }  `[tests-that-bite]`
+- src/validate/bindings.ts:62: no test covers a default import from the bare `@mui/material` root. The mutant `source === MUI && true` survives and would turn `import X fr `[tests-that-bite]`
+- src/validate/bindings.ts:21: no test needs the `$` anchor in `MUI_COMPONENT_PATH`, so the mutant without it survives. Add `import B from '@mui/material/Button/Button'` to t `[tests-that-bite]`
+- tests/unit/validate/bindings.test.ts:160: the test name says "is bound, not intrinsic", but the test asserts intrinsic. Rename it to match what it checks. `[other]`
+
+### FR-041 (#67): 2 findings in 1 REQUEST_CHANGES review(s)
+- tests/unit/validate/rules/unknown-component.test.ts:36 (the `FR-041-1 position, message and fix` test) does not test the suggestion order. FR-041-1 and specs/06 §5 say th `[tests-that-bite]`
+- tests/contract/validate-code.memory.test.ts:67-78 (`AC-SRV-6 validate_code <case>`) only checks `code`, `field` and `rule`, using `toMatchObject`. AC-SRV-6 (specs/02) als `[tests-that-bite]`
+
+### FR-042 (#68): 4 findings in 2 REQUEST_CHANGES review(s)
+- tests/unit/validate/rules/unknown-prop.test.ts:31 and tests/unit/validate/rules/invalid-variant.test.ts:27: the "uncurated MUI export" case renders `<Styled ...>`. `Style `[tests-that-bite]`
+- tests/unit/validate/rules/unknown-prop.test.ts:23-28: every fixture component includes AriaAttributes, Attributes, DOMAttributes and RefAttributes, so `aria-label`, `key` `[tests-that-bite]`
+- src/validate/rules/invalid-variant.ts:19 and :45: the guards for `JSXSpreadAttribute`, `JSXNamespacedName` and valueless attributes (`<Button variant />`) are never hit. `[boundaries]`
+- tests/unit/validate/rules/unknown-prop.test.ts:41-46: the "narrowed" `allowedAttributes` is built from all of Button's prop names. The fixture Button has a `children` pro `[tests-that-bite]`
+
+### FR-043 (#69, #71): 5 findings in 1 REQUEST_CHANGES review(s)
+- src/validate/rules/hardcoded-color.ts:44-45: the rule checks only `property.value` itself. When a style property's value is a `ConditionalExpression` or `LogicalExpression`, the st `[spec-match]`
+- tests/unit/validate/rules/hardcoded-color.test.ts: the mutation job shows that the specs/06 §8.1 item 2 boundaries go untested. These mutants all survive: `resolve(eleme `[tests-that-bite]`
+- tests/unit/validate/color.test.ts: the HSL conversion is only tested at hue 0 and hue 240, so the sector branches at src/validate/color.ts:96-97 have no coverage at all ( `[tests-that-bite]`
+- src/data/indexes.ts:65: the mutant `parsed !== undefined` -> `true` survives, so no test checks that palette tokens whose value is not a color are left out of `paletteRgb` `[tests-that-bite]`
+- src/data/indexes.ts:39-55: `buildPatternTerms` is reformatted with no change in behavior. The requirement does not need this (CLAUDE.md rule 5, no drive-by refactors). R `[scope]`
+
+### FR-044 (#72): 5 findings in 1 REQUEST_CHANGES review(s)
+- tests/unit/validate/rules/hardcoded-spacing.test.ts: no test has a px string inside `style`. The surviving mutant at src/validate/rules/hardcoded-spacing.ts:41 (`numbers  `[tests-that-bite]`
+- tests/unit/validate/rules/hardcoded-spacing.test.ts: no test covers numbers in an MUI attribute. The surviving mutant at src/validate/rules/hardcoded-spacing.ts:87 (`insp `[tests-that-bite]`
+- tests/unit/validate/rules/hardcoded-spacing.test.ts: the attribute path is tested only with `spacing="16px"`. These mutants survive: `[tests-that-bite]`
+- src/validate/rules/hardcoded-spacing.ts:7-17: every entry of `SPACING_KEYS` except `p`, `margin` and `padding` survives the empty-string mutation. specs/06 §9.1 gives an  `[tests-that-bite]`
+- src/validate/rules/hardcoded-spacing.ts:50-57: `inspectValue` calls itself on every nested `ObjectExpression`, so it searches to any depth under a spacing key. `<Box sx={ `[spec-match]`

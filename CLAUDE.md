@@ -26,7 +26,7 @@ Goal: a local MCP server (TypeScript, stdio) that gives engineers working in Cla
 2. Write tests first where practical. Every test that covers an acceptance criterion starts its name with the AC ID, for example `it('AC-VC-1 known-bad fixture reports every rule', ...)`.
 3. Stryker mutates the changed code in every PR and fails it below 70%. Write tests that would fail if the behavior broke, not tests that only run the code.
 4. Run lint, typecheck, the full test command and mutation testing before opening a PR. Do not open a PR with failing checks.
-5. Keep the diff scoped to the requirement, about 300 changed lines or fewer. No drive-by refactors.
+5. Keep the diff scoped to the requirement, with about 300 changed lines of source or fewer. Tests, test fixtures, lockfiles and generated files (`data/`, `schemas/`, screenshot baselines) do not count (specs/12 ADR-30). No drive-by refactors.
 6. If the requirement is ambiguous or conflicts with a spec, stop and report the question. Do not guess.
 7. A PR that changes a screen on purpose declares it with a `Visual-Changes:` line in its body. Never edit files under example-app/tests/__screenshots__/; only the baseline workflow writes them.
 8. Never hand-edit data/components.json or data/tokens.json. Change the generator or curation/ and run `npm run snapshot`.

@@ -24,7 +24,7 @@ Each file has exactly these sections:
 8. **Depends on**: only the FR IDs this task truly cannot start without, or `none`.
 9. **Review**: `agent` or `human`.
 10. **Visual changes**: `none`, or the screenshot names from specs/10 §5 this task changes on purpose.
-11. **Size**: your estimate of changed lines. It must be about 300 or fewer; split the task if larger.
+11. **Size**: your estimate of changed lines, tests included (the routing score reads this number, specs/11 §11.1). Split the task if its source part, without tests, test fixtures, lockfiles and generated files, is above about 300 (CLAUDE.md rule 5).
 12. **Runner** (only when the agent loop must not build the task, for example a paid run): `Justin`, with the reason. The orchestrator skips these tasks.
 
 ## Rules

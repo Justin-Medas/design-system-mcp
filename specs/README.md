@@ -67,7 +67,7 @@ The server's runtime dependencies are only the MCP SDK, Zod and Babel. MUI is ne
 
 These are suggestions for the planner. The planner owns the final task list (CLAUDE.md, planner prompt).
 
-| Track | Suggested tasks (each one PR, ~300 changed lines or less) |
+| Track | Suggested tasks (each one PR, ~300 changed lines of source or less; tests and generated files do not count) |
 |---|---|
 | A | A1 scaffold: package, tsconfig, lint, Vitest projects, logger, config, dispatcher with an empty tool list, stdio entry, `ping` smoke (`04`). A2 Zod data schemas for components and tokens, JSON Schema generation, loader and integrity checks, component and token fixtures (`05`). A3 pattern schema and pattern fixtures, plus the code fixtures `known-good`, `known-bad`, `parse-error` (`05` §7, `06` §12). A4 `ci.yml`, mutation script, baseline guard script, Dependabot, PR template (`11`). |
 | B | B1 generator: exports, props, DOM attribute sets, slots (`08` §3-4). B2 generator: tokens and token usage curation (`08` §5). B3-B5 curation overlay content, split by category (`08` §6). B6 run the generator, commit the snapshot, add `snapshot:check`, type parity and token parity tests (`02` AC-GEN). |

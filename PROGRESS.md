@@ -15,7 +15,7 @@
 | FR-010 | Token fixtures | A | merged | FR-005 | agent | #15 | 1 |
 | FR-011 | Pattern schema and pattern fixtures | A | merged | FR-004, FR-005, FR-006, FR-007 | agent | #20 | 2 |
 | FR-012 | validate_code result schema and code fixtures | A | merged | FR-010 | agent | #46 | 2 |
-| FR-013 | Validator parser, AST walker and style-value traversal | A | todo | FR-012 | agent | | 0 |
+| FR-013 | Validator parser, AST walker and style-value traversal | A | merged | FR-012 | agent | #57 | n/a |
 | FR-014 | Data loader, integrity checks and indexes | A | merged | FR-009, FR-010, FR-011 | agent | #21 | 0 |
 | FR-015 | Tool errors and input-error mapping | A | merged | FR-001 | agent | #23 | 2 |
 | FR-016 | Server, registry and dispatcher | A | merged | FR-003, FR-014, FR-015 | agent | #33 | 2 |
@@ -23,8 +23,8 @@
 | FR-018 | CI workflow and pull request template | A | merged | FR-002, FR-005 | human | #27 | 3 |
 | FR-019 | Dependabot, nightly and baseline update workflows | A | merged | FR-001 | human | #32 | 3 |
 | FR-020 | Snapshot generator command line | B | todo | FR-014, FR-018 | agent | | 0 |
-| FR-021 | Generator: TypeScript program, exports and component fields | B | todo | FR-005, FR-018 | agent | | 0 |
-| FR-022 | Generator: props, DOM attribute sets and slots | B | todo | FR-005, FR-018 | agent | | 0 |
+| FR-021 | Generator: TypeScript program, exports and component fields | B | merged | FR-005, FR-018 | agent | #59 | 1 |
+| FR-022 | Generator: props, DOM attribute sets and slots | B | merged | FR-005, FR-018 | agent | #62 | 2 |
 | FR-023 | Generator: tokens and token-usage rules | B | todo | FR-005, FR-018 | agent | | 0 |
 | FR-024 | Curation: inputs components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
 | FR-025 | Curation: data display components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
@@ -42,11 +42,11 @@
 | FR-037 | Pattern: trade entry | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-038 | Pattern: transaction history | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-039 | Pattern: portfolio dashboard | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
-| FR-040 | Validator pipeline and bindings | E | todo | FR-013, FR-014, FR-018 | agent | | 0 |
-| FR-041 | validate_code tool and unknown-component rule | E | todo | FR-004, FR-016, FR-040 | agent | | 0 |
-| FR-042 | unknown-prop and invalid-variant rules | E | todo | FR-004, FR-040 | agent | | 0 |
-| FR-043 | hardcoded-color rule | E | todo | FR-040 | agent | | 0 |
-| FR-044 | hardcoded-spacing rule | E | todo | FR-040 | agent | | 0 |
+| FR-040 | Validator pipeline and bindings | E | merged | FR-013, FR-014, FR-018 | agent | #66 | 2 |
+| FR-041 | validate_code tool and unknown-component rule | E | merged | FR-004, FR-016, FR-040 | agent | #67 | 2 |
+| FR-042 | unknown-prop and invalid-variant rules | E | merged | FR-004, FR-040 | agent | #68 | 3 |
+| FR-043 | hardcoded-color rule | E | merged | FR-040 | agent | #69, #71 | 2 |
+| FR-044 | hardcoded-spacing rule | E | merged | FR-040 | agent | #72 | 2 |
 | FR-045 | Accessibility rules | E | todo | FR-040 | agent | | 0 |
 | FR-046 | Known-good and known-bad fixtures end to end | E | todo | FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-047 | Example app workspace, theme and routing | F | merged | FR-001, FR-018 | agent | #42 | 1 |
@@ -80,13 +80,10 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Blocked
 (Task, reason, and the tasks it holds up.)
 
-- FR-013: waits for OQ-9 (leftover branch over the size limit). Holds up FR-040, and through it FR-041 to FR-046, the patterns FR-035 to FR-039, FR-055 to FR-059 and FR-064.
 
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
-
-- **OQ-9** (raised by the builder on FR-013, 2026-12-13): `origin/task/FR-013-validator-parser-walker-style` already has a commit with no PR (2fb8fbc, claude[bot], 2026-12-13 20:17 UTC, from an earlier run that stopped). It adds 442 lines in 6 files (`src/validate/parse.ts`, `walk.ts`, `style.ts` and their tests), against the requirement's Size of ~230 and the ~300-line limit (CLAUDE.md rule 5). It is cut from FR-012 (513d3c5) and is behind `integration`. The builder did not run the gates on it or change it. Options: (a) keep the commit, rebase it and send it to review with an exception to the size limit; (b) delete the branch and have a builder redo FR-013 from `integration` within the size; (c) split FR-013 (for example, style traversal into its own task; spec change). Needed before FR-013.
 
 
 ## Answered Questions
@@ -99,6 +96,14 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
   **Answer (Justin, 2026-12-13):** (a). specs/11 §2 now says `eslint.config.js` ignores `tests/fixtures/code/**` and `tsconfig.json` excludes `tests/fixtures/code`, as the only approved, narrow exclusion from the lint and typecheck gates (not a gate weakening); specs/04 §3 points to it. FR-012's Scope now lists both files, changed from FR-001's config on `integration`.
 - **OQ-8** (raised by the builder on FR-016, 2026-12-13): specs/04 §5.3 registers `tools/call` with the server's own request schema so non-object `arguments` get `INVALID_INPUT` with field `(root)`, and says FR-016 stops if the SDK does not allow that. It does not: in SDK 1.32.2, `Server.setRequestHandler` (dist/esm/server/index.js, about lines 95 to 115) wraps every `tools/call` handler with the SDK's own `CallToolRequestSchema` check and throws McpError -32602 "Invalid tools/call request" before the handler runs, so FR-016-3 fails (AC-SRV-5, AC-SRV-7, FR-016-1, FR-016-2 and FR-016-4 pass). Options: (a) register through the base `Protocol.prototype.setRequestHandler` with the custom schema (works in the builder's test, but relies on SDK internals and may break on upgrade); (b) accept the SDK's -32602 for non-object arguments and change specs/01 §3.2, specs/04 §5.3 and FR-016-3; (c) change the SDK version (dependency change). Needed before FR-016.
   **Answer (Justin, 2026-12-13):** (a). specs/04 §5.3 now registers `tools/call` with `Protocol.prototype.setRequestHandler.call(server, CallRequestSchema, dispatch)`, bypassing `Server.setRequestHandler`, so non-object `arguments` get `INVALID_INPUT` with field `(root)`. New specs/12 ADR-25: the SDK stays exact-pinned at 1.32.2, and any SDK upgrade must re-run and pass AC-SRV-5, AC-SRV-7 and FR-016-3. FR-016's Scope now gives the builder this approach.
+- **OQ-9** (raised by the builder on FR-013, 2026-12-13): `origin/task/FR-013-validator-parser-walker-style` already has a commit with no PR (2fb8fbc, claude[bot], 2026-12-13 20:17 UTC, from an earlier run that stopped). It adds 442 lines in 6 files (`src/validate/parse.ts`, `walk.ts`, `style.ts` and their tests), against the requirement's Size of ~230 and the ~300-line limit (CLAUDE.md rule 5). It is cut from FR-012 (513d3c5) and is behind `integration`. The builder did not run the gates on it or change it. Options: (a) keep the commit, rebase it and send it to review with an exception to the size limit; (b) delete the branch and have a builder redo FR-013 from `integration` within the size; (c) split FR-013 (for example, style traversal into its own task; spec change). Needed before FR-013.
+  **Answer (Justin, 2026-12-13):** (a). Keep 2fb8fbc: `integration` is merged into the branch (a merge, not a rebase, so nothing is force-pushed), the gates ran locally, and the work goes to review as PR #57. The ~300-line limit is waived for FR-013 only: 298 of the 442 lines are the tests FR-013-1 to FR-013-4 call for, and the source is 144 lines. CI, mutation testing and review apply as usual; the size rule stays for every other task.
+- **OQ-10** (raised by the builder on FR-020, 2026-12-13): the builder stopped before opening a PR because the diff is 461 added lines (`scripts/snapshot/cli.ts` 188, `tests/unit/scripts/generator-cli.test.ts` 272, plus a stray `example-app/tsconfig.tsbuildinfo`), against the requirement's Size of ~200 and the ~300-line limit (CLAUDE.md rule 5). The work is pushed on `task/FR-020-generator-cli` (e60405e) with lint, typecheck and `npm test` green. This is the second size stop of the run (see OQ-9); merged tasks have gone over 300 before (FR-030 505, FR-034 468, mostly tests). Options: (a) accept PRs over ~300 lines when the excess is tests, and the loop opens the PR from the branch for review; (b) the builder trims the tests to fit; (c) split FR-020 (spec change). The builder also notes that `mutate:changed` covers only `src/` (specs/11 §5), so `scripts/` code gets no mutation score; this is as specified. Needed before FR-020.
+  **Answer (Justin, 2026-12-13):** (a), as a rule rather than a one-off. The ~300-line size now counts source only: tests, test fixtures, lockfiles and generated files do not count (specs/12 ADR-30, CLAUDE.md rule 5), so FR-020's 188 lines of source fit. A builder that finds a task branch pushed with no PR now continues from it (ADR-31), so the next builder on FR-020 picks up `task/FR-020-generator-cli` (e60405e), merges `integration` in, removes the stray `example-app/tsconfig.tsbuildinfo` (now in `.gitignore`) and opens the PR. `scripts/` getting no mutation score is as specified (specs/11 §5).
+- **OQ-11** (raised by the reviewer on FR-022, round 1, 2026-12-13): slot `description` limits conflict. specs/08 §4.7 says slot descriptions follow "same rules as §4.5", a 500-character cut, but specs/05 §1.3 limits Slot `description` to 0 to 300 characters, and the Slot schema (`src/data/schemas.ts`, `schemas/components.schema.json`) already enforces 300. A 301 to 500 character description would follow 08 and fail the 05 schema. No MUI 9.6.0 slot description is over 219 characters (165 slots on 48 components), so today's data is the same either way. Options: (a) specs/08 §4.7 cuts slot descriptions at 300 (299 plus `…`); (b) specs/05 §1.3 and the Slot schema allow 500. Needed before FR-022 merges.
+  **Answer (Justin, 2026-12-13):** (a). specs/08 §4.7 now cuts slot descriptions at 300 characters (299 plus `…`), the specs/05 §1.3 limit; specs/05 and the schema are unchanged. FR-022-5 now states the cut, and FR-022's extractor applies it in PR #62.
+- **OQ-12** (raised by the orchestrator on FR-043, 2026-12-14): Justin merged #69 at 04:36 UTC while the round 1 REQUEST_CHANGES fixes were still open, so `integration` has FR-043 without them. A builder applied all five fixes afterwards on `task/FR-043-hardcoded-color` (8c9d605: conditional, logical and array literals in `sx`/`style` per specs/06 §8.1 item 1, the mutant-killing tests, the `buildPatternTerms` revert; lint, typecheck, 458 tests, mutation 83.75%). Fix 1 is a spec-match bug: `<Box sx={{ color: dark ? '#fff' : '#000' }} />` reports nothing on `integration`. Options: (a) the loop opens a follow-up PR from that branch into `integration` and reviews it as FR-043 round 2; (b) the planner writes a fix task; (c) drop the fixes. The branch is kept until answered. FR-046 (end-to-end fixtures) may hit the gap.
+  **Answer (Justin, 2026-12-14):** (a). The merge was premature. Justin's session cherry-picked 8c9d605 onto `integration` as #71 and replaced its new `styleLiterals` helper with a `forEachStyleValue` visitor (an unreachable `JSXExpressionContainer` case and a duplicated literal check left 6 mutants alive), with tests for a template literal in `sx`, an array hole and a literal on the left of `||`. The reviewer approved #71 as FR-043 round 2. `task/FR-043-hardcoded-color` is no longer needed.
 
 ### From specs/12 §3 (Justin, 2026-12-12: keep every default)
 - **OQ-1** (specs/12 §3): The plan names the repo `design-system-mcp`; this folder is `ui-component-mcp`. Which name for the GitHub repo and the server? Default: `design-system-mcp`. (Planner note: the GitHub repository is already named `design-system-mcp`, and FR-001 and FR-016 use that name.)
@@ -162,9 +167,49 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-065 | #49 | sonnet | 7 | 2 | yes | routed |
 | FR-066 | #53 | sonnet | 6 | 2 | no | routed |
 | FR-017 | #55 | haiku | 2 | 1 | no | routed |
+| FR-021 | #59 | sonnet | 5 | 1 | no | routed |
+| FR-022 | #62 | sonnet | 6 | 2 | yes | routed |
+| FR-013 | #57 | haiku | 2 | n/a | no | routed |
+| FR-040 | #66 | haiku | 2 | 2 | no | routed |
+| FR-041 | #67 | sonnet | 5 | 2 | no | routed |
+| FR-042 | #68 | haiku | 3 | 3 | yes | routed |
+| FR-043 | #69, #71 | haiku | 4 | 2 | no | routed |
+| FR-044 | #72 | haiku | 3 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-044 (#72): `src/validate/rules/hardcoded-spacing.ts` reports px strings under the specs/06 §9.1 spacing keys in `sx`/`style` (and numbers in `style`), and px strings in spacing-key or `spacing` attributes of MUI elements, per specs/06 §9.2; `src/validate/spacing.ts` gives the §9.3 rounding (half up) and fix text.
+  `forEachStyleValue` moved from hardcoded-color.ts to `src/validate/style.ts` unchanged; the rule joins `RULES` after hardcoded-color and the AC-VC-7 corpus.
+  Round 2 added tests for `style` px and `auto`, `<Stack spacing={2}>`, MUI attribute cases, all 43 §9.1 keys, and limited responsive values to one level. Mutation 90.31%.
+
+- 2026-12-14 FR-043 (#69, #71): `src/validate/rules/hardcoded-color.ts` reports literal colors in `sx`/`style` values and the `color`, `bgcolor`, `backgroundColor` and `borderColor` attributes of MUI elements per specs/06 §8.2, with the nearest palette token as the fix; `src/validate/color.ts` parses hex, rgb(a) and hsl(a).
+  `src/data/indexes.ts` gains `paletteRgb` (opaque palette colors only, specs/04 §5.4); the rule joins `RULES` after invalid-variant.
+  Merged by Justin after round 1 (REQUEST_CHANGES, 5 findings) with the fixes still open. #71 landed them (OQ-12 (a)): literals in conditional, logical and array style values, the mutant-killing tests and the `buildPatternTerms` revert; round 2 approved. Mutation 91.18%.
+
+- 2026-12-14 FR-042 (#68): `src/validate/rules/unknown-prop.ts` reports a prop a curated component does not accept per specs/06 §6, on the attribute name, with a did-you-mean fix over its props; `allowedAttributes`, `key`, `ref`, `children`, `data-*`, `aria-*` and namespaced names pass, and an element with `component` is skipped.
+  `src/validate/rules/invalid-variant.ts` reports a string-literal value outside the prop's listed values per specs/06 §7, with `Use '<best>'.` or the full list as the fix. Both join `RULES` and the AC-VC-7 corpus.
+  Rounds 1 and 2 made the tests bite (an uncurated export, `key`/`ref`/`children`/`aria-*` allowed in their own right, spread, valueless and namespaced attributes). Escalated after round 2 with one test line open; Justin's session applied it and round 3 approved. Mutation 91.05%.
+
+- 2026-12-14 FR-041 (#67): `src/validate/rules/unknown-component.ts` reports a non-curated MUI component per specs/06 §5 with a did-you-mean fix (curated names first, then exports), and is the first entry in `RULES`.
+  `src/tools/validate-code.ts` registers `validate_code` fifth in TOOLS (specs/01 §8): `min_length` on the trimmed code, `max_bytes` on the code as sent, and the code is validated unchanged (PQ-7).
+  Round 2 tested the suggestion order (`Paperr` from exports, `ButtonBas` curated first) and asserted the full AC-SRV-6 error bodies and the next valid call. Mutation 89.38%.
+
+- 2026-12-14 FR-040 (#66): `src/validate/bindings.ts` collects import bindings per specs/06 §4 (MUI root named imports, `@mui/material/<Name>` default imports, namespaces, everything else non-MUI) and resolves element names by the six rules with curated and exported flags.
+  `src/validate/index.ts` gives `validate(code, data, rules)`, the `Rule` type, `RuleContext` and an empty `RULES` list; parse errors return per AC-VC-3, and AC-VC-7 is a fast-check property.
+  Round 2 added tests for a named import from a component subpath, a default import from the bare root and the path's `$` anchor, and renamed a misnamed test. Mutation 92.53%.
+
+- 2026-12-14 FR-013 (#57): `src/validate/parse.ts` parses TSX into an AST or one `parse-error` issue and never throws; `walk.ts` visits each node once with its ancestors; `style.ts` traverses every specs/06 §8.1 style-value form and gives the literal-string helper.
+  The commit (2fb8fbc) came from an earlier loop run that stopped without a PR; Justin kept it and waived the size limit for FR-013 only (OQ-9). Mutation 89.93%.
+  Merged by Justin directly, with no reviewer run and no escalation comment, so Rounds is `n/a` and the builder is Haiku (commit trailer); this entry records it after the fact.
+
+- 2026-12-13 FR-022 (#62): `scripts/snapshot/props.ts` `extractProps(checker, propsType, location)` returns a component's props (sorted, keys in specs/05 §1.2 order), DOM attribute sets and slots per specs/08 §4.2 to §4.5 and §4.7; `mergeDomAttributeSets` builds the sorted, unique top-level record.
+  Round 1 made the tests bite (exact §7.1 values, the 500 and 300 cuts, InputBase deprecation, the outside-MUI fallback, TextField's slots) and cut every `type` at 300; round 2 asked for §1.2 key order.
+  Escalated after round 2. Justin answered OQ-11 (slot descriptions cut at 300, #64); his session applied the key order and the slot cut with tests and merged it.
+
+- 2026-12-13 FR-021 (#59): `scripts/snapshot/program.ts` `buildProgram(curation, root)` builds the TypeScript program over MUI 9.6.0 and returns exports, `muiVersion`, the component fields of specs/08 §4, the `__Props_<Name>` types, the checker and sorted problems.
+  A curated name that MUI does not export, or one with no `<Name>Props` type, is reported as a problem in the exact specs/08 §2 wording.
+  Approved in round 1; the reviewer ran it over all 68 curated names with 0 problems. Mutation has no score here, since Stryker covers only `src/`.
 
 - 2026-12-13 FR-017 (#55): `src/index.ts` is the stdio entry point: config, `loadData`, data errors to stderr as `design-system-mcp: data error in <file>: <path>: <message>` with exit 1, then stdio connect and an `info` ready line.
   SIGINT, SIGTERM and stdin close call `server.close()` and exit 0; unhandled rejections and exceptions are logged at `error` without exiting.
