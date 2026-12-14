@@ -42,7 +42,9 @@ export const hardcodedColor: Rule = {
           if (attribute.name.type !== "JSXIdentifier") return;
           if (STYLE_ATTRIBUTES.has(attribute.name.name)) {
             visitStyleProperties(attribute.value, (property) => {
-              check(property.value, literalString(property.value));
+              for (const literal of styleLiterals(property.value)) {
+                check(literal, literalString(literal));
+              }
             });
           }
         },
@@ -70,3 +72,25 @@ export const hardcodedColor: Rule = {
     };
   },
 };
+
+// specs/06 §8.1 item 1 and §8.2: string literals reached from a style property value through
+// array elements and both branches of conditional and logical expressions. Nested objects are
+// skipped because their properties are visited separately.
+function styleLiterals(node: Node | null | undefined): Node[] {
+  if (!node) return [];
+  switch (node.type) {
+    case "JSXExpressionContainer":
+      return styleLiterals(node.expression);
+    case "StringLiteral":
+    case "TemplateLiteral":
+      return literalString(node) === undefined ? [] : [node];
+    case "ArrayExpression":
+      return node.elements.flatMap((element) => styleLiterals(element));
+    case "ConditionalExpression":
+      return [...styleLiterals(node.consequent), ...styleLiterals(node.alternate)];
+    case "LogicalExpression":
+      return [...styleLiterals(node.left), ...styleLiterals(node.right)];
+    default:
+      return [];
+  }
+}

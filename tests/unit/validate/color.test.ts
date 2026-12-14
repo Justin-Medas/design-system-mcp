@@ -42,6 +42,17 @@ describe("color parsing", () => {
     });
   });
 
+  it("FR-043-1 HSL sectors map to exact RGB", () => {
+    expect(parseColor("hsl(120, 100%, 50%)")?.rgb).toEqual([0, 255, 0]);
+    expect(parseColor("hsl(60, 100%, 50%)")?.rgb).toEqual([255, 255, 0]);
+    expect(parseColor("hsl(180, 100%, 50%)")?.rgb).toEqual([0, 255, 255]);
+    expect(parseColor("hsl(300, 100%, 50%)")?.rgb).toEqual([255, 0, 255]);
+    expect(parseColor("hsla(240, 100%, 50%, 0.5)")).toEqual({
+      rgb: [0, 0, 255],
+      alpha: 0.5,
+    });
+  });
+
   it("FR-043-1 a match that does not parse gives no color", () => {
     expect(parseColor("#12345")).toBeUndefined();
     expect(parseColor("rgb(1, 2)")).toBeUndefined();

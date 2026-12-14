@@ -27,6 +27,37 @@ describe("hardcoded-color", () => {
   });
 
   it.each([
+    ["MUI bgcolor attribute", `${IMPORT}<Typography bgcolor="#fff" />`],
+    ["MUI backgroundColor attribute", `${IMPORT}<Typography backgroundColor="#fff" />`],
+    ["MUI borderColor attribute", `${IMPORT}<Typography borderColor="#fff" />`],
+  ])("AC-VC-4 hardcoded-color reported on color attribute: %s", (_name, code) => {
+    const issues = run(code);
+    expect(issues).toHaveLength(1);
+    expect(issues[0]?.rule).toBe("hardcoded-color");
+  });
+
+  it.each([
+    ["non-MUI element", '<div color="#fff" />'],
+    ["non-color MUI attribute", `${IMPORT}<Typography title="#fff" />`],
+    ["unresolved local component", "<Foo color=\"#fff\" />"],
+  ])("AC-VC-4 hardcoded-color not reported: %s", (_name, code) => {
+    expect(run(code)).toEqual([]);
+  });
+
+  it("AC-VC-4 expression container literal is placed on the string", () => {
+    expect(run(`${IMPORT}<Typography color={'#333'} />`)).toEqual([
+      {
+        rule: "hardcoded-color",
+        severity: "warning",
+        line: 2,
+        column: 20,
+        message: "Hard-coded color '#333'. Use a theme palette token.",
+        fix: "Nearest theme token: 'success.main' (#2e7d32).",
+      },
+    ]);
+  });
+
+  it.each([
     ["palette token string", "<Box sx={{ color: 'primary.main' }} />"],
     [
       "theme palette member",
@@ -36,6 +67,50 @@ describe("hardcoded-color", () => {
     ["template with expression", "<Box sx={{ color: `${c}` }} />"],
   ])("AC-VC-4 hardcoded-color not reported: %s", (_name, code) => {
     expect(run(code)).toEqual([]);
+  });
+
+  it("FR-043-3 conditional and logical branches are checked per literal", () => {
+    const cond = run("<Box sx={{ color: dark ? '#fff' : '#000' }} />");
+    expect(cond).toEqual([
+      {
+        rule: "hardcoded-color",
+        severity: "warning",
+        line: 1,
+        column: 26,
+        message: "Hard-coded color '#fff'. Use a theme palette token.",
+        fix: "Use the theme token 'primary.contrastText' (for example sx={{ color: 'primary.contrastText' }}).",
+      },
+      {
+        rule: "hardcoded-color",
+        severity: "warning",
+        line: 1,
+        column: 35,
+        message: "Hard-coded color '#000'. Use a theme palette token.",
+        fix: "Use the theme token 'common.black' (for example sx={{ color: 'common.black' }}).",
+      },
+    ]);
+    const logical = run("<Box sx={{ color: ok && '#fff' }} />");
+    expect(logical).toEqual([
+      {
+        rule: "hardcoded-color",
+        severity: "warning",
+        line: 1,
+        column: 25,
+        message: "Hard-coded color '#fff'. Use a theme palette token.",
+        fix: "Use the theme token 'primary.contrastText' (for example sx={{ color: 'primary.contrastText' }}).",
+      },
+    ]);
+    const array = run("<Box sx={{ border: ['1px solid #ccc'] }} />");
+    expect(array).toEqual([
+      {
+        rule: "hardcoded-color",
+        severity: "warning",
+        line: 1,
+        column: 21,
+        message: "Hard-coded color '#ccc'. Use a theme palette token.",
+        fix: "Nearest theme token: 'grey.400' (#bdbdbd).",
+      },
+    ]);
   });
 
   it("FR-043-3 one issue per literal with position and message", () => {
@@ -77,7 +152,7 @@ describe("hardcoded-color", () => {
 
   it("FR-043-3 an unparseable match is reported without a fix", () => {
     expect(run("<Box sx={{ color: '#12345' }} />")).toEqual([]);
-    expect(run("<Box sx={{ color: 'hsl(x, 1%, 1%)' }} />")).toEqual([
+    expect(run("<Box sx={{ color: 'hsl(x, 1%, 1%)' }} />")).toStrictEqual([
       {
         rule: "hardcoded-color",
         severity: "warning",
