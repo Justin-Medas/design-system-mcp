@@ -19,6 +19,11 @@ describe("hardcoded-color", () => {
     ["style border", "<div style={{ border: '1px solid #ccc' }} />"],
     ["MUI color attribute", `${IMPORT}<Typography color="#333" />`],
     ["arrow function sx", "<Box sx={(t) => ({ color: '#fff' })} />"],
+    [
+      "sx template literal without expressions",
+      "<Box sx={{ color: `#fff` }} />",
+    ],
+    ["sx array with a hole", "<Box sx={{ border: [, '1px solid #ccc'] }} />"],
   ])("AC-VC-4 hardcoded-color reported: %s", (_name, code) => {
     const issues = run(code);
     expect(issues).toHaveLength(1);
@@ -28,18 +33,24 @@ describe("hardcoded-color", () => {
 
   it.each([
     ["MUI bgcolor attribute", `${IMPORT}<Typography bgcolor="#fff" />`],
-    ["MUI backgroundColor attribute", `${IMPORT}<Typography backgroundColor="#fff" />`],
+    [
+      "MUI backgroundColor attribute",
+      `${IMPORT}<Typography backgroundColor="#fff" />`,
+    ],
     ["MUI borderColor attribute", `${IMPORT}<Typography borderColor="#fff" />`],
-  ])("AC-VC-4 hardcoded-color reported on color attribute: %s", (_name, code) => {
-    const issues = run(code);
-    expect(issues).toHaveLength(1);
-    expect(issues[0]?.rule).toBe("hardcoded-color");
-  });
+  ])(
+    "AC-VC-4 hardcoded-color reported on color attribute: %s",
+    (_name, code) => {
+      const issues = run(code);
+      expect(issues).toHaveLength(1);
+      expect(issues[0]?.rule).toBe("hardcoded-color");
+    },
+  );
 
   it.each([
     ["non-MUI element", '<div color="#fff" />'],
     ["non-color MUI attribute", `${IMPORT}<Typography title="#fff" />`],
-    ["unresolved local component", "<Foo color=\"#fff\" />"],
+    ["unresolved local component", '<Foo color="#fff" />'],
   ])("AC-VC-4 hardcoded-color not reported: %s", (_name, code) => {
     expect(run(code)).toEqual([]);
   });
@@ -98,6 +109,17 @@ describe("hardcoded-color", () => {
         column: 25,
         message: "Hard-coded color '#fff'. Use a theme palette token.",
         fix: "Use the theme token 'primary.contrastText' (for example sx={{ color: 'primary.contrastText' }}).",
+      },
+    ]);
+    const logicalLeft = run("<Box sx={{ color: '#000' || fallback }} />");
+    expect(logicalLeft).toEqual([
+      {
+        rule: "hardcoded-color",
+        severity: "warning",
+        line: 1,
+        column: 19,
+        message: "Hard-coded color '#000'. Use a theme palette token.",
+        fix: "Use the theme token 'common.black' (for example sx={{ color: 'common.black' }}).",
       },
     ]);
     const array = run("<Box sx={{ border: ['1px solid #ccc'] }} />");
