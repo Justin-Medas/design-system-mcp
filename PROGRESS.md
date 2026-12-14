@@ -80,12 +80,14 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Blocked
 (Task, reason, and the tasks it holds up.)
 
+- FR-053: waits for OQ-14 (no source for the transaction Category). Holds up FR-055.
 - FR-028: waits for OQ-13 (the generator gives Autocomplete no props). Holds up FR-029, FR-035, FR-036, FR-037, FR-038, FR-039, FR-055, FR-057, and through them FR-058, FR-059 and FR-063.
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
 - **OQ-13** (raised by the builder on FR-028, 2026-12-14): `npm run snapshot` cannot write `data/` because Autocomplete gets no props. `scripts/snapshot/program.ts:44` (FR-021) writes `export type __Props_<N> = <N>Props;` for every curated component, as specs/08 §3 shows. In MUI 9.6.0 `AutocompleteProps<Value, Multiple, DisableClearable, FreeSolo, ...>` (`node_modules/@mui/material/Autocomplete/Autocomplete.d.ts:159`) has four type parameters with no defaults, so the bare alias is an error type, `extractProps` returns `[]`, and the output fails the schema (`components.3.props: Too small: expected array to have >=1 items`). The other 67 components extract props. FR-021's problem check did not catch it. Options: (a) specs/08 §3 gives generic props types explicit type arguments (for example `AutocompleteProps<unknown, boolean | undefined, boolean | undefined, boolean | undefined>`), with a fix task for FR-021's `program.ts`, and FR-021 reports a props type that resolves to an error type as a problem; (b) drop Autocomplete from the curated list (specs/08 §2 needs this question to be answered). The builder discarded its local work (`scripts/generate-snapshot.ts`, about 90 lines, and the `snapshot` and `snapshot:check` scripts) and pushed nothing. Needed before FR-028.
+- **OQ-14** (raised by the builder on FR-053, 2026-12-14): FR-053-1 and specs/09 §2.4 need a Category (Chip) column on the Transactions screen, but the `Transaction` type in specs/10 §3 and `example-app/src/api.ts` (FR-049) is `{ id, date, description, amount }`, and `example-app/src/mocks/data.ts` has no category. FR-053's Scope lists only `TransactionsScreen.tsx` and `tests/transactions.spec.ts`. Options: (a) add `category` to `Transaction` in specs/10 §3, `api.ts` and the mock rows, and add those files to FR-053's Scope (builder recommends this); (b) derive the category in the screen from the description with a fixed map (invents a mapping no spec gives); (c) a fixed placeholder Chip such as "Uncategorized". Also unspecified: the text of the visible result count (builder proposes "N transactions") and the Amount sign format (builder proposes `formatCurrency`, giving "-$5.00"). The builder pushed nothing. Needed before FR-053.
 
 ## Answered Questions
 
