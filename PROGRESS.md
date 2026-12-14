@@ -22,7 +22,7 @@
 | FR-017 | stdio entry point | A | merged | FR-016 | agent | #55 | 1 |
 | FR-018 | CI workflow and pull request template | A | merged | FR-002, FR-005 | human | #27 | 3 |
 | FR-019 | Dependabot, nightly and baseline update workflows | A | merged | FR-001 | human | #32 | 3 |
-| FR-020 | Snapshot generator command line | B | todo | FR-014, FR-018 | agent | | 0 |
+| FR-020 | Snapshot generator command line | B | merged | FR-014, FR-018 | agent | #74 | 2 |
 | FR-021 | Generator: TypeScript program, exports and component fields | B | merged | FR-005, FR-018 | agent | #59 | 1 |
 | FR-022 | Generator: props, DOM attribute sets and slots | B | merged | FR-005, FR-018 | agent | #62 | 2 |
 | FR-023 | Generator: tokens and token-usage rules | B | todo | FR-005, FR-018 | agent | | 0 |
@@ -175,9 +175,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-042 | #68 | haiku | 3 | 3 | yes | routed |
 | FR-043 | #69, #71 | haiku | 4 | 2 | no | routed |
 | FR-044 | #72 | haiku | 3 | 2 | no | routed |
+| FR-020 | #74 | haiku | 4 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-020 (#74): `scripts/snapshot/cli.ts` is the snapshot generator command line per specs/08 §1 and §7: it reads and schema-checks `curation/components.json` and `curation/token-usage.json`, runs the builders, checks the output with Zod and the FR-014 integrity checks, then writes (`$schema` first, 2-space JSON) or compares in check mode, with exit codes 0, 1 and 2.
+  Resumed from the branch pushed by an earlier run (e60405e, OQ-10 (a)); the stray `tsbuildinfo` is gone. Wiring to `npm run snapshot` comes with FR-028.
+  Round 2 added an FR-020-3 test with schema-invalid (valid JSON) curation files. No mutation score: Stryker covers only `src/`.
 
 - 2026-12-14 FR-044 (#72): `src/validate/rules/hardcoded-spacing.ts` reports px strings under the specs/06 §9.1 spacing keys in `sx`/`style` (and numbers in `style`), and px strings in spacing-key or `spacing` attributes of MUI elements, per specs/06 §9.2; `src/validate/spacing.ts` gives the §9.3 rounding (half up) and fix text.
   `forEachStyleValue` moved from hardcoded-color.ts to `src/validate/style.ts` unchanged; the rule joins `RULES` after hardcoded-color and the AC-VC-7 corpus.
