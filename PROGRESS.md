@@ -45,7 +45,7 @@
 | FR-040 | Validator pipeline and bindings | E | merged | FR-013, FR-014, FR-018 | agent | #66 | 2 |
 | FR-041 | validate_code tool and unknown-component rule | E | merged | FR-004, FR-016, FR-040 | agent | #67 | 2 |
 | FR-042 | unknown-prop and invalid-variant rules | E | merged | FR-004, FR-040 | agent | #68 | 3 |
-| FR-043 | hardcoded-color rule | E | todo | FR-040 | agent | | 0 |
+| FR-043 | hardcoded-color rule | E | merged | FR-040 | agent | #69 | 1 |
 | FR-044 | hardcoded-spacing rule | E | todo | FR-040 | agent | | 0 |
 | FR-045 | Accessibility rules | E | todo | FR-040 | agent | | 0 |
 | FR-046 | Known-good and known-bad fixtures end to end | E | todo | FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
@@ -84,6 +84,8 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
+
+- **OQ-12** (raised by the orchestrator on FR-043, 2026-12-14): Justin merged #69 at 04:36 UTC while the round 1 REQUEST_CHANGES fixes were still open, so `integration` has FR-043 without them. A builder applied all five fixes afterwards on `task/FR-043-hardcoded-color` (8c9d605: conditional, logical and array literals in `sx`/`style` per specs/06 §8.1 item 1, the mutant-killing tests, the `buildPatternTerms` revert; lint, typecheck, 458 tests, mutation 83.75%). Fix 1 is a spec-match bug: `<Box sx={{ color: dark ? '#fff' : '#000' }} />` reports nothing on `integration`. Options: (a) the loop opens a follow-up PR from that branch into `integration` and reviews it as FR-043 round 2; (b) the planner writes a fix task; (c) drop the fixes. The branch is kept until answered. FR-046 (end-to-end fixtures) may hit the gap.
 
 
 ## Answered Questions
@@ -171,9 +173,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-040 | #66 | haiku | 2 | 2 | no | routed |
 | FR-041 | #67 | sonnet | 5 | 2 | no | routed |
 | FR-042 | #68 | haiku | 3 | 3 | yes | routed |
+| FR-043 | #69 | haiku | 4 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-043 (#69): `src/validate/rules/hardcoded-color.ts` reports literal colors in `sx`/`style` values and the `color`, `bgcolor`, `backgroundColor` and `borderColor` attributes of MUI elements per specs/06 §8.2, with the nearest palette token as the fix; `src/validate/color.ts` parses hex, rgb(a) and hsl(a).
+  `src/data/indexes.ts` gains `paletteRgb` (opaque palette colors only, specs/04 §5.4); the rule joins `RULES` after invalid-variant.
+  Merged by Justin after round 1 (REQUEST_CHANGES, 5 findings) with the fixes still open; they sit on the task branch at 8c9d605 (OQ-12). Recorded after the fact.
 
 - 2026-12-14 FR-042 (#68): `src/validate/rules/unknown-prop.ts` reports a prop a curated component does not accept per specs/06 §6, on the attribute name, with a did-you-mean fix over its props; `allowedAttributes`, `key`, `ref`, `children`, `data-*`, `aria-*` and namespaced names pass, and an element with `component` is skipped.
   `src/validate/rules/invalid-variant.ts` reports a string-literal value outside the prop's listed values per specs/06 §7, with `Use '<best>'.` or the full list as the fix. Both join `RULES` and the AC-VC-7 corpus.
