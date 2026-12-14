@@ -84,7 +84,7 @@
       "category": "inputs",
       "summary": "Pairs a control such as a Checkbox, Radio or Switch with a text label that is clickable.",
       "keywords": [
-        "label",
+        "consent",
         "checkbox label",
         "radio label",
         "switch label"
@@ -200,12 +200,12 @@
     },
     "OutlinedInput": {
       "category": "inputs",
-      "summary": "Text input with a border and a notch for its label, used as the base of most outlined form fields.",
+      "summary": "Text input used as the base of outlined form fields when you build the label and helper text yourself.",
       "keywords": [
         "text box",
         "input field",
         "multiline",
-        "outline"
+        "bordered input"
       ],
       "a11yNotes": [
         "Pair every OutlinedInput with an InputLabel whose htmlFor matches the input id.",
@@ -220,7 +220,7 @@
     },
     "Radio": {
       "category": "inputs",
-      "summary": "Round control that lets the user pick exactly one option from a set of related options.",
+      "summary": "Control that lets the user pick exactly one option from a set of related options.",
       "keywords": [
         "option button",
         "single choice",
@@ -341,7 +341,7 @@
       "category": "inputs",
       "summary": "Button that stays pressed or released to show an on or off state.",
       "keywords": [
-        "toggle",
+        "bookmark",
         "pressed",
         "favorite",
         "watch"
