@@ -59,6 +59,7 @@ Columns:
 | FR-045 | #73 | haiku | opus | 2 | 0 | yes | 447 | 300 | 541 | local | not measured |
 | FR-024 | #76 | haiku | opus | 2 | 0 | yes | 159 | 280 | 452 | local | not measured |
 | FR-051 | #81 | haiku | opus | 2 | 1 | no | 136 | 200 | 170 | 49290721473 | not measured |
+| FR-052 | #85 | haiku | opus | 3 | 1 | yes | 395 | 300 | 417 | local | not measured |
 
 ## Rework notes
 
@@ -275,3 +276,11 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - example-app/tests/accounts.spec.ts:15-16: FR-051-1 requires "two account cards", but the test only looks up the two cards by name. A duplicated or extra card would still  `[tests-that-bite]`
 - example-app/src/screens/AccountsScreen.tsx:75-80: specs/09 §2.2 (which specs/10 §4 applies to this screen) says the card shows the "available balance as secondary text".  `[spec-match]`
 - CI failed once (run 49270174348, visual): the FR-047-1 routing test asserted the exact accounts placeholder text "Accounts"; the fix uses `toContainText`.
+
+### FR-052 (#85): 4 findings in 2 REQUEST_CHANGES review(s)
+- example-app/tests/trade.spec.ts:51: FR-052-2 says "invalid fields show their error state and helper text", but the Symbol field is never left empty after the other fie `[tests-that-bite]`
+- example-app/tests/trade.spec.ts:15-17 and :78: the "Order side" group is only checked in its default state, and the review asserts `Order side: Buy`. A screen that ha `[tests-that-bite]`
+- example-app/tests/trade.spec.ts:104: FR-052-3 says "Place order sends the order", and specs/10 §4 says it "calls POST /api/orders and shows the returned id". The test `[tests-that-bite]`
+- (reopened) example-app/tests/trade.spec.ts:99-107 and :140-142: round 1 finding 2 asked the test to assert `Order side: Sell` on the review step, but the fix switched b `[tests-that-bite]`
+- CI failed once (run 49296720529, visual): the FR-047-1 routing test asserted the exact trade placeholder text "Trade"; the fix uses `toContainText`.
+- Escalated after round 2 (needs-human, a `(reopened)` finding); Justin's session applied the fix in d3e2042 and removed the label. Round 3 (loop run 49367550020) approved, but that run stopped before merging; Justin's local session merged it.
