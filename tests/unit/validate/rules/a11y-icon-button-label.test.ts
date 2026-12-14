@@ -45,6 +45,7 @@ describe("a11y-icon-button-label", () => {
     ["text child with whitespace around", "<IconButton>  Delete  </IconButton>"],
     ["not an IconButton", "<Button />"],
     ["unknown component", "<Foo />"],
+    ["Tooltip with a spread before title", '<Tooltip {...p} title="Delete"><IconButton /></Tooltip>'],
   ])("AC-VC-4 a11y-icon-button-label not reported: %s", (_n, code) => {
     expect(run(code)).toEqual([]);
   });

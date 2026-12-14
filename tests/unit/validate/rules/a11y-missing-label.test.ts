@@ -8,6 +8,7 @@ const data = loadData(resolve("tests/fixtures/data"));
 const run = (code: string) => validate(code, data, [a11yMissingLabel]).issues;
 
 const IMPORTS = "import { Radio, Switch, FormLabel } from '@mui/material';\n";
+const INPUTS = "import { Input, OutlinedInput, FilledInput, InputBase } from '@mui/material';\n";
 
 describe("a11y-missing-label", () => {
   it.each([
@@ -45,6 +46,16 @@ describe("a11y-missing-label", () => {
     ["label-like span with htmlFor is not a label", '<div><span htmlFor="q">Name</span><input id="q" /></div>'],
     ["TextField with type hidden is not exempt", '<TextField type="hidden" />'],
     ["select with type hidden is not exempt", '<select type="hidden" />'],
+    ["Input alone", `${INPUTS}<Input />`],
+    ["OutlinedInput alone", `${INPUTS}<OutlinedInput />`],
+    ["FilledInput alone", `${INPUTS}<FilledInput />`],
+    ["InputBase alone", `${INPUTS}<InputBase />`],
+    ["htmlFor on a MUI component that is not a label", '<div><Typography htmlFor="q">Name</Typography><input id="q" /></div>'],
+    ["htmlFor on an element that does not resolve", '<div><Foo htmlFor="q">Name</Foo><input id="q" /></div>'],
+    ["spread inside a props object", "<TextField inputProps={{ ...rest }} />"],
+    ["props attribute without a value", "<TextField inputProps />"],
+    ["aria key in an attribute that is not a props attribute", "<TextField InputLabelProps={{ 'aria-label': 'Email' }} />"],
+    ["Checkbox in an expression child of a labeled FormControlLabel", '<FormControlLabel label="x">{<Checkbox />}</FormControlLabel>'],
   ])("AC-VC-4 a11y-missing-label reported: %s", (_n, code) => {
     const issues = run(code);
     expect(issues).toHaveLength(1);
@@ -81,6 +92,7 @@ describe("a11y-missing-label", () => {
     ["select inside a label", "<label>Name <select /></label>"],
     ["textarea inside a label", "<label>Name <textarea /></label>"],
     ["props htmlInput aria-label beside other keys", "<TextField slotProps={{ htmlInput: { id: 'e', 'aria-label': 'Email' } }} />"],
+    ["label with a spread before htmlFor", '<div><label {...p} htmlFor="q">Name</label><input id="q" /></div>'],
   ])("AC-VC-4 a11y-missing-label not reported: %s", (_n, code) => {
     expect(run(code)).toEqual([]);
   });
@@ -156,5 +168,17 @@ describe("a11y-missing-label", () => {
     expect(run("import { NativeSelect } from '@mui/material';\n<NativeSelect />")[0]?.fix).toBe(
       "Add aria-label, or an InputLabel with htmlFor matching this input's id.",
     );
+    for (const name of ["Input", "OutlinedInput", "FilledInput", "InputBase"]) {
+      expect(run(`${INPUTS}<${name} />`)).toEqual([
+        {
+          rule: "a11y-missing-label",
+          severity: "error",
+          line: 2,
+          column: 1,
+          message: `${name} has no accessible label.`,
+          fix: "Add aria-label, or an InputLabel with htmlFor matching this input's id.",
+        },
+      ]);
+    }
   });
 });

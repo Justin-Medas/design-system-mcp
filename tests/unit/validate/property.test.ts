@@ -65,6 +65,15 @@ corpus.push(
   '<Tooltip title="Delete"><IconButton /></Tooltip>',
   '<IconButton title="Delete" />',
   "<IconButton {...p} />",
+  // FR-045 round 2: shapes that must not make the a11y rules throw.
+  "<TextField inputProps={{ ...rest }} />",
+  '<div><label {...p} htmlFor="q">Name</label><input id="q" /></div>',
+  '<Tooltip {...p} title="Delete"><IconButton /></Tooltip>',
+  '<div><Foo htmlFor="q">Name</Foo><input id="q" /></div>',
+  '<div><Typography htmlFor="q">Name</Typography><input id="q" /></div>',
+  "import { Input, OutlinedInput, FilledInput, InputBase } from '@mui/material';\n<Input />",
+  "<TextField inputProps />",
+  '<FormControlLabel label="x">{<Checkbox />}</FormControlLabel>',
 );
 
 // FR-042: unknown-prop and invalid-variant case snippets (specs/06 §13).
