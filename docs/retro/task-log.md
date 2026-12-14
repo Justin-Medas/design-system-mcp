@@ -53,6 +53,7 @@ Columns:
 | FR-020 | #74 | haiku | opus | 2 | 0 | no | 7 | 200 | 510 | 49215559977 | not measured |
 | FR-023 | #75 | sonnet | opus | 2 | 0 | no | 8 | 250 | 297 | 49215559977 | not measured |
 | FR-025 | #77 | haiku | opus | 2 | 0 | no | 15 | 280 | 443 | 49260180810 | not measured |
+| FR-026 | #78 | haiku | opus | 2 | 0 | no | 9 | 260 | 419 | 49260180810 | not measured |
 
 ## Rework notes
 
@@ -230,3 +231,7 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - curation/components.json:6, :120: Avatar and ListItemButton summaries describe how the component looks, not what it is for (specs/08 §6 item 1) `[spec-match]`
 - curation/components.json:14 and the Avatar example: `aria-label` on a role-less div is ignored; add `role="img"` and say so in the a11y note (specs/08 §6 item 3) `[spec-match]`
 - curation/components.json:71, :280: Divider and TablePagination a11yNotes are about layout and page props, not accessibility (specs/08 §6 item 3) `[spec-match]`
+
+### FR-026 (#78): 2 findings in 1 REQUEST_CHANGES review(s)
+- curation/components.json:30, :127, :468, :638: keywords repeat the component name (`title` for AlertTitle, `card actions` for CardActions, `snack` for Snackbar, `bar` for Toolbar); specs/08 §6 rule 2 `[spec-match]`
+- curation/components.json:26, :103, :426, :445: AlertTitle, Card, Paper and Skeleton summaries describe how the component looks, not what it is for (specs/08 §6 rule 1) `[spec-match]`

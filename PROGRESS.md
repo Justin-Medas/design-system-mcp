@@ -28,7 +28,7 @@
 | FR-023 | Generator: tokens and token-usage rules | B | merged | FR-005, FR-018 | agent | #75 | 2 |
 | FR-024 | Curation: inputs components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
 | FR-025 | Curation: data display components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #77 | 2 |
-| FR-026 | Curation: feedback and surfaces components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
+| FR-026 | Curation: feedback and surfaces components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #78 | 2 |
 | FR-027 | Curation: navigation and layout components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
 | FR-028 | Generate and commit the snapshot | B | todo | FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027 | agent | | 0 |
 | FR-029 | Type parity and token parity | B | todo | FR-028 | agent | | 0 |
@@ -178,9 +178,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-020 | #74 | haiku | 4 | 2 | no | routed |
 | FR-023 | #75 | sonnet | 5 | 2 | no | routed |
 | FR-025 | #77 | haiku | 2 | 2 | no | routed |
+| FR-026 | #78 | haiku | 2 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-026 (#78): `curation/components.json` gains the 17 feedback and surfaces entries of specs/08 §3 (Alert, AlertTitle, CircularProgress, LinearProgress, Skeleton, Snackbar, Dialog and its parts, AppBar, Card and its parts, Paper, Toolbar), each with a summary, keywords, a11yNotes and examples per specs/08 §6.
+  `tests/data/curation/feedback-surfaces.test.ts` covers FR-026-1 to FR-026-4: names and categories, schema, and examples that typecheck and pass the example checks.
+  Round 1 replaced four keywords that repeated the name and four summaries that described looks; the builder swept all 17 entries for the same defects. Round 2 approved. No mutation score: no `src/` change.
 
 - 2026-12-14 FR-025 (#77): `curation/components.json` gains the 19 data display entries of specs/08 §3 (Avatar, Badge, Chip, Divider, List*, Table*, Tooltip, Typography and the rest), each with a summary, keywords, a11yNotes and one example per specs/08 §6.
   `tests/data/curation/data-display.test.ts` covers FR-025-1 to FR-025-4: names and order, schema, and examples that typecheck and pass the example checks.
