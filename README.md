@@ -63,7 +63,7 @@ flowchart TD
 
 **Ground rules** for every agent are in [CLAUDE.md](CLAUDE.md). The main ones:
 
-- One task is one requirement file and one PR of about 300 changed lines or fewer.
+- One task is one requirement file and one PR of about 300 changed lines of source or fewer. Tests and generated files do not count.
 - Every test that covers an acceptance criterion starts its name with the criterion's ID (`AC-VC-1 ...`), so each criterion can be traced to its test.
 - No agent ever weakens a gate: no lowered thresholds, skipped tests, excluded files or disabled rules. If a gate blocks an agent, it stops and reports.
 - If a requirement is ambiguous, the agent stops and asks instead of guessing. The question goes into PROGRESS.md, Justin answers it, and the answer reaches the specs through a `spec-change` PR.
