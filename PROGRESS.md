@@ -46,7 +46,7 @@
 | FR-041 | validate_code tool and unknown-component rule | E | merged | FR-004, FR-016, FR-040 | agent | #67 | 2 |
 | FR-042 | unknown-prop and invalid-variant rules | E | merged | FR-004, FR-040 | agent | #68 | 3 |
 | FR-043 | hardcoded-color rule | E | merged | FR-040 | agent | #69, #71 | 2 |
-| FR-044 | hardcoded-spacing rule | E | todo | FR-040 | agent | | 0 |
+| FR-044 | hardcoded-spacing rule | E | merged | FR-040 | agent | #72 | 2 |
 | FR-045 | Accessibility rules | E | todo | FR-040 | agent | | 0 |
 | FR-046 | Known-good and known-bad fixtures end to end | E | todo | FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-047 | Example app workspace, theme and routing | F | merged | FR-001, FR-018 | agent | #42 | 1 |
@@ -174,9 +174,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-041 | #67 | sonnet | 5 | 2 | no | routed |
 | FR-042 | #68 | haiku | 3 | 3 | yes | routed |
 | FR-043 | #69, #71 | haiku | 4 | 2 | no | routed |
+| FR-044 | #72 | haiku | 3 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-044 (#72): `src/validate/rules/hardcoded-spacing.ts` reports px strings under the specs/06 §9.1 spacing keys in `sx`/`style` (and numbers in `style`), and px strings in spacing-key or `spacing` attributes of MUI elements, per specs/06 §9.2; `src/validate/spacing.ts` gives the §9.3 rounding (half up) and fix text.
+  `forEachStyleValue` moved from hardcoded-color.ts to `src/validate/style.ts` unchanged; the rule joins `RULES` after hardcoded-color and the AC-VC-7 corpus.
+  Round 2 added tests for `style` px and `auto`, `<Stack spacing={2}>`, MUI attribute cases, all 43 §9.1 keys, and limited responsive values to one level. Mutation 90.31%.
 
 - 2026-12-14 FR-043 (#69, #71): `src/validate/rules/hardcoded-color.ts` reports literal colors in `sx`/`style` values and the `color`, `bgcolor`, `backgroundColor` and `borderColor` attributes of MUI elements per specs/06 §8.2, with the nearest palette token as the fix; `src/validate/color.ts` parses hex, rgb(a) and hsl(a).
   `src/data/indexes.ts` gains `paletteRgb` (opaque palette colors only, specs/04 §5.4); the rule joins `RULES` after invalid-variant.

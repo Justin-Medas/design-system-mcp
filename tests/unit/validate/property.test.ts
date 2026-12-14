@@ -31,6 +31,17 @@ corpus.push(
   "<Box sx={{ color: theme.palette.primary.main }} />",
   "<div className=\"#fff\" />",
   "<Box sx={{ color: `${c}` }} />",
+  // FR-044: hardcoded-spacing case snippets (specs/06 §13).
+  "<Box sx={{ p: '16px' }} />",
+  "<Box sx={{ margin: '8px 16px' }} />",
+  "<div style={{ padding: 16 }} />",
+  "<Box sx={{ p: { xs: '8px' } }} />",
+  "import { Stack } from '@mui/material';\n<Stack spacing=\"16px\" />",
+  "<Box sx={{ p: 2 }} />",
+  "<Box sx={{ width: '16px' }} />",
+  "<div style={{ padding: 0 }} />",
+  "<Box sx={{ p: '0px' }} />",
+  "<Box sx={{ m: 'auto' }} />",
 );
 
 // FR-042: unknown-prop and invalid-variant case snippets (specs/06 §13).
