@@ -68,6 +68,19 @@ The server reads two environment variables. It has no command-line flags in v1.
 | `npm run check` | Everything CI checks except mutation, visual and LLM evals |
 | `npm run eval:llm` | LLM-judged evals. Needs `ANTHROPIC_API_KEY` and costs money |
 
+### Repository checks
+
+| Command | What it does |
+|---|---|
+| `npm run mutate:all` | Mutation testing on all of `src` (Stryker) |
+| `npm run app:build` | Build the example app |
+| `npm run test:visual` | Visual tests for the example app, on the host |
+| `npm run audit:prod` | `npm audit` for production dependencies, high severity and above |
+| `npm run guard:baselines` | Check baseline changes against the baseline update rules |
+| `npm run routing:score` | Score a requirement file for routing difficulty |
+| `npm run routing:report` | Summarise the routing ledger per group |
+| `npm run retro:check` | Report gaps in the retro records (not a CI gate) |
+
 ## Example app
 
 `example-app/` is a React and MUI app that shows the five financial screen patterns over a mock API. Start it with:

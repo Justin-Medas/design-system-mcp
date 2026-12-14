@@ -60,10 +60,8 @@ describe("README", () => {
   });
 
   it("FR-064-3 configuration, credits, license and links", () => {
-    expect(readme).toContain("`DS_MCP_DATA_DIR`");
-    expect(readme).toContain("`<package root>/data`");
-    expect(readme).toContain("`DS_MCP_LOG_LEVEL`");
-    expect(readme).toContain("`warn`");
+    expect(readme).toMatch(/^\| `DS_MCP_DATA_DIR` \| `<package root>\/data`/m);
+    expect(readme).toMatch(/^\| `DS_MCP_LOG_LEVEL` \| `warn` \|/m);
     expect(readme).toMatch(/MUI[^\n]*MIT/);
     expect(readme).toMatch(/^MIT, see \[LICENSE\]\(LICENSE\)/m);
 
