@@ -63,7 +63,7 @@
 | FR-058 | Deterministic eval suite | G | todo | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-059 | Pattern-wide ranking and validator performance | G | todo | FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-060 | LLM eval config, cases, prompts and scoring | G | todo | FR-001, FR-018 | agent | | 0 |
-| FR-061 | LLM eval build loop | G | todo | FR-006, FR-018 | agent | | 0 |
+| FR-061 | LLM eval build loop | G | merged | FR-006, FR-018 | agent | #89 | 2 |
 | FR-062 | LLM eval judge and runner | G | todo | FR-060, FR-061 | agent | | 0 |
 | FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-062 | human | | 0 |
 | FR-064 | README and client setup docs | H | todo | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | | 0 |
@@ -192,9 +192,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-024 | #76 | haiku | 2 | 2 | yes | routed |
 | FR-051 | #81 | haiku | 2 | 2 | no | routed |
 | FR-052 | #85 | haiku | 3 | 3 | yes | routed |
+| FR-061 | #89 | haiku | 3 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-061 (#89): `evals/llm/builder.ts` runs the LLM eval build loop of specs/03 §3: the server's tools (with `$schema` removed) go to the model, tool results come back as one user message of `tool_result` blocks, and the last tsx block is extracted, written to `.cache/eval-sandbox/<case>/Screen.tsx`, validated and typechecked through the FR-006 sandbox.
+  Hard fails `truncated`, `turn-limit`, `no-code`, `validation` and `typecheck` (a missing default export is caught by typechecking a `check.ts` that imports it); a refusal is retried once, then the case is `inconclusive`. `@anthropic-ai/sdk` 1.20.0 is pinned as a devDependency.
+  Round 1 asked for a syntax-based default-export check and the per-case sandbox file; round 2 approved. `startServer()` is untested until `data/` exists (FR-062). No mutation score: Stryker covers only root `src/`.
 
 - 2026-12-14 FR-052 (#85): `example-app/src/screens/TradeScreen.tsx` renders the trade pattern of specs/09 §2.3 as a two-step Stepper: Symbol (uppercased), an exclusive "Order side" toggle, Quantity, a Market/Limit/Stop Select and a `$` price field only for Limit and Stop, then a review summary with Edit and Place order, which posts to `/api/orders` and focuses the success Alert.
   `example-app/tests/trade.spec.ts` covers FR-052-1 to FR-052-3, including validation errors and the exact POST bodies of a Market Buy and a Limit Sell.
