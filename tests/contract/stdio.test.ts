@@ -117,10 +117,15 @@ describe("stdio entry point", () => {
   it("AC-SRV-1 tools/list returns the five tools in order with exact titles, descriptions, object schemas and annotations", async () => {
     const session = start({ DS_MCP_DATA_DIR: FIXTURES });
     try {
-      await request(session, 1, "initialize", {
+      const init = await request(session, 1, "initialize", {
         protocolVersion: "2025-06-18",
         capabilities: {},
         clientInfo: { name: "stdio-test", version: "0.0.0" },
+      });
+      expect(init).not.toHaveProperty("error");
+      expect((init.result as { serverInfo: unknown }).serverInfo).toEqual({
+        name: "design-system-mcp",
+        version: SERVER_VERSION,
       });
       const listed = await request(session, 2, "tools/list");
       const tools = (listed.result as { tools: Record<string, unknown>[] }).tools;
