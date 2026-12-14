@@ -1,7 +1,7 @@
 import type { JSXAttribute, JSXOpeningElement, Node } from "@babel/types";
 import { colorFix, firstColorMatch } from "../color.js";
 import type { Rule } from "../index.js";
-import { literalString, visitStyleProperties } from "../style.js";
+import { forEachStyleValue, literalString, visitStyleProperties } from "../style.js";
 
 // specs/06 §8.1 item 2: color attributes checked on elements resolved to MUI.
 const COLOR_ATTRIBUTES = new Set([
@@ -72,28 +72,3 @@ export const hardcodedColor: Rule = {
     };
   },
 };
-
-// specs/06 §8.1 item 1 and §8.2: calls `visit` with each node reached from a style property
-// value through array elements and both branches of conditional and logical expressions.
-// `check` reports only literal strings; nested objects' properties are visited separately.
-function forEachStyleValue(
-  node: Node | null,
-  visit: (value: Node) => void,
-): void {
-  if (node === null) return; // an array hole: [, '#fff']
-  switch (node.type) {
-    case "ArrayExpression":
-      for (const element of node.elements) forEachStyleValue(element, visit);
-      return;
-    case "ConditionalExpression":
-      forEachStyleValue(node.consequent, visit);
-      forEachStyleValue(node.alternate, visit);
-      return;
-    case "LogicalExpression":
-      forEachStyleValue(node.left, visit);
-      forEachStyleValue(node.right, visit);
-      return;
-    default:
-      visit(node);
-  }
-}

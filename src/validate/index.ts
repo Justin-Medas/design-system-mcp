@@ -4,6 +4,7 @@ import { buildBindings, resolveElement, type Bindings, type ElementName } from "
 import { finalize, type Issue, type ValidationResult } from "./issues.js";
 import { parse } from "./parse.js";
 import { hardcodedColor } from "./rules/hardcoded-color.js";
+import { hardcodedSpacing } from "./rules/hardcoded-spacing.js";
 import { invalidVariant } from "./rules/invalid-variant.js";
 import { unknownComponent } from "./rules/unknown-component.js";
 import { unknownProp } from "./rules/unknown-prop.js";
@@ -24,7 +25,7 @@ export interface Rule {
 }
 
 // The rules of FR-044 to FR-045 are added here later.
-export const RULES: readonly Rule[] = [unknownComponent, unknownProp, invalidVariant, hardcodedColor];
+export const RULES: readonly Rule[] = [unknownComponent, unknownProp, invalidVariant, hardcodedColor, hardcodedSpacing];
 
 // specs/06 §2: parse, bindings, one walk with every rule's visitors, finalize.
 // A rule that throws is not caught here (the tool maps it to INTERNAL).
