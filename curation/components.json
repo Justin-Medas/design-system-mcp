@@ -3,7 +3,7 @@
   "components": {
     "Avatar": {
       "category": "data-display",
-      "summary": "Shows a user picture, initials or a fallback icon in a circle or square.",
+      "summary": "Represents a person or account with a picture, initials or an icon.",
       "keywords": [
         "profile picture",
         "initials",
@@ -11,18 +11,18 @@
       ],
       "a11yNotes": [
         "Give an Avatar that shows a picture an alt text that names the person.",
-        "An Avatar that shows only initials needs the full name in nearby text or an aria-label."
+        "An Avatar that shows only initials needs role=\"img\" and an aria-label with the full name, or the full name in nearby text."
       ],
       "examples": [
         {
           "title": "Picture and initials",
-          "code": "import { Avatar, Stack, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack direction=\"row\" spacing={2} sx={{ alignItems: 'center' }}>\n      <Avatar alt=\"Ada Lovelace\" src=\"/avatars/ada.png\" />\n      <Avatar aria-label=\"Grace Hopper\" sx={{ bgcolor: 'primary.main', color: 'primary.contrastText' }}>GH</Avatar>\n      <Typography variant=\"body2\" color=\"text.secondary\">Team members</Typography>\n    </Stack>\n  );\n}"
+          "code": "import { Avatar, Stack, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack direction=\"row\" spacing={2} sx={{ alignItems: 'center' }}>\n      <Avatar alt=\"Ada Lovelace\" src=\"/avatars/ada.png\" />\n      <Avatar role=\"img\" aria-label=\"Grace Hopper\" sx={{ bgcolor: 'primary.main', color: 'primary.contrastText' }}>GH</Avatar>\n      <Typography variant=\"body2\" color=\"text.secondary\">Team members</Typography>\n    </Stack>\n  );\n}"
         }
       ]
     },
     "Badge": {
       "category": "data-display",
-      "summary": "Adds a small count or dot to the corner of another element to show a status or number.",
+      "summary": "Adds a count or status marker to another element to show new or pending items.",
       "keywords": [
         "notification count",
         "dot",
@@ -41,7 +41,7 @@
     },
     "Chip": {
       "category": "data-display",
-      "summary": "Shows a compact label, status or input value that can be deleted or clicked.",
+      "summary": "Shows a short label for a status, category or input value that the user can remove or activate.",
       "keywords": [
         "tag",
         "pill",
@@ -60,15 +60,15 @@
     },
     "Divider": {
       "category": "data-display",
-      "summary": "Draws a thin line that separates content into sections or groups.",
+      "summary": "Separates related content into sections or groups.",
       "keywords": [
         "separator",
         "rule",
         "horizontal line"
       ],
       "a11yNotes": [
-        "Use a Divider only where it separates related content; a line between every item adds noise.",
-        "A vertical Divider needs a row with a set height, or it will not show; pass flexItem inside a flex row."
+        "Divider renders a separator that screen readers announce; set aria-hidden on a purely decorative one.",
+        "Keep the text on each side of a Divider meaningful, because the separator alone does not name the section."
       ],
       "examples": [
         {
@@ -79,7 +79,7 @@
     },
     "List": {
       "category": "data-display",
-      "summary": "Groups related items in a vertical list, optionally with icons and secondary text.",
+      "summary": "Groups related items together, optionally with icons and secondary text.",
       "keywords": [
         "menu list",
         "items",
@@ -98,7 +98,7 @@
     },
     "ListItem": {
       "category": "data-display",
-      "summary": "Holds one row of a List, with optional leading, trailing and secondary content.",
+      "summary": "Holds one row of a List, with its text, icon and actions.",
       "keywords": [
         "list row",
         "list entry",
@@ -117,7 +117,7 @@
     },
     "ListItemButton": {
       "category": "data-display",
-      "summary": "Makes a list row clickable and keyboard accessible, with hover and focus styles.",
+      "summary": "Makes a list row an action the user can click or select with the keyboard.",
       "keywords": [
         "clickable row",
         "selectable row",
@@ -136,11 +136,11 @@
     },
     "ListItemIcon": {
       "category": "data-display",
-      "summary": "Holds an icon at the start of a list row, aligned with the row text.",
+      "summary": "Holds an icon that marks the type or meaning of a list row.",
       "keywords": [
         "row icon",
         "leading icon",
-        "list icon"
+        "bullet icon"
       ],
       "a11yNotes": [
         "Hide an icon from assistive technology with aria-hidden when the row text already says the same thing.",
@@ -155,7 +155,7 @@
     },
     "ListItemText": {
       "category": "data-display",
-      "summary": "Shows the primary and secondary text of a list row with consistent spacing.",
+      "summary": "Shows the primary and secondary text that names a list row.",
       "keywords": [
         "row text",
         "label",
@@ -163,7 +163,7 @@
       ],
       "a11yNotes": [
         "Write the primary text so it makes sense on its own, because screen readers read it before the secondary text.",
-        "Keep secondary text short; put long descriptions on a details screen instead."
+        "Do not rely on the secondary text alone to name a row; the primary text is the name screen readers announce first."
       ],
       "examples": [
         {
@@ -193,7 +193,7 @@
     },
     "TableBody": {
       "category": "data-display",
-      "summary": "Wraps the data rows of a Table and applies body cell styles.",
+      "summary": "Groups the data rows of a Table, separate from its column headings.",
       "keywords": [
         "tbody",
         "table rows",
@@ -212,7 +212,7 @@
     },
     "TableCell": {
       "category": "data-display",
-      "summary": "Renders one cell of a Table, as a header or a data cell with alignment and padding.",
+      "summary": "Holds one value of a Table, either a column heading or a data value.",
       "keywords": [
         "td",
         "th",
@@ -231,7 +231,7 @@
     },
     "TableContainer": {
       "category": "data-display",
-      "summary": "Wraps a Table in a paper surface that scrolls when the table is wider or taller than its parent.",
+      "summary": "Holds a Table and lets the user scroll to rows and columns that do not fit.",
       "keywords": [
         "table wrapper",
         "scroll",
@@ -277,7 +277,7 @@
       ],
       "a11yNotes": [
         "Keep the displayed range visible as text, such as 1 to 10 of 120, so the current page is clear without the controls.",
-        "Pages are zero-based in the props; convert to a one-based number only when you show it to users."
+        "Keep the default aria-labels on the next and previous buttons, or replace them with your own words through getItemAriaLabel."
       ],
       "examples": [
         {
@@ -288,11 +288,11 @@
     },
     "TableRow": {
       "category": "data-display",
-      "summary": "Renders one row of a Table, in the header, the body or the footer.",
+      "summary": "Groups the cells of one record in a Table, in the header, body or footer.",
       "keywords": [
         "tr",
         "table line",
-        "row"
+        "table record"
       ],
       "a11yNotes": [
         "Make a clickable row keyboard operable by putting its action on a control inside the row, not only on the row.",
@@ -309,9 +309,9 @@
       "category": "data-display",
       "summary": "Wraps a table column heading so it can be clicked to sort the column ascending or descending.",
       "keywords": [
-        "sort",
+        "order by",
         "sortable header",
-        "order"
+        "ascending"
       ],
       "a11yNotes": [
         "Set sortDirection on the header TableCell to match the active direction, so screen readers announce the sort order.",
@@ -345,7 +345,7 @@
     },
     "Typography": {
       "category": "data-display",
-      "summary": "Renders text with a theme type style, such as a heading, body text or a caption.",
+      "summary": "Renders text in the theme type style for a heading, body text or a caption.",
       "keywords": [
         "text",
         "heading",
