@@ -27,7 +27,7 @@
 | FR-022 | Generator: props, DOM attribute sets and slots | B | merged | FR-005, FR-018 | agent | #62 | 2 |
 | FR-023 | Generator: tokens and token-usage rules | B | merged | FR-005, FR-018 | agent | #75 | 2 |
 | FR-024 | Curation: inputs components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
-| FR-025 | Curation: data display components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
+| FR-025 | Curation: data display components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #77 | 2 |
 | FR-026 | Curation: feedback and surfaces components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
 | FR-027 | Curation: navigation and layout components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
 | FR-028 | Generate and commit the snapshot | B | todo | FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027 | agent | | 0 |
@@ -177,9 +177,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-044 | #72 | haiku | 3 | 2 | no | routed |
 | FR-020 | #74 | haiku | 4 | 2 | no | routed |
 | FR-023 | #75 | sonnet | 5 | 2 | no | routed |
+| FR-025 | #77 | haiku | 2 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-025 (#77): `curation/components.json` gains the 19 data display entries of specs/08 §3 (Avatar, Badge, Chip, Divider, List*, Table*, Tooltip, Typography and the rest), each with a summary, keywords, a11yNotes and one example per specs/08 §6.
+  `tests/data/curation/data-display.test.ts` covers FR-025-1 to FR-025-4: names and order, schema, and examples that typecheck and pass the example checks.
+  Round 1 removed keywords that repeat the name, summaries that describe looks, and non-a11y notes, and gave the Avatar example `role="img"`; the builder swept all 19 entries for the same defects. Round 2 approved. No mutation score: no `src/` change.
 
 - 2026-12-14 FR-023 (#75): `scripts/snapshot/tokens.ts` flattens the light and dark MUI themes into the six token groups of specs/08 §5 and gives each path the usage text of the first matching rule in `curation/token-usage.json` (23 rules, specific before broad; `*` matches one or more characters).
   Every path with no matching rule is collected into `problems`; `buildTokenModes` returns the `modes` groups, and `meta` and the CLI wiring come with FR-028.

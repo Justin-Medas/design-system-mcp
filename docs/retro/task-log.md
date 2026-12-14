@@ -52,6 +52,7 @@ Columns:
 | FR-044 | #72 | haiku | opus | 2 | 0 | no | 14 | 230 | 379 | 49215559977 | not measured |
 | FR-020 | #74 | haiku | opus | 2 | 0 | no | 7 | 200 | 510 | 49215559977 | not measured |
 | FR-023 | #75 | sonnet | opus | 2 | 0 | no | 8 | 250 | 297 | 49215559977 | not measured |
+| FR-025 | #77 | haiku | opus | 2 | 0 | no | 15 | 280 | 443 | 49260180810 | not measured |
 
 ## Rework notes
 
@@ -223,3 +224,9 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 
 ### FR-023 (#75): 1 finding in 1 REQUEST_CHANGES review(s)
 - curation/token-usage.json:16: the rule `typography.h*` also matches the top-level token `typography.htmlFontSize`, because `*` matches one or more characters. That token `[spec-match]`
+
+### FR-025 (#77): 4 findings in 1 REQUEST_CHANGES review(s)
+- curation/components.json:312, :295, :143: keywords repeat the component name (`sort` for TableSortLabel, `row` for TableRow, `list icon` for ListItemIcon); specs/08 §6 item 2 `[spec-match]`
+- curation/components.json:6, :120: Avatar and ListItemButton summaries describe how the component looks, not what it is for (specs/08 §6 item 1) `[spec-match]`
+- curation/components.json:14 and the Avatar example: `aria-label` on a role-less div is ignored; add `role="img"` and say so in the a11y note (specs/08 §6 item 3) `[spec-match]`
+- curation/components.json:71, :280: Divider and TablePagination a11yNotes are about layout and page props, not accessibility (specs/08 §6 item 3) `[spec-match]`

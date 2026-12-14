@@ -1,0 +1,367 @@
+{
+  "$schema": "../schemas/curation.schema.json",
+  "components": {
+    "Avatar": {
+      "category": "data-display",
+      "summary": "Represents a person or account with a picture, initials or an icon.",
+      "keywords": [
+        "profile picture",
+        "initials",
+        "user image"
+      ],
+      "a11yNotes": [
+        "Give an Avatar that shows a picture an alt text that names the person.",
+        "An Avatar that shows only initials needs role=\"img\" and an aria-label with the full name, or the full name in nearby text."
+      ],
+      "examples": [
+        {
+          "title": "Picture and initials",
+          "code": "import { Avatar, Stack, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack direction=\"row\" spacing={2} sx={{ alignItems: 'center' }}>\n      <Avatar alt=\"Ada Lovelace\" src=\"/avatars/ada.png\" />\n      <Avatar role=\"img\" aria-label=\"Grace Hopper\" sx={{ bgcolor: 'primary.main', color: 'primary.contrastText' }}>GH</Avatar>\n      <Typography variant=\"body2\" color=\"text.secondary\">Team members</Typography>\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "Badge": {
+      "category": "data-display",
+      "summary": "Adds a count or status marker to another element to show new or pending items.",
+      "keywords": [
+        "notification count",
+        "dot",
+        "indicator"
+      ],
+      "a11yNotes": [
+        "Screen readers read the badge count, so make the count meaningful, for example by adding visible text such as unread.",
+        "A dot badge carries no meaning on its own; show the status in visible text next to it."
+      ],
+      "examples": [
+        {
+          "title": "Count and dot",
+          "code": "import { Badge, Stack, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack direction=\"row\" spacing={3} sx={{ alignItems: 'center' }}>\n      <Badge badgeContent={4} color=\"primary\">\n        <Typography variant=\"body1\">Inbox</Typography>\n      </Badge>\n      <Badge variant=\"dot\" color=\"error\">\n        <Typography variant=\"body1\">Alerts</Typography>\n      </Badge>\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "Chip": {
+      "category": "data-display",
+      "summary": "Shows a short label for a status, category or input value that the user can remove or activate.",
+      "keywords": [
+        "tag",
+        "pill",
+        "filter chip"
+      ],
+      "a11yNotes": [
+        "A Chip with onClick or onDelete is focusable and keyboard operable; do not replace it with a plain styled element.",
+        "Make each Chip label say what it is, because the label is the accessible name of the chip."
+      ],
+      "examples": [
+        {
+          "title": "Status and deletable chips",
+          "code": "import { Chip, Stack } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack direction=\"row\" spacing={1}>\n      <Chip label=\"Settled\" color=\"success\" variant=\"outlined\" />\n      <Chip label=\"Pending\" color=\"warning\" />\n      <Chip label=\"USD\" onDelete={() => undefined} />\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "Divider": {
+      "category": "data-display",
+      "summary": "Separates related content into sections or groups.",
+      "keywords": [
+        "separator",
+        "rule",
+        "horizontal line"
+      ],
+      "a11yNotes": [
+        "Divider renders a separator that screen readers announce; set aria-hidden on a purely decorative one.",
+        "Keep the text on each side of a Divider meaningful, because the separator alone does not name the section."
+      ],
+      "examples": [
+        {
+          "title": "Horizontal and vertical",
+          "code": "import { Divider, Stack, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack spacing={2}>\n      <Typography variant=\"subtitle1\">Account</Typography>\n      <Divider />\n      <Stack direction=\"row\" spacing={2} sx={{ height: 24 }}>\n        <Typography variant=\"body2\">Checking</Typography>\n        <Divider orientation=\"vertical\" flexItem />\n        <Typography variant=\"body2\">Savings</Typography>\n      </Stack>\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "List": {
+      "category": "data-display",
+      "summary": "Groups related items together, optionally with icons and secondary text.",
+      "keywords": [
+        "menu list",
+        "items",
+        "rows"
+      ],
+      "a11yNotes": [
+        "Give a List that stands for a set of options an accessible name with aria-label or aria-labelledby.",
+        "Use ListItemButton for rows that can be clicked, so keyboard focus and handling come from MUI."
+      ],
+      "examples": [
+        {
+          "title": "Rows with icons",
+          "code": "import { List, ListItem, ListItemIcon, ListItemText, Typography } from '@mui/material';\nimport AccountBalanceIcon from '@mui/icons-material/AccountBalance';\nimport ReceiptIcon from '@mui/icons-material/Receipt';\n\nexport default function Example() {\n  return (\n    <List aria-label=\"Accounts\" dense sx={{ maxWidth: 360, bgcolor: 'background.paper' }}>\n      <ListItem>\n        <ListItemIcon>\n          <AccountBalanceIcon aria-hidden=\"true\" />\n        </ListItemIcon>\n        <ListItemText primary=\"Checking\" secondary=\"Ends in 4821\" />\n        <Typography variant=\"body2\" color=\"text.secondary\">1,240.00</Typography>\n      </ListItem>\n      <ListItem>\n        <ListItemIcon>\n          <ReceiptIcon aria-hidden=\"true\" />\n        </ListItemIcon>\n        <ListItemText primary=\"Statements\" secondary=\"Monthly PDFs\" />\n      </ListItem>\n    </List>\n  );\n}"
+        }
+      ]
+    },
+    "ListItem": {
+      "category": "data-display",
+      "summary": "Holds one row of a List, with its text, icon and actions.",
+      "keywords": [
+        "list row",
+        "list entry",
+        "row"
+      ],
+      "a11yNotes": [
+        "Do not put interactive controls inside a plain ListItem without a name; give each control its own accessible name.",
+        "Keep the primary text of each row descriptive, so the list reads correctly without its icons."
+      ],
+      "examples": [
+        {
+          "title": "Row with a trailing action",
+          "code": "import { IconButton, List, ListItem, ListItemText } from '@mui/material';\nimport DeleteIcon from '@mui/icons-material/Delete';\n\nexport default function Example() {\n  return (\n    <List>\n      <ListItem\n        secondaryAction={\n          <IconButton edge=\"end\" aria-label=\"Remove Checking account\">\n            <DeleteIcon />\n          </IconButton>\n        }\n      >\n        <ListItemText primary=\"Checking\" secondary=\"Ends in 4821\" />\n      </ListItem>\n    </List>\n  );\n}"
+        }
+      ]
+    },
+    "ListItemButton": {
+      "category": "data-display",
+      "summary": "Makes a list row an action the user can click or select with the keyboard.",
+      "keywords": [
+        "clickable row",
+        "selectable row",
+        "list link"
+      ],
+      "a11yNotes": [
+        "Use ListItemButton for rows that open or select something, so the row gets focus and keyboard handling from MUI.",
+        "Set selected on the active row, so the current choice is shown by more than colour alone."
+      ],
+      "examples": [
+        {
+          "title": "Selectable rows",
+          "code": "import { List, ListItemButton, ListItemText } from '@mui/material';\nimport { useState } from 'react';\n\nconst ACCOUNTS = ['Checking', 'Savings', 'Brokerage'];\n\nexport default function Example() {\n  const [selected, setSelected] = useState(0);\n  return (\n    <List>\n      {ACCOUNTS.map((name, index) => (\n        <ListItemButton key={name} selected={index === selected} onClick={() => setSelected(index)}>\n          <ListItemText primary={name} />\n        </ListItemButton>\n      ))}\n    </List>\n  );\n}"
+        }
+      ]
+    },
+    "ListItemIcon": {
+      "category": "data-display",
+      "summary": "Holds an icon that marks the type or meaning of a list row.",
+      "keywords": [
+        "row icon",
+        "leading icon",
+        "bullet icon"
+      ],
+      "a11yNotes": [
+        "Hide an icon from assistive technology with aria-hidden when the row text already says the same thing.",
+        "Do not use an icon alone to show meaning in a list row; add the text in ListItemText."
+      ],
+      "examples": [
+        {
+          "title": "Leading icons",
+          "code": "import { List, ListItem, ListItemIcon, ListItemText } from '@mui/material';\nimport AccountBalanceIcon from '@mui/icons-material/AccountBalance';\nimport ReceiptIcon from '@mui/icons-material/Receipt';\n\nexport default function Example() {\n  return (\n    <List>\n      <ListItem>\n        <ListItemIcon>\n          <AccountBalanceIcon aria-hidden=\"true\" />\n        </ListItemIcon>\n        <ListItemText primary=\"Transfers\" secondary=\"Moved between accounts\" />\n      </ListItem>\n      <ListItem>\n        <ListItemIcon>\n          <ReceiptIcon aria-hidden=\"true\" />\n        </ListItemIcon>\n        <ListItemText primary=\"Statements\" secondary=\"Monthly PDFs\" />\n      </ListItem>\n    </List>\n  );\n}"
+        }
+      ]
+    },
+    "ListItemText": {
+      "category": "data-display",
+      "summary": "Shows the primary and secondary text that names a list row.",
+      "keywords": [
+        "row text",
+        "label",
+        "subtitle"
+      ],
+      "a11yNotes": [
+        "Write the primary text so it makes sense on its own, because screen readers read it before the secondary text.",
+        "Do not rely on the secondary text alone to name a row; the primary text is the name screen readers announce first."
+      ],
+      "examples": [
+        {
+          "title": "Primary and secondary text",
+          "code": "import { List, ListItem, ListItemText, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <List dense>\n      <ListItem>\n        <ListItemText primary=\"Checking ending 4821\" secondary=\"Available balance\" />\n        <Typography variant=\"body2\">1,240.00</Typography>\n      </ListItem>\n      <ListItem>\n        <ListItemText primary=\"Savings ending 0937\" secondary=\"Interest rate 4.10%\" />\n      </ListItem>\n    </List>\n  );\n}"
+        }
+      ]
+    },
+    "Table": {
+      "category": "data-display",
+      "summary": "Shows rows and columns of data in a grid, with optional sorting, selection and paging.",
+      "keywords": [
+        "data grid",
+        "rows and columns",
+        "grid"
+      ],
+      "a11yNotes": [
+        "Use TableHead with header TableCell elements, so screen readers can tell column headers from data.",
+        "Give every Table an aria-label or a caption that says what the table lists."
+      ],
+      "examples": [
+        {
+          "title": "Transactions",
+          "code": "import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';\n\nconst ROWS = [\n  { date: '2026-12-01', description: 'Coffee', amount: '-4.50' },\n  { date: '2026-12-02', description: 'Salary', amount: '2,400.00' },\n];\n\nexport default function Example() {\n  return (\n    <TableContainer>\n      <Table size=\"small\" aria-label=\"Recent transactions\">\n        <TableHead>\n          <TableRow>\n            <TableCell>Date</TableCell>\n            <TableCell>Description</TableCell>\n            <TableCell align=\"right\">Amount</TableCell>\n          </TableRow>\n        </TableHead>\n        <TableBody>\n          {ROWS.map((row) => (\n            <TableRow key={row.date}>\n              <TableCell>{row.date}</TableCell>\n              <TableCell>{row.description}</TableCell>\n              <TableCell align=\"right\">{row.amount}</TableCell>\n            </TableRow>\n          ))}\n        </TableBody>\n      </Table>\n    </TableContainer>\n  );\n}"
+        }
+      ]
+    },
+    "TableBody": {
+      "category": "data-display",
+      "summary": "Groups the data rows of a Table, separate from its column headings.",
+      "keywords": [
+        "tbody",
+        "table rows",
+        "table content"
+      ],
+      "a11yNotes": [
+        "Put only data rows in TableBody and keep column titles in TableHead, so they are announced as headers.",
+        "When a table has no rows, show one row that says so instead of an empty body."
+      ],
+      "examples": [
+        {
+          "title": "Empty state row",
+          "code": "import { Table, TableBody, TableCell, TableRow, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Table aria-label=\"Open orders\">\n      <TableBody>\n        <TableRow>\n          <TableCell>\n            <Typography variant=\"body2\" color=\"text.secondary\">No open orders.</Typography>\n          </TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}"
+        }
+      ]
+    },
+    "TableCell": {
+      "category": "data-display",
+      "summary": "Holds one value of a Table, either a column heading or a data value.",
+      "keywords": [
+        "td",
+        "th",
+        "table column"
+      ],
+      "a11yNotes": [
+        "Put header cells in TableHead, where TableCell renders a th element that ties values to their column.",
+        "Do not show a negative amount by colour alone; include a sign or a label in the cell text."
+      ],
+      "examples": [
+        {
+          "title": "Aligned amounts",
+          "code": "import { Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Table aria-label=\"Balances\">\n      <TableHead>\n        <TableRow>\n          <TableCell>Account</TableCell>\n          <TableCell align=\"right\" padding=\"none\">Balance</TableCell>\n        </TableRow>\n      </TableHead>\n      <TableBody>\n        <TableRow>\n          <TableCell>Checking</TableCell>\n          <TableCell align=\"right\" padding=\"none\">1,240.00</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}"
+        }
+      ]
+    },
+    "TableContainer": {
+      "category": "data-display",
+      "summary": "Holds a Table and lets the user scroll to rows and columns that do not fit.",
+      "keywords": [
+        "table wrapper",
+        "scroll",
+        "paper table"
+      ],
+      "a11yNotes": [
+        "Let the container scroll rather than hiding columns, so every column stays reachable.",
+        "Keep the scrolling region free of other content that the user needs at the same time as the table."
+      ],
+      "examples": [
+        {
+          "title": "Scrolling holdings",
+          "code": "import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <TableContainer sx={{ maxHeight: 240 }}>\n      <Table stickyHeader size=\"small\" aria-label=\"Holdings\">\n        <TableHead>\n          <TableRow>\n            <TableCell>Symbol</TableCell>\n            <TableCell align=\"right\">Shares</TableCell>\n          </TableRow>\n        </TableHead>\n        <TableBody>\n          <TableRow>\n            <TableCell>ACME</TableCell>\n            <TableCell align=\"right\">120</TableCell>\n          </TableRow>\n        </TableBody>\n      </Table>\n    </TableContainer>\n  );\n}"
+        }
+      ]
+    },
+    "TableHead": {
+      "category": "data-display",
+      "summary": "Groups the header row of a Table, so its cells render as column headers.",
+      "keywords": [
+        "thead",
+        "column headers",
+        "header row"
+      ],
+      "a11yNotes": [
+        "Use TableCell in TableHead for every column title, so each value is announced with its heading.",
+        "Keep column titles short and specific, such as Amount (USD), because screen readers read them with every value."
+      ],
+      "examples": [
+        {
+          "title": "Payment headers",
+          "code": "import { Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Table aria-label=\"Payments\">\n      <TableHead>\n        <TableRow>\n          <TableCell>Payee</TableCell>\n          <TableCell>Due</TableCell>\n          <TableCell align=\"right\">Amount</TableCell>\n        </TableRow>\n      </TableHead>\n      <TableBody>\n        <TableRow>\n          <TableCell>Utilities</TableCell>\n          <TableCell>2026-12-20</TableCell>\n          <TableCell align=\"right\">84.10</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}"
+        }
+      ]
+    },
+    "TablePagination": {
+      "category": "data-display",
+      "summary": "Shows page controls and a rows-per-page selector for a Table.",
+      "keywords": [
+        "pager",
+        "paging",
+        "page size"
+      ],
+      "a11yNotes": [
+        "Keep the displayed range visible as text, such as 1 to 10 of 120, so the current page is clear without the controls.",
+        "Keep the default aria-labels on the next and previous buttons, or replace them with your own words through getItemAriaLabel."
+      ],
+      "examples": [
+        {
+          "title": "Page and page size",
+          "code": "import { TablePagination } from '@mui/material';\nimport { useState } from 'react';\n\nexport default function Example() {\n  const [page, setPage] = useState(0);\n  const [rowsPerPage, setRowsPerPage] = useState(10);\n  return (\n    <TablePagination\n      component=\"div\"\n      count={120}\n      page={page}\n      rowsPerPage={rowsPerPage}\n      rowsPerPageOptions={[10, 25, 50]}\n      onPageChange={(_event, nextPage) => setPage(nextPage)}\n      onRowsPerPageChange={(event) => {\n        setRowsPerPage(Number(event.target.value));\n        setPage(0);\n      }}\n    />\n  );\n}"
+        }
+      ]
+    },
+    "TableRow": {
+      "category": "data-display",
+      "summary": "Groups the cells of one record in a Table, in the header, body or footer.",
+      "keywords": [
+        "tr",
+        "table line",
+        "table record"
+      ],
+      "a11yNotes": [
+        "Make a clickable row keyboard operable by putting its action on a control inside the row, not only on the row.",
+        "Show a selected row with text or a control as well as the selected highlight, so colour is not the only cue."
+      ],
+      "examples": [
+        {
+          "title": "Selected and hover rows",
+          "code": "import { Table, TableBody, TableCell, TableRow } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Table aria-label=\"Accounts\">\n      <TableBody>\n        <TableRow selected>\n          <TableCell>Checking</TableCell>\n          <TableCell align=\"right\">Selected</TableCell>\n        </TableRow>\n        <TableRow hover>\n          <TableCell>Savings</TableCell>\n          <TableCell align=\"right\">Not selected</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}"
+        }
+      ]
+    },
+    "TableSortLabel": {
+      "category": "data-display",
+      "summary": "Wraps a table column heading so it can be clicked to sort the column ascending or descending.",
+      "keywords": [
+        "order by",
+        "sortable header",
+        "ascending"
+      ],
+      "a11yNotes": [
+        "Set sortDirection on the header TableCell to match the active direction, so screen readers announce the sort order.",
+        "Keep the column title as the label of TableSortLabel, so the control has a name."
+      ],
+      "examples": [
+        {
+          "title": "Sortable amount column",
+          "code": "import { Table, TableBody, TableCell, TableHead, TableRow, TableSortLabel } from '@mui/material';\nimport { useState } from 'react';\n\nexport default function Example() {\n  const [direction, setDirection] = useState<'asc' | 'desc'>('asc');\n  return (\n    <Table aria-label=\"Transactions\">\n      <TableHead>\n        <TableRow>\n          <TableCell align=\"right\" sortDirection={direction}>\n            <TableSortLabel\n              active\n              direction={direction}\n              onClick={() => setDirection(direction === 'asc' ? 'desc' : 'asc')}\n            >\n              Amount\n            </TableSortLabel>\n          </TableCell>\n        </TableRow>\n      </TableHead>\n      <TableBody>\n        <TableRow>\n          <TableCell align=\"right\">-4.50</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}"
+        }
+      ]
+    },
+    "Tooltip": {
+      "category": "data-display",
+      "summary": "Shows a short text hint when a user hovers over or focuses an element.",
+      "keywords": [
+        "hint",
+        "popover text",
+        "help text"
+      ],
+      "a11yNotes": [
+        "Do not put essential information only in a Tooltip, because touch and keyboard users may never see it.",
+        "Wrap a disabled control in a span, because disabled controls do not fire the events that open a Tooltip."
+      ],
+      "examples": [
+        {
+          "title": "Hint and disabled control",
+          "code": "import { Button, Stack, Tooltip } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack direction=\"row\" spacing={2}>\n      <Tooltip title=\"Exports the visible rows as a CSV file\">\n        <Button variant=\"outlined\">Export</Button>\n      </Tooltip>\n      <Tooltip title=\"Only available for settled payments\">\n        <span>\n          <Button variant=\"outlined\" disabled>Refund</Button>\n        </span>\n      </Tooltip>\n    </Stack>\n  );\n}"
+        }
+      ]
+    },
+    "Typography": {
+      "category": "data-display",
+      "summary": "Renders text in the theme type style for a heading, body text or a caption.",
+      "keywords": [
+        "text",
+        "heading",
+        "font style",
+        "paragraph"
+      ],
+      "a11yNotes": [
+        "Choose a variant for its meaning and set component to match the page outline, such as h2 for a section heading.",
+        "Use theme type variants instead of fixed pixel sizes, so text scales with the user's browser settings."
+      ],
+      "examples": [
+        {
+          "title": "Heading and body text",
+          "code": "import { Stack, Typography } from '@mui/material';\n\nexport default function Example() {\n  return (\n    <Stack spacing={1}>\n      <Typography variant=\"h5\" component=\"h2\">Account summary</Typography>\n      <Typography variant=\"body1\">Your available balance is updated after each transaction settles.</Typography>\n      <Typography variant=\"caption\" color=\"text.secondary\">Last updated 14 Dec 2026</Typography>\n    </Stack>\n  );\n}"
+        }
+      ]
+    }
+  }
+}
