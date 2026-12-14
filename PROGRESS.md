@@ -80,11 +80,12 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Blocked
 (Task, reason, and the tasks it holds up.)
 
-
+- FR-028: waits for OQ-13 (the generator gives Autocomplete no props). Holds up FR-029, FR-035, FR-036, FR-037, FR-038, FR-039, FR-055, FR-057, and through them FR-058, FR-059 and FR-063.
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
+- **OQ-13** (raised by the builder on FR-028, 2026-12-14): `npm run snapshot` cannot write `data/` because Autocomplete gets no props. `scripts/snapshot/program.ts:44` (FR-021) writes `export type __Props_<N> = <N>Props;` for every curated component, as specs/08 §3 shows. In MUI 9.6.0 `AutocompleteProps<Value, Multiple, DisableClearable, FreeSolo, ...>` (`node_modules/@mui/material/Autocomplete/Autocomplete.d.ts:159`) has four type parameters with no defaults, so the bare alias is an error type, `extractProps` returns `[]`, and the output fails the schema (`components.3.props: Too small: expected array to have >=1 items`). The other 67 components extract props. FR-021's problem check did not catch it. Options: (a) specs/08 §3 gives generic props types explicit type arguments (for example `AutocompleteProps<unknown, boolean | undefined, boolean | undefined, boolean | undefined>`), with a fix task for FR-021's `program.ts`, and FR-021 reports a props type that resolves to an error type as a problem; (b) drop Autocomplete from the curated list (specs/08 §2 needs this question to be answered). The builder discarded its local work (`scripts/generate-snapshot.ts`, about 90 lines, and the `snapshot` and `snapshot:check` scripts) and pushed nothing. Needed before FR-028.
 
 ## Answered Questions
 
