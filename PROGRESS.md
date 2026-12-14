@@ -48,7 +48,7 @@
 | FR-043 | hardcoded-color rule | E | merged | FR-040 | agent | #69, #71 | 2 |
 | FR-044 | hardcoded-spacing rule | E | merged | FR-040 | agent | #72 | 2 |
 | FR-045 | Accessibility rules | E | merged | FR-040 | agent | #73 | 2 |
-| FR-046 | Known-good and known-bad fixtures end to end | E | todo | FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
+| FR-046 | Known-good and known-bad fixtures end to end | E | merged | FR-041, FR-042, FR-043, FR-044, FR-045 | agent | #90 | 2 |
 | FR-047 | Example app workspace, theme and routing | F | merged | FR-001, FR-018 | agent | #42 | 1 |
 | FR-048 | App shell and formatters | F | merged | FR-047 | agent | #43 | 2 |
 | FR-049 | Mock API | F | merged | FR-047 | agent | #44 | 1 |
@@ -193,9 +193,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-051 | #81 | haiku | 2 | 2 | no | routed |
 | FR-052 | #85 | haiku | 3 | 3 | yes | routed |
 | FR-061 | #89 | haiku | 3 | 2 | no | routed |
+| FR-046 | #90 | haiku | 1 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-046 (#90): `tests/contract/validate-code-fixtures.memory.test.ts` calls `validate_code` through the in-memory MCP client on every `tests/fixtures/code/*.tsx` and compares `structuredContent` with its `.expected.json`.
+  AC-VC-1 also checks the exact ordered (rule, line, column) list of known-bad; AC-VC-2 checks known-good; a `readdirSync` test fails if a fixture is added or skipped. No `.expected.json` needed correcting.
+  Round 1 asked for `parse-error.tsx` to go through the tool too; round 2 approved. Test-only PR, so mutation had no changed source to mutate.
 
 - 2026-12-14 FR-061 (#89): `evals/llm/builder.ts` runs the LLM eval build loop of specs/03 §3: the server's tools (with `$schema` removed) go to the model, tool results come back as one user message of `tool_result` blocks, and the last tsx block is extracted, written to `.cache/eval-sandbox/<case>/Screen.tsx`, validated and typechecked through the FR-006 sandbox.
   Hard fails `truncated`, `turn-limit`, `no-code`, `validation` and `typecheck` (a missing default export is caught by typechecking a `check.ts` that imports it); a refusal is retried once, then the case is `inconclusive`. `@anthropic-ai/sdk` 1.20.0 is pinned as a devDependency.

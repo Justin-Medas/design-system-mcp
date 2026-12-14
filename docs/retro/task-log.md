@@ -61,6 +61,7 @@ Columns:
 | FR-051 | #81 | haiku | opus | 2 | 1 | no | 136 | 200 | 170 | 49290721473 | not measured |
 | FR-052 | #85 | haiku | opus | 3 | 1 | yes | 395 | 300 | 417 | local | not measured |
 | FR-061 | #89 | haiku | opus | 2 | 0 | no | 155 | 300 | 622 | local | not measured |
+| FR-046 | #90 | haiku | opus | 2 | 0 | no | 7 | 80 | 78 | 49381283577 | not measured |
 
 ## Rework notes
 
@@ -290,3 +291,6 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - evals/llm/builder.ts:183: the default-export check is a regex (`/\bexport\s+default\b/`) on the raw source. That does not check what specs/03 §3.4 item 3 asks ("It must `[spec-match]`
 - evals/llm/builder.ts:180 (and `BuildInput` at :46): specs/03 §3.4 item 2 says to "Write the code to `.cache/eval-sandbox/<case>/Screen.tsx` and typecheck it with `tests/he `[spec-match]`
 - Loop run 49367550020 stopped before sending the round 1 fixes to the builder; Justin's local session ran the fix round (8e0f222) and round 2. The builder's reply and the round 2 APPROVE were posted from Justin's GitHub account, because that session's `gh` is signed in as Justin.
+
+### FR-046 (#90): 1 finding in 1 REQUEST_CHANGES review(s)
+- tests/contract/validate-code-fixtures.memory.test.ts:29-55: the Scope says the file calls `validate_code` on each `tests/fixtures/code/*.tsx`, but `parse-error.tsx` never went through the MCP client. `[spec-match]`
