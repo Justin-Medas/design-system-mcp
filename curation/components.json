@@ -23,11 +23,11 @@
     },
     "AlertTitle": {
       "category": "feedback",
-      "summary": "Adds a bold heading inside an Alert above its message.",
+      "summary": "Adds a heading inside an Alert that names the message.",
       "keywords": [
         "heading",
         "alert heading",
-        "title"
+        "callout heading"
       ],
       "a11yNotes": [
         "Put AlertTitle directly inside Alert so the heading is announced together with the message.",
@@ -42,7 +42,7 @@
     },
     "AppBar": {
       "category": "surfaces",
-      "summary": "Shows a bar across the top of the page that holds the product name, navigation and key actions.",
+      "summary": "Provides the page header that holds the product name, navigation and key actions.",
       "keywords": [
         "header",
         "top bar",
@@ -100,7 +100,7 @@
     },
     "Card": {
       "category": "surfaces",
-      "summary": "Groups related content, such as one account or one transaction, into a single bordered or raised box.",
+      "summary": "Groups related content and actions about one subject, such as one account or one transaction.",
       "keywords": [
         "panel",
         "tile",
@@ -120,11 +120,11 @@
     },
     "CardActions": {
       "category": "surfaces",
-      "summary": "Holds the buttons of a Card, aligned along its bottom edge.",
+      "summary": "Holds the buttons that act on the content of a Card.",
       "keywords": [
         "card buttons",
         "card footer",
-        "card actions"
+        "card controls"
       ],
       "a11yNotes": [
         "Give each button in CardActions a label that names both the action and the item, such as Edit savings goal, when several Cards repeat the same button."
@@ -138,7 +138,7 @@
     },
     "CardContent": {
       "category": "surfaces",
-      "summary": "Holds the main body content of a Card with the standard padding.",
+      "summary": "Holds the main body content of a Card.",
       "keywords": [
         "card body",
         "card text",
@@ -156,7 +156,7 @@
     },
     "CardHeader": {
       "category": "surfaces",
-      "summary": "Shows the title, subtitle and optional action at the top of a Card.",
+      "summary": "Shows the title, subtitle and optional action that identify a Card.",
       "keywords": [
         "card title",
         "card heading",
@@ -194,7 +194,7 @@
     },
     "CircularProgress": {
       "category": "feedback",
-      "summary": "Shows a circular spinner while work is in progress, either of unknown length or with a known percentage.",
+      "summary": "Shows that work is in progress, either of unknown length or with a known percentage.",
       "keywords": [
         "spinner",
         "loading",
@@ -235,7 +235,7 @@
     },
     "DialogActions": {
       "category": "feedback",
-      "summary": "Holds the buttons of a Dialog, aligned along its bottom edge.",
+      "summary": "Holds the buttons that answer or close a Dialog.",
       "keywords": [
         "dialog buttons",
         "dialog footer",
@@ -253,7 +253,7 @@
     },
     "DialogContent": {
       "category": "feedback",
-      "summary": "Holds the main text or form fields of a Dialog, scrolling when it is taller than the screen.",
+      "summary": "Holds the main text or form fields of a Dialog.",
       "keywords": [
         "dialog body",
         "modal content",
@@ -309,7 +309,7 @@
     },
     "LinearProgress": {
       "category": "feedback",
-      "summary": "Shows a horizontal bar for work in progress, either of unknown length or with a known percentage.",
+      "summary": "Shows that work is in progress, either of unknown length or with a known percentage.",
       "keywords": [
         "progress bar",
         "loading bar",
@@ -423,7 +423,7 @@
     },
     "Paper": {
       "category": "surfaces",
-      "summary": "Provides a plain surface with a border or shadow that groups content on the page.",
+      "summary": "Provides a surface that groups related content on the page.",
       "keywords": [
         "surface",
         "background",
@@ -442,7 +442,7 @@
     },
     "Skeleton": {
       "category": "feedback",
-      "summary": "Shows a grey placeholder shape where content will appear while it loads.",
+      "summary": "Holds the place of content that is still loading, so the layout does not shift when it arrives.",
       "keywords": [
         "placeholder",
         "loading state",
@@ -461,15 +461,15 @@
     },
     "Snackbar": {
       "category": "feedback",
-      "summary": "Shows a brief message near the edge of the screen that hides itself after a short time or when dismissed.",
+      "summary": "Shows a brief message that hides itself after a short time or when dismissed.",
       "keywords": [
         "toast",
         "notification",
-        "snack",
+        "popup message",
         "message bar"
       ],
       "a11yNotes": [
-        "Use a Snackbar only for messages that need no decision; put anything that needs a choice in a Dialog or an Alert.",
+        "Do not put a decision in a Snackbar, because it hides itself and the user may not be able to answer it; use a Dialog or an Alert instead.",
         "Keep autoHideDuration long enough to read the message, and give any Snackbar action button a clear label."
       ],
       "examples": [
@@ -633,9 +633,9 @@
     },
     "Toolbar": {
       "category": "surfaces",
-      "summary": "Lays out the items of an AppBar or other bar in a row, with the standard height and padding.",
+      "summary": "Holds the items of an AppBar or other bar, such as the menu button and title.",
       "keywords": [
-        "bar",
+        "action bar",
         "app bar",
         "row",
         "header bar"
