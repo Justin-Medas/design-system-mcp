@@ -42,7 +42,7 @@
 | FR-037 | Pattern: trade entry | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-038 | Pattern: transaction history | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-039 | Pattern: portfolio dashboard | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
-| FR-040 | Validator pipeline and bindings | E | todo | FR-013, FR-014, FR-018 | agent | | 0 |
+| FR-040 | Validator pipeline and bindings | E | merged | FR-013, FR-014, FR-018 | agent | #66 | 2 |
 | FR-041 | validate_code tool and unknown-component rule | E | todo | FR-004, FR-016, FR-040 | agent | | 0 |
 | FR-042 | unknown-prop and invalid-variant rules | E | todo | FR-004, FR-040 | agent | | 0 |
 | FR-043 | hardcoded-color rule | E | todo | FR-040 | agent | | 0 |
@@ -168,9 +168,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-021 | #59 | sonnet | 5 | 1 | no | routed |
 | FR-022 | #62 | sonnet | 6 | 2 | yes | routed |
 | FR-013 | #57 | haiku | 2 | n/a | no | routed |
+| FR-040 | #66 | haiku | 2 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-040 (#66): `src/validate/bindings.ts` collects import bindings per specs/06 §4 (MUI root named imports, `@mui/material/<Name>` default imports, namespaces, everything else non-MUI) and resolves element names by the six rules with curated and exported flags.
+  `src/validate/index.ts` gives `validate(code, data, rules)`, the `Rule` type, `RuleContext` and an empty `RULES` list; parse errors return per AC-VC-3, and AC-VC-7 is a fast-check property.
+  Round 2 added tests for a named import from a component subpath, a default import from the bare root and the path's `$` anchor, and renamed a misnamed test. Mutation 92.53%.
 
 - 2026-12-14 FR-013 (#57): `src/validate/parse.ts` parses TSX into an AST or one `parse-error` issue and never throws; `walk.ts` visits each node once with its ancestors; `style.ts` traverses every specs/06 §8.1 style-value form and gives the literal-string helper.
   The commit (2fb8fbc) came from an earlier loop run that stopped without a PR; Justin kept it and waived the size limit for FR-013 only (OQ-9). Mutation 89.93%.
