@@ -54,7 +54,7 @@
 | FR-049 | Mock API | F | merged | FR-047 | agent | #44 | 1 |
 | FR-050 | Login screen | F | merged | FR-048, FR-049 | agent | #80 | 1 |
 | FR-051 | Accounts screen | F | merged | FR-048, FR-049 | agent | #81 | 2 |
-| FR-052 | Trade screen | F | todo | FR-048, FR-049 | agent | | 0 |
+| FR-052 | Trade screen | F | merged | FR-048, FR-049 | agent | #85 | 3 |
 | FR-053 | Transactions screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-054 | Dashboard screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-055 | Visual and accessibility tests, first baselines and screen validation | F | todo | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | | 0 |
@@ -185,9 +185,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-045 | #73 | haiku | 3 | 2 | yes | routed |
 | FR-024 | #76 | haiku | 2 | 2 | yes | routed |
 | FR-051 | #81 | haiku | 2 | 2 | no | routed |
+| FR-052 | #85 | haiku | 3 | 3 | yes | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-052 (#85): `example-app/src/screens/TradeScreen.tsx` renders the trade pattern of specs/09 §2.3 as a two-step Stepper: Symbol (uppercased), an exclusive "Order side" toggle, Quantity, a Market/Limit/Stop Select and a `$` price field only for Limit and Stop, then a review summary with Edit and Place order, which posts to `/api/orders` and focuses the success Alert.
+  `example-app/tests/trade.spec.ts` covers FR-052-1 to FR-052-3, including validation errors and the exact POST bodies of a Market Buy and a Limit Sell.
+  CI failed once: the FR-047-1 routing test expected the exact text "Trade", so it now uses `toContainText`. Rounds 1 and 2 asked for tests that bite; escalated after round 2 (reopened Sell finding), which Justin's session fixed in d3e2042; round 3 approved. No mutation score: Stryker covers only root `src/`.
 
 - 2026-12-14 FR-051 (#81): `example-app/src/screens/AccountsScreen.tsx` renders the account overview pattern of specs/09 §2.2: an `h1` "Accounts" with the total balance, and one card per account with the masked number (`Account ending in 1234`), current balance, available balance as secondary text, and "View details" and "Transfer" buttons named with the account.
   Skeletons show while loading; `example-app/tests/accounts.spec.ts` covers FR-051-1 to FR-051-3 (cards, balances by role, button names and navigation, two per row from md).
