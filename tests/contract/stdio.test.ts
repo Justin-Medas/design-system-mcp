@@ -9,8 +9,47 @@ import { SERVER_VERSION } from "../../src/version.js";
 const ENTRY = resolve("dist/index.js");
 const FIXTURES = resolve("tests/fixtures/data");
 
-// Sample arguments per tool name for the session test. Empty until tools exist (FR-056 fills it).
-const SAMPLE_ARGS: Record<string, unknown> = {};
+// One valid and one invalid argument object per tool name (specs/01 §4 to §8) for the session test.
+const SAMPLE_ARGS: Record<string, { valid: unknown; invalid: unknown }> = {
+  list_components: { valid: { query: "button" }, invalid: { query: "" } },
+  get_component: { valid: { name: "Button" }, invalid: {} },
+  get_tokens: { valid: { group: "palette" }, invalid: { mode: "sepia" } },
+  recommend_pattern: { valid: { need: "trade entry form" }, invalid: { need: "ab" } },
+  validate_code: { valid: { code: "const a = <Button>x</Button>;" }, invalid: { code: "   " } },
+};
+
+const EXPECTED_TOOLS = [
+  {
+    name: "list_components",
+    title: "List components",
+    description:
+      "List the Material UI components this design system documents, each with its category and a one-line summary. Filter by category (inputs, navigation, data-display, feedback, layout, surfaces), by a text query, or both. Call get_component for props and examples.",
+  },
+  {
+    name: "get_component",
+    title: "Get component API",
+    description:
+      "Get the full API of one Material UI component: import line, props with types, defaults and allowed values, slots, accessibility notes and short examples. The name is case-insensitive. Unknown names return close matches.",
+  },
+  {
+    name: "get_tokens",
+    title: "Get theme tokens",
+    description:
+      "Get tokens from the default Material UI theme for light or dark mode: palette colors, spacing steps, typography, breakpoints, shape and shadows, each with what it is for. In sx, use token paths instead of literals, for example color: 'primary.main' or p: 2.",
+  },
+  {
+    name: "recommend_pattern",
+    title: "Recommend screen pattern",
+    description:
+      "Recommend screen patterns for a described need, such as 'trade entry form' or 'sign in screen'. Returns ranked patterns with the components to use, layout and accessibility notes, and example code to adapt. Patterns cover financial screens: login, account overview, trade entry, transaction history and dashboard.",
+  },
+  {
+    name: "validate_code",
+    title: "Validate MUI code",
+    description:
+      "Check a React TSX snippet that uses Material UI. Reports unknown components and props, prop values outside the allowed set, hard-coded colors and pixel spacing that should be theme tokens, and missing accessible names, each with line, column and a suggested fix. valid is false when any issue has severity error. Run it on your code before you finish.",
+  },
+];
 
 interface Session {
   child: ChildProcessWithoutNullStreams;
@@ -75,6 +114,40 @@ afterEach(() => {
 });
 
 describe("stdio entry point", () => {
+  it("AC-SRV-1 tools/list returns the five tools in order with exact titles, descriptions, object schemas and annotations", async () => {
+    const session = start({ DS_MCP_DATA_DIR: FIXTURES });
+    try {
+      const init = await request(session, 1, "initialize", {
+        protocolVersion: "2025-06-18",
+        capabilities: {},
+        clientInfo: { name: "stdio-test", version: "0.0.0" },
+      });
+      expect(init).not.toHaveProperty("error");
+      expect((init.result as { serverInfo: unknown }).serverInfo).toEqual({
+        name: "design-system-mcp",
+        version: SERVER_VERSION,
+      });
+      const listed = await request(session, 2, "tools/list");
+      const tools = (listed.result as { tools: Record<string, unknown>[] }).tools;
+      expect(tools.map((tool) => ({ name: tool.name, title: tool.title, description: tool.description }))).toEqual(
+        EXPECTED_TOOLS,
+      );
+      for (const tool of tools) {
+        expect((tool.inputSchema as { type: unknown }).type).toBe("object");
+        expect((tool.outputSchema as { type: unknown }).type).toBe("object");
+        expect(tool.annotations).toEqual({
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false,
+        });
+      }
+    } finally {
+      session.child.stdin.end();
+      await session.exited;
+    }
+  });
+
   it("AC-SRV-2 ping and initialize result", async () => {
     const session = start({ DS_MCP_DATA_DIR: FIXTURES });
     try {
@@ -141,18 +214,23 @@ describe("stdio entry point", () => {
       await request(session, 2, "ping");
       const listed = await request(session, 3, "tools/list");
       const tools = (listed.result as { tools: { name: string }[] }).tools;
+      expect(tools.map((tool) => tool.name)).toEqual(EXPECTED_TOOLS.map((tool) => tool.name));
       let id = 4;
       for (const tool of tools) {
-        await request(session, id++, "tools/call", {
-          name: tool.name,
-          arguments: SAMPLE_ARGS[tool.name] ?? {},
-        });
+        const samples = SAMPLE_ARGS[tool.name];
+        expect(samples).toBeDefined();
+        const valid = await request(session, id++, "tools/call", { name: tool.name, arguments: samples!.valid });
+        expect(valid.result).toHaveProperty("structuredContent");
+        expect(valid.result).not.toHaveProperty("isError");
+        const invalid = await request(session, id++, "tools/call", { name: tool.name, arguments: samples!.invalid });
+        expect(invalid.result).toMatchObject({ isError: true });
       }
       const messages = session.stdoutLines.map((line) => JSON.parse(line) as Record<string, unknown>);
       for (const message of messages) {
         expect(message.jsonrpc).toBe("2.0");
       }
-      expect(messages.map((m) => m.id)).toEqual([1, 2, 3, ...Array.from({ length: tools.length }, (_, i) => 4 + i)]);
+      const calls = EXPECTED_TOOLS.length * 2;
+      expect(messages.map((m) => m.id)).toEqual([1, 2, 3, ...Array.from({ length: calls }, (_, i) => 4 + i)]);
     } finally {
       session.child.stdin.end();
       await session.exited;
