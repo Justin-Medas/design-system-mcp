@@ -44,6 +44,29 @@ corpus.push(
   "<Box sx={{ m: 'auto' }} />",
 );
 
+// FR-045: a11y-missing-label and a11y-icon-button-label case snippets (specs/06 §13).
+corpus.push(
+  "<TextField />",
+  '<TextField label="" />',
+  "<Select value={v} />",
+  "<Checkbox />",
+  '<input type="text" />',
+  '<TextField label="Email" />',
+  "<TextField label={t('email')} />",
+  "<TextField slotProps={{ htmlInput: { 'aria-label': 'Email' } }} />",
+  '<FormControlLabel control={<Checkbox />} label="Agree" />',
+  '<div><label htmlFor="q">Name</label><input id="q" /></div>',
+  "<label>Name <input /></label>",
+  '<input type="hidden" />',
+  "<TextField {...props} />",
+  "<IconButton><DeleteIcon /></IconButton>",
+  '<Tooltip title=""><IconButton /></Tooltip>',
+  '<IconButton aria-label="Delete" />',
+  '<Tooltip title="Delete"><IconButton /></Tooltip>',
+  '<IconButton title="Delete" />',
+  "<IconButton {...p} />",
+);
+
 // FR-042: unknown-prop and invalid-variant case snippets (specs/06 §13).
 corpus.push(
   '<Button colour="x">Go</Button>',
