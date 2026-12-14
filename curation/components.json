@@ -100,7 +100,7 @@
     },
     "Box": {
       "category": "layout",
-      "summary": "Renders a generic block element that you style with the sx prop and theme spacing.",
+      "summary": "Groups content in a generic element that can be rendered as another HTML tag.",
       "keywords": [
         "wrapper",
         "div",
@@ -234,7 +234,7 @@
     },
     "Container": {
       "category": "layout",
-      "summary": "Centers page content horizontally and limits its maximum width to a breakpoint.",
+      "summary": "Holds the main content of one page section, such as a form or a statement list.",
       "keywords": [
         "page width",
         "max width",
@@ -243,7 +243,7 @@
         "gutters"
       ],
       "a11yNotes": [
-        "Use one Container per page section that holds the main content, so the main landmark wraps the whole page body."
+        "Set component to main on the one Container that holds the page body, so the page has a single main landmark."
       ],
       "examples": [
         {
@@ -349,7 +349,7 @@
     },
     "Drawer": {
       "category": "navigation",
-      "summary": "Shows a panel that slides in from an edge of the screen, holding navigation or secondary content.",
+      "summary": "Shows navigation or secondary content in a panel that the user opens and closes.",
       "keywords": [
         "sidebar",
         "side panel",
@@ -369,7 +369,7 @@
     },
     "Grid": {
       "category": "layout",
-      "summary": "Arranges items in a responsive twelve-column grid.",
+      "summary": "Groups a set of related items, such as account cards, into one part of a page.",
       "keywords": [
         "columns",
         "responsive",
@@ -408,7 +408,7 @@
     },
     "Link": {
       "category": "navigation",
-      "summary": "Renders text that navigates to another page or runs an action, styled as a hyperlink.",
+      "summary": "Lets the user go to another page or trigger an action from a piece of text.",
       "keywords": [
         "anchor",
         "hyperlink",
@@ -523,7 +523,7 @@
     },
     "Menu": {
       "category": "navigation",
-      "summary": "Shows a list of actions in a floating panel anchored to the element that opened it.",
+      "summary": "Lists actions the user can choose after opening a button or other control.",
       "keywords": [
         "dropdown",
         "context menu",
@@ -543,7 +543,7 @@
     },
     "MenuItem": {
       "category": "navigation",
-      "summary": "Renders one selectable row inside a Menu or a Select list.",
+      "summary": "Represents one choice inside a Menu or a Select list.",
       "keywords": [
         "option",
         "list item",
@@ -620,7 +620,7 @@
     },
     "Stack": {
       "category": "layout",
-      "summary": "Lays out its children in one row or column with consistent spacing between them.",
+      "summary": "Groups a few related elements, such as form fields and their buttons, into one unit.",
       "keywords": [
         "flex",
         "column",
@@ -647,7 +647,7 @@
         "stage",
         "phase",
         "progress",
-        "step"
+        "stage marker"
       ],
       "a11yNotes": [
         "Make each StepLabel say what the step is for, and mark a step as optional with a label rather than only by color."
@@ -665,7 +665,7 @@
       "keywords": [
         "step title",
         "step text",
-        "label",
+        "step caption",
         "error step"
       ],
       "a11yNotes": [
@@ -680,7 +680,7 @@
     },
     "Stepper": {
       "category": "navigation",
-      "summary": "Shows the progress of a multi-step process as an ordered list of Steps.",
+      "summary": "Shows the user where they are in a multi-step process.",
       "keywords": [
         "wizard",
         "progress",
@@ -700,7 +700,7 @@
     },
     "Tab": {
       "category": "navigation",
-      "summary": "Renders one selectable tab button inside a Tabs bar.",
+      "summary": "Lets the user pick one of the views inside a Tabs control.",
       "keywords": [
         "tab button",
         "section switch",
@@ -885,7 +885,7 @@
       "examples": [
         {
           "title": "Tabs that switch a panel",
-          "code": "import { useState } from 'react';\nimport { Box, Tab, Tabs, Typography } from '@mui/material';\n\nexport default function Example() {\n  const [value, setValue] = useState(0);\n  return (\n    <Box sx={{ width: 420 }}>\n      <Tabs value={value} onChange={(_event, next: number) => setValue(next)}>\n        <Tab label=\"Checking\" />\n        <Tab label=\"Savings\" />\n      </Tabs>\n      <Typography role=\"tabpanel\" sx={{ p: 2 }}>\n        {value === 0 ? 'Checking balance: $2,410.00' : 'Savings balance: $8,035.50'}\n      </Typography>\n    </Box>\n  );\n}"
+          "code": "import { useState } from 'react';\nimport { Box, Tab, Tabs, Typography } from '@mui/material';\n\nexport default function Example() {\n  const [value, setValue] = useState(0);\n  return (\n    <Box sx={{ width: 420 }}>\n      <Tabs value={value} onChange={(_event, next: number) => setValue(next)}>\n        <Tab label=\"Checking\" id=\"account-tab-0\" aria-controls=\"account-tabpanel\" />\n        <Tab label=\"Savings\" id=\"account-tab-1\" aria-controls=\"account-tabpanel\" />\n      </Tabs>\n      <Typography\n        role=\"tabpanel\"\n        id=\"account-tabpanel\"\n        aria-labelledby={`account-tab-${value}`}\n        sx={{ p: 2 }}\n      >\n        {value === 0 ? 'Checking balance: $2,410.00' : 'Savings balance: $8,035.50'}\n      </Typography>\n    </Box>\n  );\n}"
         }
       ]
     },
