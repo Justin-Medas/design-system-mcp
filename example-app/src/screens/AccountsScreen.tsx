@@ -74,11 +74,8 @@ function AccountCard({ account }: { account: Account }) {
         <Typography variant="h4" component="p" sx={{ mt: 2 }}>
           {formatCurrency(account.balance)}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
-          Available balance
-        </Typography>
-        <Typography variant="body1" component="p">
-          {formatCurrency(account.available)}
+        <Typography variant="body2" color="text.secondary" component="p">
+          Available balance: {formatCurrency(account.available)}
         </Typography>
       </CardContent>
       <Divider />

@@ -20,9 +20,16 @@ test("FR-051-1 account cards and balances", async ({ page }) => {
   await expect(page.getByRole("img", { name: "Account ending in 1234" })).toHaveText("•••• 1234");
   await expect(page.getByRole("img", { name: "Account ending in 5678" })).toHaveText("•••• 5678");
 
+  await expect(page.getByRole("article")).toHaveCount(2);
+
+  // Current balance comes first (h4), then the available balance line (secondary text).
   await expect(checking.getByText("$4,218.55", { exact: true })).toBeVisible();
-  await expect(checking.getByText("$4,018.55", { exact: true })).toBeVisible();
-  await expect(savings.getByText("$12,840.00", { exact: true })).toHaveCount(2);
+  await expect(checking.getByText("Available balance: $4,018.55", { exact: true })).toBeVisible();
+  await expect(checking).toHaveText(/\$4,218\.55.*Available balance: \$4,018\.55/s);
+
+  await expect(savings.getByText("$12,840.00", { exact: true })).toBeVisible();
+  await expect(savings.getByText("Available balance: $12,840.00", { exact: true })).toBeVisible();
+  await expect(savings).toHaveText(/\$12,840\.00.*Available balance: \$12,840\.00/s);
 });
 
 test("FR-051-2 action button names and navigation", async ({ page }) => {
