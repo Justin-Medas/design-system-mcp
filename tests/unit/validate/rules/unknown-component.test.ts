@@ -54,6 +54,8 @@ describe("unknown-component", () => {
         fix: "Did you mean 'Button'?",
       },
     ]);
+    expect(run("import { Paperr } from '@mui/material';")[0]?.fix).toBe("Did you mean 'Paper'?");
+    expect(run("import { ButtonBas } from '@mui/material';")[0]?.fix).toBe("Did you mean 'Button'?");
     const none = run("import { Qqqqqqqqqq } from '@mui/material';");
     expect(none).toHaveLength(1);
     expect(none[0]).not.toHaveProperty("fix");

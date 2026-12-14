@@ -61,21 +61,30 @@ describe("validate_code", () => {
     const multi = await callToolRaw(client, "validate_code", { code: "é".repeat(10241) });
     expect(readErrorBody(multi).message).toContain("got 20482");
     const ws = await callToolRaw(client, "validate_code", { code: " \n\t " });
-    expect(readErrorBody(ws)).toMatchObject({ code: "INVALID_INPUT", field: "code", rule: "min_length" });
+    expect(readErrorBody(ws)).toEqual({
+      code: "INVALID_INPUT",
+      field: "code",
+      rule: "min_length",
+      message: "'code' must be at least 1 characters.",
+    });
   });
 
   it.each([
-    ["missing code", {}, "code", "required"],
-    ["wrong type", { code: 5 }, "code", "type"],
-    ["whitespace-only code", { code: "  " }, "code", "min_length"],
-    ["20481 bytes", { code: "a".repeat(20481) }, "code", "max_bytes"],
-    ["unknown field", { code: "<A />", extra: 1 }, "extra", "unknown_field"],
-    ["non-object arguments", "text", "(root)", "type"],
-  ])("AC-SRV-6 validate_code %s", async (_n, args, field, rule) => {
+    ["missing code", {}, "code", "required", "'code' is required."],
+    ["wrong type", { code: 5 }, "code", "type", "'code' must be a string."],
+    ["whitespace-only code", { code: "  " }, "code", "min_length", "'code' must be at least 1 characters."],
+    ["20481 bytes", { code: "a".repeat(20481) }, "code", "max_bytes", "'code' must be at most 20480 bytes (UTF-8); got 20481."],
+    ["unknown field", { code: "<A />", extra: 1 }, "extra", "unknown_field", "Unknown field 'extra'. Allowed fields: code."],
+    ["non-object arguments", "text", "(root)", "type", "'(root)' must be an object."],
+  ])("AC-SRV-6 validate_code %s", async (_n, args, field, rule, message) => {
     const client = await connect();
     const result = await callToolRaw(client, "validate_code", args);
     expect(result.isError).toBe(true);
-    expect(readErrorBody(result)).toMatchObject({ code: "INVALID_INPUT", field, rule });
+    expect(result.structuredContent).toBeUndefined();
+    expect(readErrorBody(result)).toEqual({ code: "INVALID_INPUT", field, rule, message });
+    const next = await callToolRaw(client, "validate_code", { code: "<Button />" });
+    expect(next.isError).toBeUndefined();
+    expect(next.structuredContent).toMatchObject({ valid: true });
   });
 
   it("AC-SRV-8 validate_code success and error results", async () => {
