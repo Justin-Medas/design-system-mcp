@@ -66,7 +66,7 @@
 | FR-061 | LLM eval build loop | G | merged | FR-006, FR-018 | agent | #89 | 2 |
 | FR-062 | LLM eval judge and runner | G | todo | FR-060, FR-061 | agent | | 0 |
 | FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-062 | human | | 0 |
-| FR-064 | README and client setup docs | H | todo | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | | 0 |
+| FR-064 | README and client setup docs | H | merged | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #93 | 2 |
 | FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
 | FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
 
@@ -195,9 +195,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-061 | #89 | haiku | 3 | 2 | no | routed |
 | FR-046 | #90 | haiku | 1 | 2 | no | routed |
 | FR-056 | #92 | haiku | 2 | 2 | no | routed |
+| FR-064 | #93 | haiku | 3 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-14 FR-064 (#93): README.md keeps Justin's overview and replaces the "under construction" note with requirements (Node 26, at least 24), install and build from a clone (OQ-4), Claude Code and Claude Desktop setup exactly as specs/04 §8, `DS_MCP_DATA_DIR` and `DS_MCP_LOG_LEVEL` with defaults, the specs/11 §1 commands, the example app and a marked demo GIF place.
+  `tests/unit/docs/readme.test.ts` checks the setup snippets, the tool table against `tools/list`, and each env variable's table row with its default.
+  Round 1 asked for the eight missing specs/11 §1 scripts and for row-anchored default checks; round 2 approved. No src change, so mutation had nothing to mutate.
 
 - 2026-12-14 FR-056 (#92): `tests/contract/stdio.test.ts` adds AC-SRV-1: over stdio the server completes `initialize` (no error, exact `serverInfo`), and `tools/list` returns the five tools in order with exact titles and descriptions, object-root input and output schemas and the annotations of specs/04 §5.1.
   The sample-arguments table now has one valid and one invalid input per tool, so the AC-SRV-4 session makes ten calls and checks every stdout line and the id sequence.

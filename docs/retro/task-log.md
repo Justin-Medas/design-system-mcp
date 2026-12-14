@@ -63,6 +63,7 @@ Columns:
 | FR-061 | #89 | haiku | opus | 2 | 0 | no | 155 | 300 | 622 | local | not measured |
 | FR-046 | #90 | haiku | opus | 2 | 0 | no | 7 | 80 | 78 | 49381283577 | not measured |
 | FR-056 | #92 | haiku | opus | 2 | 0 | no | 6 | 120 | 92 | 49381283577 | not measured |
+| FR-064 | #93 | haiku | opus | 2 | 0 | no | 6 | 220 | 167 | 49381283577 | not measured |
 
 ## Rework notes
 
@@ -298,3 +299,7 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 
 ### FR-056 (#92): 1 finding in 1 REQUEST_CHANGES review(s)
 - tests/contract/stdio.test.ts:120: the AC-SRV-1 test sent `initialize` but threw the response away, so it would still pass if initialize returned a JSON-RPC error; AC-SRV-1 requires the server to complete `initialize`. `[tests-that-bite]`
+
+### FR-064 (#93): 2 findings in 1 REQUEST_CHANGES review(s)
+- README.md:52-69: the "Development commands" table left out eight specs/11 §1 scripts (`mutate:all`, `app:build`, `test:visual`, `audit:prod`, `guard:baselines`, `routing:score`, `routing:report`, `retro:check`). `[spec-match]`
+- tests/unit/docs/readme.test.ts:63-66: FR-064-3 checked only that each env variable name and default string appear somewhere, so a default could drift from its variable unnoticed. `[tests-that-bite]`
