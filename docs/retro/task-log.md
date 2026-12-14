@@ -60,6 +60,7 @@ Columns:
 | FR-024 | #76 | haiku | opus | 2 | 0 | yes | 159 | 280 | 452 | local | not measured |
 | FR-051 | #81 | haiku | opus | 2 | 1 | no | 136 | 200 | 170 | 49290721473 | not measured |
 | FR-052 | #85 | haiku | opus | 3 | 1 | yes | 395 | 300 | 417 | local | not measured |
+| FR-061 | #89 | haiku | opus | 2 | 0 | no | 155 | 300 | 622 | local | not measured |
 
 ## Rework notes
 
@@ -284,3 +285,8 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - (reopened) example-app/tests/trade.spec.ts:99-107 and :140-142: round 1 finding 2 asked the test to assert `Order side: Sell` on the review step, but the fix switched b `[tests-that-bite]`
 - CI failed once (run 49296720529, visual): the FR-047-1 routing test asserted the exact trade placeholder text "Trade"; the fix uses `toContainText`.
 - Escalated after round 2 (needs-human, a `(reopened)` finding); Justin's session applied the fix in d3e2042 and removed the label. Round 3 (loop run 49367550020) approved, but that run stopped before merging; Justin's local session merged it.
+
+### FR-061 (#89): 2 findings in 1 REQUEST_CHANGES review(s)
+- evals/llm/builder.ts:183: the default-export check is a regex (`/\bexport\s+default\b/`) on the raw source. That does not check what specs/03 §3.4 item 3 asks ("It must `[spec-match]`
+- evals/llm/builder.ts:180 (and `BuildInput` at :46): specs/03 §3.4 item 2 says to "Write the code to `.cache/eval-sandbox/<case>/Screen.tsx` and typecheck it with `tests/he `[spec-match]`
+- Loop run 49367550020 stopped before sending the round 1 fixes to the builder; Justin's local session ran the fix round (8e0f222) and round 2. The builder's reply and the round 2 APPROVE were posted from Justin's GitHub account, because that session's `gh` is signed in as Justin.
