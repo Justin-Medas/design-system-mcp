@@ -24,7 +24,7 @@
 | FR-019 | Dependabot, nightly and baseline update workflows | A | merged | FR-001 | human | #32 | 3 |
 | FR-020 | Snapshot generator command line | B | todo | FR-014, FR-018 | agent | | 0 |
 | FR-021 | Generator: TypeScript program, exports and component fields | B | merged | FR-005, FR-018 | agent | #59 | 1 |
-| FR-022 | Generator: props, DOM attribute sets and slots | B | todo | FR-005, FR-018 | agent | | 0 |
+| FR-022 | Generator: props, DOM attribute sets and slots | B | merged | FR-005, FR-018 | agent | #62 | 2 |
 | FR-023 | Generator: tokens and token-usage rules | B | todo | FR-005, FR-018 | agent | | 0 |
 | FR-024 | Curation: inputs components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
 | FR-025 | Curation: data display components | B | todo | FR-005, FR-006, FR-007, FR-018 | agent | | 0 |
@@ -166,9 +166,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-066 | #53 | sonnet | 6 | 2 | no | routed |
 | FR-017 | #55 | haiku | 2 | 1 | no | routed |
 | FR-021 | #59 | sonnet | 5 | 1 | no | routed |
+| FR-022 | #62 | sonnet | 6 | 2 | yes | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-13 FR-022 (#62): `scripts/snapshot/props.ts` `extractProps(checker, propsType, location)` returns a component's props (sorted, keys in specs/05 §1.2 order), DOM attribute sets and slots per specs/08 §4.2 to §4.5 and §4.7; `mergeDomAttributeSets` builds the sorted, unique top-level record.
+  Round 1 made the tests bite (exact §7.1 values, the 500 and 300 cuts, InputBase deprecation, the outside-MUI fallback, TextField's slots) and cut every `type` at 300; round 2 asked for §1.2 key order.
+  Escalated after round 2. Justin answered OQ-11 (slot descriptions cut at 300, #64); his session applied the key order and the slot cut with tests and merged it.
 
 - 2026-12-13 FR-021 (#59): `scripts/snapshot/program.ts` `buildProgram(curation, root)` builds the TypeScript program over MUI 9.6.0 and returns exports, `muiVersion`, the component fields of specs/08 §4, the `__Props_<Name>` types, the checker and sorted problems.
   A curated name that MUI does not export, or one with no `<Name>Props` type, is reported as a problem in the exact specs/08 §2 wording.
