@@ -8,6 +8,18 @@ export const accounts: Account[] = [
   { name: "High-Yield Savings", mask: "•••• 5678", balance: 12840.0, available: 12840.0 },
 ];
 
+// Category by merchant (specs/10 §3, OQ-14).
+const CATEGORY_BY_MERCHANT: Record<string, string> = {
+  "Coffee House": "Dining",
+  "Pizza Place": "Dining",
+  "Grocery Market": "Groceries",
+  "Metro Transit": "Transport",
+  "Electric Co": "Utilities",
+  "Book Corner": "Shopping",
+  "Hardware Hub": "Shopping",
+  "Streaming Plus": "Entertainment",
+};
+
 const MERCHANTS = [
   "Coffee House",
   "Grocery Market",
@@ -30,6 +42,7 @@ export const transactions: Transaction[] = Array.from({ length: 40 }, (_, i) => 
     id: `TXN-${String(i + 1).padStart(3, "0")}`,
     date: new Date(FIRST_DAY_UTC + offset * DAY_MS).toISOString().slice(0, 10),
     description: MERCHANTS[i % MERCHANTS.length] ?? "",
+    category: CATEGORY_BY_MERCHANT[MERCHANTS[i % MERCHANTS.length] ?? ""] ?? "",
     amount: -(5 + ((7 * i) % 50)),
   };
 });

@@ -152,3 +152,32 @@ test("FR-049-1 transactions filtering, sorting and paging", async () => {
   expect(coffeePage2.total).toBe(5);
   expect(coffeePage2.items).toHaveLength(2);
 });
+
+test("FR-053-4 transactions carry their merchant's category", async () => {
+  // specs/10 §3 table (OQ-14): category by merchant description.
+  const expected: Record<string, string> = {
+    "Coffee House": "Dining",
+    "Pizza Place": "Dining",
+    "Grocery Market": "Groceries",
+    "Metro Transit": "Transport",
+    "Electric Co": "Utilities",
+    "Book Corner": "Shopping",
+    "Hardware Hub": "Shopping",
+    "Streaming Plus": "Entertainment",
+  };
+  const all = (await call("/api/transactions?pageSize=40")).body as {
+    items: { description: string; category: string }[];
+    total: number;
+  };
+  expect(all.total).toBe(40);
+  expect(all.items).toHaveLength(40);
+  for (const t of all.items) {
+    expect(t.category).toBe(expected[t.description]);
+  }
+  expect(new Set(all.items.map((t) => t.category))).toEqual(new Set(Object.values(expected)));
+  // The newest transaction is Book Corner, so Shopping.
+  expect(all.items[0]).toMatchObject({ description: "Book Corner", category: "Shopping" });
+  for (const t of transactions) {
+    expect(t.category).toBe(expected[t.description]);
+  }
+});
