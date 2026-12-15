@@ -66,6 +66,7 @@ Columns:
 | FR-064 | #93 | haiku | opus | 2 | 0 | no | 6 | 220 | 167 | 49381283577 | not measured |
 | FR-067 | #96 | haiku | opus | 2 | 0 | no | 14 | 110 | 84 | 49580119698 | not measured |
 | FR-053 | #98 | haiku | opus | 2 | 0 | no | 15 | 310 | 443 | 49580119698 | not measured |
+| FR-054 | #99 | haiku | opus | 2 | 1 | no | 12 | 270 | 290 | 49580119698 | not measured |
 
 ## Rework notes
 
@@ -316,3 +317,7 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - example-app/src/screens/TransactionsScreen.tsx:38-45: the debounce effect ran on mount and reset the page to 1 after 300 ms, undoing an early page change and sending a second request. `[boundaries]`
 - example-app/tests/transactions.spec.ts:101-104: the debounce test passed with any debounce between about 150 ms and 5 s, so 300 ms was not pinned. `[tests-that-bite]`
 - example-app/tests/transactions.spec.ts:22-24: no test checked the search icon that FR-053-1 requires. `[tests-that-bite]`
+
+### FR-054 (#99): 1 finding in 1 REQUEST_CHANGES review(s)
+- CI (visual job, run 49588723448): example-app/tests/routing.spec.ts FR-047-1 and FR-047-2 still asserted the exact placeholder text "Dashboard"; the builder had run only the specs it touched, not the full Playwright suite. `[unclassified]`
+- example-app/tests/dashboard.spec.ts:18-19: FR-054-1 checked only that each signed card had some aria-hidden svg, so an inverted `isGain` or swapped arrows would pass. `[tests-that-bite]`
