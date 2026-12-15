@@ -60,7 +60,6 @@ test("AC-APP-6 GET /api/portfolio returns the portfolio", async () => {
   expect(portfolio.totalValue).toBe(18921.5);
   expect(portfolio.holdings.map((h) => h.symbol)).toEqual(["ACME", "GLBX", "INIT", "NOVA", "PEAK", "ZENX"]);
   expect(portfolio.holdings.reduce((sum, h) => sum + h.value, 0)).toBeCloseTo(18921.5, 6);
-  expect(portfolio.allocation.map((a) => a.label)).toEqual(portfolio.holdings.map((h) => h.symbol));
   expect(portfolio.allocation.reduce((sum, a) => sum + a.pct, 0)).toBeCloseTo(1, 6);
 });
 
@@ -180,4 +179,27 @@ test("FR-053-4 transactions carry their merchant's category", async () => {
   for (const t of transactions) {
     expect(t.category).toBe(expected[t.description]);
   }
+});
+
+test("FR-054-4 holdings day change and allocation by asset class", async () => {
+  const { status, body } = await call("/api/portfolio");
+  const portfolio = body as {
+    dayChange: number;
+    holdings: { symbol: string; name: string; dayChange: number }[];
+    allocation: { label: string; pct: number }[];
+  };
+  expect(status).toBe(200);
+  const dayChanges = Object.fromEntries(portfolio.holdings.map((h) => [h.symbol, h.dayChange]));
+  expect(dayChanges).toEqual({ ACME: 84.4, GLBX: -10, INIT: 33, NOVA: -18, PEAK: 78, ZENX: 48 });
+  const names = Object.fromEntries(portfolio.holdings.map((h) => [h.symbol, h.name]));
+  expect(names.GLBX).toBe("Globex Bond Fund");
+  expect(names.NOVA).toBe("Nova Realty Trust");
+  const sum = portfolio.holdings.reduce((total, h) => total + h.dayChange, 0);
+  expect(sum).toBeCloseTo(portfolio.dayChange, 6);
+  expect(portfolio.dayChange).toBe(215.4);
+  expect(portfolio.allocation).toEqual([
+    { label: "Stocks", pct: 0.76 },
+    { label: "Bonds", pct: 0.12 },
+    { label: "Real estate", pct: 0.12 },
+  ]);
 });
