@@ -31,6 +31,7 @@ export interface Holding {
   quantity: number;
   price: number;
   value: number;
+  dayChange: number;
 }
 
 export interface AllocationSlice {

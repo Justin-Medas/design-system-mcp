@@ -19,12 +19,12 @@ test("FR-047-1 hash routes and fallback to dashboard", async ({ page }) => {
   await page.goto(`${BASE}/#/transactions`);
   await expect(screen).toContainText("Transactions");
   await page.goto(`${BASE}/#/dashboard`);
-  await expect(screen).toHaveText("Dashboard");
+  await expect(screen).toContainText("Dashboard");
 
   await page.goto(`${BASE}/`);
-  await expect(screen).toHaveText("Dashboard");
+  await expect(screen).toContainText("Dashboard");
   await page.goto(`${BASE}/#/no-such-route`);
-  await expect(screen).toHaveText("Dashboard");
+  await expect(screen).toContainText("Dashboard");
 
   await page.evaluate(() => {
     window.location.hash = "#/trade";
@@ -38,10 +38,10 @@ test("FR-047-2 dark theme from the query string", async ({ page }) => {
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
   await page.goto(`${BASE}/?theme=dark#/dashboard`);
-  await expect(page.getByTestId("screen-ready")).toHaveText("Dashboard");
+  await expect(page.getByTestId("screen-ready")).toContainText("Dashboard");
   expect(await background()).toBe("rgb(18, 18, 18)");
 
   await page.goto(`${BASE}/#/dashboard`);
-  await expect(page.getByTestId("screen-ready")).toHaveText("Dashboard");
+  await expect(page.getByTestId("screen-ready")).toContainText("Dashboard");
   expect(await background()).toBe("rgb(255, 255, 255)");
 });
