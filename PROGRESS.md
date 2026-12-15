@@ -69,7 +69,7 @@
 | FR-064 | README and client setup docs | H | merged | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #93 | 2 |
 | FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
 | FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
-| FR-067 | Fix: explicit type arguments for generic props types | B | todo | FR-021, FR-022 | agent | | 0 |
+| FR-067 | Fix: explicit type arguments for generic props types | B | merged | FR-021, FR-022 | agent | #96 | 2 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
@@ -197,9 +197,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-046 | #90 | haiku | 1 | 2 | no | routed |
 | FR-056 | #92 | haiku | 2 | 2 | no | routed |
 | FR-064 | #93 | haiku | 3 | 2 | no | routed |
+| FR-067 | #96 | haiku | 4 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-15 FR-067 (#96): `scripts/snapshot/program.ts` adds the specs/08 §3 type-argument table (Autocomplete) and uses it when it writes each props alias line.
+  An alias line with a semantic diagnostic gives the specs/08 §2 problem "does not resolve to a type" and leaves that component out of components and propsTypes.
+  Round 2 made FR-067-2 and FR-067-3 build over the real curation: 0 problems and all 68 components with the table, and exactly one problem and the other 67 without it.
 
 - 2026-12-14 FR-064 (#93): README.md keeps Justin's overview and replaces the "under construction" note with requirements (Node 26, at least 24), install and build from a clone (OQ-4), Claude Code and Claude Desktop setup exactly as specs/04 §8, `DS_MCP_DATA_DIR` and `DS_MCP_LOG_LEVEL` with defaults, the specs/11 §1 commands, the example app and a marked demo GIF place.
   `tests/unit/docs/readme.test.ts` checks the setup snippets, the tool table against `tools/list`, and each env variable's table row with its default.

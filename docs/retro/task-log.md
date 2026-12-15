@@ -64,6 +64,7 @@ Columns:
 | FR-046 | #90 | haiku | opus | 2 | 0 | no | 7 | 80 | 78 | 49381283577 | not measured |
 | FR-056 | #92 | haiku | opus | 2 | 0 | no | 6 | 120 | 92 | 49381283577 | not measured |
 | FR-064 | #93 | haiku | opus | 2 | 0 | no | 6 | 220 | 167 | 49381283577 | not measured |
+| FR-067 | #96 | haiku | opus | 2 | 0 | no | 14 | 110 | 84 | 49580119698 | not measured |
 
 ## Rework notes
 
@@ -303,3 +304,7 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 ### FR-064 (#93): 2 findings in 1 REQUEST_CHANGES review(s)
 - README.md:52-69: the "Development commands" table left out eight specs/11 §1 scripts (`mutate:all`, `app:build`, `test:visual`, `audit:prod`, `guard:baselines`, `routing:score`, `routing:report`, `retro:check`). `[spec-match]`
 - tests/unit/docs/readme.test.ts:63-66: FR-064-3 checked only that each env variable name and default string appear somewhere, so a default could drift from its variable unnoticed. `[tests-that-bite]`
+
+### FR-067 (#96): 2 findings in 1 REQUEST_CHANGES review(s)
+- tests/data/generator/program.test.ts:99: FR-067-2 says "built over the real curation, the program reports no problems", but the test built over a one-entry synthetic curation, so a false positive on another curated alias line would not fail it. `[tests-that-bite]`
+- tests/data/generator/program.test.ts:115: FR-067-3 requires that "the other curated components are unaffected", but the test checked this only for Button. `[tests-that-bite]`
