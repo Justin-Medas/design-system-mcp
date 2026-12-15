@@ -43,11 +43,35 @@ All responses are fixed data from `mocks/data.ts`. The "as of" date is 2026-11-3
 |---|---|
 | `POST /api/login` body `{ email, password, remember }` | `200 { ok: true, name: "Alex Morgan" }`; `401 { ok: false, message: "Email or password is incorrect." }` when the password is `wrong` |
 | `GET /api/accounts` | `200 Account[]`: Everyday Checking `•••• 1234` balance 4218.55 available 4018.55; High-Yield Savings `•••• 5678` balance 12840.00 available 12840.00 |
-| `GET /api/transactions?from&to&q&sort&page&pageSize` | `200 { items: Transaction[], total }`, filtered, sorted and paged server-side from 40 fixed transactions dated 2026-10-01 to 2026-11-30 |
-| `GET /api/portfolio` | `200 { asOf, totalValue, dayChange, dayChangePct, totalGain, totalGainPct, holdings: Holding[], allocation: { label, pct }[] }` with six holdings using fictional tickers `ACME`, `GLBX`, `INIT`, `NOVA`, `PEAK`, `ZENX` |
+| `GET /api/transactions?from&to&q&sort&page&pageSize` | `200 { items: Transaction[], total }`, filtered, sorted and paged server-side from 40 fixed transactions dated 2026-10-01 to 2026-11-30; each `Transaction` is `{ id, date, description, category, amount }`, with `category` set by its merchant (below) |
+| `GET /api/portfolio` | `200 { asOf, totalValue, dayChange, dayChangePct, totalGain, totalGainPct, holdings: Holding[], allocation: { label, pct }[] }` with six holdings using fictional tickers `ACME`, `GLBX`, `INIT`, `NOVA`, `PEAK`, `ZENX`; each `Holding` is `{ symbol, name, quantity, price, value, dayChange }` and `allocation` is by asset class (below) |
 | `POST /api/orders` body `{ symbol, side, quantity, type, price? }` | `201 { id: "ORD-1001", status: "accepted", ...body }`; `400 { message }` when quantity is below 1 or a Limit/Stop order has no price |
 
 Types `Account`, `Transaction`, `Holding` are defined once in `api.ts` and shared with the handlers.
+
+Transaction categories, by merchant (OQ-14):
+
+| Merchant | `category` |
+|---|---|
+| Coffee House, Pizza Place | Dining |
+| Grocery Market | Groceries |
+| Metro Transit | Transport |
+| Electric Co | Utilities |
+| Book Corner, Hardware Hub | Shopping |
+| Streaming Plus | Entertainment |
+
+Holdings (OQ-15). `dayChange` is the holding's change in value today, in dollars; the six add up to the portfolio's `dayChange` of 215.40. Quantities, prices, values and the portfolio totals are unchanged.
+
+| Symbol | Name | Asset class | `dayChange` |
+|---|---|---|---|
+| ACME | Acme Corp | Stocks | 84.40 |
+| GLBX | Globex Bond Fund | Bonds | -10.00 |
+| INIT | Initech Systems | Stocks | 33.00 |
+| NOVA | Nova Realty Trust | Real estate | -18.00 |
+| PEAK | Peak Outdoors | Stocks | 78.00 |
+| ZENX | Zenith Foods | Stocks | 48.00 |
+
+`allocation` is one entry per asset class, its share of `totalValue` rounded to two decimals, in this order: `Stocks` 0.76, `Bonds` 0.12, `Real estate` 0.12.
 
 ## 4. Screens
 
