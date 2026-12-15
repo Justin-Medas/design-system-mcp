@@ -83,12 +83,16 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 
 - FR-028: waits for OQ-18 (`npm run snapshot` fails integrity rule I-6 on `palette.text.icon`). Holds up FR-029, FR-035, FR-036, FR-037, FR-038, FR-039, FR-055, FR-057, and through them FR-058, FR-059, FR-063.
 
+- FR-060: waits for OQ-19 (no spec text for `judge-system.md`; rubric anchors for levels 4 and 2 are missing). Holds up FR-062, and through it FR-063 and FR-058's LLM side.
+
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
 - **OQ-17** (raised by the orchestrator at the first routing checkpoint, 2026-12-14): `npm run routing:report` over 24 `routed` rows gives `adjust` for both groups (specs/11 §11.4). Score 5 to 10 (Sonnet): 6 tasks, average 1.83 rounds (baseline 2.50), 2 needs-human (FR-065, FR-022). Score 1 to 4 (Haiku): 18 tasks, average 2.00 rounds (baseline 1.82), 4 needs-human (FR-042, FR-045, FR-024, FR-052). Average rounds meet both thresholds (2.0 and 2.4), so each verdict comes only from the "no needs-human" condition. Options: (a) keep the routing as is and loosen the needs-human condition (for example, allow some needs-human tasks per group) in a `spec-change` PR; (b) move the score cut-off or move more tasks to Sonnet; (c) no change. The orchestrator does not change routing itself.
 
 - **OQ-18** (raised by the builder on FR-028, 2026-12-15): `npm run snapshot` exits 2 with `tokens.json: modes.light.palette: I-6 "palette.text.icon" is in dark but not in light`. specs/08 §5 flattens every string or number leaf of `theme.palette`. In MUI 9.6.0 only the dark theme's `palette.text` has `icon` (`rgba(255, 255, 255, 0.5)`), but specs/05 §6 rule I-6 requires light and dark to have the same paths in every group. This is the only difference across the six groups (orchestrator checked: light text keys `primary, secondary, disabled`; dark adds `icon`). Options: (a) add `palette.text.icon` to the specs/08 §5 skip list next to `mode`, `contrastThreshold` and `tonalOffset`, with a small fix task for `scripts/snapshot/tokens.ts`; (b) relax I-6 so paths may differ between modes; (c) have the generator give light a `palette.text.icon` value (not recommended: it invents a value).
+
+- **OQ-19** (raised by the builder on FR-060, 2026-12-15): FR-060 creates `evals/llm/prompts/judge-system.md` and `evals/llm/rubric.md` ("the specs/03 §3.6 anchors in full"), but (1) specs/03 §3.5 only names the judge system prompt file and gives no text for it, and (2) specs/03 §3.6 gives anchors only for scores 5, 3 and 1, so the rubric cannot state levels 4 and 2 "in full". Options: (a) a `spec-change` PR that adds the judge system prompt text to §3.5 and the level 4 and 2 anchors (or a rule such as "between the neighbouring anchors") to §3.6; (b) let the builder write the judge prompt and state 4 and 2 as "between the anchors above and below", for review as usual. The builder also asks to confirm two scoring details it would otherwise take as defaults: scores are compared unrounded (two decimals only in the report), and the median of an even number of runs is the mean of the two middle values.
 
 ## Answered Questions
 
