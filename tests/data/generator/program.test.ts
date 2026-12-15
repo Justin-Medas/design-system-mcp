@@ -13,6 +13,9 @@ const entry = (summary: string): CuratedEntry => ({
   examples: [{ title: "t", code: "c" }],
 });
 
+const curated = (JSON.parse(readFileSync("curation/components.json", "utf8")) as { components: Record<string, CuratedEntry> }).components;
+const curatedNames = Object.keys(curated).sort();
+
 let snap: SnapshotProgram;
 beforeAll(() => {
   snap = buildProgram({ Button: entry("Button summary"), Box: entry("Box summary") });
@@ -98,9 +101,10 @@ describe("generator program", () => {
   });
 
   it("FR-067-2 Autocomplete props are extracted", () => {
-    const s = buildProgram({ Autocomplete: entry("Autocomplete summary") }, process.cwd());
+    const s = buildProgram(curated, process.cwd());
     expect(s.problems).toEqual([]);
-    expect(s.components.map((c) => c.name)).toEqual(["Autocomplete"]);
+    expect(s.components.map((c) => c.name)).toEqual(curatedNames);
+    expect(s.components).toHaveLength(68);
     const loc = s.program.getSourceFiles().find((f) => f.fileName.endsWith("snapshot-entry.ts"));
     const extracted = extractProps(s.checker, s.propsTypes.get("Autocomplete") as ts.Type, loc as ts.Node);
     const names = extracted.props.map((p) => p.name);
@@ -114,16 +118,14 @@ describe("generator program", () => {
   }, 120_000);
 
   it("FR-067-3 a props type that does not resolve is reported", () => {
-    const s = buildProgram(
-      { Autocomplete: entry("a"), Button: entry("b") },
-      process.cwd(),
-      {},
-    );
+    const s = buildProgram(curated, process.cwd(), {});
     expect(s.problems).toEqual([
       "curation/components.json: 'AutocompleteProps' does not resolve to a type; give it type arguments in specs/08 §3.",
     ]);
-    expect(s.components.map((c) => c.name)).toEqual(["Button"]);
+    const others = curatedNames.filter((n) => n !== "Autocomplete");
+    expect(others).toHaveLength(67);
+    expect(s.components.map((c) => c.name)).toEqual(others);
+    expect([...s.propsTypes.keys()].sort()).toEqual(others);
     expect(s.propsTypes.has("Autocomplete")).toBe(false);
-    expect(s.propsTypes.has("Button")).toBe(true);
   }, 120_000);
 });
