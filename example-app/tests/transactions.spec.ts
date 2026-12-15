@@ -11,6 +11,8 @@ function transactionRequests(page: Page): URL[] {
   return urls;
 }
 
+const SEARCH_DEBOUNCE_MS = 300;
+
 function params(url: URL): Record<string, string> {
   return Object.fromEntries(url.searchParams);
 }
@@ -19,9 +21,16 @@ test("FR-053-1 filters, table, sort and pagination", async ({ page }) => {
   await page.goto(`${BASE}/#/transactions`);
   await expect(page.getByTestId("screen-ready")).toBeVisible();
 
+  const searchField = page.getByRole("textbox", {
+    name: "Search transactions",
+    exact: true,
+  });
+  await expect(searchField).toBeVisible();
   await expect(
-    page.getByRole("textbox", { name: "Search transactions", exact: true }),
-  ).toBeVisible();
+    page
+      .locator(".MuiInputAdornment-root")
+      .locator('svg path[d^="M15.5 14h-.79"]'), // MUI Search icon path; v9 icons carry no test id
+  ).toHaveCount(1);
   await expect(page.getByLabel("From", { exact: true })).toHaveAttribute(
     "type",
     "date",
@@ -70,8 +79,10 @@ test("FR-053-1 filters, table, sort and pagination", async ({ page }) => {
 
 test("FR-053-2 debounced search and filter requests", async ({ page }) => {
   const requests = transactionRequests(page);
+  await page.clock.install({ time: new Date("2026-12-15T12:00:00Z") });
   await page.goto(`${BASE}/#/transactions`);
   await expect(page.getByText("1–10 of 40", { exact: true })).toBeVisible();
+  await page.clock.pauseAt(new Date("2026-12-15T12:01:00Z"));
   expect(requests.map(params)).toEqual([
     { sort: "date-desc", page: "1", pageSize: "10" },
   ]);
@@ -99,8 +110,9 @@ test("FR-053-2 debounced search and filter requests", async ({ page }) => {
     exact: true,
   });
   await search.pressSequentially("coffee", { delay: 20 });
-  await page.waitForTimeout(150);
+  await page.clock.runFor(SEARCH_DEBOUNCE_MS - 1);
   expect(requests).toHaveLength(3);
+  await page.clock.runFor(1);
   await expect.poll(() => requests.length).toBe(4);
   expect(params(requests[3] as URL)).toEqual({
     sort: "date-asc",

@@ -1,8 +1,10 @@
 import SearchIcon from "@mui/icons-material/Search";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
+import CardHeader from "@mui/material/CardHeader";
 import Chip from "@mui/material/Chip";
 import InputAdornment from "@mui/material/InputAdornment";
+import Skeleton from "@mui/material/Skeleton";
 import Stack from "@mui/material/Stack";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -35,13 +37,15 @@ export function TransactionsScreen() {
   const [result, setResult] = useState<TransactionPage | null>(null);
 
   // The search applies 300 ms after the last keystroke. The page resets with it, in the same update.
+  // Nothing is applied while the debounced text already equals the applied query (for example on mount).
   useEffect(() => {
+    if (searchText === q) return;
     const timer = setTimeout(() => {
       setQ(searchText);
       setPage(1);
     }, SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
-  }, [searchText]);
+  }, [searchText, q]);
 
   useEffect(() => {
     let active = true;
@@ -55,15 +59,24 @@ export function TransactionsScreen() {
     };
   }, [q, from, to, sort, page]);
 
-  const total = result?.total ?? 0;
-  const items = result?.items ?? [];
+  if (result === null) {
+    return (
+      <Stack spacing={3} aria-busy="true">
+        <Skeleton variant="text" width={200} height={48} />
+        <Skeleton variant="rectangular" height={480} />
+      </Stack>
+    );
+  }
+
+  const { items, total } = result;
 
   return (
-    <Stack spacing={3}>
-      <Typography variant="h4" component="h1" data-testid="screen-ready">
+    <Stack spacing={3} data-testid="screen-ready">
+      <Typography variant="h4" component="h1">
         Transactions
       </Typography>
       <Card>
+        <CardHeader title="Transaction history" />
         <CardContent>
           <Stack spacing={2}>
             <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
@@ -107,11 +120,7 @@ export function TransactionsScreen() {
               color="text.secondary"
               aria-live="polite"
             >
-              {result === null
-                ? ""
-                : total === 1
-                  ? "1 transaction"
-                  : `${total} transactions`}
+              {total === 1 ? "1 transaction" : `${total} transactions`}
             </Typography>
             <TableContainer>
               <Table aria-label="Transactions" size="small">
@@ -139,7 +148,7 @@ export function TransactionsScreen() {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {result !== null && items.length === 0 && (
+                  {items.length === 0 && (
                     <TableRow>
                       <TableCell colSpan={4}>
                         No transactions match your filters.
