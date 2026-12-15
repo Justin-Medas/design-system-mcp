@@ -55,7 +55,7 @@
 | FR-050 | Login screen | F | merged | FR-048, FR-049 | agent | #80 | 1 |
 | FR-051 | Accounts screen | F | merged | FR-048, FR-049 | agent | #81 | 2 |
 | FR-052 | Trade screen | F | merged | FR-048, FR-049 | agent | #85 | 3 |
-| FR-053 | Transactions screen | F | todo | FR-048, FR-049 | agent | | 0 |
+| FR-053 | Transactions screen | F | merged | FR-048, FR-049 | agent | #98 | 2 |
 | FR-054 | Dashboard screen | F | todo | FR-048, FR-049 | agent | | 0 |
 | FR-055 | Visual and accessibility tests, first baselines and screen validation | F | todo | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | | 0 |
 | FR-056 | stdio contract for all five tools | G | merged | FR-017, FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #92 | 2 |
@@ -202,9 +202,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-056 | #92 | haiku | 2 | 2 | no | routed |
 | FR-064 | #93 | haiku | 3 | 2 | no | routed |
 | FR-067 | #96 | haiku | 4 | 2 | no | routed |
+| FR-053 | #98 | haiku | 4 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-15 FR-053 (#98): the Transactions screen replaces its placeholder: debounced search with a search icon, From and To dates, a sortable Date column, category Chips, signed right-aligned amounts and 10-row pagination.
+  `Transaction` gets `category`, and mocks/data.ts gives each merchant its specs/10 §3 category. The empty state and the aria-live result count follow specs/09 §2.4.
+  Round 2 moved screen-ready to after the data loads (with Skeletons before it), added CardHeader, stopped the debounce from resetting the page on mount, and pinned the 300 ms debounce with page.clock.
 
 - 2026-12-15 FR-067 (#96): `scripts/snapshot/program.ts` adds the specs/08 §3 type-argument table (Autocomplete) and uses it when it writes each props alias line.
   An alias line with a semantic diagnostic gives the specs/08 §2 problem "does not resolve to a type" and leaves that component out of components and propsTypes.

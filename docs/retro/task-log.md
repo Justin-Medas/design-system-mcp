@@ -65,6 +65,7 @@ Columns:
 | FR-056 | #92 | haiku | opus | 2 | 0 | no | 6 | 120 | 92 | 49381283577 | not measured |
 | FR-064 | #93 | haiku | opus | 2 | 0 | no | 6 | 220 | 167 | 49381283577 | not measured |
 | FR-067 | #96 | haiku | opus | 2 | 0 | no | 14 | 110 | 84 | 49580119698 | not measured |
+| FR-053 | #98 | haiku | opus | 2 | 0 | no | 15 | 310 | 443 | 49580119698 | not measured |
 
 ## Rework notes
 
@@ -308,3 +309,10 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 ### FR-067 (#96): 2 findings in 1 REQUEST_CHANGES review(s)
 - tests/data/generator/program.test.ts:99: FR-067-2 says "built over the real curation, the program reports no problems", but the test built over a one-entry synthetic curation, so a false positive on another curated alias line would not fail it. `[tests-that-bite]`
 - tests/data/generator/program.test.ts:115: FR-067-3 requires that "the other curated components are unaffected", but the test checked this only for Button. `[tests-that-bite]`
+
+### FR-053 (#98): 5 findings in 1 REQUEST_CHANGES review(s)
+- example-app/src/screens/TransactionsScreen.tsx:62-64: `data-testid="screen-ready"` was on the h1, which renders before the data loads, and there was no Skeleton state (specs/10 §2). `[spec-match]`
+- example-app/src/screens/TransactionsScreen.tsx:1-19: no `CardHeader`, which specs/09 §2.4 lists among the transaction-history components. `[spec-match]`
+- example-app/src/screens/TransactionsScreen.tsx:38-45: the debounce effect ran on mount and reset the page to 1 after 300 ms, undoing an early page change and sending a second request. `[boundaries]`
+- example-app/tests/transactions.spec.ts:101-104: the debounce test passed with any debounce between about 150 ms and 5 s, so 300 ms was not pinned. `[tests-that-bite]`
+- example-app/tests/transactions.spec.ts:22-24: no test checked the search icon that FR-053-1 requires. `[tests-that-bite]`

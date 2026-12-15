@@ -43,7 +43,7 @@ test("FR-051-2 action button names and navigation", async ({ page }) => {
 
   await page.getByRole("button", { name: "View details for Everyday Checking" }).click();
   await expect(page).toHaveURL(`${BASE}/#/transactions`);
-  await expect(page.getByTestId("screen-ready")).toHaveText("Transactions");
+  await expect(page.getByTestId("screen-ready")).toContainText("Transactions");
 });
 
 test("FR-051-3 two per row from md, stacked below", async ({ page }) => {

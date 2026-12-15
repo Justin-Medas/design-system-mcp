@@ -17,7 +17,7 @@ test("FR-047-1 hash routes and fallback to dashboard", async ({ page }) => {
   await page.goto(`${BASE}/#/trade`);
   await expect(screen).toContainText("Trade");
   await page.goto(`${BASE}/#/transactions`);
-  await expect(screen).toHaveText("Transactions");
+  await expect(screen).toContainText("Transactions");
   await page.goto(`${BASE}/#/dashboard`);
   await expect(screen).toHaveText("Dashboard");
 
