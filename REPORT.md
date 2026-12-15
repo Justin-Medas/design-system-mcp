@@ -1,7 +1,7 @@
 # Report (2026-12-15)
 
 ## Merged
-54 of 67 tasks: FR-001 to FR-027, FR-030 to FR-034, FR-040 to FR-054, FR-056, FR-061, FR-064 to FR-067. This run merged FR-067 (#96), FR-053 (#98) and FR-054 (#99), each after one round of fixes. FR-054 also had one CI failure.
+53 of 67 tasks: FR-001 to FR-027, FR-030 to FR-034, FR-040 to FR-054, FR-056, FR-061, FR-064 to FR-067. This run merged FR-067 (#96), FR-053 (#98) and FR-054 (#99), each after one round of fixes. FR-054 also had one CI failure.
 
 ## Provisional (waiting on Justin)
 None.
