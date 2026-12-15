@@ -172,6 +172,17 @@ Case score: the median of the `runs` judge scores for each criterion, then the m
 - A Markdown table of case scores, the run score, the baseline and the difference, printed to stdout (CI appends it to the job summary).
 - Total input, output and cache tokens and an estimated dollar cost from a price table in `config.json`. Justin checks the first run's cost before the job is enabled on every PR (`12` OQ-2).
 
+The price table is a `prices` key in `config.json`, with one entry for each model in §3.2 and prices in dollars per million tokens:
+
+```json
+"prices": {
+  "claude-sonnet-5-5": { "input": null, "output": null, "cacheRead": null, "cacheWrite": null },
+  "claude-opus-5-5": { "input": null, "output": null, "cacheRead": null, "cacheWrite": null }
+}
+```
+
+Every price stays `null` until Justin gives the prices in a `spec-change` PR (OQ-16); a builder never fills them in. While any price the run used is `null`, the report gives the token totals and `Estimated cost: not measured`, never a guess.
+
 ### 3.8 Builder system prompt
 
 `evals/llm/prompts/builder-system.md`, exact text:

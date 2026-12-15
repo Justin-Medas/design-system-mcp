@@ -25,7 +25,7 @@ Out of scope:
 ## Acceptance criteria
 - Extends **AC-EVAL-2** (owned by FR-060): the result file shape of specs/03 §3.7 and the judge message order, with stub clients.
 - **FR-062-1**: `--record-baseline` writes the specs/03 §5 baseline shape with the run's date, git SHA, models, efforts, `runs`, case scores and average.
-- **FR-062-2**: The Markdown report lists each case score, the run score, the baseline and the difference, plus total input, output and cache tokens and the estimated cost.
+- **FR-062-2**: The Markdown report lists each case score, the run score, the baseline and the difference, plus total input, output and cache tokens and the estimated cost, which reads `Estimated cost: not measured` while any price the run used is `null` (specs/03 §3.7).
 
 ## Tests
 - `tests/unit/evals/judge.test.ts`: `AC-EVAL-2 judge message order and parsed result`

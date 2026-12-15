@@ -12,7 +12,7 @@ Run the full LLM eval suite once with all five patterns present and record the b
 
 ## Scope
 - Run `npm run eval:llm -- --record-baseline` on the latest `integration`, with all five patterns merged or provisional, until a run has zero hard fails (specs/03 §5).
-- Commit only `specs/baselines/llm-eval-baseline.json` and FR-063's PROGRESS.md entry, in a PR labeled `spec-change` that Justin merges. The PR body has the result table and the run's token totals and estimated cost, so Justin can decide OQ-2.
+- Commit only `specs/baselines/llm-eval-baseline.json` and FR-063's PROGRESS.md entry, in a PR labeled `spec-change` that Justin merges. The PR body has the result table and the run's token totals and estimated cost, so Justin can decide OQ-2. The cost reads `not measured` unless the prices were added to specs/03 §3.7 before the run (OQ-16).
 - Justin runs the paid eval on his machine and opens the PR (specs/03 §5). The PROGRESS.md entry sets FR-063 to `merged` with a Log entry.
 
 Out of scope:

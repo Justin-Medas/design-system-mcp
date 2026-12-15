@@ -31,6 +31,9 @@ The generator checks the same at run time. For each problem it prints one line t
 
 - `curation/components.json: '<Name>' is not exported by @mui/material <version>.`
 - `curation/components.json: '@mui/material/<Name>' does not export '<Name>Props'.`
+- `curation/components.json: '<Name>Props' does not resolve to a type; give it type arguments in specs/08 §3.`
+
+The third problem is reported when the TypeScript program has a semantic diagnostic on the `__Props_<Name>` line of the entry file (§3), for example TS2707 for a generic props type written without its required type arguments. That component is then left out, as for the other two problems.
 
 ## 3. Program setup
 
@@ -45,6 +48,14 @@ Uses the TypeScript 6 compiler API (`typescript` devDependency).
    export type __Props_Button = ButtonProps;
    // ... one default import and one alias per curated component
    ```
+
+   The alias is the bare `<Name>Props`, except for a props type with type parameters that have no defaults. A bare reference to such a type is an error type with no props, so its alias gives the type arguments in this table:
+
+   | Component | Alias target |
+   |---|---|
+   | Autocomplete | `AutocompleteProps<unknown, boolean \| undefined, boolean \| undefined, boolean \| undefined>` |
+
+   Each argument is the widest one the parameter allows (`unknown` for the option value, `boolean | undefined` for `Multiple`, `DisableClearable` and `FreeSolo`), so every prop keeps its general type. In MUI 9.6.0 Autocomplete is the only curated component that needs this.
 
 2. `ts.createProgram` with `strict`, `jsx: react-jsx`, `module: esnext`, `moduleResolution: bundler`, `skipLibCheck: true`, `noEmit: true`. Get the type checker.
 3. Read `meta.muiVersion` from `node_modules/@mui/material/package.json`.
@@ -133,4 +144,4 @@ Written by agents in Track B and reviewed by the reviewer agent.
 
 ## 8. Updating MUI
 
-A MUI version bump is a normal PR: change the exact versions of `@mui/material` and `@mui/icons-material` in `package.json`, run `npm run snapshot`, and commit the data diff in the same PR. Type parity and token parity tests (AC-GEN-2, AC-GEN-3) then prove the new snapshot matches the new types.
+A MUI version bump is a normal PR: change the exact versions of `@mui/material` and `@mui/icons-material` in `package.json`, run `npm run snapshot`, and commit the data diff in the same PR. If the new version gives a curated props type a type parameter with no default, the generator reports the third problem of §2, and the PR adds that component to the table in §3 (a `spec-change`). Type parity and token parity tests (AC-GEN-2, AC-GEN-3) then prove the new snapshot matches the new types.

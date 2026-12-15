@@ -38,7 +38,7 @@ Out of scope:
 - `tests/data/examples.test.ts`: `AC-DATA-4 data component examples typecheck in the sandbox`
 
 ## Depends on
-FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027
+FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-067
 
 ## Review
 agent
