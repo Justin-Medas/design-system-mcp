@@ -14,9 +14,14 @@ test("FR-054-1 summary cards with signed values", async ({ page }) => {
   await expect(dayChange.getByText("+$215.40", { exact: true })).toBeVisible();
   await expect(totalGain.getByText("+$2,921.50", { exact: true })).toBeVisible();
 
-  // Gains show an arrow icon that is hidden from assistive technology.
-  await expect(dayChange.locator("svg")).toHaveAttribute("aria-hidden", "true");
-  await expect(totalGain.locator("svg")).toHaveAttribute("aria-hidden", "true");
+  // Gains show ArrowUpward, hidden from assistive technology. MUI icons render no
+  // data-testid, so each icon is identified by its SVG path data.
+  const arrowUp = "m4 12 1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8z";
+  const arrowDown = "m20 12-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8z";
+  for (const card of [dayChange, totalGain]) {
+    await expect(card.locator(`svg[aria-hidden="true"]:has(path[d="${arrowUp}"])`)).toHaveCount(1);
+    await expect(card.locator(`path[d="${arrowDown}"]`)).toHaveCount(0);
+  }
   await expect(totalValue.locator("svg")).toHaveCount(0);
 });
 
