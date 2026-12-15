@@ -36,12 +36,17 @@ export interface SnapshotProgram {
 
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-export function buildEntrySource(names: string[]): string {
+/** specs/08 §3: alias targets for props types that need type arguments. */
+export const DEFAULT_TYPE_ARGS: Record<string, string> = {
+  Autocomplete: "AutocompleteProps<unknown, boolean | undefined, boolean | undefined, boolean | undefined>",
+};
+
+export function buildEntrySource(names: string[], typeArgs: Record<string, string> = DEFAULT_TYPE_ARGS): string {
   const lines = ["import * as Mui from '@mui/material';", "export type __Mui = typeof Mui;"];
   for (const n of names) {
     lines.push(`import ${n} from '@mui/material/${n}';`);
     lines.push(`import type { ${n}Props } from '@mui/material/${n}';`);
-    lines.push(`export type __Props_${n} = ${n}Props;`);
+    lines.push(`export type __Props_${n} = ${typeArgs[n] ?? `${n}Props`};`);
     lines.push(`export const __Component_${n} = ${n};`);
   }
   return lines.join("\n") + "\n";
@@ -50,11 +55,12 @@ export function buildEntrySource(names: string[]): string {
 export function buildProgram(
   curation: Record<string, CuratedEntry>,
   root: string = process.cwd(),
+  typeArgs: Record<string, string> = DEFAULT_TYPE_ARGS,
 ): SnapshotProgram {
   const names = Object.keys(curation).sort(compare);
   const entryPath = path.join(root, ".cache", "snapshot-entry.ts");
   mkdirSync(path.dirname(entryPath), { recursive: true });
-  writeFileSync(entryPath, buildEntrySource(names));
+  writeFileSync(entryPath, buildEntrySource(names, typeArgs));
 
   const program = ts.createProgram([entryPath], {
     strict: true,
@@ -92,9 +98,20 @@ export function buildProgram(
   const components: ComponentFields[] = [];
   const propsTypes = new Map<string, ts.Type>();
   const aliasTypes = new Map<string, ts.Type>();
+  const aliasLines: { name: string; start: number; end: number }[] = [];
   for (const st of entry.statements) {
     if (ts.isTypeAliasDeclaration(st) && st.name.text.startsWith("__Props_")) {
-      aliasTypes.set(st.name.text.slice("__Props_".length), checker.getTypeAtLocation(st.name));
+      const name = st.name.text.slice("__Props_".length);
+      aliasTypes.set(name, checker.getTypeAtLocation(st.name));
+      aliasLines.push({ name, start: st.getStart(entry), end: st.getEnd() });
+    }
+  }
+  // specs/08 §2, third problem: a semantic diagnostic on an alias line (for example TS2707).
+  const unresolved = new Set<string>();
+  for (const d of program.getSemanticDiagnostics(entry)) {
+    if (d.start === undefined) continue;
+    for (const line of aliasLines) {
+      if (d.start >= line.start && d.start < line.end) unresolved.add(line.name);
     }
   }
 
@@ -108,6 +125,12 @@ export function buildProgram(
     const modExports = mod ? checker.getExportsOfModule(mod) : [];
     if (!modExports.some((s) => s.getName() === `${name}Props`)) {
       problems.push(`curation/components.json: '@mui/material/${name}' does not export '${name}Props'.`);
+      continue;
+    }
+    if (unresolved.has(name)) {
+      problems.push(
+        `curation/components.json: '${name}Props' does not resolve to a type; give it type arguments in specs/08 §3.`,
+      );
       continue;
     }
     const def = modExports.find((s) => s.getName() === "default");
