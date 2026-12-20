@@ -46,28 +46,28 @@
     "test:visual:docker": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.66.0-noble sh -c \"npm ci && npm run test:visual\""
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "zod": "4.6.7",
-    "@babel/parser": "8.1.7",
-    "@babel/types": "8.1.6"
+    "@babel/parser": "8.1.8",
+    "@babel/types": "8.1.8"
   },
   "devDependencies": {
     "typescript": "6.0.3",
     "@mui/material": "9.6.0",
     "@mui/icons-material": "9.6.0",
-    "@anthropic-ai/sdk": "1.20.0",
+    "@anthropic-ai/sdk": "1.22.0",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@types/node": "26.6.12",
     "vitest": "5.1.2",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/vitest-runner": "10.1.1",
     "eslint": "10.17.0",
-    "typescript-eslint": "8.75.0",
+    "typescript-eslint": "8.76.0",
     "tsx": "4.23.16",
     "fast-check": "4.11.0"
   }
