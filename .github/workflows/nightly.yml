@@ -1,4 +1,4 @@
-# Nightly runs (specs/11 §4). Reports only: mutate:all never fails the run (--thresholds.break 0),
+# Nightly runs (specs/11 §4). Reports only: a low mutation score never fails the run (stryker.report.config.mjs),
 # and the full npm audit is a warning (ADR-16). The eval:llm step follows the bootstrapping rule (specs/11 §3).
 name: Nightly
 
@@ -35,7 +35,9 @@ jobs:
           npm run eval:llm -- --compare specs/baselines/llm-eval-baseline.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: mutate:all (report only)
         if: ${{ !cancelled() }}
-        run: npm run mutate:all -- --thresholds.break 0
+        env:
+          STRYKER: "1"
+        run: npm run mutate:all -- stryker.report.config.mjs
       - name: npm audit (full, warning only)
         if: ${{ !cancelled() }}
         run: npm audit

@@ -21,7 +21,6 @@ describe("other workflows", () => {
     expect(nightly).toContain('- cron: "17 6 * * *"');
     expect(nightly).toContain("workflow_dispatch:");
     expect(nightly).toContain("npm run eval:llm -- --compare specs/baselines/llm-eval-baseline.json");
-    expect(nightly).toContain("npm run mutate:all -- --thresholds.break 0");
     expect(nightly).toMatch(/- name: npm audit[^\n]*\n\s+if: [^\n]*\n\s+run: npm audit\n\s+continue-on-error: true/);
 
     // Update baselines: label-triggered only, exact permissions, pinned image, commit subject, label removal.
@@ -79,6 +78,19 @@ describe("other workflows", () => {
     for (const line of baselines.split("\n").filter((l) => l.includes("github.event"))) {
       expect(line).toMatch(allowed);
     }
+  });
+
+  it("FR-069-2 nightly mutate:all step uses the report config with STRYKER=1", () => {
+    const steps = nightly.split("\n      - ").slice(1);
+    const step = steps.find((s) => s.startsWith("name: mutate:all (report only)\n"));
+    expect(step?.trimEnd().split("\n")).toEqual([
+      "name: mutate:all (report only)",
+      "        if: ${{ !cancelled() }}",
+      "        env:",
+      '          STRYKER: "1"',
+      "        run: npm run mutate:all -- stryker.report.config.mjs",
+    ]);
+    expect(nightly).not.toContain("--thresholds");
   });
 
   it("FR-019-1 nightly still runs mutate:all and npm audit after a failed eval:llm step", () => {
