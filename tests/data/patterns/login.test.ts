@@ -109,4 +109,13 @@ describe("login pattern", () => {
     expect(link).toBeDefined();
     expect(find("Alert").some((e) => has(e, "role", "alert"))).toBe(true);
   });
+
+  it("FR-035-2 login refocuses the error Alert on every failed attempt via a counter", () => {
+    const code = pattern.exampleCode;
+    expect(code).toContain("useState<number>(0)");
+    expect(code).toContain("}, [failedAttempts]);");
+    expect(code).toContain("(previous) => previous + 1");
+    expect(code).toContain("failedAttempts > 0 && (");
+    expect(code).not.toContain("setFailed(");
+  });
 });
