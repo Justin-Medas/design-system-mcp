@@ -30,7 +30,7 @@
 | FR-025 | Curation: data display components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #77 | 2 |
 | FR-026 | Curation: feedback and surfaces components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #78 | 2 |
 | FR-027 | Curation: navigation and layout components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #79 | 2 |
-| FR-028 | Generate and commit the snapshot | B | todo | FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-067, FR-068 | agent | | 0 |
+| FR-028 | Generate and commit the snapshot | B | merged | FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-067, FR-068 | agent | #113 | 1 |
 | FR-029 | Type parity and token parity | B | todo | FR-028 | agent | | 0 |
 | FR-030 | list_components tool | C | merged | FR-004, FR-016, FR-018 | agent | #35 | 2 |
 | FR-031 | get_component tool | C | merged | FR-004, FR-016, FR-018 | agent | #40 | 2 |
@@ -210,9 +210,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-060 | #109 | haiku | 3 | 2 | no | routed |
 | FR-070 | #110 | haiku | 1 | 1 | no | routed |
 | FR-068 | #112 | haiku | 3 | 1 | no | routed |
+| FR-028 | #113 | sonnet | 5 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-30 FR-028 (#113): `scripts/generate-snapshot.ts` with the `snapshot` and `snapshot:check` scripts; `data/components.json` (68 components) and `data/tokens.json` are generated from MUI 9.6.0 and committed.
+  Fixture curation folders under `tests/fixtures/curation/` cover the unmatched-path error and the no-output-on-failure rule (AC-GEN-1, -4, -5, -6, AC-DATA-3, -4).
+  Approved in round 1; `snapshot:check` passes in CI.
 
 - 2026-12-30 FR-068 (#112): the I-6 check in `src/data/load.ts` skips the `palette` group, since MUI 9.6.0 has `palette.text.icon` in dark mode only (OQ-18); the other five groups are still compared both ways.
   `curation/token-usage.json` gets a dark-only `palette.text.icon` rule before `palette.text.*`. The I-6 test now removes a `spacing` path.
