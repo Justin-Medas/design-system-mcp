@@ -26,6 +26,7 @@ Full text and answers: PROGRESS.md "Answered Questions".
 | OQ-14 | builder (FR-053) | 2026-12-14 | FR-053-1 and specs/09 §2.4 need a Category (Chip) column on the Transactions screen, but the Transaction type in specs/10 §3 and example-app/src/api.t | B |
 | OQ-15 | builder (FR-054) | 2026-12-14 | two gaps between FR-054 and the merged data. | F |
 | OQ-16 | builder (FR-060) | 2026-12-14 | FR-060 puts in evals/llm/config.json "the price table that specs/03 §3.7 uses", but specs/03 §3.7 gives no prices. | C |
+| OQ-19 | builder (FR-060) | 2026-12-15 | specs/03 names the judge system prompt file but gives no text for it, and the rubric has anchors only for scores 5, 3 and 1. | D |
 | PQ-1 | planner | 2026-12-12 | Fixture JSON formatting vs the 300-line task size (specs/05 intro and §7; planner size rule). | D |
 | PQ-2 | planner | 2026-12-12 | The typecheck script of specs/11 §1 (... | C |
 | PQ-3 | planner | 2026-12-12 | No task depends on the CI task FR-018, so the orchestrator (run-next-task step 3.1, lowest ready ID) may build it only after other ready Track A tasks | E |
