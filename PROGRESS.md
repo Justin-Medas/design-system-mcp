@@ -37,7 +37,7 @@
 | FR-032 | get_tokens tool | C | merged | FR-016, FR-018 | agent | #41 | 2 |
 | FR-033 | Pattern scoring and ranking | D | merged | FR-004, FR-014, FR-018 | agent | #31 | 2 |
 | FR-034 | recommend_pattern tool | D | merged | FR-016, FR-033 | agent | #34 | 2 |
-| FR-035 | Pattern: login | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
+| FR-035 | Pattern: login | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #114 | 2 |
 | FR-036 | Pattern: account overview | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-037 | Pattern: trade entry | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-038 | Pattern: transaction history | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
@@ -80,6 +80,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 
 ## Human Review Queue
 (Provisional tasks waiting on Justin. He comments /approve or /reject <reason> on the PR.)
+- FR-035 (#114): Pattern: login (`data/patterns/login.json`, status `draft`). Check the `exampleCode` and the a11y notes; the error Alert takes focus on every failed sign-in.
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
@@ -211,9 +212,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-070 | #110 | haiku | 1 | 1 | no | routed |
 | FR-068 | #112 | haiku | 3 | 1 | no | routed |
 | FR-028 | #113 | sonnet | 5 | 1 | no | routed |
+| FR-035 | #114 | sonnet | 7 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-30 FR-035 (#114): `data/patterns/login.json` (draft) with the name, summary, triggers, keywords, 11 components, layout and a11y notes, and a `LoginPattern` `exampleCode` that validates clean and typechecks.
+  Round 2 replaced the `failed` flag with a failed-attempt counter so the error Alert takes focus on every failed sign-in (specs/09 §2.1).
+  Merged as provisional; waiting on Justin's /approve or /reject.
 
 - 2026-12-30 FR-028 (#113): `scripts/generate-snapshot.ts` with the `snapshot` and `snapshot:check` scripts; `data/components.json` (68 components) and `data/tokens.json` are generated from MUI 9.6.0 and committed.
   Fixture curation folders under `tests/fixtures/curation/` cover the unmatched-path error and the no-output-on-failure rule (AC-GEN-1, -4, -5, -6, AC-DATA-3, -4).
