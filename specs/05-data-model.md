@@ -166,7 +166,7 @@ Keys of `components` are the curated component list (`08` §2). Field rules are 
 | I-3 | Every name in a pattern's `components` is a component in `components.json` |
 | I-4 | Pattern `id` equals its file name; ids are unique |
 | I-5 | No trigger string appears in more than one pattern |
-| I-6 | `tokens.json` light and dark have the same paths in every group (values may differ) |
+| I-6 | `tokens.json` light and dark have the same paths in every group except `palette` (values may differ). A `palette` path may be in one mode only, because MUI's own themes differ: 9.6.0 has `palette.text.icon` in dark and not in light |
 | I-7 | `meta.muiVersion` is the same in `components.json` and `tokens.json` |
 | I-8 | `meta.componentCount` equals the number of components |
 

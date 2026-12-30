@@ -30,7 +30,7 @@
 | FR-025 | Curation: data display components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #77 | 2 |
 | FR-026 | Curation: feedback and surfaces components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #78 | 2 |
 | FR-027 | Curation: navigation and layout components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #79 | 2 |
-| FR-028 | Generate and commit the snapshot | B | todo | FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-067 | agent | | 0 |
+| FR-028 | Generate and commit the snapshot | B | merged | FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-067, FR-068 | agent | #113 | 1 |
 | FR-029 | Type parity and token parity | B | todo | FR-028 | agent | | 0 |
 | FR-030 | list_components tool | C | merged | FR-004, FR-016, FR-018 | agent | #35 | 2 |
 | FR-031 | get_component tool | C | merged | FR-004, FR-016, FR-018 | agent | #40 | 2 |
@@ -62,7 +62,7 @@
 | FR-057 | Component and fixture examples validate clean | G | todo | FR-028, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-058 | Deterministic eval suite | G | todo | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-059 | Pattern-wide ranking and validator performance | G | todo | FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
-| FR-060 | LLM eval config, cases, prompts and scoring | G | todo | FR-001, FR-018 | agent | | 0 |
+| FR-060 | LLM eval config, cases, prompts and scoring | G | merged | FR-001, FR-018 | agent | #109 | 2 |
 | FR-061 | LLM eval build loop | G | merged | FR-006, FR-018 | agent | #89 | 2 |
 | FR-062 | LLM eval judge and runner | G | todo | FR-060, FR-061 | agent | | 0 |
 | FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-062 | human | | 0 |
@@ -70,6 +70,9 @@
 | FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
 | FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
 | FR-067 | Fix: explicit type arguments for generic props types | B | merged | FR-021, FR-022 | agent | #96 | 2 |
+| FR-068 | Fix: palette paths may differ between modes | B | merged | FR-014, FR-023, FR-070 | agent | #112 | 1 |
+| FR-069 | Fix: nightly mutation report | A | todo | FR-002, FR-019 | human | | 0 |
+| FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
@@ -81,18 +84,10 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Blocked
 (Task, reason, and the tasks it holds up.)
 
-- FR-028: waits for OQ-18 (`npm run snapshot` fails integrity rule I-6 on `palette.text.icon`). Holds up FR-029, FR-035, FR-036, FR-037, FR-038, FR-039, FR-055, FR-057, and through them FR-058, FR-059, FR-063.
-
-- FR-060: waits for OQ-19 (no spec text for `judge-system.md`; rubric anchors for levels 4 and 2 are missing). Holds up FR-062, and through it FR-063 and FR-058's LLM side.
-
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
 - **OQ-17** (raised by the orchestrator at the first routing checkpoint, 2026-12-14): `npm run routing:report` over 24 `routed` rows gives `adjust` for both groups (specs/11 §11.4). Score 5 to 10 (Sonnet): 6 tasks, average 1.83 rounds (baseline 2.50), 2 needs-human (FR-065, FR-022). Score 1 to 4 (Haiku): 18 tasks, average 2.00 rounds (baseline 1.82), 4 needs-human (FR-042, FR-045, FR-024, FR-052). Average rounds meet both thresholds (2.0 and 2.4), so each verdict comes only from the "no needs-human" condition. Options: (a) keep the routing as is and loosen the needs-human condition (for example, allow some needs-human tasks per group) in a `spec-change` PR; (b) move the score cut-off or move more tasks to Sonnet; (c) no change. The orchestrator does not change routing itself.
-
-- **OQ-18** (raised by the builder on FR-028, 2026-12-15): `npm run snapshot` exits 2 with `tokens.json: modes.light.palette: I-6 "palette.text.icon" is in dark but not in light`. specs/08 §5 flattens every string or number leaf of `theme.palette`. In MUI 9.6.0 only the dark theme's `palette.text` has `icon` (`rgba(255, 255, 255, 0.5)`), but specs/05 §6 rule I-6 requires light and dark to have the same paths in every group. This is the only difference across the six groups (orchestrator checked: light text keys `primary, secondary, disabled`; dark adds `icon`). Options: (a) add `palette.text.icon` to the specs/08 §5 skip list next to `mode`, `contrastThreshold` and `tonalOffset`, with a small fix task for `scripts/snapshot/tokens.ts`; (b) relax I-6 so paths may differ between modes; (c) have the generator give light a `palette.text.icon` value (not recommended: it invents a value).
-
-- **OQ-19** (raised by the builder on FR-060, 2026-12-15): FR-060 creates `evals/llm/prompts/judge-system.md` and `evals/llm/rubric.md` ("the specs/03 §3.6 anchors in full"), but (1) specs/03 §3.5 only names the judge system prompt file and gives no text for it, and (2) specs/03 §3.6 gives anchors only for scores 5, 3 and 1, so the rubric cannot state levels 4 and 2 "in full". Options: (a) a `spec-change` PR that adds the judge system prompt text to §3.5 and the level 4 and 2 anchors (or a rule such as "between the neighbouring anchors") to §3.6; (b) let the builder write the judge prompt and state 4 and 2 as "between the anchors above and below", for review as usual. The builder also asks to confirm two scoring details it would otherwise take as defaults: scores are compared unrounded (two decimals only in the report), and the median of an even number of runs is the mean of the two middle values.
 
 ## Answered Questions
 
@@ -120,6 +115,10 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
   **Answer (Justin, 2026-12-15):** (1) (a): specs/10 §3 adds `dayChange` to `Holding`, with values for the six holdings that add up to the portfolio's 215.40. (2) Allocation by asset class, as specs/09 §2.5 says. All six mock holdings were company stocks, which would have made a single `Stocks 100%` bar, so Justin chose (in a follow-up the same day) to make two holdings funds: GLBX becomes `Globex Bond Fund` and NOVA `Nova Realty Trust`, and the allocation is `Stocks` 0.76, `Bonds` 0.12, `Real estate` 0.12. Tickers, quantities, prices, values and totals are unchanged. FR-054's Scope now includes `api.ts`, `mocks/data.ts` and `tests/api.spec.ts` (FR-049's check that allocation labels equal the tickers is replaced by a new FR-054-4). The builder's sign format is adopted: `+` for gains, `-` for losses, ArrowUpward or ArrowDownward with `aria-hidden`.
 - **OQ-16** (raised by the builder on FR-060, 2026-12-14): FR-060 puts in `evals/llm/config.json` "the price table that specs/03 §3.7 uses", but specs/03 §3.7 gives no prices. The only prices in the specs are in specs/12 ADR-23 (Haiku 5.5 $0.10 / $0.50, Sonnet 5.5 $2 / $10 per million input / output tokens). There is no price for Opus 5.5 (the judge) and none for cache reads or writes, and the builder must not invent prices. Options: (a) Justin gives the Sonnet 5.5, Opus 5.5 and cache prices in specs/03 §3.7; (b) leave the price table out of FR-060 and add it with the task that reports cost (FR-062); (c) ship the table with the models listed and prices `null`, so the report says `not measured`. The builder pushed nothing. Needed before FR-060.
   **Answer (Justin, 2026-12-15):** (c). specs/03 §3.7 defines `prices` in `config.json`: one entry per model (Sonnet 5.5 builder, Opus 5.5 judge) with `input`, `output`, `cacheRead` and `cacheWrite` in dollars per million tokens, all `null` until Justin gives prices in a `spec-change` PR. While a price the run used is `null`, the report says `Estimated cost: not measured`. FR-060, FR-062-2 and FR-063 updated to match.
+- **OQ-18** (raised by the builder on FR-028, 2026-12-15): `npm run snapshot` exits 2 with `tokens.json: modes.light.palette: I-6 "palette.text.icon" is in dark but not in light`. specs/08 §5 flattens every string or number leaf of `theme.palette`. In MUI 9.6.0 only the dark theme's `palette.text` has `icon` (`rgba(255, 255, 255, 0.5)`), but specs/05 §6 rule I-6 requires light and dark to have the same paths in every group. This is the only difference across the six groups (orchestrator checked: light text keys `primary, secondary, disabled`; dark adds `icon`). Options: (a) add `palette.text.icon` to the specs/08 §5 skip list next to `mode`, `contrastThreshold` and `tonalOffset`, with a small fix task for `scripts/snapshot/tokens.ts`; (b) relax I-6 so paths may differ between modes; (c) have the generator give light a `palette.text.icon` value (not recommended: it invents a value).
+  **Answer (Justin, 2026-12-29):** (b). specs/05 §6 rule I-6 now lets a `palette` path be in one mode only. The session that applied the answer kept the rule for the other five groups, because AC-GT-4 and specs/01 §6 already say that only `palette` differs between modes. Fix task FR-068 changes FR-014's check in `src/data/load.ts` and adds a usage rule for `palette.text.icon`, and FR-028 now depends on it. Checked on `integration` (2026-12-29) with the generator wired together in a scratch copy and I-6 relaxed this way: all 68 components generate, `--check` finds no difference, `data/` loads, all 68 component examples typecheck, and `palette.text.icon` is the only path that differs between modes.
+- **OQ-19** (raised by the builder on FR-060, 2026-12-15): FR-060 creates `evals/llm/prompts/judge-system.md` and `evals/llm/rubric.md` ("the specs/03 §3.6 anchors in full"), but (1) specs/03 §3.5 only names the judge system prompt file and gives no text for it, and (2) specs/03 §3.6 gives anchors only for scores 5, 3 and 1, so the rubric cannot state levels 4 and 2 "in full". Options: (a) a `spec-change` PR that adds the judge system prompt text to §3.5 and the level 4 and 2 anchors (or a rule such as "between the neighbouring anchors") to §3.6; (b) let the builder write the judge prompt and state 4 and 2 as "between the anchors above and below", for review as usual. The builder also asks to confirm two scoring details it would otherwise take as defaults: scores are compared unrounded (two decimals only in the report), and the median of an even number of runs is the mean of the two middle values.
+  **Answer (Justin, 2026-12-30):** (a). At his request his session drafted the texts; merging the PR approves them. specs/03 §3.5 now has the exact judge system prompt, and §3.6 the exact rubric, with all five levels for each criterion. Justin confirmed (2026-12-30) that handwritten font weights count as literals under `tokens`. The builder's two scoring defaults stand: scores are stored and compared unrounded, and an even number of runs takes the mean of the two middle scores. Two additions: a score exactly at the limit passes (specs/03 §5, tolerance 1e-9), and a judge run with no usable result is retried once, then the case is `inconclusive` (§3.5), with one message for every inconclusive case (§5). FR-060 and FR-062 say the same.
 
 ### From specs/12 §3 (Justin, 2026-12-12: keep every default)
 - **OQ-1** (specs/12 §3): The plan names the repo `design-system-mcp`; this folder is `ui-component-mcp`. Which name for the GitHub repo and the server? Default: `design-system-mcp`. (Planner note: the GitHub repository is already named `design-system-mcp`, and FR-001 and FR-016 use that name.)
@@ -208,9 +207,29 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-067 | #96 | haiku | 4 | 2 | no | routed |
 | FR-053 | #98 | haiku | 4 | 2 | no | routed |
 | FR-054 | #99 | haiku | 4 | 2 | no | routed |
+| FR-060 | #109 | haiku | 3 | 2 | no | routed |
+| FR-070 | #110 | haiku | 1 | 1 | no | routed |
+| FR-068 | #112 | haiku | 3 | 1 | no | routed |
+| FR-028 | #113 | sonnet | 5 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-30 FR-028 (#113): `scripts/generate-snapshot.ts` with the `snapshot` and `snapshot:check` scripts; `data/components.json` (68 components) and `data/tokens.json` are generated from MUI 9.6.0 and committed.
+  Fixture curation folders under `tests/fixtures/curation/` cover the unmatched-path error and the no-output-on-failure rule (AC-GEN-1, -4, -5, -6, AC-DATA-3, -4).
+  Approved in round 1; `snapshot:check` passes in CI.
+
+- 2026-12-30 FR-068 (#112): the I-6 check in `src/data/load.ts` skips the `palette` group, since MUI 9.6.0 has `palette.text.icon` in dark mode only (OQ-18); the other five groups are still compared both ways.
+  `curation/token-usage.json` gets a dark-only `palette.text.icon` rule before `palette.text.*`. The I-6 test now removes a `spacing` path.
+  Approved in round 1. The reviewer noted 21 surviving and 10 uncovered mutants in FR-014 code outside this scope (see REPORT.md).
+
+- 2026-12-30 FR-070 (#110): `stryker.config.mjs` sets `disableTypeChecks: false` (specs/11 §5), so Stryker no longer adds `// @ts-nocheck` and shifts the code fixture positions.
+  The `mutate:changed` dry run on `src/data/load.ts` now exits 0 instead of failing the AC-VC-1 `known-bad.tsx` test; thresholds and mutate patterns are unchanged.
+  `tests/unit/tooling/stryker-config.test.ts` loads the config by dynamic import and pins the three settings. Approved in round 1.
+
+- 2026-12-30 FR-060 (#109): `evals/llm/` gets `config.json` (specs/03 §3.2, all-null `prices`), `cases.json` (J-01 to J-05), and the builder prompt, judge prompt and rubric copied exactly from specs/03 §3.8, §3.5 and §3.6.
+  `evals/llm/score.ts` computes medians, case and run scores (hard fails count 0), the two-decimal format, and the specs/03 §5 baseline comparison with its exit codes.
+  Round 2 added a test where only a model differs from the baseline, so the comparison can no longer ignore a model change.
 
 - 2026-12-15 FR-054 (#99): the Dashboard screen replaces its placeholder with three summary cards (signed values with arrow icons), a holdings table with a per-holding day change, and asset-class allocation bars.
   `Holding` gets `dayChange`. Per OQ-15, mocks/data.ts adds Globex Bond Fund and Nova Realty Trust and the allocation by asset class. Routing tests now use `toContainText("Dashboard")`.

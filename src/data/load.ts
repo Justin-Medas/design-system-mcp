@@ -115,7 +115,8 @@ export function checkIntegrity(
     }
   }
 
-  for (const group of TOKEN_GROUPS) {
+  // MUI's default theme has palette paths in one mode only (e.g. palette.text.icon), so palette is exempt from I-6.
+  for (const group of TOKEN_GROUPS.filter((g) => g !== "palette")) {
     const light = new Set(tokens.modes.light[group].map((t) => t.path));
     const dark = new Set(tokens.modes.dark[group].map((t) => t.path));
     for (const path of light) {

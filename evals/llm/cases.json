@@ -1,0 +1,27 @@
+[
+  {
+    "id": "J-01",
+    "prompt": "Build a login screen with email, password and a remember me option.",
+    "requirements": ["Email field", "password field", "remember-me checkbox", "submit button"]
+  },
+  {
+    "id": "J-02",
+    "prompt": "Build a trade entry form: symbol, buy or sell, quantity, order type, review step.",
+    "requirements": ["Symbol field", "buy/sell choice", "quantity field", "order type choice", "a review step before submitting"]
+  },
+  {
+    "id": "J-03",
+    "prompt": "Build an account overview showing checking and savings balances.",
+    "requirements": ["Checking balance", "savings balance", "each with its account name"]
+  },
+  {
+    "id": "J-04",
+    "prompt": "Build a transaction history table with date filter and search.",
+    "requirements": ["Table of transactions with date, description and amount", "a date filter", "a search field"]
+  },
+  {
+    "id": "J-05",
+    "prompt": "Build a portfolio dashboard with holdings and a performance summary.",
+    "requirements": ["Holdings list or table", "a performance summary (value and change)"]
+  }
+]

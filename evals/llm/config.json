@@ -1,0 +1,9 @@
+{
+  "builder": { "model": "claude-sonnet-5-5", "effort": "medium", "maxTurns": 15, "maxTokens": 32000 },
+  "judge": { "model": "claude-opus-5-5", "effort": "high", "runs": 3, "maxTokens": 16000 },
+  "concurrency": 2,
+  "prices": {
+    "claude-sonnet-5-5": { "input": null, "output": null, "cacheRead": null, "cacheWrite": null },
+    "claude-opus-5-5": { "input": null, "output": null, "cacheRead": null, "cacheWrite": null }
+  }
+}

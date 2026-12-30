@@ -67,6 +67,10 @@ Columns:
 | FR-067 | #96 | haiku | opus | 2 | 0 | no | 14 | 110 | 84 | 49580119698 | not measured |
 | FR-053 | #98 | haiku | opus | 2 | 0 | no | 15 | 310 | 443 | 49580119698 | not measured |
 | FR-054 | #99 | haiku | opus | 2 | 1 | no | 12 | 270 | 290 | 49580119698 | not measured |
+| FR-060 | #109 | haiku | opus | 2 | 0 | no | 10 | 350 | 398 | 52855429639 | not measured |
+| FR-070 | #110 | haiku | opus | 1 | 0 | no | 5 | 25 | 23 | 52855429639 | not measured |
+| FR-068 | #112 | haiku | opus | 1 | 0 | no | 5 | 60 | 69 | 52855429639 | not measured |
+| FR-028 | #113 | sonnet | opus | 1 | 0 | no | 3 | 200 | 15428 | 52855429639 | not measured |
 
 ## Rework notes
 
@@ -321,3 +325,6 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 ### FR-054 (#99): 1 finding in 1 REQUEST_CHANGES review(s)
 - CI (visual job, run 49588723448): example-app/tests/routing.spec.ts FR-047-1 and FR-047-2 still asserted the exact placeholder text "Dashboard"; the builder had run only the specs it touched, not the full Playwright suite. `[unclassified]`
 - example-app/tests/dashboard.spec.ts:18-19: FR-054-1 checked only that each signed card had some aria-hidden svg, so an inverted `isGain` or swapped arrows would pass. `[tests-that-bite]`
+
+### FR-060 (#109): 1 finding in 1 REQUEST_CHANGES review(s)
+- tests/unit/evals/score.test.ts:89: the models-or-efforts test changed only efforts, so the mutant that ignores `model` in the baseline comparison (evals/llm/score.ts:71) survived; found by a manual Stryker run, since the CI mutation job covers only src/. `[tests-that-bite]`

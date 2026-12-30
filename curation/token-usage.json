@@ -8,6 +8,7 @@
     { "match": "palette.*.contrastText", "usage": "Text and icon color to place on the main color of this palette role." },
     { "match": "palette.*Channel", "usage": "Channel triplet of a palette color, for building rgba values in CSS variables." },
     { "match": "palette.grey.*", "usage": "Neutral grey scale, for borders, disabled surfaces and subtle backgrounds." },
+    { "match": "palette.text.icon", "usage": "Icon color on dark surfaces. Dark mode only: the light theme has no such token." },
     { "match": "palette.text.*", "usage": "Text colors for primary, secondary and disabled copy on surfaces." },
     { "match": "palette.divider", "usage": "Color for divider lines and borders between sections." },
     { "match": "palette.background.*", "usage": "Page and surface background colors; use Paper for raised surfaces." },

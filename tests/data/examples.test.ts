@@ -26,3 +26,15 @@ it("AC-DATA-4 fixture pattern exampleCode typechecks in the sandbox", async () =
   const result = await typecheckFiles(files);
   expect(result).toEqual(Object.fromEntries(Object.keys(files).map((name) => [name, []])));
 }, 120000);
+
+it("AC-DATA-4 data component examples typecheck in the sandbox", async () => {
+  const real = ComponentsFile.parse(JSON.parse(readFileSync("data/components.json", "utf8")));
+  const files: Record<string, string> = {};
+  for (const component of real.components) {
+    component.examples.forEach((example, i) => {
+      files[`${component.name}-${i}.tsx`] = example.code;
+    });
+  }
+  const result = await typecheckFiles(files);
+  expect(result).toEqual(Object.fromEntries(Object.keys(files).map((name) => [name, []])));
+}, 300000);
