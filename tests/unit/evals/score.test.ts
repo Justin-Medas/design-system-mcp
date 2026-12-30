@@ -96,6 +96,19 @@ describe("scoring", () => {
     ]);
   });
 
+  it("AC-EVAL-2 compare fails when only a model differs from the baseline", () => {
+    const judgeModelOnly = { models: { builder, judge: { model: "claude-sonnet-5-5", effort: "high" } } };
+    expect(compare(run(judgeModelOnly), baseline)).toEqual({
+      exitCode: 1,
+      messages: ["models or efforts differ from the baseline: re-record the baseline in a spec-change PR"],
+    });
+    const builderModelOnly = { models: { builder: { model: "claude-haiku-5-5", effort: "medium" }, judge: setting } };
+    expect(compare(run(builderModelOnly), baseline)).toEqual({
+      exitCode: 1,
+      messages: ["models or efforts differ from the baseline: re-record the baseline in a spec-change PR"],
+    });
+  });
+
   it("AC-EVAL-2 compare without a baseline fails only on hard fails", () => {
     expect(compare(run({ runScore: 0 }), undefined)).toEqual({
       exitCode: 0,
