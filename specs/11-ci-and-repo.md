@@ -97,8 +97,11 @@ export default {
   htmlReporter: { fileName: 'reports/mutation/index.html' },
   jsonReporter: { fileName: 'reports/mutation/mutation.json' },
   timeoutMS: 10000,
+  disableTypeChecks: false,
 };
 ```
+
+`disableTypeChecks: false` stops Stryker from adding a `// @ts-nocheck` line to the top of the files it copies. That line moves every position in `tests/fixtures/code/known-bad.tsx` down by one, and AC-VC-1 checks those positions exactly, so the run would stop before testing any mutant. Vitest does not typecheck, so nothing needs the line, and the setting changes no threshold and leaves no file or mutant out.
 
 When the environment variable `STRYKER=1` is set (`mutate-changed.mjs` and the nightly step set it), `vitest.config.ts` includes only the `unit` project and `tests/contract/**/*.memory.test.ts`. Without it, Stryker's initial test run also starts `tests/contract/stdio.test.ts`, which needs a built `dist/`, and stops.
 
@@ -116,7 +119,7 @@ export default {
 
 - It is a second config file because Stryker's command line has no threshold option. The file is passed as `stryker run`'s `configFile` argument.
 - `break: null` turns the threshold off, so any score exits 0. A run that cannot finish, for example because a test fails before any mutant is tested, still exits 1, so a missing report shows as a failed nightly run.
-- `disableTypeChecks: false` stops Stryker from adding a `// @ts-nocheck` line to the top of the files it copies. That line moves every position in `tests/fixtures/code/known-bad.tsx` down by one, and AC-VC-1 checks those positions exactly. Vitest does not typecheck, so nothing needs the line.
+- `disableTypeChecks: false` repeats the gate's setting (above), so the nightly run does not depend on it.
 - No pull request check uses this file. The 70% gate runs `mutate:changed`, which reads `stryker.config.mjs`.
 
 `scripts/mutate-changed.mjs`:
