@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../schemas/curation.schema.json",
+  "components": {
+    "Button": {
+      "category": "inputs",
+      "summary": "Clickable control that starts an action, such as submitting a form or opening a dialog.",
+      "keywords": [
+        "cta",
+        "submit",
+        "action",
+        "press"
+      ],
+      "a11yNotes": [
+        "Use a text label that names the action, such as Save or Place order, not only an icon.",
+        "Do not use a Button for navigation; use a Link so the browser handles it."
+      ],
+      "examples": [
+        {
+          "title": "Contained and outlined buttons",
+          "code": "import { Button } from \"@mui/material\";\n\nexport default function Example() {\n  return (\n    <>\n      <Button variant=\"contained\" color=\"primary\" sx={{ mr: 2 }}>\n        Save\n      </Button>\n      <Button variant=\"outlined\" color=\"secondary\">\n        Cancel\n      </Button>\n    </>\n  );\n}\n"
+        }
+      ]
+    }
+  }
+}
