@@ -62,7 +62,7 @@
 | FR-057 | Component and fixture examples validate clean | G | todo | FR-028, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-058 | Deterministic eval suite | G | todo | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-059 | Pattern-wide ranking and validator performance | G | todo | FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
-| FR-060 | LLM eval config, cases, prompts and scoring | G | todo | FR-001, FR-018 | agent | | 0 |
+| FR-060 | LLM eval config, cases, prompts and scoring | G | merged | FR-001, FR-018 | agent | #109 | 2 |
 | FR-061 | LLM eval build loop | G | merged | FR-006, FR-018 | agent | #89 | 2 |
 | FR-062 | LLM eval judge and runner | G | todo | FR-060, FR-061 | agent | | 0 |
 | FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-062 | human | | 0 |
@@ -207,9 +207,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-067 | #96 | haiku | 4 | 2 | no | routed |
 | FR-053 | #98 | haiku | 4 | 2 | no | routed |
 | FR-054 | #99 | haiku | 4 | 2 | no | routed |
+| FR-060 | #109 | haiku | 3 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-30 FR-060 (#109): `evals/llm/` gets `config.json` (specs/03 §3.2, all-null `prices`), `cases.json` (J-01 to J-05), and the builder prompt, judge prompt and rubric copied exactly from specs/03 §3.8, §3.5 and §3.6.
+  `evals/llm/score.ts` computes medians, case and run scores (hard fails count 0), the two-decimal format, and the specs/03 §5 baseline comparison with its exit codes.
+  Round 2 added a test where only a model differs from the baseline, so the comparison can no longer ignore a model change.
 
 - 2026-12-15 FR-054 (#99): the Dashboard screen replaces its placeholder with three summary cards (signed values with arrow icons), a holdings table with a per-holding day change, and asset-class allocation bars.
   `Holding` gets `dayChange`. Per OQ-15, mocks/data.ts adds Globex Bond Fund and Nova Realty Trust and the allocation by asset class. Routing tests now use `toContainText("Dashboard")`.
