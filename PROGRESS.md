@@ -70,7 +70,8 @@
 | FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
 | FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
 | FR-067 | Fix: explicit type arguments for generic props types | B | merged | FR-021, FR-022 | agent | #96 | 2 |
-| FR-068 | Fix: palette paths may differ between modes | B | todo | FR-014, FR-023 | agent | | 0 |
+| FR-068 | Fix: palette paths may differ between modes | B | todo | FR-014, FR-023, FR-070 | agent | | 0 |
+| FR-070 | Fix: mutation gate fails on the code fixture positions | A | todo | FR-002 | agent | | 0 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.

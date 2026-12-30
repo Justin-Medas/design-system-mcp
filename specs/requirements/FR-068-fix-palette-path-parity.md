@@ -32,7 +32,7 @@ Out of scope:
 - `tests/data/curation/token-usage.test.ts`: `FR-068-2 palette.text.icon is dark only and says so`
 
 ## Depends on
-FR-014, FR-023
+FR-014, FR-023, FR-070
 
 ## Review
 agent

@@ -97,8 +97,11 @@ export default {
   htmlReporter: { fileName: 'reports/mutation/index.html' },
   jsonReporter: { fileName: 'reports/mutation/mutation.json' },
   timeoutMS: 10000,
+  disableTypeChecks: false,
 };
 ```
+
+`disableTypeChecks: false` stops Stryker from adding a `// @ts-nocheck` line to the top of the files it copies. That line moves every position in `tests/fixtures/code/known-bad.tsx` down by one, and AC-VC-1 checks those positions exactly, so the run would stop before testing any mutant. Vitest does not typecheck, so nothing needs the line, and the setting changes no threshold and leaves no file or mutant out.
 
 When the environment variable `STRYKER=1` is set (the script sets it), `vitest.config.ts` includes only the `unit` project and `tests/contract/**/*.memory.test.ts`.
 
