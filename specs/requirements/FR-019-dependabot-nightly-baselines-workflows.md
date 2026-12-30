@@ -14,7 +14,7 @@ Add `dependabot.yml`, `nightly.yml` and `update-baselines.yml`.
 ## Scope
 Create:
 - `.github/dependabot.yml`: `npm` at `/` weekly with minor and patch updates grouped and majors of `@mui/*` ignored; `github-actions` weekly.
-- `.github/workflows/nightly.yml` (specs/11 §4): `schedule` daily at 06:17 UTC and `workflow_dispatch`, on `integration`; runs `eval:llm -- --compare specs/baselines/llm-eval-baseline.json`, `mutate:all` with `--thresholds.break 0` and the full `npm audit`; uploads all reports. A step whose input does not exist yet follows the bootstrapping rule of specs/11 §3.
+- `.github/workflows/nightly.yml` (specs/11 §4): `schedule` daily at 06:17 UTC and `workflow_dispatch`, on `integration`; runs `eval:llm -- --compare specs/baselines/llm-eval-baseline.json`, `mutate:all` (report only) and the full `npm audit`; uploads all reports. (The report-only command is FR-069's: the `--thresholds.break 0` first written here is not a Stryker option.) A step whose input does not exist yet follows the bootstrapping rule of specs/11 §3.
 - `.github/workflows/update-baselines.yml`, exactly as specs/10 §6 item 3.
 - `tests/unit/ci/other-workflows.test.ts`.
 
