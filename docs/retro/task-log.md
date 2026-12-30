@@ -69,6 +69,7 @@ Columns:
 | FR-054 | #99 | haiku | opus | 2 | 1 | no | 12 | 270 | 290 | 49580119698 | not measured |
 | FR-060 | #109 | haiku | opus | 2 | 0 | no | 10 | 350 | 398 | 52855429639 | not measured |
 | FR-070 | #110 | haiku | opus | 1 | 0 | no | 5 | 25 | 23 | 52855429639 | not measured |
+| FR-068 | #112 | haiku | opus | 1 | 0 | no | 5 | 60 | 69 | 52855429639 | not measured |
 
 ## Rework notes
 

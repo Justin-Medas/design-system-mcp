@@ -70,7 +70,7 @@
 | FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
 | FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
 | FR-067 | Fix: explicit type arguments for generic props types | B | merged | FR-021, FR-022 | agent | #96 | 2 |
-| FR-068 | Fix: palette paths may differ between modes | B | todo | FR-014, FR-023, FR-070 | agent | | 0 |
+| FR-068 | Fix: palette paths may differ between modes | B | merged | FR-014, FR-023, FR-070 | agent | #112 | 1 |
 | FR-069 | Fix: nightly mutation report | A | todo | FR-002, FR-019 | human | | 0 |
 | FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
 
@@ -209,9 +209,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-054 | #99 | haiku | 4 | 2 | no | routed |
 | FR-060 | #109 | haiku | 3 | 2 | no | routed |
 | FR-070 | #110 | haiku | 1 | 1 | no | routed |
+| FR-068 | #112 | haiku | 3 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-30 FR-068 (#112): the I-6 check in `src/data/load.ts` skips the `palette` group, since MUI 9.6.0 has `palette.text.icon` in dark mode only (OQ-18); the other five groups are still compared both ways.
+  `curation/token-usage.json` gets a dark-only `palette.text.icon` rule before `palette.text.*`. The I-6 test now removes a `spacing` path.
+  Approved in round 1. The reviewer noted 21 surviving and 10 uncovered mutants in FR-014 code outside this scope (see REPORT.md).
 
 - 2026-12-30 FR-070 (#110): `stryker.config.mjs` sets `disableTypeChecks: false` (specs/11 §5), so Stryker no longer adds `// @ts-nocheck` and shifts the code fixture positions.
   The `mutate:changed` dry run on `src/data/load.ts` now exits 0 instead of failing the AC-VC-1 `known-bad.tsx` test; thresholds and mutate patterns are unchanged.
