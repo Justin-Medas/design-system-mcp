@@ -32,4 +32,20 @@ describe("token usage curation", () => {
       "Heading variant typography; set it with the Typography variant prop.",
     );
   });
+
+  it("FR-068-2 palette.text.icon is dark only and says so", () => {
+    const raw: unknown = JSON.parse(
+      readFileSync(join(process.cwd(), "curation/token-usage.json"), "utf8"),
+    );
+    const { rules } = TokenUsageFile.parse(raw);
+    const { modes, problems } = buildTokenModes(rules);
+    expect(problems).toEqual([]);
+    const icon = "Icon color on dark surfaces. Dark mode only: the light theme has no such token.";
+    expect(findUsage(rules, "palette.text.icon")).toBe(icon);
+    expect(modes.dark.palette.find((t) => t.path === "palette.text.icon")?.usage).toBe(icon);
+    expect(modes.light.palette.some((t) => t.path === "palette.text.icon")).toBe(false);
+    expect(findUsage(rules, "palette.text.primary")).toBe(
+      "Text colors for primary, secondary and disabled copy on surfaces.",
+    );
+  });
 });

@@ -29,7 +29,10 @@ interface PatternDoc {
 }
 interface TokensDoc {
   meta: { muiVersion: string };
-  modes: { dark: { palette: { path: string }[] } };
+  modes: {
+    light: { palette: { path: string }[]; spacing: { path: string }[] };
+    dark: { palette: { path: string }[]; spacing: { path: string }[] };
+  };
 }
 
 function editJson<T>(file: string, edit: (json: T) => void): void {
@@ -146,18 +149,52 @@ describe("loadData", () => {
 
   it("AC-DATA-2 I-6 fails naming the file and the group", () => {
     editJson<TokensDoc>("tokens.json", (json) => {
-      json.modes.dark.palette = json.modes.dark.palette.filter(
-        (t) => t.path !== "palette.grey.400",
-      );
+      json.modes.dark.spacing = json.modes.dark.spacing.filter((t) => t.path !== "spacing(4)");
     });
     const err = failureOf();
     expect(err.problems).toEqual([
       {
         file: "tokens.json",
-        path: "modes.dark.palette",
-        message: 'I-6 "palette.grey.400" is in light but not in dark',
+        path: "modes.dark.spacing",
+        message: 'I-6 "spacing(4)" is in light but not in dark',
       },
     ]);
+  });
+
+  it("AC-DATA-2 I-6 fails naming the file and the group in the light direction", () => {
+    editJson<TokensDoc>("tokens.json", (json) => {
+      json.modes.light.spacing = json.modes.light.spacing.filter((t) => t.path !== "spacing(4)");
+    });
+    const err = failureOf();
+    expect(err.problems).toEqual([
+      {
+        file: "tokens.json",
+        path: "modes.light.spacing",
+        message: 'I-6 "spacing(4)" is in dark but not in light',
+      },
+    ]);
+  });
+
+  it("FR-068-1 a palette path in only one mode loads", () => {
+    editJson<TokensDoc>("tokens.json", (json) => {
+      json.modes.light.palette = json.modes.light.palette.filter(
+        (t) => t.path !== "palette.grey.400",
+      );
+    });
+    expect(loadData(dir).tokens.modes.light.palette.map((t) => t.path)).not.toContain(
+      "palette.grey.400",
+    );
+    rmSync(dir, { recursive: true, force: true });
+    dir = mkdtempSync(join(tmpdir(), "ds-data-"));
+    cpSync(FIXTURES, dir, { recursive: true });
+    editJson<TokensDoc>("tokens.json", (json) => {
+      json.modes.dark.palette = json.modes.dark.palette.filter(
+        (t) => t.path !== "palette.grey.400",
+      );
+    });
+    expect(loadData(dir).tokens.modes.dark.palette.map((t) => t.path)).not.toContain(
+      "palette.grey.400",
+    );
   });
 
   it("AC-DATA-2 I-7 fails naming the file and the version", () => {
