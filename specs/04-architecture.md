@@ -6,7 +6,7 @@
 design-system-mcp/
   CLAUDE.md  PROGRESS.md  REPORT.md  README.md  LICENSE
   package.json  package-lock.json  .nvmrc  .gitignore
-  tsconfig.json  tsconfig.build.json  eslint.config.js  vitest.config.ts  stryker.config.mjs
+  tsconfig.json  tsconfig.build.json  eslint.config.js  vitest.config.ts  stryker.config.mjs  stryker.report.config.mjs
   docs/plan.md                         original plan, history only
   specs/                               source of truth (this folder)
     baselines/llm-eval-baseline.json   written by the first green eval run (03 §5)

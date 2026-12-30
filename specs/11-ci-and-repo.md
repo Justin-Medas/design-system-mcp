@@ -64,7 +64,7 @@ CodeQL runs through GitHub's default setup, not in `ci.yml`.
 
 ## 4. Other workflows
 
-- **`nightly.yml`**: `schedule` daily at 06:17 UTC and `workflow_dispatch`, on `integration`. Runs `eval:llm -- --compare` (full run regardless of paths, once the baseline file exists), `mutate:all` with `--thresholds.break 0` (report only), and the full `npm audit`. Uploads all reports.
+- **`nightly.yml`**: `schedule` daily at 06:17 UTC and `workflow_dispatch`, on `integration`. Runs `eval:llm -- --compare` (full run regardless of paths, once the baseline file exists), `npm run mutate:all -- stryker.report.config.mjs` with `STRYKER=1` in the step's `env` (report only: a low score does not fail the run, §5), and the full `npm audit`. Uploads all reports.
 - **`update-baselines.yml`**: `10` §6.
 - **`claude.yml`**: the Claude Code GitHub Action (`anthropics/claude-code-action`, pinned SHA) that runs the agent loop unattended (ADR-22). It is written during setup, not by a task, because the loop cannot build the workflow it runs in.
   - Triggers: `schedule` hourly at minute 17 (`17 * * * *`), running `/run-next-task` for up to 6 tasks; `workflow_dispatch` with input `tasks` (integer, default 6); and `@claude` mentions in issue and PR comments, only when the comment's author is `Justin-Medas` (a job-level `if:`). Mentions from anyone else are ignored.
@@ -103,7 +103,24 @@ export default {
 
 `disableTypeChecks: false` stops Stryker from adding a `// @ts-nocheck` line to the top of the files it copies. That line moves every position in `tests/fixtures/code/known-bad.tsx` down by one, and AC-VC-1 checks those positions exactly, so the run would stop before testing any mutant. Vitest does not typecheck, so nothing needs the line, and the setting changes no threshold and leaves no file or mutant out.
 
-When the environment variable `STRYKER=1` is set (the script sets it), `vitest.config.ts` includes only the `unit` project and `tests/contract/**/*.memory.test.ts`.
+When the environment variable `STRYKER=1` is set (`mutate-changed.mjs` and the nightly step set it), `vitest.config.ts` includes only the `unit` project and `tests/contract/**/*.memory.test.ts`. Without it, Stryker's initial test run also starts `tests/contract/stdio.test.ts`, which needs a built `dist/`, and stops.
+
+`stryker.report.config.mjs`, used only by `nightly.yml` (§4):
+
+```js
+import base from './stryker.config.mjs';
+
+export default {
+  ...base,
+  thresholds: { ...base.thresholds, break: null },
+  disableTypeChecks: false,
+};
+```
+
+- It is a second config file because Stryker's command line has no threshold option. The file is passed as `stryker run`'s `configFile` argument.
+- `break: null` turns the threshold off, so any score exits 0. A run that cannot finish, for example because a test fails before any mutant is tested, still exits 1, so a missing report shows as a failed nightly run.
+- `disableTypeChecks: false` repeats the gate's setting (above), so the nightly run does not depend on it.
+- No pull request check uses this file. The 70% gate runs `mutate:changed`, which reads `stryker.config.mjs`.
 
 `scripts/mutate-changed.mjs`:
 
