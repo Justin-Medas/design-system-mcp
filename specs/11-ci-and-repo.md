@@ -19,7 +19,7 @@
 | `eval:llm` | `npm run build && tsx evals/llm/run.ts` |
 | `app:dev` / `app:build` | `npm run dev -w example-app` / `npm run build -w example-app` |
 | `test:visual` | `npm run test:visual -w example-app` |
-| `test:visual:docker` | Runs `npm ci && npm run test:visual` inside `mcr.microsoft.com/playwright:v1.66.0-noble` with the repo mounted and `node_modules` in an anonymous volume, so the host's `node_modules` are untouched |
+| `test:visual:docker` | Runs `npm ci && npm run test:visual` inside `mcr.microsoft.com/playwright:v1.66.1-noble` with the repo mounted and `node_modules` in an anonymous volume, so the host's `node_modules` are untouched |
 | `audit:prod` | `npm audit --omit=dev --audit-level=high` |
 | `guard:baselines` | `node scripts/check-baseline-guard.mjs` |
 | `routing:score` | `node scripts/routing-score.mjs` |
@@ -53,7 +53,7 @@ Triggers: `pull_request` to `integration` or `main`; `push` to `integration` or 
 | `quality` | PR and push | `npm ci`, `lint`, `typecheck`, `schemas:check`, `snapshot:check` (bootstrapping rule), `build`, `vitest run` (all projects) | any step fails |
 | `node-24` | PR and push | Node 24: `npm ci`, `build`, `vitest run --project unit --project contract` | any step fails |
 | `mutation` | PR | `checkout` with full history, `npm ci`, `mutate:changed -- --base origin/${{ github.base_ref }}`; uploads `reports/mutation` | score below 70% on changed `src` files (§5) |
-| `visual` | PR and push | In container `mcr.microsoft.com/playwright:v1.66.0-noble`: `npm ci`, `test:visual` (bootstrapping rule); uploads `test-results` on failure | screenshot diff, axe `serious`/`critical` violation, console error |
+| `visual` | PR and push | In container `mcr.microsoft.com/playwright:v1.66.1-noble`: `npm ci`, `test:visual` (bootstrapping rule); uploads `test-results` on failure | screenshot diff, axe `serious`/`critical` violation, console error |
 | `baseline-guard` | PR | full history; `guard:baselines -- --base origin/${{ github.base_ref }}` with the PR body in env `PR_BODY` | `10` §6 rules |
 | `security` | PR and push | `audit:prod`; `npm audit --audit-level=high` as a warning only; `gitleaks/gitleaks-action` on full history | high or critical in production dependencies; any secret found |
 | `evals-llm` | PR | If `specs/baselines/llm-eval-baseline.json` does not exist (bootstrapping rule: no paid run before the baseline), or no changed file matches `src/`, `data/`, `evals/llm/`, `specs/baselines/` or `package-lock.json`: notice and exit 0. Else `eval:llm -- --compare specs/baselines/llm-eval-baseline.json` with `ANTHROPIC_API_KEY`; writes the result table to `$GITHUB_STEP_SUMMARY`; uploads `evals/llm/results` | `03` §5 thresholds, or any hard fail |

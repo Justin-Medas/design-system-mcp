@@ -22,7 +22,7 @@ Out of scope:
 - `ci.yml` (FR-018). The first real run of `update-baselines.yml` happens on FR-055's PR.
 
 ## Acceptance criteria
-- **FR-019-1**: Every third-party action is pinned to a commit SHA; `nightly.yml` has cron `17 6 * * *` and `workflow_dispatch`; `update-baselines.yml` runs only on `pull_request` `labeled` for the `update-baselines` label, has job permissions `contents: write` and `pull-requests: write`, runs in `mcr.microsoft.com/playwright:v1.66.0-noble`, commits with the subject `chore(baselines): update <names>`, and removes the label; `dependabot.yml` has both ecosystems weekly and ignores `@mui/*` majors.
+- **FR-019-1**: Every third-party action is pinned to a commit SHA; `nightly.yml` has cron `17 6 * * *` and `workflow_dispatch`; `update-baselines.yml` runs only on `pull_request` `labeled` for the `update-baselines` label, has job permissions `contents: write` and `pull-requests: write`, runs in `mcr.microsoft.com/playwright:v1.66.1-noble`, commits with the subject `chore(baselines): update <names>`, and removes the label; `dependabot.yml` has both ecosystems weekly and ignores `@mui/*` majors.
 
 ## Tests
 - `tests/unit/ci/other-workflows.test.ts`: `FR-019-1 dependabot, nightly and update-baselines settings` (plain text checks)

@@ -27,7 +27,7 @@ describe("other workflows", () => {
     expect(baselines).toContain("on:\n  pull_request:\n    types: [labeled]");
     expect(baselines).toContain("if: github.event.label.name == 'update-baselines'");
     expect(baselines).toContain("contents: write\n      pull-requests: write");
-    expect(baselines).toContain("image: mcr.microsoft.com/playwright:v1.66.0-noble");
+    expect(baselines).toContain("image: mcr.microsoft.com/playwright:v1.66.1-noble");
     expect(baselines).toContain('commit -m "chore(baselines): update $NAMES"');
     expect(baselines).toContain("gh pr edit \"$PR_NUMBER\" --remove-label update-baselines");
 
