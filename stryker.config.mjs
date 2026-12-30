@@ -9,4 +9,5 @@ export default {
   htmlReporter: { fileName: 'reports/mutation/index.html' },
   jsonReporter: { fileName: 'reports/mutation/mutation.json' },
   timeoutMS: 10000,
+  disableTypeChecks: false,
 };

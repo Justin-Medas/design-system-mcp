@@ -72,7 +72,7 @@
 | FR-067 | Fix: explicit type arguments for generic props types | B | merged | FR-021, FR-022 | agent | #96 | 2 |
 | FR-068 | Fix: palette paths may differ between modes | B | todo | FR-014, FR-023, FR-070 | agent | | 0 |
 | FR-069 | Fix: nightly mutation report | A | todo | FR-002, FR-019 | human | | 0 |
-| FR-070 | Fix: mutation gate fails on the code fixture positions | A | todo | FR-002 | agent | | 0 |
+| FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
@@ -208,9 +208,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-053 | #98 | haiku | 4 | 2 | no | routed |
 | FR-054 | #99 | haiku | 4 | 2 | no | routed |
 | FR-060 | #109 | haiku | 3 | 2 | no | routed |
+| FR-070 | #110 | haiku | 1 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-30 FR-070 (#110): `stryker.config.mjs` sets `disableTypeChecks: false` (specs/11 §5), so Stryker no longer adds `// @ts-nocheck` and shifts the code fixture positions.
+  The `mutate:changed` dry run on `src/data/load.ts` now exits 0 instead of failing the AC-VC-1 `known-bad.tsx` test; thresholds and mutate patterns are unchanged.
+  `tests/unit/tooling/stryker-config.test.ts` loads the config by dynamic import and pins the three settings. Approved in round 1.
 
 - 2026-12-30 FR-060 (#109): `evals/llm/` gets `config.json` (specs/03 §3.2, all-null `prices`), `cases.json` (J-01 to J-05), and the builder prompt, judge prompt and rubric copied exactly from specs/03 §3.8, §3.5 and §3.6.
   `evals/llm/score.ts` computes medians, case and run scores (hard fails count 0), the two-decimal format, and the specs/03 §5 baseline comparison with its exit codes.
