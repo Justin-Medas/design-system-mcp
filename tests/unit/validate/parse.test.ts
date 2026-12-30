@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { parse } from "../../../src/validate/parse.js";
 
 const PARSE_ERROR_FIXTURE = "tests/fixtures/code/parse-error.tsx";
@@ -70,8 +70,8 @@ describe("FR-013-1 parse returns an AST or one parse-error issue and never throw
     });
   });
 
-  it("FR-013-1 parse never throws for arbitrary strings", () => {
-    fc.assert(
+  it("FR-013-1 parse never throws for arbitrary strings", async () => {
+    await fc.assert(
       fc.property(fc.string(), (code) => {
         const result = parse(code);
         if (result.ok) {
