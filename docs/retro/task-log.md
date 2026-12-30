@@ -71,6 +71,7 @@ Columns:
 | FR-070 | #110 | haiku | opus | 1 | 0 | no | 5 | 25 | 23 | 52855429639 | not measured |
 | FR-068 | #112 | haiku | opus | 1 | 0 | no | 5 | 60 | 69 | 52855429639 | not measured |
 | FR-028 | #113 | sonnet | opus | 1 | 0 | no | 3 | 200 | 15428 | 52855429639 | not measured |
+| FR-035 | #114 | sonnet | opus | 2 | 0 | no | 8 | 280 | 171 | 52855429639 | not measured |
 
 ## Rework notes
 
@@ -328,3 +329,6 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 
 ### FR-060 (#109): 1 finding in 1 REQUEST_CHANGES review(s)
 - tests/unit/evals/score.test.ts:89: the models-or-efforts test changed only efforts, so the mutant that ignores `model` in the baseline comparison (evals/llm/score.ts:71) survived; found by a manual Stryker run, since the CI mutation job covers only src/. `[tests-that-bite]`
+
+### FR-035 (#114): 1 finding in 1 REQUEST_CHANGES review(s)
+- data/patterns/login.json:49: the `exampleCode` focused the error Alert only on the first failed sign-in, because the effect depended on a `failed` boolean that stayed `true`; specs/09 §2.1 says to move focus to the Alert when sign-in fails. `[spec-match]`
