@@ -95,26 +95,63 @@ describe("account-overview pattern", () => {
     const h2 = els.filter((e) => has(e, "component", "h2"));
     expect(h2).toHaveLength(1);
     expect(h2[0]?.name).toBe("Typography");
-    expect(code).toContain("{account.name}");
+    const isMember = (n: t.Node | undefined, obj: string, prop: string) =>
+      t.isMemberExpression(n) && t.isIdentifier(n.object, { name: obj }) && t.isIdentifier(n.property, { name: prop });
+    expect(
+      h2[0]?.node.children.some((c) => t.isJSXExpressionContainer(c) && isMember(c.expression, "account", "name")),
+    ).toBe(true);
 
-    expect(code).toContain("•••• {account.lastFour}");
-    expect(code).toContain("aria-label={`Account ending in ${account.lastFour}`}");
+    const masked = els.filter(
+      (e) =>
+        e.node.children.some((c) => t.isJSXText(c) && c.value.includes("•••• ")) &&
+        e.node.children.some((c) => t.isJSXExpressionContainer(c) && isMember(c.expression, "account", "lastFour")),
+    );
+    expect(masked).toHaveLength(1);
+    expect(masked[0]?.name).toBe("Typography");
+    expect(has(masked[0] as El, "role", "img")).toBe(true);
+    const maskedLabel = masked[0]?.attrs.get("aria-label");
+    expect(t.isJSXExpressionContainer(maskedLabel)).toBe(true);
+    const ml = (maskedLabel as t.JSXExpressionContainer).expression as t.TemplateLiteral;
+    expect(t.isTemplateLiteral(ml)).toBe(true);
+    expect(ml.quasis.map((q) => q.value.cooked)).toEqual(["Account ending in ", ""]);
+    expect(isMember(ml.expressions[0], "account", "lastFour")).toBe(true);
     expect(code).toContain('lastFour: "1234"');
 
     const grid = find("Grid");
-    expect(grid.some((e) => e.attrs.has("container"))).toBe(true);
-    expect(find("Card")).toHaveLength(1);
+    const container = grid.find((e) => e.attrs.has("container"));
+    expect(container).toBeDefined();
+    const card = find("Card");
+    expect(card).toHaveLength(1);
+    const contains = (outer: El, inner: El) => {
+      let found = false;
+      t.traverseFast(outer.node, (n) => {
+        if (n === inner.node) found = true;
+      });
+      return found && outer.node !== inner.node;
+    };
+    const item = grid.find((e) => !e.attrs.has("container") && contains(e, card[0] as El));
+    expect(item).toBeDefined();
+    expect(contains(container as El, item as El)).toBe(true);
+    const size = (item as El).attrs.get("size");
+    expect(t.isJSXExpressionContainer(size) && t.isObjectExpression(size.expression)).toBe(true);
+    const props = ((size as t.JSXExpressionContainer).expression as t.ObjectExpression).properties.map((p) =>
+      t.isObjectProperty(p) && t.isIdentifier(p.key) && t.isNumericLiteral(p.value) ? [p.key.name, p.value.value] : [],
+    );
+    expect(props).toEqual([["xs", 12], ["md", 6]]);
 
     const actions = find("CardActions");
     expect(actions).toHaveLength(1);
     const buttons = find("Button");
     expect(buttons.map(textOf)).toEqual(["View details", "Transfer"]);
-    for (const b of buttons) {
+    const labels = buttons.map((b) => {
       const label = b.attrs.get("aria-label");
       expect(t.isJSXExpressionContainer(label) && t.isTemplateLiteral(label.expression)).toBe(true);
-      expect(code).toContain("${account.name}");
-    }
-    expect(code).toContain("aria-label={`View details for ${account.name}`}");
+      const tl = (label as t.JSXExpressionContainer).expression as t.TemplateLiteral;
+      expect(tl.expressions).toHaveLength(1);
+      expect(isMember(tl.expressions[0], "account", "name")).toBe(true);
+      return tl.quasis.map((q) => q.value.cooked).join("${account.name}");
+    });
+    expect(labels).toEqual(["View details for ${account.name}", "Transfer from ${account.name}"]);
 
     expect(code).toContain('new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })');
     expect(code).toContain('" (overdrawn)"');
