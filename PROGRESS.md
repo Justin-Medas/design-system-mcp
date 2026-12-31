@@ -59,7 +59,7 @@
 | FR-054 | Dashboard screen | F | merged | FR-048, FR-049 | agent | #99 | 2 |
 | FR-055 | Visual and accessibility tests, first baselines and screen validation | F | todo | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | | 0 |
 | FR-056 | stdio contract for all five tools | G | merged | FR-017, FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #92 | 2 |
-| FR-057 | Component and fixture examples validate clean | G | todo | FR-028, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
+| FR-057 | Component and fixture examples validate clean | G | merged | FR-028, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | #129 | 2 |
 | FR-058 | Deterministic eval suite | G | todo | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-059 | Pattern-wide ranking and validator performance | G | todo | FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-060 | LLM eval config, cases, prompts and scoring | G | merged | FR-001, FR-018 | agent | #109 | 2 |
@@ -230,9 +230,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-062 | #124 | haiku | 3 | 2 | no | routed |
 | FR-071 | #126 | haiku | 3 | 2 | no | routed |
 | FR-029 | #127 | haiku | 1 | 1 | no | routed |
+| FR-057 | #129 | haiku | 2 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-31 FR-057 (#129): `tests/data/examples.test.ts` gains the two AC-DATA-5 tests: every component example in `data/` and every fixture pattern `exampleCode` give zero `validate_code` issues.
+  All examples were already clean, so no curation or snapshot change was needed.
+  Round 1 made the fixture test loop over every loaded pattern, with the id list asserted, instead of a hardcoded list.
 
 - 2026-12-31 FR-029 (#127): `tests/data/type-parity.test.ts` (AC-GEN-2: the seven components typecheck against MUI's prop types through the FR-006 sandbox, with `| false` per the OQ-21 answer, and a made-up prop fails) and `tests/data/token-parity.test.ts` (AC-GEN-3: palette in both modes, spacing and shadows match `createTheme()`).
   The first build stopped on OQ-21; Justin answered it in #125 and this build used the amended AC-GEN-2.

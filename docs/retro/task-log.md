@@ -80,6 +80,7 @@ Columns:
 | FR-062 | #124 | haiku | opus | 2 | 0 | no | 15 | 250 | 553 | 52908055639 | not measured |
 | FR-071 | #126 | haiku | opus | 2 | 0 | no | 20 | 320 | 926 | 52908055639 | not measured |
 | FR-029 | #127 | haiku | opus | 1 | 0 | no | 8 | 180 | 154 | 52908055639 | not measured |
+| FR-057 | #129 | haiku | opus | 2 | 0 | no | 12 | 60 | 28 | 52952301928 | not measured |
 
 ## Rework notes
 
@@ -375,3 +376,6 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - evals/llm/run.ts:236-243: a validation or typecheck hard fail was written without its extracted code (specs/03 §3.7). `[spec-match]`
 - tests/unit/evals/run.test.ts:377-470: repeated FR-062's two `FR-062-2 Markdown report` tests, which are out of scope. `[scope]`
 - PR body: the Break checks table left out most AC-EVAL-2 and FR-062-1 statements (specs/02 §4). `[pr-body]`
+
+### FR-057 (#129): 1 finding in 1 REQUEST_CHANGES review(s)
+- tests/data/examples.test.ts:61: the fixture test checked a hardcoded list of three ids, so an added fixture pattern with a hardcoded color still passed (AC-DATA-5). `[tests-that-bite]`
