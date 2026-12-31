@@ -122,29 +122,48 @@ describe("routing-report", () => {
     expect(haiku.groups.haiku.verdict).toBe("adjust");
   });
 
-  it("AC-RT-3 adjusts on one needs-human row", () => {
+  it("AC-RT-3 keeps at exactly one needs-human row in three", () => {
     const r = buildReport(
       ledger([
-        ...rows(3, 6, [1]),
-        "| FR-9 | #9 | sonnet | 6 | 1 | yes | routed |",
+        ...rows(4, 6, [1]),
+        ...rows(2, 6, [1], "routed", "yes"),
+        ...rows(6, 2, [1]),
+        ...rows(3, 2, [1], "routed", "yes"),
       ]),
     );
     expect(r.groups.sonnet).toEqual({
-      tasks: 4,
+      tasks: 6,
       avgRounds: 1,
-      needsHuman: 1,
-      verdict: "adjust",
+      needsHuman: 2,
+      verdict: "keep",
     });
-    const h = buildReport(
+    expect(r.groups.haiku).toEqual({
+      tasks: 9,
+      avgRounds: 1,
+      needsHuman: 3,
+      verdict: "keep",
+    });
+  });
+
+  it("AC-RT-3 adjusts just over one needs-human row in three", () => {
+    const r = buildReport(
       ledger([
-        ...rows(7, 2, [1]),
-        "| FR-9 | #9 | haiku | 2 | 1 | yes | routed |",
+        ...rows(3, 6, [1]),
+        ...rows(2, 6, [1], "routed", "yes"),
+        ...rows(5, 2, [1]),
+        ...rows(3, 2, [1], "routed", "yes"),
       ]),
     );
-    expect(h.groups.haiku).toEqual({
+    expect(r.groups.sonnet).toEqual({
+      tasks: 5,
+      avgRounds: 1,
+      needsHuman: 2,
+      verdict: "adjust",
+    });
+    expect(r.groups.haiku).toEqual({
       tasks: 8,
       avgRounds: 1,
-      needsHuman: 1,
+      needsHuman: 3,
       verdict: "adjust",
     });
   });
