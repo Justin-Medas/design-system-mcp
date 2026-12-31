@@ -18,6 +18,9 @@ const GROUPS = {
   haiku: { label: "Score 1 to 4 (Haiku)", minimum: 8, limitTenths: 24 },
 };
 
+// At most one task in this many may have needed Justin (specs/11 §11.4, OQ-22).
+const NEEDS_HUMAN_ONE_IN = 3;
+
 function fail(lineNumber, message) {
   throw new Error(`PROGRESS.md line ${lineNumber}: ${message}`);
 }
@@ -106,7 +109,7 @@ function verdict(group, summary) {
     return "insufficient-data";
   }
   return summary.totalRounds * 10 <= group.limitTenths * summary.tasks &&
-    summary.needsHuman === 0
+    summary.needsHuman * NEEDS_HUMAN_ONE_IN <= summary.tasks
     ? "keep"
     : "adjust";
 }

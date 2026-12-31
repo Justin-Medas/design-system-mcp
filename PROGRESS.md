@@ -59,9 +59,9 @@
 | FR-054 | Dashboard screen | F | merged | FR-048, FR-049 | agent | #99 | 2 |
 | FR-055 | Visual and accessibility tests, first baselines and screen validation | F | todo | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | | 0 |
 | FR-056 | stdio contract for all five tools | G | merged | FR-017, FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #92 | 2 |
-| FR-057 | Component and fixture examples validate clean | G | todo | FR-028, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
-| FR-058 | Deterministic eval suite | G | todo | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
-| FR-059 | Pattern-wide ranking and validator performance | G | todo | FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
+| FR-057 | Component and fixture examples validate clean | G | merged | FR-028, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | #129 | 2 |
+| FR-058 | Deterministic eval suite | G | merged | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | #130 | 2 |
+| FR-059 | Pattern-wide ranking and validator performance | G | merged | FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | #131 | 1 |
 | FR-060 | LLM eval config, cases, prompts and scoring | G | merged | FR-001, FR-018 | agent | #109 | 2 |
 | FR-061 | LLM eval build loop | G | merged | FR-006, FR-018 | agent | #89 | 2 |
 | FR-062 | LLM eval judge and report | G | merged | FR-060, FR-061 | agent | #124 | 2 |
@@ -93,7 +93,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
-- **OQ-17** (raised by the orchestrator at the first routing checkpoint, 2026-12-14): `npm run routing:report` over 24 `routed` rows gives `adjust` for both groups (specs/11 §11.4). Score 5 to 10 (Sonnet): 6 tasks, average 1.83 rounds (baseline 2.50), 2 needs-human (FR-065, FR-022). Score 1 to 4 (Haiku): 18 tasks, average 2.00 rounds (baseline 1.82), 4 needs-human (FR-042, FR-045, FR-024, FR-052). Average rounds meet both thresholds (2.0 and 2.4), so each verdict comes only from the "no needs-human" condition. Options: (a) keep the routing as is and loosen the needs-human condition (for example, allow some needs-human tasks per group) in a `spec-change` PR; (b) move the score cut-off or move more tasks to Sonnet; (c) no change. The orchestrator does not change routing itself.
+None.
 
 ## Answered Questions
 
@@ -129,6 +129,10 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
   **Answer (planner, 2026-12-31):** (b), the builder's split, under specs/12 ADR-34 (a delivery-only question: no criterion, spec, gate, cost or user-visible behavior changes). FR-062 (judge and report) keeps the judge, `evals/llm/report.ts` (result types, cost estimate, Markdown report), the AC-EVAL-2 judge cases and FR-062-2, and continues `task/FR-062-llm-eval-judge-and-runner` (eca0125), taking `run.ts`, its tests and the `eval:llm` script off that branch. New FR-071 (runner and CLI) takes `evals/llm/run.ts`, the `eval:llm` script, the AC-EVAL-2 result file shape case and FR-062-1 word for word (ID kept, so the test names on the branch still match), on a new branch from `integration` that may reuse eca0125. FR-071 depends on FR-062, and FR-063 now depends on FR-071 instead of FR-062. Chosen over (a) and (c) because both parts fit near ~300 lines of source and the cut follows the module line the builder already drew (pure helpers vs the CLI that touches files and process).
 - **OQ-21** (raised by the builder on FR-029, 2026-12-31): AC-GEN-2 (specs/02, copied into FR-029) asserts `Exclude<NonNullable<CProps['p']>, <values union>>` is `never`, but specs/08 §4.4 leaves a `false` member out of `values`. `NonNullable` does not remove `false`, so Dialog `maxWidth` (`'xs'|'sm'|'md'|'lg'|'xl'|false`) leaves `false` and tsc fails; the other six components pass. Decision: how should the AC-GEN-2 check treat a `false` member that §4.4 leaves out of `values`? Options: (1) amend AC-GEN-2 in a `spec-change` PR to `Exclude<NonNullable<CProps['p']>, <values union> | false>` is `never` (optionally also asserting `false` extends `CProps['p']` when the snapshot `type` contains `false`); (2) change specs/08 §4.4 so the generator adds `false` to `values`, which contradicts §4.4's example and changes the snapshot output. Recommendation (builder and planner): option 1. Nothing is committed or pushed for FR-029. Needed before FR-029.
   **Answer (Justin, 2026-12-31):** option 1, in a tighter form. AC-GEN-2 adds `| false` to the values union only for a prop whose snapshot `type` has a `false` member, so a `false` the snapshot does not record still fails. Checked on the seven components against MUI 9.6.0: only Dialog `maxWidth` needs it, the file typechecks with it, and leaving a value out of Dialog `maxWidth` or Button `size` still fails. specs/08 §4.4 and the snapshot do not change.
+- **OQ-17** (raised by the orchestrator at the first routing checkpoint, 2026-12-14): `npm run routing:report` over 24 `routed` rows gives `adjust` for both groups (specs/11 §11.4). Score 5 to 10 (Sonnet): 6 tasks, average 1.83 rounds (baseline 2.50), 2 needs-human (FR-065, FR-022). Score 1 to 4 (Haiku): 18 tasks, average 2.00 rounds (baseline 1.82), 4 needs-human (FR-042, FR-045, FR-024, FR-052). Average rounds meet both thresholds (2.0 and 2.4), so each verdict comes only from the "no needs-human" condition. Options: (a) keep the routing as is and loosen the needs-human condition (for example, allow some needs-human tasks per group) in a `spec-change` PR; (b) move the score cut-off or move more tasks to Sonnet; (c) no change. The orchestrator does not change routing itself.
+  **Answer (Justin, 2026-12-31):** (a), with OQ-22. A group keeps its routing when needs-human is on at most 1 task in 3 and its average rounds are within the limit (specs/11 §11.4, `scripts/routing-report.mjs`). The routing itself does not change.
+- **OQ-22** (raised by the orchestrator at the second routing checkpoint, 2026-12-31): `npm run routing:report` over 44 `routed` rows (43 with a round count) again gives `adjust` for both groups (specs/11 §11.4). Score 5 to 10 (Sonnet): 13 tasks, average 1.85 rounds (baseline 2.50), 4 needs-human (FR-065, FR-022, FR-069, FR-038). Score 1 to 4 (Haiku): 30 tasks, average 1.87 rounds (baseline 1.82), 4 needs-human (FR-042, FR-045, FR-024, FR-052). As at OQ-17, average rounds meet both thresholds, so each verdict comes only from the "no needs-human" condition; no Haiku task has needed a human since FR-052. The options are those of OQ-17: (a) loosen the needs-human condition in a `spec-change` PR; (b) move the score cut-off or more tasks to Sonnet; (c) no change. The orchestrator does not change routing itself.
+  **Answer (Justin, 2026-12-31):** (a). A group keeps its routing when needs-human is on at most 1 task in 3 and its average rounds are within the limit (specs/11 §11.4, `scripts/routing-report.mjs`). The routing itself does not change.
 
 ### From specs/12 §3 (Justin, 2026-12-12: keep every default)
 - **OQ-1** (specs/12 §3): The plan names the repo `design-system-mcp`; this folder is `ui-component-mcp`. Which name for the GitHub repo and the server? Default: `design-system-mcp`. (Planner note: the GitHub repository is already named `design-system-mcp`, and FR-001 and FR-016 use that name.)
@@ -230,9 +234,24 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-062 | #124 | haiku | 3 | 2 | no | routed |
 | FR-071 | #126 | haiku | 3 | 2 | no | routed |
 | FR-029 | #127 | haiku | 1 | 1 | no | routed |
+| FR-057 | #129 | haiku | 2 | 2 | no | routed |
+| FR-058 | #130 | haiku | 2 | 2 | no | routed |
+| FR-059 | #131 | haiku | 2 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-31 FR-059 (#131): `tests/data/patterns/ranking.test.ts` (AC-RP-7: D-01 to D-04 and D-09 with exact ids and scores; AC-RP-1 extended to every trigger in `data/`) and `tests/data/validate-performance.test.ts` (AC-VC-8).
+  The AC-VC-8 snippet is the five pattern examples in one pass (about 25 KB), since five whole examples cannot be cut to 20 KB.
+  Approved in round 1; the reviewer added source breaks for AC-RP-1 and AC-VC-8.
+
+- 2026-12-31 FR-058 (#130): `tests/evals/deterministic.test.ts` runs D-01 to D-15 of specs/03 §2 through an SDK Client on InMemoryTransport against `createServer` with the real `data/`.
+  D-06 works out the nearest light palette token from `data/tokens.json`; D-13 compares against `createTheme()`.
+  Round 1 replaced the Break checks table, whose breaks only edited assertions, with source and data breaks for every statement; the test file did not change.
+
+- 2026-12-31 FR-057 (#129): `tests/data/examples.test.ts` gains the two AC-DATA-5 tests: every component example in `data/` and every fixture pattern `exampleCode` give zero `validate_code` issues.
+  All examples were already clean, so no curation or snapshot change was needed.
+  Round 1 made the fixture test loop over every loaded pattern, with the id list asserted, instead of a hardcoded list.
 
 - 2026-12-31 FR-029 (#127): `tests/data/type-parity.test.ts` (AC-GEN-2: the seven components typecheck against MUI's prop types through the FR-006 sandbox, with `| false` per the OQ-21 answer, and a made-up prop fails) and `tests/data/token-parity.test.ts` (AC-GEN-3: palette in both modes, spacing and shadows match `createTheme()`).
   The first build stopped on OQ-21; Justin answered it in #125 and this build used the amended AC-GEN-2.
