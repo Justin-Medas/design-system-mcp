@@ -138,8 +138,11 @@ describe("transaction-history pattern", () => {
 
     const live = els.filter((e) => has(e, "aria-live", "polite"));
     expect(live).toHaveLength(1);
-    expect(JSON.stringify((live[0] as El).node.children)).toContain('"name":"length"');
-    expect(JSON.stringify((live[0] as El).node.children.filter((c) => t.isJSXExpressionContainer(c)).slice(0, 1))).toContain('"name":"filtered"');
+    // The count itself is a child: the plural ternary also reads filtered.length, so it must not satisfy this.
+    const counts = (live[0] as El).node.children.filter(
+      (c) => t.isJSXExpressionContainer(c) && t.isMemberExpression(c.expression) && t.isIdentifier(c.expression.object, { name: "filtered" }) && t.isIdentifier(c.expression.property, { name: "length" }),
+    );
+    expect(counts).toHaveLength(1);
     const chips = find("Chip");
     expect(chips).toHaveLength(1);
     const chip = chips[0] as El;
