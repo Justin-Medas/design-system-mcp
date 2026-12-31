@@ -80,6 +80,9 @@ Columns:
 | FR-062 | #124 | haiku | opus | 2 | 0 | no | 15 | 250 | 553 | 52908055639 | not measured |
 | FR-071 | #126 | haiku | opus | 2 | 0 | no | 20 | 320 | 926 | 52908055639 | not measured |
 | FR-029 | #127 | haiku | opus | 1 | 0 | no | 8 | 180 | 154 | 52908055639 | not measured |
+| FR-057 | #129 | haiku | opus | 2 | 0 | no | 12 | 60 | 28 | 52952301928 | not measured |
+| FR-058 | #130 | haiku | opus | 2 | 0 | no | 9 | 220 | 297 | 52952301928 | not measured |
+| FR-059 | #131 | haiku | opus | 1 | 2 | no | 18 | 120 | 214 | 52952301928 | not measured |
 
 ## Rework notes
 
@@ -375,3 +378,13 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - evals/llm/run.ts:236-243: a validation or typecheck hard fail was written without its extracted code (specs/03 §3.7). `[spec-match]`
 - tests/unit/evals/run.test.ts:377-470: repeated FR-062's two `FR-062-2 Markdown report` tests, which are out of scope. `[scope]`
 - PR body: the Break checks table left out most AC-EVAL-2 and FR-062-1 statements (specs/02 §4). `[pr-body]`
+
+### FR-057 (#129): 1 finding in 1 REQUEST_CHANGES review(s)
+- tests/data/examples.test.ts:61: the fixture test checked a hardcoded list of three ids, so an added fixture pattern with a hardcoded color still passed (AC-DATA-5). `[tests-that-bite]`
+
+### FR-058 (#130): 1 finding in 1 REQUEST_CHANGES review(s)
+- PR body, Break checks table: every break edited a test assertion rather than code or data, the D-11 row claimed a break that was never run, the D-15 break did not falsify its statement, and several statements had no break (specs/02 §4). `[tests-that-bite]`
+
+### FR-059 (#131): 0 findings, 2 failed CI runs
+- The `quality` job failed once on two 5000 ms timeouts in tests the PR did not touch (`tests/unit/evals/builder.test.ts` AC-EVAL-2 comment-only export default, `tests/unit/evals/run.test.ts` FR-062-1 record-baseline). An empty commit re-ran CI, which passed with no code change. `[ci-flake]`
+- The `node-24` job then failed once on the same FR-062-1 record-baseline timeout; another run passed with no code change. `[ci-flake]`
