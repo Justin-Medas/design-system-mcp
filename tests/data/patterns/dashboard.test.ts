@@ -124,6 +124,23 @@ describe("dashboard pattern", () => {
     expect(main).toHaveLength(1);
     expect(has(main[0] as El, "component", "main")).toBe(true);
 
+    const within = (outer: El, inner: El) => {
+      let found = false;
+      t.traverseFast(outer.node, (n) => {
+        if (n === inner.node) found = true;
+      });
+      return found;
+    };
+    expect(within(bar[0] as El, find("Toolbar")[0] as El)).toBe(true);
+    expect(within(find("Toolbar")[0] as El, title[0] as El)).toBe(true);
+    const allocation = find("Card").filter((c) => find("CardHeader").some((h) => within(c, h) && str(h.attrs.get("title")) === "Allocation"));
+    expect(allocation).toHaveLength(1);
+    expect(within(allocation[0] as El, bars[0] as El)).toBe(true);
+    for (const inner of [...find("CardHeader"), find("Table")[0] as El]) {
+      expect(within(main[0] as El, inner)).toBe(true);
+    }
+    expect(within(main[0] as El, bar[0] as El)).toBe(false);
+
     expect(code).toContain('new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })');
   });
 });
