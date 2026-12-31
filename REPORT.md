@@ -1,7 +1,7 @@
 # Report (2026-12-31)
 
 ## Merged
-60 of 67 tasks. Every task except FR-035 to FR-039 (provisional), FR-055 (blocked) and FR-063 (local run). This run merged three tasks, all test-only:
+64 of 71 tasks. Every task except FR-035 to FR-039 (provisional), FR-055 (blocked) and FR-063 (local run). This run merged three tasks, all test-only:
 - FR-057 (#129): approved in round 2.
 - FR-058 (#130): approved in round 2. The fix rewrote the PR body's Break checks table.
 - FR-059 (#131): approved in round 1. CI failed twice on timeouts in tests the PR did not touch (see Gates).
