@@ -2,7 +2,9 @@
   "id": "account-overview",
   "name": "Account overview",
   "summary": "Cards that show each account's name, masked number, current and available balance, with links to account details.",
-  "status": "draft",
+  "status": "approved",
+  "reviewedBy": "Justin",
+  "reviewedAt": "2026-12-31",
   "triggers": [
     "account overview",
     "account summary",

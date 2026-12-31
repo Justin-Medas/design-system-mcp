@@ -55,7 +55,9 @@ describe("account-overview pattern", () => {
     expect(pattern.id).toBe("account-overview");
     expect(pattern.name).toBe("Account overview");
     expect(pattern.summary).toBe("Cards that show each account's name, masked number, current and available balance, with links to account details.");
-    expect(pattern.status).toBe("draft");
+    expect(pattern.status).toBe("approved");
+    expect(pattern.reviewedBy).toBe("Justin");
+    expect(pattern.reviewedAt).toBe("2026-12-31");
     for (const trigger of TRIGGERS) expect(pattern.triggers).toContain(trigger);
     for (const keyword of KEYWORDS) expect(pattern.keywords).toContain(keyword);
   });

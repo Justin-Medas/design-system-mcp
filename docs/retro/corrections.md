@@ -59,6 +59,7 @@ Full text and answers: PROGRESS.md "Answered Questions".
 | 2026-12-13 | #12 | Builder moves from Sonnet to Haiku, and an optional GitHub App may push workflow files | Builder on Sonnet at low effort | specs/12 ADR-23, ADR-24, §2 row 19 |
 | 2026-12-13 | #38 | Loop runs hourly with up to 6 tasks a run | Every 4 hours, up to 3 | specs/12 ADR-26, §2 row 18 |
 | 2026-12-13 | #39 | FR-018 and FR-019 approved after merge as provisional | n/a | PROGRESS.md |
+| 2026-12-31 | (this PR) | FR-036, FR-038 and FR-039 patterns approved after merge as provisional (`status: "approved"`, `reviewedBy: "Justin"`) | n/a | PROGRESS.md, data/patterns/ |
 | 2026-12-13 | #45 | TypeScript 7.0.2 Dependabot bump reverted: it breaks `npm ci` | ADR-02 pins TypeScript 6.0.3 | specs/12 ADR-02 |
 | 2026-12-13 | (this PR) | Builder routed by a 1 to 10 task score (Haiku for 1 to 4, Sonnet for 5 to 10) | One builder model for every task | specs/12 ADR-27, specs/11 §11 |
 | 2026-12-13 | (this PR) | The ~300-line task size counts source only (tests, fixtures, lockfiles and generated files do not count), and a builder continues a task branch an earlier run pushed with no PR | ~300 changed lines including tests, and every builder starts a new branch from `integration` | specs/12 ADR-30, ADR-31, §2 row 21; CLAUDE.md rule 5; builder.md; planner.md |
