@@ -75,7 +75,7 @@ CodeQL runs through GitHub's default setup, not in `ci.yml`.
   - `timeout-minutes: 330` on the job (under GitHub's 6-hour limit), so a stuck run ends on its own.
   - Permissions: `contents: write`, `pull-requests: write`, `issues: write`, `actions: read`, and `id-token: write` (the Claude GitHub App's sign-in uses GitHub's OIDC token).
   - Claude sign-in from the secret in §8. The orchestrator runs with `--model claude-opus-5-5`; each sub-agent uses the model in its own prompt file.
-  - Claude runs in the action's default auto mode, where a safety review decides tool calls no rule covers, with narrow allow rules for the loop's routine `git` and `gh pr` commands. Actions are pinned to commit SHAs (§3).
+  - Claude runs in the action's default auto mode, where a safety review decides tool calls no rule covers, with narrow allow rules for the loop's routine `git`, `gh pr` and `gh issue` commands (issues: list, view, create, edit, comment and close only). Actions are pinned to commit SHAs (§3).
   - The Claude GitHub App cannot create or change files under `.github/workflows/`. When the loop's own GitHub App is set up (§8: variable `LOOP_APP_CLIENT_ID`, secret `LOOP_APP_PRIVATE_KEY`), a step mints a token from it with `actions/create-github-app-token` (pinned SHA), limited to this repository and to contents, pull requests, issues and workflows write plus actions, checks and statuses read. The action uses that token, a step sets `LOOP_CAN_PUSH_WORKFLOWS=true`, and the orchestrator runs tasks whose scope includes workflow files. A task may change only the workflow files its Scope lists, and never `claude.yml`; the reviewer and the orchestrator check this before merging (ADR-24). Without the variable the step is skipped, the action signs in through the Claude GitHub App, and the orchestrator skips those tasks; Justin runs them with `/run-next-task` locally, where his token can push workflow files.
   - It MUST push and open PRs with a GitHub App token (the loop's own app, or the Claude GitHub App when that is not set up), not `GITHUB_TOKEN`, because events created with `GITHUB_TOKEN` do not start other workflows and CI would never run on agent PRs. So both jobs check out with `persist-credentials: false` (ADR-29): `actions/checkout` v6 and later keep `GITHUB_TOKEN` in a file that git loads through `includeIf.gitdir:` entries, the action removes only credentials it finds through `include.path`, and git would push with the leftover token.
   - A last step copies the orchestrator's final summary, and nothing else, to the run's step summary, so each run's outcome shows on its page. Run pages are public, so tool output is never copied.
@@ -158,6 +158,7 @@ The release PR from `integration` to `main` is opened by the orchestrator after 
 | `spec-change` | PR changes `specs/`; only Justin merges | planner, orchestrator |
 | `provisional` | Merged pending Justin's content review | orchestrator |
 | `update-baselines` | Run the baseline workflow on this PR | orchestrator |
+| `open-question` | The one issue that lists the questions waiting for Justin (§10) | orchestrator |
 
 ## 8. Secrets
 
@@ -203,6 +204,7 @@ The Break checks table has one row for each statement of each criterion (`02` §
 - A task PR includes its own `PROGRESS.md` change (status `merged` or `provisional`, round count, Log entry). The orchestrator commits it to the PR branch just before merging.
 - Status that has no PR yet or that a PR cannot record (`in-progress`, `in-review`, `blocked`) is read from GitHub, not from the file: an open PR on `task/FR-XXX-*` without `needs-human` means `in-review`; with `needs-human` means `blocked`. The orchestrator command resolves status this way.
 - The Human Review Queue, Blocked and Open Questions sections are updated in the same task PRs, or in a small `chore/progress-<date>` PR when nothing else is merging.
+- Justin hears about Open Questions through one GitHub issue, labeled `open-question` and assigned to him (ADR-35). The orchestrator opens it, updates it when the set of open questions changes, comments when a question is new, and closes it when none is left (`run-next-task` step 8). `PROGRESS.md` stays the record: nothing written on the issue is an answer or an approval.
 - A builder question that is only about how the work is delivered is decided by the planner and lands through a `plan/FR-NNN-<name>` PR, which the reviewer checks and the orchestrator merges (ADR-34). It may change `specs/requirements/`, `PROGRESS.md` and `docs/retro/corrections.md`, and nothing else.
 - Justin approves or rejects a provisional task by commenting `/approve` or `/reject <reason>` on its merged PR. Only comments from his GitHub login (named in CLAUDE.md) count; the orchestrator turns them into a `chore/approve-FR-NNN` PR or a planner fix task.
 
