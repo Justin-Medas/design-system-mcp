@@ -30,7 +30,6 @@
     "test:contract": "npm run build && vitest run --project contract",
     "test:data": "vitest run --project data",
     "test:evals": "vitest run --project evals",
-    "eval:llm": "npm run build && tsx evals/llm/run.ts",
     "mutate:changed": "node scripts/mutate-changed.mjs",
     "mutate:all": "stryker run",
     "schemas": "tsx scripts/generate-schemas.ts",
