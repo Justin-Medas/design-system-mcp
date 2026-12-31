@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { loadData } from "../../../src/data/load.js";
 import { validate } from "../../../src/validate/index.js";
@@ -113,8 +113,8 @@ const snippetArb = fc
   .map(([base, edits]) => edits.reduce(applyEdit, base));
 
 describe("AC-VC-7 validate never throws and always returns a valid result", () => {
-  it("AC-VC-7 validate never throws and its output passes the result schema", () => {
-    fc.assert(
+  it("AC-VC-7 validate never throws and its output passes the result schema", async () => {
+    await fc.assert(
       fc.property(fc.oneof(fc.string({ maxLength: 200 }), snippetArb), (code) => {
         const result = validate(code, data);
         expect(ValidationResult.safeParse(result).success).toBe(true);

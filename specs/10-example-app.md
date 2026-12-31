@@ -111,7 +111,7 @@ Each screen file MUST pass `validate_code` with zero issues (AC-APP-5). That che
 
 ## 6. Baselines
 
-Screenshots differ between operating systems, so baselines are only generated and compared inside the official Playwright image `mcr.microsoft.com/playwright:v1.66.0-noble` (the tag MUST match the `@playwright/test` version). Locally, `npm run test:visual:docker` runs the same image. Plain local runs on macOS are expected to differ and are not a gate.
+Screenshots differ between operating systems, so baselines are only generated and compared inside the official Playwright image `mcr.microsoft.com/playwright:v1.66.1-noble` (the tag MUST match the `@playwright/test` version). Locally, `npm run test:visual:docker` runs the same image. Plain local runs on macOS are expected to differ and are not a gate.
 
 Baseline files change only through the baseline workflow:
 
