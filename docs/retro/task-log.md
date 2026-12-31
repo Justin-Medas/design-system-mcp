@@ -79,6 +79,7 @@ Columns:
 | FR-038 | #118 | sonnet | opus | 3 | 0 | yes | not measured | 300 | 213 | local | not measured |
 | FR-062 | #124 | haiku | opus | 2 | 0 | no | 15 | 250 | 553 | 52908055639 | not measured |
 | FR-071 | #126 | haiku | opus | 2 | 0 | no | 20 | 320 | 926 | 52908055639 | not measured |
+| FR-029 | #127 | haiku | opus | 1 | 0 | no | 8 | 180 | 154 | 52908055639 | not measured |
 
 ## Rework notes
 
