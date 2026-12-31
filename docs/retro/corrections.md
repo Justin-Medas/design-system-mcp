@@ -30,6 +30,8 @@ Full text and answers: PROGRESS.md "Answered Questions".
 | OQ-19 | builder (FR-060) | 2026-12-15 | specs/03 names the judge system prompt file but gives no text for it, and the rubric has anchors only for scores 5, 3 and 1. | D |
 | OQ-20 | builder (FR-062) | 2026-12-31 | The FR-062 source change is about 588 lines against the requirement's ~300 and the CLAUDE.md rule 5 limit. | E |
 | OQ-21 | builder (FR-029) | 2026-12-31 | AC-GEN-2's exhaustiveness check conflicts with specs/08 §4.4, which leaves a `false` member out of `values`. | D |
+| OQ-17 | orchestrator (routing checkpoint) | 2026-12-14 | routing:report gives `adjust` for both groups only because of the "no needs-human" condition. | E |
+| OQ-22 | orchestrator (routing checkpoint) | 2026-12-31 | The same result at the second checkpoint, with 44 rows. | E |
 | PQ-1 | planner | 2026-12-12 | Fixture JSON formatting vs the 300-line task size (specs/05 intro and §7; planner size rule). | D |
 | PQ-2 | planner | 2026-12-12 | The typecheck script of specs/11 §1 (... | C |
 | PQ-3 | planner | 2026-12-12 | No task depends on the CI task FR-018, so the orchestrator (run-next-task step 3.1, lowest ready ID) may build it only after other ready Track A tasks | E |

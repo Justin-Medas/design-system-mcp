@@ -250,10 +250,10 @@ Needs human is `yes` when the task's PR carried the `needs-human` label at any p
 
 | Group | Needs at least | `keep` when | Otherwise |
 |---|---|---|---|
-| Score 5 to 10, built by Sonnet | 4 tasks | average rounds at most 2.0 and no needs-human | `adjust` |
-| Score 1 to 4, built by Haiku | 8 tasks | average rounds at most 2.4 and no needs-human | `adjust` |
+| Score 5 to 10, built by Sonnet | 4 tasks | average rounds at most 2.0 and needs-human on at most 1 task in 3 | `adjust` |
+| Score 1 to 4, built by Haiku | 8 tasks | average rounds at most 2.4 and needs-human on at most 1 task in 3 | `adjust` |
 
-Below the minimum, the verdict is `insufficient-data`. The thresholds are set from the back-test baseline (scores 5 to 10 on Haiku averaged 2.50 rounds; scores 1 to 4 averaged 1.82). An `adjust` verdict makes the orchestrator add an Open Question to `PROGRESS.md` with the numbers. It never changes the routing itself: moving the score cut-off, a task between models or back to one model is a `spec-change` PR that cites the report.
+Below the minimum, the verdict is `insufficient-data`. The thresholds are set from the back-test baseline (scores 5 to 10 on Haiku averaged 2.50 rounds; scores 1 to 4 averaged 1.82). The needs-human limit was zero until 2026-12-31. Justin loosened it (OQ-17, OQ-22) after two checkpoints said `adjust` for that reason alone, because most of those labels came from review rules since changed (`12` ADR-33) or from work the loop was not allowed to do, not from the builder model. An `adjust` verdict makes the orchestrator add an Open Question to `PROGRESS.md` with the numbers. It never changes the routing itself: moving the score cut-off, a task between models or back to one model is a `spec-change` PR that cites the report.
 
 Rounds and needs-human labels are the only quality measures here. They do not capture builder cost, which GitHub does not show. Justin can add that from Console usage when he reviews a checkpoint.
 
