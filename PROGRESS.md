@@ -38,7 +38,7 @@
 | FR-033 | Pattern scoring and ranking | D | merged | FR-004, FR-014, FR-018 | agent | #31 | 2 |
 | FR-034 | recommend_pattern tool | D | merged | FR-016, FR-033 | agent | #34 | 2 |
 | FR-035 | Pattern: login | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #114 | 2 |
-| FR-036 | Pattern: account overview | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
+| FR-036 | Pattern: account overview | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #115 | 2 |
 | FR-037 | Pattern: trade entry | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-038 | Pattern: transaction history | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
 | FR-039 | Pattern: portfolio dashboard | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
@@ -81,6 +81,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Human Review Queue
 (Provisional tasks waiting on Justin. He comments /approve or /reject <reason> on the PR.)
 - FR-035 (#114): Pattern: login (`data/patterns/login.json`, status `draft`). Check the `exampleCode` and the a11y notes; the error Alert takes focus on every failed sign-in.
+- FR-036 (#115): Pattern: account overview (`data/patterns/account-overview.json`, status `draft`). Check the `exampleCode` and the a11y notes; the masked account number is named through `role="img"` plus `aria-label`.
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
@@ -214,9 +215,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-028 | #113 | sonnet | 5 | 1 | no | routed |
 | FR-035 | #114 | sonnet | 7 | 2 | no | routed |
 | FR-069 | #111 | sonnet | 5 | 1 | yes | routed |
+| FR-036 | #115 | sonnet | 7 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-31 FR-036 (#115): `data/patterns/account-overview.json` (draft) with the specs/09 §1 name, summary, triggers and keywords, the §2.2 components, layout and a11y notes, and an `exampleCode` that validates clean and typechecks.
+  Round 2 named the masked number with `role="img"` plus `aria-label` and made the FR-036-1 test check the h2, masked number, Grid/Card nesting and button labels through the AST.
+  Merged as provisional; waiting on Justin's /approve or /reject.
 
 - 2026-12-30 FR-069 (#111): `stryker.report.config.mjs` and the nightly `mutate:all` step now match specs/11 §1, §4 and §5; `stryker.config.mjs` and the 70% PR gate are unchanged.
   Built from a local session (the loop cannot push workflow files) and labeled `needs-human` so Justin could review it before merge; not an escalation after failed reviews.
