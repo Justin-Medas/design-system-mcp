@@ -26,7 +26,6 @@ describe("other workflows", () => {
     // Update baselines: label-triggered only, exact permissions, pinned image, commit subject, label removal.
     expect(baselines).toContain("on:\n  pull_request:\n    types: [labeled]");
     expect(baselines).toContain("if: github.event.label.name == 'update-baselines'");
-    expect(baselines).toContain("contents: write\n      pull-requests: write");
     expect(baselines).toContain("image: mcr.microsoft.com/playwright:v1.66.1-noble");
     expect(baselines).toContain('commit -m "chore(baselines): update $NAMES"');
     expect(baselines).toContain("gh pr edit \"$PR_NUMBER\" --remove-label update-baselines");
@@ -39,6 +38,22 @@ describe("other workflows", () => {
         expect(line).toMatch(/@[0-9a-f]{40} # v\S+$/);
       }
     }
+  });
+
+  it("FR-019-1 update-baselines runs bash in the container and gh only outside it", () => {
+    const [, jobs = ""] = baselines.split("\njobs:\n");
+    const [container = "", report = ""] = jobs.split("\n  report:\n");
+    // Steps in a container default to sh, which has no arrays, <<< or ${NAMES//,/ }.
+    expect(container).toContain("    defaults:\n      run:\n        shell: bash\n");
+    expect(container).toContain("    permissions:\n      contents: write\n    container:\n");
+    // The Playwright image has no gh, so nothing in its job may call it.
+    expect(container).not.toMatch(/\bgh (pr|api|run|issue)\b/);
+    expect(report).not.toContain("container:");
+    expect(report).toContain("    permissions:\n      pull-requests: write\n    env:\n");
+    expect(report).toContain("    needs: update-baselines\n    if: always() && github.event.label.name == 'update-baselines'\n");
+    expect(report).toContain("if: needs.update-baselines.outputs.pushed == 'true'");
+    expect(report).toContain('gh pr comment "$PR_NUMBER"');
+    expect(report).toContain('        if: always()\n        run: gh pr edit "$PR_NUMBER" --remove-label update-baselines');
   });
 
   it("FR-019-1 update-baselines runs the visual spec in example-app with an anchored grep on declared names", () => {
@@ -74,7 +89,7 @@ describe("other workflows", () => {
     expect(baselines).toContain('git push origin "HEAD:$HEAD_REF"');
     expect(baselines).not.toContain("HEAD:${{");
     // Outside env entries and the job's own ref, group and if keys, no github.event value is interpolated.
-    const allowed = /^\s*([A-Z_]+: \$\{\{ github\.event|ref: \$\{\{ github\.event|group: baselines-|if: github\.event\.label|if: \$\{\{ github\.event)/;
+    const allowed = /^\s*([A-Z_]+: \$\{\{ github\.event|ref: \$\{\{ github\.event|group: baselines-|if: (always\(\) && )?github\.event\.label|if: \$\{\{ github\.event)/;
     for (const line of baselines.split("\n").filter((l) => l.includes("github.event"))) {
       expect(line).toMatch(allowed);
     }
