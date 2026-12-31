@@ -47,6 +47,13 @@ function elements(): El[] {
 const str = (v: t.JSXAttribute["value"] | undefined) => (t.isStringLiteral(v) ? v.value : undefined);
 const has = (e: El, name: string, value: string) => str(e.attrs.get(name)) === value;
 
+const inside = (inner: El, outer: El) => (inner.node.start ?? 0) > (outer.node.start ?? 0) && (inner.node.end ?? 0) < (outer.node.end ?? 0);
+const isExprOf = (v: t.JSXAttribute["value"] | undefined, name: string) =>
+  t.isJSXExpressionContainer(v) && t.isIdentifier(v.expression) && v.expression.name === name;
+const isExprNum = (v: t.JSXAttribute["value"] | undefined, n: number) =>
+  t.isJSXExpressionContainer(v) && t.isNumericLiteral(v.expression) && v.expression.value === n;
+const deepText = (n: t.Node): string => (t.isJSXText(n) ? n.value.trim() : t.isJSXElement(n) ? n.children.map(deepText).join("") : "");
+
 const textOf = (e: El) => e.node.children.map((c) => (t.isJSXText(c) ? c.value.trim() : "")).join("");
 
 describe("transaction-history pattern", () => {
@@ -94,6 +101,7 @@ describe("transaction-history pattern", () => {
     expect(search).toBeDefined();
     const adorn = find("InputAdornment");
     expect(adorn).toHaveLength(1);
+    expect(inside(adorn[0] as El, search as El)).toBe(true);
     expect(has(adorn[0] as El, "position", "start")).toBe(true);
     expect(code).toContain("startAdornment: (");
 
@@ -105,11 +113,17 @@ describe("transaction-history pattern", () => {
     expect(has(table[0] as El, "aria-label", "Transactions")).toBe(true);
 
     const headCells = find("TableHead").flatMap((h) => els.filter((e) => e.name === "TableCell" && (e.node.start ?? 0) > (h.node.start ?? 0) && (e.node.end ?? 0) < (h.node.end ?? 0)));
-    expect(headCells.map((c) => textOf(c) || "Date")).toEqual(["Date", "Description", "Category", "Amount"]);
+    expect(headCells.map((c) => deepText(c.node))).toEqual(["Date", "Description", "Category", "Amount"]);
     expect(headCells.map((c) => str(c.attrs.get("align")))).toEqual([undefined, undefined, undefined, "right"]);
     const dateCell = headCells[0] as El;
-    expect(dateCell.attrs.has("sortDirection")).toBe(true);
-    expect(find("TableSortLabel")).toHaveLength(1);
+    expect(isExprOf(dateCell.attrs.get("sortDirection"), "direction")).toBe(true);
+    const sortLabels = find("TableSortLabel");
+    expect(sortLabels).toHaveLength(1);
+    const sortLabel = sortLabels[0] as El;
+    expect(inside(sortLabel, dateCell)).toBe(true);
+    expect(deepText(sortLabel.node)).toBe("Date");
+    expect(sortLabel.attrs.has("active")).toBe(true);
+    expect(isExprOf(sortLabel.attrs.get("direction"), "direction")).toBe(true);
     expect(code).toContain('useState<"asc" | "desc">("desc")');
 
     const pag = find("TablePagination");
@@ -119,11 +133,20 @@ describe("transaction-history pattern", () => {
 
     const empty = find("TableCell").filter((e) => textOf(e) === "No transactions match your filters.");
     expect(empty).toHaveLength(1);
-    expect(code).toContain("colSpan={4}");
+    expect(isExprNum((empty[0] as El).attrs.get("colSpan"), 4)).toBe(true);
+    expect(headCells).toHaveLength(4);
 
     const live = els.filter((e) => has(e, "aria-live", "polite"));
     expect(live).toHaveLength(1);
-    expect(find("Chip")).toHaveLength(1);
+    expect(JSON.stringify((live[0] as El).node.children)).toContain('"name":"length"');
+    expect(JSON.stringify((live[0] as El).node.children.filter((c) => t.isJSXExpressionContainer(c)).slice(0, 1))).toContain('"name":"filtered"');
+    const chips = find("Chip");
+    expect(chips).toHaveLength(1);
+    const chip = chips[0] as El;
+    const bodyCells = find("TableBody").flatMap((b) => find("TableCell").filter((c) => inside(c, b)));
+    expect(bodyCells.some((c) => inside(chip, c))).toBe(true);
+    const chipLabel = chip.attrs.get("label");
+    expect(t.isJSXExpressionContainer(chipLabel) && t.isMemberExpression(chipLabel.expression) && t.isIdentifier(chipLabel.expression.object, { name: "t" }) && t.isIdentifier(chipLabel.expression.property, { name: "category" })).toBe(true);
     expect(code).toContain('new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })');
     expect(code).toContain('amount < 0 ? "-" : "+"');
   });
