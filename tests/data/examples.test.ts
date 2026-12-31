@@ -58,12 +58,11 @@ it("AC-DATA-5 every component example in data/ has zero validate_code issues", (
 
 it("AC-DATA-5 every fixture pattern exampleCode has zero validate_code issues", () => {
   const data = loadData("tests/fixtures/data");
-  const ids = ["fixture-sign-in", "fixture-order-form", "fixture-data-table"];
+  expect(data.patterns.map((p) => p.id)).toEqual(["fixture-data-table", "fixture-order-form", "fixture-sign-in"]);
   const failures: Record<string, unknown[]> = {};
-  for (const id of ids) {
-    const pattern = PatternSchema.parse(JSON.parse(readFileSync(`tests/fixtures/data/patterns/${id}.json`, "utf8")));
+  for (const pattern of data.patterns) {
     const result = validate(pattern.exampleCode, data);
-    if (result.issues.length > 0) failures[id] = result.issues;
+    if (result.issues.length > 0) failures[pattern.id] = result.issues;
   }
-  expect(Object.keys(failures)).toEqual([]);
+  expect(failures).toEqual({});
 });
