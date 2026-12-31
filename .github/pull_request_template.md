@@ -5,6 +5,10 @@ FR-XXX: <title> (specs/requirements/FR-XXX-<name>.md)
 | AC | Test file | Test name |
 |----|-----------|-----------|
 
+## Break checks
+| AC | Statement | Break made | Test failed? |
+|----|-----------|------------|--------------|
+
 ## Checked locally
 - [ ] npm run lint && npm run typecheck
 - [ ] npm test

@@ -135,7 +135,7 @@ flowchart TD
     CI -- "fail: fix and retry<br/>(3rd failure: needs-human)" --> B
     CI -- pass --> R{"Reviewer<br/>fresh context"}
     R -- "REQUEST_CHANGES<br/>(fix round)" --> B
-    R -- "NEEDS_HUMAN or 2nd rejection<br/>(3rd if round 1 missed it)" --> H["needs-human<br/>Justin takes over"]
+    R -- "NEEDS_HUMAN or 4th rejection" --> H["needs-human<br/>Justin takes over"]
     R -- APPROVE --> M["Squash merge into integration"]
     M --> O
     M -. "release PR, Justin approves" .-> Main["main"]
@@ -155,10 +155,11 @@ flowchart TD
 - One task is one requirement file and one PR of about 300 changed lines of source or fewer. Tests and generated files do not count.
 - Every test that covers an acceptance criterion starts its name with the criterion's ID (`AC-VC-1 ...`), so each criterion can be traced to its test.
 - No agent ever weakens a gate: no lowered thresholds, skipped tests, excluded files or disabled rules. If a gate blocks an agent, it stops and reports.
-- If a requirement is ambiguous, the agent stops and asks instead of guessing. The question goes into PROGRESS.md, Justin answers it, and the answer reaches the specs through a `spec-change` PR.
-- Two failed reviews or three CI failures in a row get the `needs-human` label, and Justin takes over. A second review that only finds what the first one missed gets one more fix round instead.
+- If a requirement is ambiguous, the agent stops and asks instead of guessing. The planner decides questions that are only about delivery, such as splitting a task. Every other question goes into PROGRESS.md, Justin answers it, and the answer reaches the specs through a `spec-change` PR.
+- A task is done when every statement in its criteria has a test that was seen to fail when the statement was broken, every gate is green and the reviewer approves.
+- A failed review gets another fix round, and Opus makes the fixes from the second one on. Four failed reviews or three CI failures in a row get the `needs-human` label, and Justin takes over.
 
-**Where a human stays in the loop:** spec changes (only Justin merges `spec-change` PRs), the five financial patterns (merged as provisional until Justin comments `/approve` or `/reject`), the LLM eval baseline, visual baseline changes, `needs-human` PRs, and releases from `integration` to `main`.
+**Where a human stays in the loop:** spec changes (only Justin merges `spec-change` PRs; the planner may split or reorder tasks without changing their criteria), the five financial patterns (merged as provisional until Justin comments `/approve` or `/reject`), the LLM eval baseline, visual baseline changes, `needs-human` PRs, and releases from `integration` to `main`.
 
 ## Quality gates
 
