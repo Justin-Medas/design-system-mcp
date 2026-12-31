@@ -60,7 +60,7 @@
 | FR-055 | Visual and accessibility tests, first baselines and screen validation | F | todo | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | | 0 |
 | FR-056 | stdio contract for all five tools | G | merged | FR-017, FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #92 | 2 |
 | FR-057 | Component and fixture examples validate clean | G | merged | FR-028, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | #129 | 2 |
-| FR-058 | Deterministic eval suite | G | todo | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
+| FR-058 | Deterministic eval suite | G | merged | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | #130 | 2 |
 | FR-059 | Pattern-wide ranking and validator performance | G | todo | FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-060 | LLM eval config, cases, prompts and scoring | G | merged | FR-001, FR-018 | agent | #109 | 2 |
 | FR-061 | LLM eval build loop | G | merged | FR-006, FR-018 | agent | #89 | 2 |
@@ -231,9 +231,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-071 | #126 | haiku | 3 | 2 | no | routed |
 | FR-029 | #127 | haiku | 1 | 1 | no | routed |
 | FR-057 | #129 | haiku | 2 | 2 | no | routed |
+| FR-058 | #130 | haiku | 2 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-31 FR-058 (#130): `tests/evals/deterministic.test.ts` runs D-01 to D-15 of specs/03 §2 through an SDK Client on InMemoryTransport against `createServer` with the real `data/`.
+  D-06 works out the nearest light palette token from `data/tokens.json`; D-13 compares against `createTheme()`.
+  Round 1 replaced the Break checks table, whose breaks only edited assertions, with source and data breaks for every statement; the test file did not change.
 
 - 2026-12-31 FR-057 (#129): `tests/data/examples.test.ts` gains the two AC-DATA-5 tests: every component example in `data/` and every fixture pattern `exampleCode` give zero `validate_code` issues.
   All examples were already clean, so no curation or snapshot change was needed.

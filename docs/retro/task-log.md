@@ -81,6 +81,7 @@ Columns:
 | FR-071 | #126 | haiku | opus | 2 | 0 | no | 20 | 320 | 926 | 52908055639 | not measured |
 | FR-029 | #127 | haiku | opus | 1 | 0 | no | 8 | 180 | 154 | 52908055639 | not measured |
 | FR-057 | #129 | haiku | opus | 2 | 0 | no | 12 | 60 | 28 | 52952301928 | not measured |
+| FR-058 | #130 | haiku | opus | 2 | 0 | no | 9 | 220 | 297 | 52952301928 | not measured |
 
 ## Rework notes
 
@@ -379,3 +380,6 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 
 ### FR-057 (#129): 1 finding in 1 REQUEST_CHANGES review(s)
 - tests/data/examples.test.ts:61: the fixture test checked a hardcoded list of three ids, so an added fixture pattern with a hardcoded color still passed (AC-DATA-5). `[tests-that-bite]`
+
+### FR-058 (#130): 1 finding in 1 REQUEST_CHANGES review(s)
+- PR body, Break checks table: every break edited a test assertion rather than code or data, the D-11 row claimed a break that was never run, the D-15 break did not falsify its statement, and several statements had no break (specs/02 §4). `[tests-that-bite]`
