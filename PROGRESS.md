@@ -65,7 +65,7 @@
 | FR-060 | LLM eval config, cases, prompts and scoring | G | merged | FR-001, FR-018 | agent | #109 | 2 |
 | FR-061 | LLM eval build loop | G | merged | FR-006, FR-018 | agent | #89 | 2 |
 | FR-062 | LLM eval judge and report | G | merged | FR-060, FR-061 | agent | #124 | 2 |
-| FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-071 | human | | 0 |
+| FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-071, FR-073 | human | | 0 |
 | FR-064 | README and client setup docs | H | merged | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #93 | 2 |
 | FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
 | FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
@@ -74,6 +74,7 @@
 | FR-069 | Fix: nightly mutation report | A | merged | FR-002, FR-019 | human | #111 | 1 |
 | FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
 | FR-071 | LLM eval runner and CLI | G | merged | FR-062 | agent | #126 | 2 |
+| FR-073 | Fix: trade entry rejects a symbol with no quote | D | todo | FR-037 | human | | 0 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
@@ -93,7 +94,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
-None.
+- **OQ-23** (raised by the planner on FR-073, 2026-12-31): Justin's rejection of FR-037 names the `$0.00` estimated total as part of the problem, but specs/09 §2.3 only asks for "an estimated total line" and says nothing of what it shows while the form is invalid. Today the pattern shows `Estimated total: $0.00` for any invalid form. Options: (a) keep that (default; FR-073 then only blocks the review step); (b) show the line only when the form is valid; (c) show a placeholder such as an em dash while the form is invalid. (b) and (c) change what a user of the pattern sees, so they need a criterion in FR-073 or a later fix task. FR-073 does not wait on this answer.
 
 ## Answered Questions
 
