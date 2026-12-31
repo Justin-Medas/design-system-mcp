@@ -89,9 +89,13 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
+- FR-029: waits on OQ-21 (AC-GEN-2's exhaustiveness check conflicts with specs/08 §4.4 for `false` members). Holds up no task.
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
+
+- **OQ-21** (raised by the builder on FR-029, 2026-12-31): AC-GEN-2 (specs/02, copied into FR-029) asserts `Exclude<NonNullable<CProps['p']>, <values union>>` is `never`, but specs/08 §4.4 leaves a `false` member out of `values`. `NonNullable` does not remove `false`, so Dialog `maxWidth` (`'xs'|'sm'|'md'|'lg'|'xl'|false`) leaves `false` and tsc fails; the other six components pass. Decision: how should the AC-GEN-2 check treat a `false` member that §4.4 leaves out of `values`? Options: (1) amend AC-GEN-2 in a `spec-change` PR to `Exclude<NonNullable<CProps['p']>, <values union> | false>` is `never` (optionally also asserting `false` extends `CProps['p']` when the snapshot `type` contains `false`); (2) change specs/08 §4.4 so the generator adds `false` to `values`, which contradicts §4.4's example and changes the snapshot output. Recommendation (builder and planner): option 1. Nothing is committed or pushed for FR-029. Needed before FR-029.
+  Triage: Justin
 
 - **OQ-17** (raised by the orchestrator at the first routing checkpoint, 2026-12-14): `npm run routing:report` over 24 `routed` rows gives `adjust` for both groups (specs/11 §11.4). Score 5 to 10 (Sonnet): 6 tasks, average 1.83 rounds (baseline 2.50), 2 needs-human (FR-065, FR-022). Score 1 to 4 (Haiku): 18 tasks, average 2.00 rounds (baseline 1.82), 4 needs-human (FR-042, FR-045, FR-024, FR-052). Average rounds meet both thresholds (2.0 and 2.4), so each verdict comes only from the "no needs-human" condition. Options: (a) keep the routing as is and loosen the needs-human condition (for example, allow some needs-human tasks per group) in a `spec-change` PR; (b) move the score cut-off or move more tasks to Sonnet; (c) no change. The orchestrator does not change routing itself.
 
