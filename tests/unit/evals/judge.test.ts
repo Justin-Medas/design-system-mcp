@@ -1,6 +1,8 @@
 import type Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { describe, expect, it } from "vitest";
 import {
+  JudgeResult as JudgeResultSchema,
   judgeCase,
   judgeMessage,
   judgeScores,
@@ -81,6 +83,10 @@ describe("AC-EVAL-2 judge message order and parsed result", () => {
       output_config: { effort: "high" },
       system: "SYSTEM TEXT",
     });
+    expect((request?.output_config as { format: unknown }).format).toMatchObject({
+      type: "json_schema",
+      schema: zodOutputFormat(JudgeResultSchema).schema,
+    });
     const messages = request?.messages as Array<{ role: string; content: string }>;
     expect(messages).toHaveLength(1);
     const text = messages[0]?.content ?? "";
@@ -88,7 +94,7 @@ describe("AC-EVAL-2 judge message order and parsed result", () => {
       "Request: Build a trade entry form.",
       "Requirements:\n- Symbol field\n- a review step",
       "Rubric:\nRUBRIC TEXT",
-      "Recommended pattern: Trade entry",
+      "Recommended pattern: Trade entry\nLayout notes:\n- Two columns\nAccessibility notes:\n- Label each input",
       "Validator warnings:\n- 3:5 hardcoded-color: Hard-coded color #fff.",
       "Code:\n```tsx\nexport default function Screen()",
     ].map((part) => text.indexOf(part));
