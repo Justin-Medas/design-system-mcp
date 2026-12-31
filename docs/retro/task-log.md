@@ -73,6 +73,7 @@ Columns:
 | FR-028 | #113 | sonnet | opus | 1 | 0 | no | 3 | 200 | 15428 | 52855429639 | not measured |
 | FR-035 | #114 | sonnet | opus | 2 | 0 | no | 8 | 280 | 171 | 52855429639 | not measured |
 | FR-069 | #111 | sonnet | opus | 1 | 0 | yes | 18 | 70 | 49 | local | not measured |
+| FR-036 | #115 | sonnet | opus | 2 | 0 | no | 196 | 280 | 205 | 52888523785 | not measured |
 
 ## Rework notes
 
@@ -333,3 +334,10 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 
 ### FR-035 (#114): 1 finding in 1 REQUEST_CHANGES review(s)
 - data/patterns/login.json:49: the `exampleCode` focused the error Alert only on the first failed sign-in, because the effect depended on a `failed` boolean that stayed `true`; specs/09 §2.1 says to move focus to the Alert when sign-in fails. `[spec-match]`
+
+### FR-036 (#115): 5 findings in 1 REQUEST_CHANGES review(s)
+- data/patterns/account-overview.json:45: the masked-number `Typography` (a `<p>`) carried `aria-label`, which the paragraph role prohibits, so the masked number had no accessible name (specs/09 §2.2, FR-036-1). `[spec-match]`
+- tests/data/patterns/account-overview.test.ts:100-102: the masked-number checks were `toContain` checks on the whole source, so the label could sit on another element or one that cannot be named. `[tests-that-bite]`
+- tests/data/patterns/account-overview.test.ts:95-98: the test did not check that `account.name` is inside the `component="h2"` element. `[tests-that-bite]`
+- tests/data/patterns/account-overview.test.ts:112-117: the button loop checked the whole source for `${account.name}`, not each button's `aria-label`. `[tests-that-bite]`
+- tests/data/patterns/account-overview.test.ts:104-106: the test did not check that the Card sits inside a Grid item inside the `Grid container`. `[tests-that-bite]`
