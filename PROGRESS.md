@@ -74,6 +74,7 @@
 | FR-069 | Fix: nightly mutation report | A | merged | FR-002, FR-019 | human | #111 | 1 |
 | FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
 | FR-071 | LLM eval runner and CLI | G | merged | FR-062 | agent | #126 | 2 |
+| FR-072 | Fix: login success Alert stays next to field errors | D | todo | FR-035 | human | | 0 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
