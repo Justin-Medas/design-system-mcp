@@ -159,13 +159,17 @@ A requirement is done only when every criterion it cites has a test whose name s
 
 1. The builder prompt states up front that Stryker will mutate the changed code and weak tests fail the PR.
 2. A requirement that changes a screen on purpose names the screenshots it changes; its PR declares them in `Visual-Changes` and they are regenerated only by the baseline workflow (`10` §6).
-3. Two review rounds at most, then `needs-human`. When every finding of round 2 is one that round 1 missed, on code the fix commits did not change (marked `(missed)`), the task gets one more fix round and a third, last review (`12` ADR-32).
+3. Four review rounds at most, then `needs-human`. A `REQUEST_CHANGES` in rounds 1 to 3 gets a fix round, whatever its markers; the fixes after rounds 2 and 3 are made by Opus (`12` ADR-33). `NEEDS_HUMAN` escalates in any round.
 4. Agents merge to `integration` only; `main` needs Justin's approval.
 5. A task's PR changes only what its requirement needs, plus its `PROGRESS.md` entry (`11` §10).
 
 ## 4. Definition of done (per task)
 
-- Every AC the requirement cites has a test named with the AC ID that would fail if the behavior broke.
+- Every AC the requirement cites has a test named with the AC ID that would fail if the behavior broke. That is settled by **break checks**, not by opinion:
+  - A criterion is a list of **statements**: each value, element, attribute, relation ("inside", "on", "of") and condition its text names, read together with the spec sentence it cites. Where the spec sentence says more than the criterion, the spec sentence counts.
+  - A **break** changes the code or data so that one statement is false. Each statement has at least one break that makes its test fail.
+  - The builder makes each break, sees the test fail, undoes it, and lists it in the PR's Break checks table.
+  - A test gap blocks the PR only when the reviewer names the statement and a break of it that they ran and the test passed. Anything else about tests is a note, and notes never block.
 - All gates in §2 are green on the PR.
 - The PR template is filled in, including the AC-to-test table.
 - The reviewer agent returned APPROVE.

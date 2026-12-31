@@ -41,7 +41,7 @@
 | FR-036 | Pattern: account overview | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #115 | 2 |
 | FR-037 | Pattern: trade entry | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #117 | 2 |
 | FR-038 | Pattern: transaction history | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
-| FR-039 | Pattern: portfolio dashboard | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
+| FR-039 | Pattern: portfolio dashboard | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #119 | 2 |
 | FR-040 | Validator pipeline and bindings | E | merged | FR-013, FR-014, FR-018 | agent | #66 | 2 |
 | FR-041 | validate_code tool and unknown-component rule | E | merged | FR-004, FR-016, FR-040 | agent | #67 | 2 |
 | FR-042 | unknown-prop and invalid-variant rules | E | merged | FR-004, FR-040 | agent | #68 | 3 |
@@ -83,12 +83,16 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 - FR-035 (#114): Pattern: login (`data/patterns/login.json`, status `draft`). Check the `exampleCode` and the a11y notes; the error Alert takes focus on every failed sign-in.
 - FR-036 (#115): Pattern: account overview (`data/patterns/account-overview.json`, status `draft`). Check the `exampleCode` and the a11y notes; the masked account number is named through `role="img"` plus `aria-label`.
 - FR-037 (#117): Pattern: trade entry (`data/patterns/trade-entry.json`, status `draft`). Check the `exampleCode` and the a11y notes; validation messages show on touched (blurred) fields, and the success Alert takes focus.
+- FR-039 (#119): Pattern: portfolio dashboard (`data/patterns/dashboard.json`, status `draft`). Check the `exampleCode` and the a11y notes; the CardHeader titles use the default Typography because the validator rejects `titleTypographyProps`, and the h1 is the AppBar title.
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
+- FR-062: waits on OQ-20 (the source change is about 588 lines against the ~300 limit). Holds up FR-063.
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
+
+- **OQ-20** (raised by the builder on FR-062, 2026-12-31): the FR-062 source change is about 588 lines (`evals/llm/judge.ts` 129, `evals/llm/run.ts` 458, `package.json` 1) against the requirement's ~300 and the CLAUDE.md rule 5 limit; tests (542 lines) are not counted. Options: (a) allow a larger source diff for FR-062; (b) split it, for example FR-062a `judge.ts` plus the result-file and report helpers, and FR-062b the `run.ts` CLI and `main` (the builder recommends this); (c) accept that `run.ts` grows. The work so far (lint, typecheck and `npm test` pass) is pushed to `task/FR-062-llm-eval-judge-and-runner` (commit eca0125) with no PR. Needed before FR-062, which holds up FR-063.
 
 - **OQ-17** (raised by the orchestrator at the first routing checkpoint, 2026-12-14): `npm run routing:report` over 24 `routed` rows gives `adjust` for both groups (specs/11 §11.4). Score 5 to 10 (Sonnet): 6 tasks, average 1.83 rounds (baseline 2.50), 2 needs-human (FR-065, FR-022). Score 1 to 4 (Haiku): 18 tasks, average 2.00 rounds (baseline 1.82), 4 needs-human (FR-042, FR-045, FR-024, FR-052). Average rounds meet both thresholds (2.0 and 2.4), so each verdict comes only from the "no needs-human" condition. Options: (a) keep the routing as is and loosen the needs-human condition (for example, allow some needs-human tasks per group) in a `spec-change` PR; (b) move the score cut-off or move more tasks to Sonnet; (c) no change. The orchestrator does not change routing itself.
 
@@ -218,9 +222,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-069 | #111 | sonnet | 5 | 1 | yes | routed |
 | FR-036 | #115 | sonnet | 7 | 2 | no | routed |
 | FR-037 | #117 | sonnet | 7 | 2 | no | routed |
+| FR-039 | #119 | sonnet | 7 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-31 FR-039 (#119): `data/patterns/dashboard.json` (draft) with the specs/09 §1 name, summary, triggers and keywords, the §2.5 components, and an `exampleCode` with an AppBar, summary cards, a holdings table and an allocation card that validates clean and typechecks.
+  Round 2 made the FR-039-1 test check nesting through the AST (AppBar > Toolbar > h1, Allocation Card > LinearProgress, everything else inside `Container component="main"`) and rewrote the PR body from the template.
+  Merged as provisional; waiting on Justin's /approve or /reject.
 
 - 2026-12-31 FR-037 (#117): `data/patterns/trade-entry.json` (draft) with the specs/09 §1 name, summary, triggers and keywords, the §2.3 components, and an `exampleCode` with a 2-step Stepper, Buy/Sell toggle, Market/Limit/Stop and a review step that validates clean and typechecks.
   Round 2 gated each field's `error`/`helperText` on a per-field touched state so emptied fields show their message, and tied the price checks to the price TextField.

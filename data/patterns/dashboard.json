@@ -1,0 +1,56 @@
+{
+  "id": "dashboard",
+  "name": "Portfolio dashboard",
+  "summary": "A dashboard with portfolio value, day change and gain summary cards, a holdings table and an allocation breakdown.",
+  "status": "draft",
+  "triggers": [
+    "dashboard",
+    "portfolio dashboard",
+    "portfolio overview",
+    "portfolio summary",
+    "holdings",
+    "performance summary",
+    "investment summary",
+    "investments"
+  ],
+  "keywords": [
+    "portfolio",
+    "holding",
+    "performance",
+    "allocation",
+    "gain",
+    "value"
+  ],
+  "components": [
+    "AppBar",
+    "Card",
+    "CardContent",
+    "CardHeader",
+    "Chip",
+    "Container",
+    "Grid",
+    "LinearProgress",
+    "Stack",
+    "Table",
+    "TableBody",
+    "TableCell",
+    "TableContainer",
+    "TableHead",
+    "TableRow",
+    "Toolbar",
+    "Typography"
+  ],
+  "layoutNotes": [
+    "Put an AppBar with a Toolbar and the page title (Typography component=\"h1\") at the top; no chart library.",
+    "Place three summary Cards (Total value, Day change, Total gain) in a Grid container, each Grid item size xs 12 and md 4.",
+    "Show the holdings in a Table inside a TableContainer with header cells Symbol, Name, Shares, Price, Value and Day change; right-align the numeric columns.",
+    "Add an allocation Card with one labeled LinearProgress (variant determinate) per asset class and its percentage in text."
+  ],
+  "a11yNotes": [
+    "Give each summary value a visible text label (the CardHeader title).",
+    "Show gains and losses with a sign and an arrow icon as well as color, and set aria-hidden on the icon.",
+    "Give each LinearProgress an accessible name (aria-label) and an aria-valuetext such as \"Stocks 62%\".",
+    "Place the main content inside a main landmark with Container component=\"main\"."
+  ],
+  "exampleCode": "import { useMemo } from \"react\";\nimport {\n  AppBar,\n  Card,\n  CardContent,\n  CardHeader,\n  Chip,\n  Container,\n  Grid,\n  LinearProgress,\n  Stack,\n  Table,\n  TableBody,\n  TableCell,\n  TableContainer,\n  TableHead,\n  TableRow,\n  Toolbar,\n  Typography,\n} from \"@mui/material\";\nimport ArrowDownwardIcon from \"@mui/icons-material/ArrowDownward\";\nimport ArrowUpwardIcon from \"@mui/icons-material/ArrowUpward\";\n\ninterface Holding {\n  symbol: string;\n  name: string;\n  shares: number;\n  price: number;\n  dayChange: number;\n  costBasis: number;\n}\n\ninterface Allocation {\n  assetClass: string;\n  percent: number;\n}\n\n// Mock portfolio data.\nconst HOLDINGS: Holding[] = [\n  { symbol: \"AAPL\", name: \"Apple Inc.\", shares: 50, price: 190.5, dayChange: 62.5, costBasis: 8200 },\n  { symbol: \"MSFT\", name: \"Microsoft Corp.\", shares: 30, price: 410.25, dayChange: -45.9, costBasis: 11000 },\n  { symbol: \"VTI\", name: \"Vanguard Total Market ETF\", shares: 80, price: 255.1, dayChange: 120, costBasis: 18500 },\n  { symbol: \"BND\", name: \"Vanguard Total Bond ETF\", shares: 100, price: 72.4, dayChange: -8, costBasis: 7500 },\n];\n\nconst ALLOCATIONS: Allocation[] = [\n  { assetClass: \"Stocks\", percent: 62 },\n  { assetClass: \"Bonds\", percent: 25 },\n  { assetClass: \"Cash\", percent: 13 },\n];\n\nconst currency = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\" });\n\n// Shows the sign and an arrow icon so gains and losses never rely on color alone.\nfunction Change({ amount }: { amount: number }) {\n  const up = amount >= 0;\n  const text = `${up ? \"+\" : \"-\"}${currency.format(Math.abs(amount))}`;\n  return (\n    <Chip\n      size=\"small\"\n      color={up ? \"success\" : \"error\"}\n      icon={up ? <ArrowUpwardIcon aria-hidden=\"true\" /> : <ArrowDownwardIcon aria-hidden=\"true\" />}\n      label={text}\n    />\n  );\n}\n\nexport default function DashboardPattern() {\n  const { value, dayChange, gain } = useMemo(() => {\n    const total = HOLDINGS.reduce((sum, h) => sum + h.shares * h.price, 0);\n    const cost = HOLDINGS.reduce((sum, h) => sum + h.costBasis, 0);\n    return { value: total, dayChange: HOLDINGS.reduce((sum, h) => sum + h.dayChange, 0), gain: total - cost };\n  }, []);\n\n  return (\n    <>\n      <AppBar position=\"static\">\n        <Toolbar>\n          <Typography variant=\"h6\" component=\"h1\">\n            Portfolio dashboard\n          </Typography>\n        </Toolbar>\n      </AppBar>\n      <Container component=\"main\" maxWidth=\"lg\" sx={{ py: 4 }}>\n        <Stack spacing={3}>\n          <Grid container spacing={2}>\n            <Grid size={{ xs: 12, md: 4 }}>\n              <Card variant=\"outlined\">\n                <CardHeader title=\"Total value\" />\n                <CardContent>\n                  <Typography variant=\"h5\" component=\"p\">\n                    {currency.format(value)}\n                  </Typography>\n                </CardContent>\n              </Card>\n            </Grid>\n            <Grid size={{ xs: 12, md: 4 }}>\n              <Card variant=\"outlined\">\n                <CardHeader title=\"Day change\" />\n                <CardContent>\n                  <Change amount={dayChange} />\n                </CardContent>\n              </Card>\n            </Grid>\n            <Grid size={{ xs: 12, md: 4 }}>\n              <Card variant=\"outlined\">\n                <CardHeader title=\"Total gain\" />\n                <CardContent>\n                  <Change amount={gain} />\n                </CardContent>\n              </Card>\n            </Grid>\n          </Grid>\n          <Card variant=\"outlined\">\n            <CardHeader title=\"Holdings\" />\n            <TableContainer>\n              <Table aria-label=\"Holdings\">\n                <TableHead>\n                  <TableRow>\n                    <TableCell>Symbol</TableCell>\n                    <TableCell>Name</TableCell>\n                    <TableCell align=\"right\">Shares</TableCell>\n                    <TableCell align=\"right\">Price</TableCell>\n                    <TableCell align=\"right\">Value</TableCell>\n                    <TableCell align=\"right\">Day change</TableCell>\n                  </TableRow>\n                </TableHead>\n                <TableBody>\n                  {HOLDINGS.map((h) => (\n                    <TableRow key={h.symbol}>\n                      <TableCell component=\"th\" scope=\"row\">\n                        {h.symbol}\n                      </TableCell>\n                      <TableCell>{h.name}</TableCell>\n                      <TableCell align=\"right\">{h.shares}</TableCell>\n                      <TableCell align=\"right\">{currency.format(h.price)}</TableCell>\n                      <TableCell align=\"right\">{currency.format(h.shares * h.price)}</TableCell>\n                      <TableCell align=\"right\">\n                        <Change amount={h.dayChange} />\n                      </TableCell>\n                    </TableRow>\n                  ))}\n                </TableBody>\n              </Table>\n            </TableContainer>\n          </Card>\n          <Card variant=\"outlined\">\n            <CardHeader title=\"Allocation\" />\n            <CardContent>\n              <Stack spacing={2}>\n                {ALLOCATIONS.map((a) => (\n                  <Stack key={a.assetClass} spacing={0.5}>\n                    <Typography variant=\"body2\">\n                      {a.assetClass} {a.percent}%\n                    </Typography>\n                    <LinearProgress\n                      variant=\"determinate\"\n                      value={a.percent}\n                      aria-label={`${a.assetClass} allocation`}\n                      aria-valuetext={`${a.assetClass} ${a.percent}%`}\n                    />\n                  </Stack>\n                ))}\n              </Stack>\n            </CardContent>\n          </Card>\n        </Stack>\n      </Container>\n    </>\n  );\n}\n"
+}
