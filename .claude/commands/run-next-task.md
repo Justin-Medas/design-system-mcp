@@ -45,9 +45,13 @@ Until `integration` has `.github/workflows/ci.yml`, there is no CI: wherever the
 Escalate only from the steps that send you here: a fourth failed review, NEEDS_HUMAN, three CI failures in a row, or a merge you may not do. A fix that is already written out is never a reason. Add the label `needs-human` and assign the PR to Justin. Comment with the reason: the reviewer's NEEDS_HUMAN text with both positions, or the last review's open fixes, or the CI failure, plus the tasks this one holds up, and the line `Routing: score <n>, builder <model>` (step 2.5 reads it if Justin merges the PR). Do not change PROGRESS.md; the label marks the task `blocked`. Never wait on a blocked or provisional task.
 
 ## 7. Next, or report
-If you were asked to run more than one task, go back to step 2. When no task is ready:
+If you were asked to run up to N tasks, the run ends only when one of these is true:
+- you have started N tasks (a task counts once its builder has started or its open PR is resumed, whatever the outcome; plan, progress and report PRs do not count);
+- step 2, done again now on a fresh `git fetch`, finds no ready task and none to resume.
+
+A task that was blocked, escalated or merged does not end the run: go back to step 2 and pick the next one. Do not return a summary while neither is true. When no task is ready:
 1. Write REPORT.md: tasks merged, provisional (waiting on Justin), blocked (with the reason, the PR link, and the tasks each one holds up), and waiting for a local run; open questions; the output of `npm run routing:report` (before FR-065 merges, the same table worked out by hand from the ledger) when the Routing Ledger has 10 more `routed` rows than at the last checkpoint (specs/11 §11.4), and for an `adjust` verdict an Open Question in PROGRESS.md with the numbers; the records gaps from `npm run retro:check` once it exists (specs/11 §12.6); anything a gate keeps flagging. Commit it through a `chore/report-<YYYY-MM-DD>` PR and merge it after CI. Scheduled runs come every few hours, so if REPORT.md on `integration` already lists the same merged, provisional and blocked tasks and the same open questions, skip this and only return the summary.
 2. If every task is `merged` or `provisional`, and no PR from `integration` into `main` is open, open one titled "Release: integration into main", with REPORT.md's summary as its body, and assign it to Justin.
 
 ## Summary
-Return 5 lines or fewer: the task you ran and its outcome (merged, provisional or blocked, with the PR link), what is ready next, tasks waiting for a local run, and anything that needs Justin.
+Return 5 lines or fewer: the task you ran and its outcome (merged, provisional or blocked, with the PR link), what is ready next, tasks waiting for a local run, and anything that needs Justin. Start the first line with why the run ended: `Ended: <started> of <N> tasks started` or `Ended: no task ready`.
