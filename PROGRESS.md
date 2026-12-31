@@ -71,7 +71,7 @@
 | FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
 | FR-067 | Fix: explicit type arguments for generic props types | B | merged | FR-021, FR-022 | agent | #96 | 2 |
 | FR-068 | Fix: palette paths may differ between modes | B | merged | FR-014, FR-023, FR-070 | agent | #112 | 1 |
-| FR-069 | Fix: nightly mutation report | A | todo | FR-002, FR-019 | human | | 0 |
+| FR-069 | Fix: nightly mutation report | A | merged | FR-002, FR-019 | human | #111 | 1 |
 | FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
@@ -213,9 +213,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-068 | #112 | haiku | 3 | 1 | no | routed |
 | FR-028 | #113 | sonnet | 5 | 1 | no | routed |
 | FR-035 | #114 | sonnet | 7 | 2 | no | routed |
+| FR-069 | #111 | sonnet | 5 | 1 | yes | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-30 FR-069 (#111): `stryker.report.config.mjs` and the nightly `mutate:all` step now match specs/11 §1, §4 and §5; `stryker.config.mjs` and the 70% PR gate are unchanged.
+  Built from a local session (the loop cannot push workflow files) and labeled `needs-human` so Justin could review it before merge; not an escalation after failed reviews.
+  Approved in round 1 and merged by Justin; recorded by the orchestrator on 2026-12-31.
 
 - 2026-12-30 FR-035 (#114): `data/patterns/login.json` (draft) with the name, summary, triggers, keywords, 11 components, layout and a11y notes, and a `LoginPattern` `exampleCode` that validates clean and typechecks.
   Round 2 replaced the `failed` flag with a failed-attempt counter so the error Alert takes focus on every failed sign-in (specs/09 §2.1).
