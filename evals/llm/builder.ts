@@ -58,7 +58,7 @@ export type HardFailReason =
 
 export type Outcome =
   | { status: "pass"; code: string }
-  | { status: "hard-fail"; reason: HardFailReason }
+  | { status: "hard-fail"; reason: HardFailReason; code?: string }
   | { status: "inconclusive" };
 
 type Conversation =
@@ -184,7 +184,7 @@ async function checkCode(
     result.isError === true ||
     issues.some((issue) => issue.severity === "error")
   ) {
-    return { status: "hard-fail", reason: "validation" };
+    return { status: "hard-fail", reason: "validation", code };
   }
   const sandboxFile = path.join(
     root,
@@ -200,7 +200,7 @@ async function checkCode(
     "check.ts": DEFAULT_EXPORT_CHECK,
   });
   if (Object.values(diagnostics).flat().length > 0)
-    return { status: "hard-fail", reason: "typecheck" };
+    return { status: "hard-fail", reason: "typecheck", code };
   return { status: "pass", code };
 }
 
