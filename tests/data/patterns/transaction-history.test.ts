@@ -62,7 +62,9 @@ describe("transaction-history pattern", () => {
     expect(pattern.id).toBe("transaction-history");
     expect(pattern.name).toBe("Transaction history");
     expect(pattern.summary).toBe("A filterable table of past transactions with date range, search, amounts and pagination.");
-    expect(pattern.status).toBe("draft");
+    expect(pattern.status).toBe("approved");
+    expect(pattern.reviewedBy).toBe("Justin");
+    expect(pattern.reviewedAt).toBe("2026-12-31");
     for (const trigger of TRIGGERS) expect(pattern.triggers).toContain(trigger);
     for (const keyword of KEYWORDS) expect(pattern.keywords).toContain(keyword);
   });
