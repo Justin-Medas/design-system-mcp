@@ -87,9 +87,12 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
+- FR-062: waits on OQ-20 (the source change is about 588 lines against the ~300 limit). Holds up FR-063.
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
+
+- **OQ-20** (raised by the builder on FR-062, 2026-12-31): the FR-062 source change is about 588 lines (`evals/llm/judge.ts` 129, `evals/llm/run.ts` 458, `package.json` 1) against the requirement's ~300 and the CLAUDE.md rule 5 limit; tests (542 lines) are not counted. Options: (a) allow a larger source diff for FR-062; (b) split it, for example FR-062a `judge.ts` plus the result-file and report helpers, and FR-062b the `run.ts` CLI and `main` (the builder recommends this); (c) accept that `run.ts` grows. The work so far (lint, typecheck and `npm test` pass) is pushed to `task/FR-062-llm-eval-judge-and-runner` (commit eca0125) with no PR. Needed before FR-062, which holds up FR-063.
 
 - **OQ-17** (raised by the orchestrator at the first routing checkpoint, 2026-12-14): `npm run routing:report` over 24 `routed` rows gives `adjust` for both groups (specs/11 §11.4). Score 5 to 10 (Sonnet): 6 tasks, average 1.83 rounds (baseline 2.50), 2 needs-human (FR-065, FR-022). Score 1 to 4 (Haiku): 18 tasks, average 2.00 rounds (baseline 1.82), 4 needs-human (FR-042, FR-045, FR-024, FR-052). Average rounds meet both thresholds (2.0 and 2.4), so each verdict comes only from the "no needs-human" condition. Options: (a) keep the routing as is and loosen the needs-human condition (for example, allow some needs-human tasks per group) in a `spec-change` PR; (b) move the score cut-off or move more tasks to Sonnet; (c) no change. The orchestrator does not change routing itself.
 
