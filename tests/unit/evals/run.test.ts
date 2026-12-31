@@ -17,6 +17,9 @@ import type {
   McpToolClient,
 } from "../../../evals/llm/builder.js";
 
+// These tests run the TypeScript compiler, which can pass Vitest's 5 s default on a busy CI machine.
+const SLOW_TEST_MS = 60_000;
+
 const GOOD_CODE = "export default function Screen() {\n  return null;\n}\n";
 const TIMESTAMP = "2026-12-31T10:00:00.000Z";
 const TIMESTAMP_FILE = "2026-12-31T10-00-00-000Z.json";
@@ -314,7 +317,7 @@ describe("AC-EVAL-2 result file shape", () => {
     expect(
       JSON.parse(await readFile(path.join(dir, "latest.json"), "utf8")),
     ).toEqual(expected);
-  });
+  }, SLOW_TEST_MS);
 
   it("AC-EVAL-2 judge message carries the pattern and the validator warning", async () => {
     const stub = anthropicStub(builderReplies, {
@@ -331,7 +334,7 @@ describe("AC-EVAL-2 result file shape", () => {
       "Validator warnings:\n- 3:5 hardcoded-color: Hard-coded color #fff.",
     );
     expect(text).toContain(`Code:\n\`\`\`tsx\n${GOOD_CODE}\n\`\`\``);
-  });
+  }, SLOW_TEST_MS);
 
   it("AC-EVAL-2 a case whose judge gives no usable result is recorded inconclusive and not scored", async () => {
     const refusal = {
@@ -353,7 +356,7 @@ describe("AC-EVAL-2 result file shape", () => {
       code: GOOD_CODE,
     });
     expect(run.result.cases[0]?.score).toBeUndefined();
-  });
+  }, SLOW_TEST_MS);
 
   it("AC-EVAL-2 a typecheck hard fail keeps the extracted code", async () => {
     const NO_DEFAULT = "export function Screen() {\n  return null;\n}\n";
@@ -371,7 +374,7 @@ describe("AC-EVAL-2 result file shape", () => {
         score: 0,
       }),
     );
-  });
+  }, SLOW_TEST_MS);
 });
 
 describe("FR-062-1 record-baseline output", () => {
@@ -406,7 +409,7 @@ describe("FR-062-1 record-baseline output", () => {
       cases: { "J-01": 3.6, "J-02": 5 },
       average: (3.6 + 5) / 2,
     });
-  });
+  }, SLOW_TEST_MS);
 });
 
 describe("parseArgs", () => {

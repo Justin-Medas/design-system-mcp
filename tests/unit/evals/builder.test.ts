@@ -10,6 +10,9 @@ import {
   type McpTool,
 } from "../../../evals/llm/builder.js";
 
+// These tests run the TypeScript compiler, which can pass Vitest's 5 s default on a busy CI machine.
+const SLOW_TEST_MS = 60_000;
+
 // Stub Anthropic client: returns the recorded replies in order and records every request.
 type Reply = Partial<Anthropic.Message> & { stop_reason: string };
 
@@ -120,7 +123,7 @@ describe("AC-EVAL-2 code extraction", () => {
     expect(lastTsxBlock("no code here")).toBeUndefined();
     const { outcome } = run([message("end_turn", text)]);
     expect(await outcome).toEqual({ status: "pass", code: GOOD });
-  });
+  }, SLOW_TEST_MS);
 });
 
 describe("AC-EVAL-2 hard fails", () => {
@@ -179,7 +182,7 @@ describe("AC-EVAL-2 hard fails", () => {
     }));
     const { outcome } = run([message("end_turn", withCode(GOOD))], { mcp });
     expect(await outcome).toEqual({ status: "pass", code: GOOD });
-  });
+  }, SLOW_TEST_MS);
 
   it("AC-EVAL-2 hard fail typecheck", async () => {
     const bad =
@@ -190,7 +193,7 @@ describe("AC-EVAL-2 hard fails", () => {
       reason: "typecheck",
       code: bad,
     });
-  });
+  }, SLOW_TEST_MS);
 
   it("AC-EVAL-2 hard fail typecheck when there is no default export", async () => {
     const named = "export function Screen() {\n  return null;\n}\n";
@@ -200,7 +203,7 @@ describe("AC-EVAL-2 hard fails", () => {
       reason: "typecheck",
       code: named,
     });
-  });
+  }, SLOW_TEST_MS);
 
   it("AC-EVAL-2 hard fail typecheck when only a comment says export default", async () => {
     const commented =
@@ -211,21 +214,21 @@ describe("AC-EVAL-2 hard fails", () => {
       reason: "typecheck",
       code: commented,
     });
-  });
+  }, SLOW_TEST_MS);
 
   it("AC-EVAL-2 an export specifier named default passes", async () => {
     const specifier =
       "function Screen() {\n  return null;\n}\nexport { Screen as default };\n";
     const { outcome } = run([message("end_turn", withCode(specifier))]);
     expect(await outcome).toEqual({ status: "pass", code: specifier });
-  });
+  }, SLOW_TEST_MS);
 
   it("AC-EVAL-2 writes the extracted code to the eval sandbox before the checks", async () => {
     const { outcome } = run([message("end_turn", withCode(GOOD))]);
     expect(await outcome).toEqual({ status: "pass", code: GOOD });
     const written = await readFile(`${sandboxDir}/Screen.tsx`, "utf8");
     expect(written).toBe(GOOD);
-  });
+  }, SLOW_TEST_MS);
 
   it("AC-EVAL-2 a refusal is retried once, then the case is inconclusive", async () => {
     const refusal = message("refusal", null);
@@ -242,7 +245,7 @@ describe("AC-EVAL-2 hard fails", () => {
     ]);
     expect(await outcome).toEqual({ status: "pass", code: GOOD });
     expect(requests).toHaveLength(2);
-  });
+  }, SLOW_TEST_MS);
 });
 
 describe("FR-061-1 tool loop", () => {

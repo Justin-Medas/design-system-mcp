@@ -2,7 +2,9 @@
   "id": "dashboard",
   "name": "Portfolio dashboard",
   "summary": "A dashboard with portfolio value, day change and gain summary cards, a holdings table and an allocation breakdown.",
-  "status": "draft",
+  "status": "approved",
+  "reviewedBy": "Justin",
+  "reviewedAt": "2026-12-31",
   "triggers": [
     "dashboard",
     "portfolio dashboard",

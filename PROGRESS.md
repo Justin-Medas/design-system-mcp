@@ -38,10 +38,10 @@
 | FR-033 | Pattern scoring and ranking | D | merged | FR-004, FR-014, FR-018 | agent | #31 | 2 |
 | FR-034 | recommend_pattern tool | D | merged | FR-016, FR-033 | agent | #34 | 2 |
 | FR-035 | Pattern: login | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #114 | 2 |
-| FR-036 | Pattern: account overview | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #115 | 2 |
+| FR-036 | Pattern: account overview | D | merged | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #115 | 2 |
 | FR-037 | Pattern: trade entry | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #117 | 2 |
-| FR-038 | Pattern: transaction history | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #118 | 3 |
-| FR-039 | Pattern: portfolio dashboard | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #119 | 2 |
+| FR-038 | Pattern: transaction history | D | merged | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #118 | 3 |
+| FR-039 | Pattern: portfolio dashboard | D | merged | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #119 | 2 |
 | FR-040 | Validator pipeline and bindings | E | merged | FR-013, FR-014, FR-018 | agent | #66 | 2 |
 | FR-041 | validate_code tool and unknown-component rule | E | merged | FR-004, FR-016, FR-040 | agent | #67 | 2 |
 | FR-042 | unknown-prop and invalid-variant rules | E | merged | FR-004, FR-040 | agent | #68 | 3 |
@@ -82,10 +82,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Human Review Queue
 (Provisional tasks waiting on Justin. He comments /approve or /reject <reason> on the PR.)
 - FR-035 (#114): Pattern: login (`data/patterns/login.json`, status `draft`). Check the `exampleCode` and the a11y notes; the error Alert takes focus on every failed sign-in.
-- FR-036 (#115): Pattern: account overview (`data/patterns/account-overview.json`, status `draft`). Check the `exampleCode` and the a11y notes; the masked account number is named through `role="img"` plus `aria-label`.
 - FR-037 (#117): Pattern: trade entry (`data/patterns/trade-entry.json`, status `draft`). Check the `exampleCode` and the a11y notes; validation messages show on touched (blurred) fields, and the success Alert takes focus.
-- FR-038 (#118): Pattern: transaction history (`data/patterns/transaction-history.json`, status `draft`). Check the `exampleCode` and the a11y notes; the result count sits in an `aria-live="polite"` line above the table.
-- FR-039 (#119): Pattern: portfolio dashboard (`data/patterns/dashboard.json`, status `draft`). Check the `exampleCode` and the a11y notes; the CardHeader titles use the default Typography because the validator rejects `titleTypographyProps`, and the h1 is the AppBar title.
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
