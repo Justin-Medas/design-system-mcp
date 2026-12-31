@@ -78,6 +78,7 @@ Columns:
 | FR-039 | #119 | sonnet | opus | 2 | 0 | no | 12 | 300 | 202 | 52888523785 | not measured |
 | FR-038 | #118 | sonnet | opus | 3 | 0 | yes | not measured | 300 | 213 | local | not measured |
 | FR-062 | #124 | haiku | opus | 2 | 0 | no | 15 | 250 | 553 | 52908055639 | not measured |
+| FR-071 | #126 | haiku | opus | 2 | 0 | no | 20 | 320 | 926 | 52908055639 | not measured |
 
 ## Rework notes
 
@@ -365,3 +366,11 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 ### FR-062 (#124): 2 findings in 1 REQUEST_CHANGES review(s)
 - tests/unit/evals/judge.test.ts:88-97: the message-order test did not check the pattern's `layoutNotes` and `a11yNotes`, so deleting them from the judge message still passed (specs/03 §3.5). `[tests-that-bite]`
 - tests/unit/evals/judge.test.ts:81: the request assertion did not check `output_config.format`, so dropping `zodOutputFormat(JudgeResult)` still passed (specs/03 §3.5). `[tests-that-bite]`
+
+### FR-071 (#126): 6 findings in 1 REQUEST_CHANGES review(s)
+- tests/unit/evals/run.test.ts:361: the FR-062-1 record-baseline test ran one case, so the case score and the average were equal and breaking either still passed. `[tests-that-bite]`
+- evals/llm/run.ts:457-458: an inconclusive run with no flags exited 2 without the specs/03 §5 message `inconclusive: no usable model answer after a retry`. `[spec-match]`
+- evals/llm/run.ts:255-256: an inconclusive case was written without its extracted code (specs/03 §3.7). `[spec-match]`
+- evals/llm/run.ts:236-243: a validation or typecheck hard fail was written without its extracted code (specs/03 §3.7). `[spec-match]`
+- tests/unit/evals/run.test.ts:377-470: repeated FR-062's two `FR-062-2 Markdown report` tests, which are out of scope. `[scope]`
+- PR body: the Break checks table left out most AC-EVAL-2 and FR-062-1 statements (specs/02 §4). `[pr-body]`

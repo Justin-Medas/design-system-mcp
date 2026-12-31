@@ -73,7 +73,7 @@
 | FR-068 | Fix: palette paths may differ between modes | B | merged | FR-014, FR-023, FR-070 | agent | #112 | 1 |
 | FR-069 | Fix: nightly mutation report | A | merged | FR-002, FR-019 | human | #111 | 1 |
 | FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
-| FR-071 | LLM eval runner and CLI | G | todo | FR-062 | agent | | 0 |
+| FR-071 | LLM eval runner and CLI | G | merged | FR-062 | agent | #126 | 2 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
@@ -228,9 +228,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-039 | #119 | sonnet | 7 | 2 | no | routed |
 | FR-038 | #118 | sonnet | 7 | 3 | yes | routed |
 | FR-062 | #124 | haiku | 3 | 2 | no | routed |
+| FR-071 | #126 | haiku | 3 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-31 FR-071 (#126): `evals/llm/run.ts` (runner, result files, `--compare`, `--record-baseline`, exit codes 0/1/2) and the `eval:llm` script, built on FR-062's judge and report helpers.
+  Round 1 made the baseline test tell case scores from the average, kept the extracted code on inconclusive and hard-fail cases (specs/03 §3.7), printed the inconclusive message and dropped duplicated FR-062-2 tests.
+  No paid eval was run; FR-063 records the first live baseline.
 
 - 2026-12-31 FR-062 (#124): `evals/llm/judge.ts` (structured judge call, specs/03 §3.5 message order, one retry then `inconclusive`) and the pure `evals/llm/report.ts` (result types, token totals, estimated cost, Markdown report).
   Continued the eca0125 branch per OQ-20: `run.ts`, its test and the `eval:llm` script came off the branch for FR-071.
