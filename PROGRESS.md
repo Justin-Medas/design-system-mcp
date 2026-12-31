@@ -40,7 +40,7 @@
 | FR-035 | Pattern: login | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #114 | 2 |
 | FR-036 | Pattern: account overview | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #115 | 2 |
 | FR-037 | Pattern: trade entry | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #117 | 2 |
-| FR-038 | Pattern: transaction history | D | todo | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | | 0 |
+| FR-038 | Pattern: transaction history | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #118 | 3 |
 | FR-039 | Pattern: portfolio dashboard | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #119 | 2 |
 | FR-040 | Validator pipeline and bindings | E | merged | FR-013, FR-014, FR-018 | agent | #66 | 2 |
 | FR-041 | validate_code tool and unknown-component rule | E | merged | FR-004, FR-016, FR-040 | agent | #67 | 2 |
@@ -83,6 +83,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 - FR-035 (#114): Pattern: login (`data/patterns/login.json`, status `draft`). Check the `exampleCode` and the a11y notes; the error Alert takes focus on every failed sign-in.
 - FR-036 (#115): Pattern: account overview (`data/patterns/account-overview.json`, status `draft`). Check the `exampleCode` and the a11y notes; the masked account number is named through `role="img"` plus `aria-label`.
 - FR-037 (#117): Pattern: trade entry (`data/patterns/trade-entry.json`, status `draft`). Check the `exampleCode` and the a11y notes; validation messages show on touched (blurred) fields, and the success Alert takes focus.
+- FR-038 (#118): Pattern: transaction history (`data/patterns/transaction-history.json`, status `draft`). Check the `exampleCode` and the a11y notes; the result count sits in an `aria-live="polite"` line above the table.
 - FR-039 (#119): Pattern: portfolio dashboard (`data/patterns/dashboard.json`, status `draft`). Check the `exampleCode` and the a11y notes; the CardHeader titles use the default Typography because the validator rejects `titleTypographyProps`, and the h1 is the AppBar title.
 
 ## Blocked
@@ -223,9 +224,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-036 | #115 | sonnet | 7 | 2 | no | routed |
 | FR-037 | #117 | sonnet | 7 | 2 | no | routed |
 | FR-039 | #119 | sonnet | 7 | 2 | no | routed |
+| FR-038 | #118 | sonnet | 7 | 3 | yes | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-31 FR-038 (#118): `data/patterns/transaction-history.json` (draft) with the specs/09 §1 name, summary, triggers and keywords, the §2.4 components, and an `exampleCode` with search and date filters, a sortable table, pagination and an empty state that validates clean and typechecks.
+  Escalated after round 2 for one half-done test fix; Justin's local session made the FR-038-1 test require the visible `filtered.length` count, and round 3 approved.
+  Merged as provisional at Justin's request; waiting on his /approve or /reject.
 
 - 2026-12-31 FR-039 (#119): `data/patterns/dashboard.json` (draft) with the specs/09 §1 name, summary, triggers and keywords, the §2.5 components, and an `exampleCode` with an AppBar, summary cards, a holdings table and an allocation card that validates clean and typechecks.
   Round 2 made the FR-039-1 test check nesting through the AST (AppBar > Toolbar > h1, Allocation Card > LinearProgress, everything else inside `Container component="main"`) and rewrote the PR body from the template.
