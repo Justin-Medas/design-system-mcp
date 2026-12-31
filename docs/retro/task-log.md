@@ -76,6 +76,7 @@ Columns:
 | FR-036 | #115 | sonnet | opus | 2 | 0 | no | 196 | 280 | 205 | 52888523785 | not measured |
 | FR-037 | #117 | sonnet | opus | 2 | 0 | no | 12 | 300 | 216 | 52888523785 | not measured |
 | FR-039 | #119 | sonnet | opus | 2 | 0 | no | 12 | 300 | 202 | 52888523785 | not measured |
+| FR-038 | #118 | sonnet | opus | 3 | 0 | yes | not measured | 300 | 213 | local | not measured |
 
 ## Rework notes
 
@@ -351,3 +352,11 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 ### FR-039 (#119): 2 findings in 1 REQUEST_CHANGES review(s)
 - tests/data/patterns/dashboard.test.ts:92-126: the FR-039-1 test counted elements across the whole file but never checked nesting, so moving the h1 out of the AppBar/Toolbar, the LinearProgress out of the Allocation card, or the content out of `Container component="main"` still passed (specs/09 §2.5). `[tests-that-bite]`
 - PR body: it did not follow .github/pull_request_template.md (no Requirement heading, Checked locally checklist or Uncertain section; the AC table had no Test file column and truncated test names). `[pr-body]`
+
+### FR-038 (#118): 5 findings in 2 REQUEST_CHANGES review(s)
+- tests/data/patterns/transaction-history.test.ts:104: the Date header label was never checked, because the test put the literal "Date" in place of the text inside `TableSortLabel`. `[tests-that-bite]`
+- tests/data/patterns/transaction-history.test.ts:107: the test checked only that `sortDirection` exists, so `sortDirection={false}` passed. `[tests-that-bite]`
+- tests/data/patterns/transaction-history.test.ts:120-121: the test did not check that the `aria-live` element holds the result count. `[tests-that-bite]`
+- tests/data/patterns/transaction-history.test.ts:93-96, 115-117: the InputAdornment, `colSpan` and Chip checks were not tied to their elements. `[tests-that-bite]`
+- Round 2, tests/data/patterns/transaction-history.test.ts:141-142: replacing the visible count with static text still passed, because the plural ternary also reads `filtered.length`. `[tests-that-bite]` (reopened)
+- The round 2 fix was made by Justin's local session (Opus), not the builder.
