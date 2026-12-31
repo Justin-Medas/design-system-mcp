@@ -64,8 +64,8 @@
 | FR-059 | Pattern-wide ranking and validator performance | G | todo | FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-060 | LLM eval config, cases, prompts and scoring | G | merged | FR-001, FR-018 | agent | #109 | 2 |
 | FR-061 | LLM eval build loop | G | merged | FR-006, FR-018 | agent | #89 | 2 |
-| FR-062 | LLM eval judge and runner | G | todo | FR-060, FR-061 | agent | | 0 |
-| FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-062 | human | | 0 |
+| FR-062 | LLM eval judge and report | G | todo | FR-060, FR-061 | agent | | 0 |
+| FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-071 | human | | 0 |
 | FR-064 | README and client setup docs | H | merged | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #93 | 2 |
 | FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
 | FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
@@ -73,6 +73,7 @@
 | FR-068 | Fix: palette paths may differ between modes | B | merged | FR-014, FR-023, FR-070 | agent | #112 | 1 |
 | FR-069 | Fix: nightly mutation report | A | merged | FR-002, FR-019 | human | #111 | 1 |
 | FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
+| FR-071 | LLM eval runner and CLI | G | todo | FR-062 | agent | | 0 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
@@ -88,12 +89,9 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
-- FR-062: waits on OQ-20 (the source change is about 588 lines against the ~300 limit). Holds up FR-063.
 
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
-
-- **OQ-20** (raised by the builder on FR-062, 2026-12-31): the FR-062 source change is about 588 lines (`evals/llm/judge.ts` 129, `evals/llm/run.ts` 458, `package.json` 1) against the requirement's ~300 and the CLAUDE.md rule 5 limit; tests (542 lines) are not counted. Options: (a) allow a larger source diff for FR-062; (b) split it, for example FR-062a `judge.ts` plus the result-file and report helpers, and FR-062b the `run.ts` CLI and `main` (the builder recommends this); (c) accept that `run.ts` grows. The work so far (lint, typecheck and `npm test` pass) is pushed to `task/FR-062-llm-eval-judge-and-runner` (commit eca0125) with no PR. Needed before FR-062, which holds up FR-063.
 
 - **OQ-17** (raised by the orchestrator at the first routing checkpoint, 2026-12-14): `npm run routing:report` over 24 `routed` rows gives `adjust` for both groups (specs/11 §11.4). Score 5 to 10 (Sonnet): 6 tasks, average 1.83 rounds (baseline 2.50), 2 needs-human (FR-065, FR-022). Score 1 to 4 (Haiku): 18 tasks, average 2.00 rounds (baseline 1.82), 4 needs-human (FR-042, FR-045, FR-024, FR-052). Average rounds meet both thresholds (2.0 and 2.4), so each verdict comes only from the "no needs-human" condition. Options: (a) keep the routing as is and loosen the needs-human condition (for example, allow some needs-human tasks per group) in a `spec-change` PR; (b) move the score cut-off or move more tasks to Sonnet; (c) no change. The orchestrator does not change routing itself.
 
@@ -127,6 +125,8 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
   **Answer (Justin, 2026-12-29):** (b). specs/05 §6 rule I-6 now lets a `palette` path be in one mode only. The session that applied the answer kept the rule for the other five groups, because AC-GT-4 and specs/01 §6 already say that only `palette` differs between modes. Fix task FR-068 changes FR-014's check in `src/data/load.ts` and adds a usage rule for `palette.text.icon`, and FR-028 now depends on it. Checked on `integration` (2026-12-29) with the generator wired together in a scratch copy and I-6 relaxed this way: all 68 components generate, `--check` finds no difference, `data/` loads, all 68 component examples typecheck, and `palette.text.icon` is the only path that differs between modes.
 - **OQ-19** (raised by the builder on FR-060, 2026-12-15): FR-060 creates `evals/llm/prompts/judge-system.md` and `evals/llm/rubric.md` ("the specs/03 §3.6 anchors in full"), but (1) specs/03 §3.5 only names the judge system prompt file and gives no text for it, and (2) specs/03 §3.6 gives anchors only for scores 5, 3 and 1, so the rubric cannot state levels 4 and 2 "in full". Options: (a) a `spec-change` PR that adds the judge system prompt text to §3.5 and the level 4 and 2 anchors (or a rule such as "between the neighbouring anchors") to §3.6; (b) let the builder write the judge prompt and state 4 and 2 as "between the anchors above and below", for review as usual. The builder also asks to confirm two scoring details it would otherwise take as defaults: scores are compared unrounded (two decimals only in the report), and the median of an even number of runs is the mean of the two middle values.
   **Answer (Justin, 2026-12-30):** (a). At his request his session drafted the texts; merging the PR approves them. specs/03 §3.5 now has the exact judge system prompt, and §3.6 the exact rubric, with all five levels for each criterion. Justin confirmed (2026-12-30) that handwritten font weights count as literals under `tokens`. The builder's two scoring defaults stand: scores are stored and compared unrounded, and an even number of runs takes the mean of the two middle scores. Two additions: a score exactly at the limit passes (specs/03 §5, tolerance 1e-9), and a judge run with no usable result is retried once, then the case is `inconclusive` (§3.5), with one message for every inconclusive case (§5). FR-060 and FR-062 say the same.
+- **OQ-20** (raised by the builder on FR-062, 2026-12-31): the FR-062 source change is about 588 lines (`evals/llm/judge.ts` 129, `evals/llm/run.ts` 458, `package.json` 1) against the requirement's ~300 and the CLAUDE.md rule 5 limit; tests (542 lines) are not counted. Options: (a) allow a larger source diff for FR-062; (b) split it, for example FR-062a `judge.ts` plus the result-file and report helpers, and FR-062b the `run.ts` CLI and `main` (the builder recommends this); (c) accept that `run.ts` grows. The work so far (lint, typecheck and `npm test` pass) is pushed to `task/FR-062-llm-eval-judge-and-runner` (commit eca0125) with no PR. Needed before FR-062, which holds up FR-063.
+  **Answer (planner, 2026-12-31):** (b), the builder's split, under specs/12 ADR-34 (a delivery-only question: no criterion, spec, gate, cost or user-visible behavior changes). FR-062 (judge and report) keeps the judge, `evals/llm/report.ts` (result types, cost estimate, Markdown report), the AC-EVAL-2 judge cases and FR-062-2, and continues `task/FR-062-llm-eval-judge-and-runner` (eca0125), taking `run.ts`, its tests and the `eval:llm` script off that branch. New FR-071 (runner and CLI) takes `evals/llm/run.ts`, the `eval:llm` script, the AC-EVAL-2 result file shape case and FR-062-1 word for word (ID kept, so the test names on the branch still match), on a new branch from `integration` that may reuse eca0125. FR-071 depends on FR-062, and FR-063 now depends on FR-071 instead of FR-062. Chosen over (a) and (c) because both parts fit near ~300 lines of source and the cut follows the module line the builder already drew (pure helpers vs the CLI that touches files and process).
 
 ### From specs/12 §3 (Justin, 2026-12-12: keep every default)
 - **OQ-1** (specs/12 §3): The plan names the repo `design-system-mcp`; this folder is `ui-component-mcp`. Which name for the GitHub repo and the server? Default: `design-system-mcp`. (Planner note: the GitHub repository is already named `design-system-mcp`, and FR-001 and FR-016 use that name.)
