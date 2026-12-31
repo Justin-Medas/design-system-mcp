@@ -21,7 +21,7 @@ Out of scope:
 - Generator changes.
 
 ## Acceptance criteria
-- **AC-GEN-2**: Type parity for Button, TextField, Select, Table, Card, Dialog, AppBar: a generated TSX file that, for every snapshot prop `p` of `C`, declares `type _ = CProps['p']`; for every value `v` in `p.values` declares `const _: NonNullable<CProps['p']> = 'v'`; and for every prop with `values` asserts `Exclude<NonNullable<CProps['p']>, <values union>>` is `never`, typechecks with zero errors. A control file using a made-up prop name must fail.
+- **AC-GEN-2**: Type parity for Button, TextField, Select, Table, Card, Dialog, AppBar: a generated TSX file that, for every snapshot prop `p` of `C`, declares `type _ = CProps['p']`; for every value `v` in `p.values` declares `const _: NonNullable<CProps['p']> = 'v'`; and for every prop with `values` asserts `Exclude<NonNullable<CProps['p']>, <values union>>` is `never`, with `| false` added to the values union only when the snapshot `type` of `p` has a `false` member (specs/08 §4.4), typechecks with zero errors. A control file using a made-up prop name must fail.
 - **AC-GEN-3**: Every palette token in both modes equals the value at the same path in `createTheme()` or `createTheme({ palette: { mode: 'dark' } })`; every `spacing(n)` equals `theme.spacing(n)`; every shadow equals `theme.shadows[i]`.
 
 ## Tests
