@@ -31,7 +31,7 @@
 | FR-026 | Curation: feedback and surfaces components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #78 | 2 |
 | FR-027 | Curation: navigation and layout components | B | merged | FR-005, FR-006, FR-007, FR-018 | agent | #79 | 2 |
 | FR-028 | Generate and commit the snapshot | B | merged | FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-067, FR-068 | agent | #113 | 1 |
-| FR-029 | Type parity and token parity | B | todo | FR-028 | agent | | 0 |
+| FR-029 | Type parity and token parity | B | merged | FR-028 | agent | #127 | 1 |
 | FR-030 | list_components tool | C | merged | FR-004, FR-016, FR-018 | agent | #35 | 2 |
 | FR-031 | get_component tool | C | merged | FR-004, FR-016, FR-018 | agent | #40 | 2 |
 | FR-032 | get_tokens tool | C | merged | FR-016, FR-018 | agent | #41 | 2 |
@@ -229,9 +229,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-038 | #118 | sonnet | 7 | 3 | yes | routed |
 | FR-062 | #124 | haiku | 3 | 2 | no | routed |
 | FR-071 | #126 | haiku | 3 | 2 | no | routed |
+| FR-029 | #127 | haiku | 1 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-31 FR-029 (#127): `tests/data/type-parity.test.ts` (AC-GEN-2: the seven components typecheck against MUI's prop types through the FR-006 sandbox, with `| false` per the OQ-21 answer, and a made-up prop fails) and `tests/data/token-parity.test.ts` (AC-GEN-3: palette in both modes, spacing and shadows match `createTheme()`).
+  The first build stopped on OQ-21; Justin answered it in #125 and this build used the amended AC-GEN-2.
+  Approved in round 1; no parity check found a generator defect.
 
 - 2026-12-31 FR-071 (#126): `evals/llm/run.ts` (runner, result files, `--compare`, `--record-baseline`, exit codes 0/1/2) and the `eval:llm` script, built on FR-062's judge and report helpers.
   Round 1 made the baseline test tell case scores from the average, kept the extracted code on inconclusive and hard-fail cases (specs/03 §3.7), printed the inconclusive message and dropped duplicated FR-062-2 tests.
