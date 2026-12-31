@@ -29,6 +29,7 @@ import {
 } from "./judge.js";
 import {
   CRITERIA,
+  INCONCLUSIVE_MESSAGE,
   caseScore,
   compare,
   median,
@@ -238,6 +239,7 @@ async function runCase(
       ...base,
       outcome: "hard-fail",
       hardFailReason: built.reason,
+      ...(built.code === undefined ? {} : { code: built.code }),
       score: 0,
     };
   }
@@ -253,7 +255,7 @@ async function runCase(
     anthropic: meterAnthropic(options.anthropic, usage),
   });
   if (judged.status === "inconclusive")
-    return { ...base, outcome: "inconclusive" };
+    return { ...base, outcome: "inconclusive", code: built.code };
   const scores = judged.runs.map(judgeScores);
   return {
     ...base,
@@ -439,9 +441,7 @@ export async function main(argv: readonly string[]): Promise<number> {
 
   if (args.recordBaseline) {
     if (run.summary.inconclusive.length > 0) {
-      process.stderr.write(
-        "inconclusive: no usable model answer after a retry\n",
-      );
+      process.stderr.write(`${INCONCLUSIVE_MESSAGE}\n`);
       return 2;
     }
     if (run.summary.hardFails.length > 0) {
@@ -454,8 +454,13 @@ export async function main(argv: readonly string[]): Promise<number> {
     );
     return 0;
   }
-  if (args.compare === undefined)
-    return run.summary.inconclusive.length > 0 ? 2 : 0;
+  if (args.compare === undefined) {
+    if (run.summary.inconclusive.length > 0) {
+      process.stdout.write(`${INCONCLUSIVE_MESSAGE}\n`);
+      return 2;
+    }
+    return 0;
+  }
   const verdict = compare(run.summary, baseline);
   for (const message of verdict.messages) process.stdout.write(`${message}\n`);
   return verdict.exitCode;

@@ -156,6 +156,7 @@ describe("AC-EVAL-2 hard fails", () => {
     expect(await outcome).toEqual({
       status: "hard-fail",
       reason: "validation",
+      code: GOOD,
     });
     expect(calls).toEqual([
       { name: "validate_code", arguments: { code: GOOD } },
@@ -168,6 +169,7 @@ describe("AC-EVAL-2 hard fails", () => {
     expect(await outcome).toEqual({
       status: "hard-fail",
       reason: "validation",
+      code: GOOD,
     });
   });
 
@@ -183,20 +185,32 @@ describe("AC-EVAL-2 hard fails", () => {
     const bad =
       'export default function Screen() {\n  const n: number = "x";\n  return null;\n}\n';
     const { outcome } = run([message("end_turn", withCode(bad))]);
-    expect(await outcome).toEqual({ status: "hard-fail", reason: "typecheck" });
+    expect(await outcome).toEqual({
+      status: "hard-fail",
+      reason: "typecheck",
+      code: bad,
+    });
   });
 
   it("AC-EVAL-2 hard fail typecheck when there is no default export", async () => {
     const named = "export function Screen() {\n  return null;\n}\n";
     const { outcome } = run([message("end_turn", withCode(named))]);
-    expect(await outcome).toEqual({ status: "hard-fail", reason: "typecheck" });
+    expect(await outcome).toEqual({
+      status: "hard-fail",
+      reason: "typecheck",
+      code: named,
+    });
   });
 
   it("AC-EVAL-2 hard fail typecheck when only a comment says export default", async () => {
     const commented =
       "// TODO export default later\nexport function Screen() {\n  return null;\n}\n";
     const { outcome } = run([message("end_turn", withCode(commented))]);
-    expect(await outcome).toEqual({ status: "hard-fail", reason: "typecheck" });
+    expect(await outcome).toEqual({
+      status: "hard-fail",
+      reason: "typecheck",
+      code: commented,
+    });
   });
 
   it("AC-EVAL-2 an export specifier named default passes", async () => {
