@@ -19,7 +19,7 @@ Each file has exactly these sections:
 3. **Goal**: one sentence.
 4. **Spec references**: the spec sections the builder must read, as `specs/06 §8`, and nothing more. Keep it to what the task needs.
 5. **Scope**: the files to create or change, and what is explicitly out of scope.
-6. **Acceptance criteria**: the AC IDs from specs/02 this task owns, each with its text. Add task-specific criteria only when an AC does not cover something, numbered `FR-NNN-1`, `FR-NNN-2`. Every criterion must be testable.
+6. **Acceptance criteria**: the AC IDs from specs/02 this task owns, each with its text. Add task-specific criteria only when an AC does not cover something, numbered `FR-NNN-1`, `FR-NNN-2`. Every criterion must be testable. When a criterion restates a spec sentence, carry over every condition in it: "an element with `aria-live="polite"`" loses "the visible result count is in" (specs/09 §2.4) and cost FR-038 two review rounds. Name the element each value belongs to.
 7. **Tests**: each test that must exist: file path and test name, starting with its criterion ID.
 8. **Depends on**: only the FR IDs this task truly cannot start without, or `none`.
 9. **Review**: `agent` or `human`.
@@ -33,7 +33,7 @@ Each file has exactly these sections:
 - Merge schemas and fixtures in Track A so the other tracks can start in parallel.
 - After Track A, no chain of more than 4 tasks where each depends on the one before. Split or reorder to stay within it.
 - Review is `human` for: the five pattern tasks, the eval baseline task, and any task that changes a code-owned path (.github/, .claude/, CLAUDE.md, specs/). Put human-review tasks at the end of their track where possible.
-- Do not resolve ambiguity or contradictions yourself. Add each one to PROGRESS.md under Open Questions with the spec sections involved and the options you see.
+- Do not resolve ambiguity or contradictions in the specs yourself. Add each one to PROGRESS.md under Open Questions with the spec sections involved and the options you see.
 - Copy every unanswered question in specs/12 §3 into Open Questions, with its default.
 
 ## PROGRESS.md
@@ -74,6 +74,17 @@ Every new task starts as `todo` with Rounds 0.
 2. Commit the requirement files and PROGRESS.md.
 3. Open a PR into `integration` with `gh pr create`, add the label `spec-change`, and assign it to Justin. The body lists every task with its track, dependencies and review type, then the Open Questions.
 4. Return a summary of 5 lines or fewer: number of tasks per track, the longest dependency chain, the open questions, and the PR link.
+
+## Delivery questions
+The orchestrator sends you the question of a builder that stopped, with the task ID. Decide first whose question it is (specs/12 ADR-34).
+
+It is **yours** when it is only about delivery: splitting a task, its order and dependencies, which file or branch the work goes in, or a size allowance for one task when a split would cut one unit in two. Then:
+1. Pick the option that keeps every criterion and is simplest to build. Prefer the builder's recommendation unless you see a defect in it.
+2. Branch `plan/FR-NNN-<short-name>` from the latest `origin/integration`. Change only the requirement files, `PROGRESS.md` and `docs/retro/corrections.md`. Move criteria and tests word for word; never drop or loosen one. For a split, the original file keeps its ID and the first part, and each further part takes the next free FR number; say which part continues a branch the builder already pushed.
+3. In `PROGRESS.md`, remove the task from Blocked and put the question under Answered Questions as `**Answer (planner, <date>):**` with the reason. Add the row to `docs/retro/corrections.md`.
+4. Open a PR into `integration`, without the `spec-change` label. Return `DECIDED`, the choice in one line and the PR link.
+
+It is **Justin's** when any option would change a criterion, a spec outside `specs/requirements/`, a gate, a dependency, a cost or what a user of the server sees, or when you are not sure. Then change nothing and return `JUSTIN`, with the question reduced to one decision, the options, and the one you recommend.
 
 ## Fix tasks
 When the orchestrator tells you Justin rejected a provisional task, write a new requirement file `FR-NNN-fix-<short-name>.md` that cites the rejected task, quotes his reason, and lists criteria that would make his concern testable. Add it to PROGRESS.md as `todo`, depending on the rejected task. Deliver it the same way.

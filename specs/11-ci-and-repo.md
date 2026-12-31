@@ -179,6 +179,10 @@ FR-XXX: <title> (specs/requirements/FR-XXX-<name>.md)
 | AC | Test file | Test name |
 |----|-----------|-----------|
 
+## Break checks
+| AC | Statement | Break made | Test failed? |
+|----|-----------|------------|--------------|
+
 ## Checked locally
 - [ ] npm run lint && npm run typecheck
 - [ ] npm test
@@ -190,6 +194,8 @@ Visual-Changes: none
 None.
 ```
 
+The Break checks table has one row for each statement of each criterion (`02` §4). Every row says `yes`: a break the test does not catch is fixed before the PR opens.
+
 ## 10. `PROGRESS.md` updates
 
 `integration` is protected, so `PROGRESS.md` changes only through PRs:
@@ -197,6 +203,7 @@ None.
 - A task PR includes its own `PROGRESS.md` change (status `merged` or `provisional`, round count, Log entry). The orchestrator commits it to the PR branch just before merging.
 - Status that has no PR yet or that a PR cannot record (`in-progress`, `in-review`, `blocked`) is read from GitHub, not from the file: an open PR on `task/FR-XXX-*` without `needs-human` means `in-review`; with `needs-human` means `blocked`. The orchestrator command resolves status this way.
 - The Human Review Queue, Blocked and Open Questions sections are updated in the same task PRs, or in a small `chore/progress-<date>` PR when nothing else is merging.
+- A builder question that is only about how the work is delivered is decided by the planner and lands through a `plan/FR-NNN-<name>` PR, which the reviewer checks and the orchestrator merges (ADR-34). It may change `specs/requirements/`, `PROGRESS.md` and `docs/retro/corrections.md`, and nothing else.
 - Justin approves or rejects a provisional task by commenting `/approve` or `/reject <reason>` on its merged PR. Only comments from his GitHub login (named in CLAUDE.md) count; the orchestrator turns them into a `chore/approve-FR-NNN` PR or a planner fix task.
 
 ## 11. Builder routing
@@ -227,7 +234,7 @@ The highest possible score is 10. The score is known before the builder starts, 
 | 1 to 4 | Haiku 5.5 (the default in `.claude/agents/builder.md`) |
 | 5 to 10 | Sonnet 5.5 |
 
-The orchestrator passes the model when it starts the builder. Fix rounds for a task use the same model as the first build. The effort stays `low` in both cases. The reviewer and the escalation rules (CLAUDE.md) do not change. The cut-off of 5 is the back-test's: scores of 5 and above averaged 2.50 rounds on Haiku, 4 and below averaged 1.82.
+The orchestrator passes the model when it starts the builder. The fix round after review round 1, and CI fixes, use the same model as the first build. The fix rounds after review rounds 2 and 3 use Opus 5.5 (ADR-33). The ledger and the task log record the model of the first build, and the rework notes name the rounds Opus fixed. The effort stays `low` in all cases. The cut-off of 5 is the back-test's: scores of 5 and above averaged 2.50 rounds on Haiku, 4 and below averaged 1.82.
 
 The orchestrator builds FR-065 and FR-066 before any other ready task (run-next-task step 3.1), so that few tasks are scored by hand and the first checkpoint has its report. Until `scripts/routing-score.mjs` is merged (FR-065), the orchestrator applies §11.1 by hand and writes the score in the ledger row.
 

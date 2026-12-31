@@ -1,0 +1,57 @@
+{
+  "id": "transaction-history",
+  "name": "Transaction history",
+  "summary": "A filterable table of past transactions with date range, search, amounts and pagination.",
+  "status": "draft",
+  "triggers": [
+    "transaction history",
+    "recent transactions",
+    "list of transactions",
+    "transactions table",
+    "account activity",
+    "activity history",
+    "statement",
+    "past transactions"
+  ],
+  "keywords": [
+    "transaction",
+    "date",
+    "filter",
+    "search",
+    "amount",
+    "payment"
+  ],
+  "components": [
+    "Card",
+    "CardContent",
+    "CardHeader",
+    "Chip",
+    "InputAdornment",
+    "Stack",
+    "Table",
+    "TableBody",
+    "TableCell",
+    "TableContainer",
+    "TableHead",
+    "TablePagination",
+    "TableRow",
+    "TableSortLabel",
+    "TextField",
+    "Typography"
+  ],
+  "layoutNotes": [
+    "Use a Card with a filter row above a Table: a search TextField with a search icon in an InputAdornment, and From and To date TextFields (type=\"date\").",
+    "The Table has Date, Description, Category (Chip) and Amount columns; Amount is right-aligned.",
+    "Sort by Date with a TableSortLabel, newest first by default.",
+    "Use TablePagination with 10 rows per page.",
+    "When no rows match, show one row spanning all columns: \"No transactions match your filters.\""
+  ],
+  "a11yNotes": [
+    "Give the Table aria-label=\"Transactions\".",
+    "Set sortDirection on the sorted Date header cell.",
+    "Amounts show a + or - sign and are not only color-coded.",
+    "Label the date fields \"From\" and \"To\" and the search field \"Search transactions\".",
+    "Put the visible result count in an element with aria-live=\"polite\"."
+  ],
+  "exampleCode": "import { useMemo, useState } from \"react\";\nimport {\n  Card,\n  CardContent,\n  CardHeader,\n  Chip,\n  InputAdornment,\n  Stack,\n  Table,\n  TableBody,\n  TableCell,\n  TableContainer,\n  TableHead,\n  TablePagination,\n  TableRow,\n  TableSortLabel,\n  TextField,\n  Typography,\n} from \"@mui/material\";\nimport SearchIcon from \"@mui/icons-material/Search\";\n\ninterface Transaction {\n  id: string;\n  date: string;\n  description: string;\n  category: string;\n  amount: number;\n}\n\n// Mock transactions. Negative amounts are debits.\nconst TRANSACTIONS: Transaction[] = [\n  { id: \"t01\", date: \"2026-03-01\", description: \"Payroll deposit\", category: \"Income\", amount: 3200 },\n  { id: \"t02\", date: \"2026-03-02\", description: \"Rent payment\", category: \"Housing\", amount: -1450 },\n  { id: \"t03\", date: \"2026-03-04\", description: \"Grocery Market\", category: \"Food\", amount: -86.42 },\n  { id: \"t04\", date: \"2026-03-05\", description: \"Electric utility\", category: \"Bills\", amount: -112.9 },\n  { id: \"t05\", date: \"2026-03-07\", description: \"Coffee House\", category: \"Food\", amount: -4.75 },\n  { id: \"t06\", date: \"2026-03-09\", description: \"Interest payment\", category: \"Income\", amount: 12.3 },\n  { id: \"t07\", date: \"2026-03-11\", description: \"Gas Station\", category: \"Transport\", amount: -48.1 },\n  { id: \"t08\", date: \"2026-03-14\", description: \"Online retailer\", category: \"Shopping\", amount: -129.99 },\n  { id: \"t09\", date: \"2026-03-16\", description: \"Internet service\", category: \"Bills\", amount: -69 },\n  { id: \"t10\", date: \"2026-03-18\", description: \"Refund: shoes\", category: \"Shopping\", amount: 59.5 },\n  { id: \"t11\", date: \"2026-03-21\", description: \"Restaurant dinner\", category: \"Food\", amount: -72.3 },\n  { id: \"t12\", date: \"2026-03-25\", description: \"Transfer from savings\", category: \"Transfer\", amount: 500 },\n];\n\nconst ROWS_PER_PAGE = 10;\nconst currency = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\" });\n\nfunction formatAmount(amount: number): string {\n  const sign = amount < 0 ? \"-\" : \"+\";\n  return `${sign}${currency.format(Math.abs(amount))}`;\n}\n\nexport default function TransactionHistoryPattern() {\n  const [query, setQuery] = useState(\"\");\n  const [from, setFrom] = useState(\"\");\n  const [to, setTo] = useState(\"\");\n  const [direction, setDirection] = useState<\"asc\" | \"desc\">(\"desc\");\n  const [page, setPage] = useState(0);\n\n  const filtered = useMemo(() => {\n    const text = query.trim().toLowerCase();\n    return TRANSACTIONS.filter(\n      (t) =>\n        (text === \"\" || `${t.description} ${t.category}`.toLowerCase().includes(text)) &&\n        (from === \"\" || t.date >= from) &&\n        (to === \"\" || t.date <= to),\n    ).sort((a, b) => (direction === \"asc\" ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));\n  }, [query, from, to, direction]);\n\n  const visible = filtered.slice(page * ROWS_PER_PAGE, (page + 1) * ROWS_PER_PAGE);\n  const resetPage = () => setPage(0);\n\n  return (\n    <Card variant=\"outlined\">\n      <CardHeader title=\"Transaction history\" />\n      <CardContent>\n        <Stack spacing={2}>\n          <Stack direction={{ xs: \"column\", sm: \"row\" }} spacing={2}>\n            <TextField\n              label=\"Search transactions\"\n              value={query}\n              onChange={(e) => {\n                setQuery(e.target.value);\n                resetPage();\n              }}\n              fullWidth\n              slotProps={{\n                input: {\n                  startAdornment: (\n                    <InputAdornment position=\"start\">\n                      <SearchIcon aria-hidden />\n                    </InputAdornment>\n                  ),\n                },\n              }}\n            />\n            <TextField\n              label=\"From\"\n              type=\"date\"\n              value={from}\n              onChange={(e) => {\n                setFrom(e.target.value);\n                resetPage();\n              }}\n              slotProps={{ inputLabel: { shrink: true } }}\n            />\n            <TextField\n              label=\"To\"\n              type=\"date\"\n              value={to}\n              onChange={(e) => {\n                setTo(e.target.value);\n                resetPage();\n              }}\n              slotProps={{ inputLabel: { shrink: true } }}\n            />\n          </Stack>\n          <Typography variant=\"body2\" color=\"text.secondary\" aria-live=\"polite\">\n            {filtered.length} {filtered.length === 1 ? \"transaction\" : \"transactions\"} found\n          </Typography>\n          <TableContainer>\n            <Table aria-label=\"Transactions\">\n              <TableHead>\n                <TableRow>\n                  <TableCell sortDirection={direction}>\n                    <TableSortLabel\n                      active\n                      direction={direction}\n                      onClick={() => setDirection(direction === \"asc\" ? \"desc\" : \"asc\")}\n                    >\n                      Date\n                    </TableSortLabel>\n                  </TableCell>\n                  <TableCell>Description</TableCell>\n                  <TableCell>Category</TableCell>\n                  <TableCell align=\"right\">Amount</TableCell>\n                </TableRow>\n              </TableHead>\n              <TableBody>\n                {visible.length === 0 ? (\n                  <TableRow>\n                    <TableCell colSpan={4} align=\"center\">\n                      No transactions match your filters.\n                    </TableCell>\n                  </TableRow>\n                ) : (\n                  visible.map((t) => (\n                    <TableRow key={t.id} hover>\n                      <TableCell>{t.date}</TableCell>\n                      <TableCell>{t.description}</TableCell>\n                      <TableCell>\n                        <Chip label={t.category} size=\"small\" />\n                      </TableCell>\n                      <TableCell align=\"right\">{formatAmount(t.amount)}</TableCell>\n                    </TableRow>\n                  ))\n                )}\n              </TableBody>\n            </Table>\n          </TableContainer>\n          <TablePagination\n            component=\"div\"\n            count={filtered.length}\n            page={page}\n            onPageChange={(_, next) => setPage(next)}\n            rowsPerPage={ROWS_PER_PAGE}\n            rowsPerPageOptions={[ROWS_PER_PAGE]}\n          />\n        </Stack>\n      </CardContent>\n    </Card>\n  );\n}\n"
+}
