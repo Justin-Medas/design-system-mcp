@@ -116,6 +116,31 @@ describe("trade-entry pattern", () => {
     expect(adorn).toHaveLength(1);
     expect(textOf(adorn[0] as El)).toBe("$");
     expect(code).toContain('`${orderType === "stop" ? "Stop" : "Limit"} price (USD)`');
+    const priceField = fields.find((e) => {
+      const v = e.attrs.get("label");
+      return t.isJSXExpressionContainer(v) && t.isIdentifier(v.expression, { name: "priceLabel" });
+    });
+    expect(priceField).toBeDefined();
+    const slotSrc = (n: El) => {
+      const v = n.attrs.get("slotProps");
+      return t.isJSXExpressionContainer(v) ? code.slice(v.start ?? 0, v.end ?? 0) : "";
+    };
+    expect(slotSrc(priceField as El)).toContain('startAdornment: <InputAdornment position="start">$</InputAdornment>');
+    expect(code).toMatch(/const priceLabel = `\$\{orderType === "stop" \? "Stop" : "Limit"\} price \(USD\)`;/);
+
+    // Validation messages are gated on touched state, so an emptied field still shows its message.
+    const src = (e: El, name: string) => {
+      const v = e.attrs.get(name);
+      return t.isJSXExpressionContainer(v) ? code.slice(v.start ?? 0, v.end ?? 0) : "";
+    };
+    const qtyField = qty as El;
+    const gated: [El, string][] = [[symbolField as El, "symbol"], [qtyField, "quantity"], [priceField as El, "price"]];
+    for (const [field, key] of gated) {
+      expect(src(field, "error"), key).toBe(`{touched.${key} && Boolean(errors.${key})}`);
+      expect(src(field, "helperText"), key).toContain(`touched.${key} && errors.${key} ?`);
+      expect(src(field, "onBlur"), key).toBe(`{() => touch("${key}")}`);
+      expect(src(field, "helperText"), key).not.toContain(".length > 0");
+    }
     expect(code).toContain("{needsPrice && (");
 
     expect(find("Button").map(textOf)).toEqual(["Review order", "Edit", "Place order"]);
