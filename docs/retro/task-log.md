@@ -74,6 +74,7 @@ Columns:
 | FR-035 | #114 | sonnet | opus | 2 | 0 | no | 8 | 280 | 171 | 52855429639 | not measured |
 | FR-069 | #111 | sonnet | opus | 1 | 0 | yes | 18 | 70 | 49 | local | not measured |
 | FR-036 | #115 | sonnet | opus | 2 | 0 | no | 196 | 280 | 205 | 52888523785 | not measured |
+| FR-037 | #117 | sonnet | opus | 2 | 0 | no | 12 | 300 | 216 | 52888523785 | not measured |
 
 ## Rework notes
 
@@ -341,3 +342,7 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - tests/data/patterns/account-overview.test.ts:95-98: the test did not check that `account.name` is inside the `component="h2"` element. `[tests-that-bite]`
 - tests/data/patterns/account-overview.test.ts:112-117: the button loop checked the whole source for `${account.name}`, not each button's `aria-label`. `[tests-that-bite]`
 - tests/data/patterns/account-overview.test.ts:104-106: the test did not check that the Card sits inside a Grid item inside the `Grid container`. `[tests-that-bite]`
+
+### FR-037 (#117): 2 findings in 1 REQUEST_CHANGES review(s)
+- data/patterns/trade-entry.json (exampleCode, Symbol TextField): the symbol message could never show, because `errors.symbol` was set only for an empty value while the field showed it only for a non-empty one; emptied quantity and price fields hid their messages too (specs/09 §2.3, the pattern's own a11yNotes). `[spec-match]`
+- tests/data/patterns/trade-entry.test.ts:115-119: the FR-037-1 price checks were not tied to the price TextField, so moving the `$` adornment or dropping `label={priceLabel}` still passed. `[tests-that-bite]`
