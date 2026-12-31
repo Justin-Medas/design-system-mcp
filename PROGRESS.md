@@ -64,7 +64,7 @@
 | FR-059 | Pattern-wide ranking and validator performance | G | todo | FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | | 0 |
 | FR-060 | LLM eval config, cases, prompts and scoring | G | merged | FR-001, FR-018 | agent | #109 | 2 |
 | FR-061 | LLM eval build loop | G | merged | FR-006, FR-018 | agent | #89 | 2 |
-| FR-062 | LLM eval judge and report | G | todo | FR-060, FR-061 | agent | | 0 |
+| FR-062 | LLM eval judge and report | G | merged | FR-060, FR-061 | agent | #124 | 2 |
 | FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-071 | human | | 0 |
 | FR-064 | README and client setup docs | H | merged | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #93 | 2 |
 | FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
@@ -227,9 +227,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-037 | #117 | sonnet | 7 | 2 | no | routed |
 | FR-039 | #119 | sonnet | 7 | 2 | no | routed |
 | FR-038 | #118 | sonnet | 7 | 3 | yes | routed |
+| FR-062 | #124 | haiku | 3 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-31 FR-062 (#124): `evals/llm/judge.ts` (structured judge call, specs/03 §3.5 message order, one retry then `inconclusive`) and the pure `evals/llm/report.ts` (result types, token totals, estimated cost, Markdown report).
+  Continued the eca0125 branch per OQ-20: `run.ts`, its test and the `eval:llm` script came off the branch for FR-071.
+  Round 2 made the judge test check the pattern's layout and accessibility notes and the `zodOutputFormat(JudgeResult)` format.
 
 - 2026-12-31 FR-038 (#118): `data/patterns/transaction-history.json` (draft) with the specs/09 §1 name, summary, triggers and keywords, the §2.4 components, and an `exampleCode` with search and date filters, a sortable table, pagination and an empty state that validates clean and typechecks.
   Escalated after round 2 for one half-done test fix; Justin's local session made the FR-038-1 test require the visible `filtered.length` count, and round 3 approved.

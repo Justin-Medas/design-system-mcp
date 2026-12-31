@@ -77,6 +77,7 @@ Columns:
 | FR-037 | #117 | sonnet | opus | 2 | 0 | no | 12 | 300 | 216 | 52888523785 | not measured |
 | FR-039 | #119 | sonnet | opus | 2 | 0 | no | 12 | 300 | 202 | 52888523785 | not measured |
 | FR-038 | #118 | sonnet | opus | 3 | 0 | yes | not measured | 300 | 213 | local | not measured |
+| FR-062 | #124 | haiku | opus | 2 | 0 | no | 15 | 250 | 553 | 52908055639 | not measured |
 
 ## Rework notes
 
@@ -360,3 +361,7 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 - tests/data/patterns/transaction-history.test.ts:93-96, 115-117: the InputAdornment, `colSpan` and Chip checks were not tied to their elements. `[tests-that-bite]`
 - Round 2, tests/data/patterns/transaction-history.test.ts:141-142: replacing the visible count with static text still passed, because the plural ternary also reads `filtered.length`. `[tests-that-bite]` (reopened)
 - The round 2 fix was made by Justin's local session (Opus), not the builder.
+
+### FR-062 (#124): 2 findings in 1 REQUEST_CHANGES review(s)
+- tests/unit/evals/judge.test.ts:88-97: the message-order test did not check the pattern's `layoutNotes` and `a11yNotes`, so deleting them from the judge message still passed (specs/03 §3.5). `[tests-that-bite]`
+- tests/unit/evals/judge.test.ts:81: the request assertion did not check `output_config.format`, so dropping `zodOutputFormat(JudgeResult)` still passed (specs/03 §3.5). `[tests-that-bite]`
