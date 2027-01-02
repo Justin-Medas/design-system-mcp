@@ -65,7 +65,7 @@
 | FR-060 | LLM eval config, cases, prompts and scoring | G | merged | FR-001, FR-018 | agent | #109 | 2 |
 | FR-061 | LLM eval build loop | G | merged | FR-006, FR-018 | agent | #89 | 2 |
 | FR-062 | LLM eval judge and report | G | merged | FR-060, FR-061 | agent | #124 | 2 |
-| FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-071, FR-072 | human | | 0 |
+| FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-071, FR-072, FR-073 | human | | 0 |
 | FR-064 | README and client setup docs | H | merged | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #93 | 2 |
 | FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
 | FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
@@ -75,6 +75,7 @@
 | FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
 | FR-071 | LLM eval runner and CLI | G | merged | FR-062 | agent | #126 | 2 |
 | FR-072 | Fix: login success Alert stays next to field errors | D | todo | FR-035 | human | | 0 |
+| FR-073 | Fix: trade entry rejects a symbol with no quote | D | todo | FR-037 | human | | 0 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
@@ -131,6 +132,8 @@ None.
   **Answer (Justin, 2026-12-31):** (a), with OQ-22. A group keeps its routing when needs-human is on at most 1 task in 3 and its average rounds are within the limit (specs/11 §11.4, `scripts/routing-report.mjs`). The routing itself does not change.
 - **OQ-22** (raised by the orchestrator at the second routing checkpoint, 2026-12-31): `npm run routing:report` over 44 `routed` rows (43 with a round count) again gives `adjust` for both groups (specs/11 §11.4). Score 5 to 10 (Sonnet): 13 tasks, average 1.85 rounds (baseline 2.50), 4 needs-human (FR-065, FR-022, FR-069, FR-038). Score 1 to 4 (Haiku): 30 tasks, average 1.87 rounds (baseline 1.82), 4 needs-human (FR-042, FR-045, FR-024, FR-052). As at OQ-17, average rounds meet both thresholds, so each verdict comes only from the "no needs-human" condition; no Haiku task has needed a human since FR-052. The options are those of OQ-17: (a) loosen the needs-human condition in a `spec-change` PR; (b) move the score cut-off or more tasks to Sonnet; (c) no change. The orchestrator does not change routing itself.
   **Answer (Justin, 2026-12-31):** (a). A group keeps its routing when needs-human is on at most 1 task in 3 and its average rounds are within the limit (specs/11 §11.4, `scripts/routing-report.mjs`). The routing itself does not change.
+- **OQ-23** (raised by the planner on FR-073, 2026-12-31): Justin's rejection of FR-037 names the `$0.00` estimated total as part of the problem, but specs/09 §2.3 only asks for "an estimated total line" and says nothing of what it shows while the form is invalid. Today the pattern shows `Estimated total: $0.00` for any invalid form. Options: (a) keep that (default; FR-073 then only blocks the review step); (b) show the line only when the form is valid; (c) show a placeholder such as an em dash while the form is invalid. (b) and (c) change what a user of the pattern sees, so they need a criterion in FR-073 or a later fix task. FR-073 does not wait on this answer.
+  **Answer (Justin, 2027-01-02):** (c). The line reads `Estimated total: —` while the form is invalid, because `$0.00` looks like a real price and hiding the line makes the layout jump. specs/09 §2.3 says so, and FR-073-6 tests it. Note from the session that applied it: the example app's Trade screen stays as it is, because it already shows words (`not available`, `Market price at execution`) and never `$0.00` for an invalid form.
 
 ### From specs/12 §3 (Justin, 2026-12-12: keep every default)
 - **OQ-1** (specs/12 §3): The plan names the repo `design-system-mcp`; this folder is `ui-component-mcp`. Which name for the GitHub repo and the server? Default: `design-system-mcp`. (Planner note: the GitHub repository is already named `design-system-mcp`, and FR-001 and FR-016 use that name.)
