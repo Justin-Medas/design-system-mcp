@@ -2,7 +2,9 @@
   "id": "transaction-history",
   "name": "Transaction history",
   "summary": "A filterable table of past transactions with date range, search, amounts and pagination.",
-  "status": "draft",
+  "status": "approved",
+  "reviewedBy": "Justin",
+  "reviewedAt": "2026-12-31",
   "triggers": [
     "transaction history",
     "recent transactions",

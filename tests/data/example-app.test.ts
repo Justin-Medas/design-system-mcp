@@ -1,8 +1,10 @@
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { loadData } from "../../src/data/load.js";
+import { validate } from "../../src/validate/index.js";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -28,4 +30,16 @@ describe("example app", () => {
     expect(config.expect?.toHaveScreenshot).toEqual({ animations: "disabled", caret: "hide", maxDiffPixelRatio: 0.001, fullPage: true });
     expect(config.webServer).toEqual({ command: "npm run build && npm run preview", url: "http://localhost:4173" });
   });
+
+  const screensDir = resolve(repoRoot, "example-app/src/screens");
+  const screenFiles = readdirSync(screensDir).filter((name) => name.endsWith(".tsx")).sort();
+  const data = loadData(resolve(repoRoot, "data"));
+
+  for (const file of screenFiles) {
+    it(`AC-APP-5 ${file} has zero validate_code issues`, () => {
+      const code = readFileSync(resolve(screensDir, file), "utf8");
+      const result = validate(code, data);
+      expect(result.issues).toEqual([]);
+    });
+  }
 });

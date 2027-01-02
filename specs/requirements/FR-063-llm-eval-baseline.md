@@ -28,7 +28,7 @@ Out of scope:
 Justin (local, paid run). The agent loop never builds this task.
 
 ## Depends on
-FR-035, FR-036, FR-037, FR-038, FR-039, FR-071, FR-073
+FR-035, FR-036, FR-037, FR-038, FR-039, FR-071, FR-072, FR-073
 
 ## Review
 human

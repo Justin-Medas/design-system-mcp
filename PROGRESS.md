@@ -38,10 +38,10 @@
 | FR-033 | Pattern scoring and ranking | D | merged | FR-004, FR-014, FR-018 | agent | #31 | 2 |
 | FR-034 | recommend_pattern tool | D | merged | FR-016, FR-033 | agent | #34 | 2 |
 | FR-035 | Pattern: login | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #114 | 2 |
-| FR-036 | Pattern: account overview | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #115 | 2 |
+| FR-036 | Pattern: account overview | D | merged | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #115 | 2 |
 | FR-037 | Pattern: trade entry | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #117 | 2 |
-| FR-038 | Pattern: transaction history | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #118 | 3 |
-| FR-039 | Pattern: portfolio dashboard | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #119 | 2 |
+| FR-038 | Pattern: transaction history | D | merged | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #118 | 3 |
+| FR-039 | Pattern: portfolio dashboard | D | merged | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #119 | 2 |
 | FR-040 | Validator pipeline and bindings | E | merged | FR-013, FR-014, FR-018 | agent | #66 | 2 |
 | FR-041 | validate_code tool and unknown-component rule | E | merged | FR-004, FR-016, FR-040 | agent | #67 | 2 |
 | FR-042 | unknown-prop and invalid-variant rules | E | merged | FR-004, FR-040 | agent | #68 | 3 |
@@ -57,7 +57,7 @@
 | FR-052 | Trade screen | F | merged | FR-048, FR-049 | agent | #85 | 3 |
 | FR-053 | Transactions screen | F | merged | FR-048, FR-049 | agent | #98 | 2 |
 | FR-054 | Dashboard screen | F | merged | FR-048, FR-049 | agent | #99 | 2 |
-| FR-055 | Visual and accessibility tests, first baselines and screen validation | F | todo | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | | 0 |
+| FR-055 | Visual and accessibility tests, first baselines and screen validation | F | merged | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | #128 | 1 |
 | FR-056 | stdio contract for all five tools | G | merged | FR-017, FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #92 | 2 |
 | FR-057 | Component and fixture examples validate clean | G | merged | FR-028, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | #129 | 2 |
 | FR-058 | Deterministic eval suite | G | merged | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | #130 | 2 |
@@ -65,7 +65,7 @@
 | FR-060 | LLM eval config, cases, prompts and scoring | G | merged | FR-001, FR-018 | agent | #109 | 2 |
 | FR-061 | LLM eval build loop | G | merged | FR-006, FR-018 | agent | #89 | 2 |
 | FR-062 | LLM eval judge and report | G | merged | FR-060, FR-061 | agent | #124 | 2 |
-| FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-071, FR-073 | human | | 0 |
+| FR-063 | First live LLM eval run and baseline | G | todo | FR-035, FR-036, FR-037, FR-038, FR-039, FR-071, FR-072, FR-073 | human | | 0 |
 | FR-064 | README and client setup docs | H | merged | FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #93 | 2 |
 | FR-065 | Builder routing score and report scripts | A | merged | FR-001 | agent | #49 | 2 |
 | FR-066 | Retro records completeness check | A | merged | FR-001 | agent | #53 | 2 |
@@ -74,6 +74,7 @@
 | FR-069 | Fix: nightly mutation report | A | merged | FR-002, FR-019 | human | #111 | 1 |
 | FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
 | FR-071 | LLM eval runner and CLI | G | merged | FR-062 | agent | #126 | 2 |
+| FR-072 | Fix: login success Alert stays next to field errors | D | todo | FR-035 | human | | 0 |
 | FR-073 | Fix: trade entry rejects a symbol with no quote | D | todo | FR-037 | human | | 0 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
@@ -83,10 +84,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Human Review Queue
 (Provisional tasks waiting on Justin. He comments /approve or /reject <reason> on the PR.)
 - FR-035 (#114): Pattern: login (`data/patterns/login.json`, status `draft`). Check the `exampleCode` and the a11y notes; the error Alert takes focus on every failed sign-in.
-- FR-036 (#115): Pattern: account overview (`data/patterns/account-overview.json`, status `draft`). Check the `exampleCode` and the a11y notes; the masked account number is named through `role="img"` plus `aria-label`.
 - FR-037 (#117): Pattern: trade entry (`data/patterns/trade-entry.json`, status `draft`). Check the `exampleCode` and the a11y notes; validation messages show on touched (blurred) fields, and the success Alert takes focus.
-- FR-038 (#118): Pattern: transaction history (`data/patterns/transaction-history.json`, status `draft`). Check the `exampleCode` and the a11y notes; the result count sits in an `aria-live="polite"` line above the table.
-- FR-039 (#119): Pattern: portfolio dashboard (`data/patterns/dashboard.json`, status `draft`). Check the `exampleCode` and the a11y notes; the CardHeader titles use the default Typography because the validator rejects `titleTypographyProps`, and the h1 is the AppBar title.
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
@@ -94,7 +92,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Open Questions
 (Questions the builder or planner could not resolve. Justin answers these.)
 
-- **OQ-23** (raised by the planner on FR-073, 2026-12-31): Justin's rejection of FR-037 names the `$0.00` estimated total as part of the problem, but specs/09 §2.3 only asks for "an estimated total line" and says nothing of what it shows while the form is invalid. Today the pattern shows `Estimated total: $0.00` for any invalid form. Options: (a) keep that (default; FR-073 then only blocks the review step); (b) show the line only when the form is valid; (c) show a placeholder such as an em dash while the form is invalid. (b) and (c) change what a user of the pattern sees, so they need a criterion in FR-073 or a later fix task. FR-073 does not wait on this answer.
+None.
 
 ## Answered Questions
 
@@ -134,6 +132,8 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
   **Answer (Justin, 2026-12-31):** (a), with OQ-22. A group keeps its routing when needs-human is on at most 1 task in 3 and its average rounds are within the limit (specs/11 §11.4, `scripts/routing-report.mjs`). The routing itself does not change.
 - **OQ-22** (raised by the orchestrator at the second routing checkpoint, 2026-12-31): `npm run routing:report` over 44 `routed` rows (43 with a round count) again gives `adjust` for both groups (specs/11 §11.4). Score 5 to 10 (Sonnet): 13 tasks, average 1.85 rounds (baseline 2.50), 4 needs-human (FR-065, FR-022, FR-069, FR-038). Score 1 to 4 (Haiku): 30 tasks, average 1.87 rounds (baseline 1.82), 4 needs-human (FR-042, FR-045, FR-024, FR-052). As at OQ-17, average rounds meet both thresholds, so each verdict comes only from the "no needs-human" condition; no Haiku task has needed a human since FR-052. The options are those of OQ-17: (a) loosen the needs-human condition in a `spec-change` PR; (b) move the score cut-off or more tasks to Sonnet; (c) no change. The orchestrator does not change routing itself.
   **Answer (Justin, 2026-12-31):** (a). A group keeps its routing when needs-human is on at most 1 task in 3 and its average rounds are within the limit (specs/11 §11.4, `scripts/routing-report.mjs`). The routing itself does not change.
+- **OQ-23** (raised by the planner on FR-073, 2026-12-31): Justin's rejection of FR-037 names the `$0.00` estimated total as part of the problem, but specs/09 §2.3 only asks for "an estimated total line" and says nothing of what it shows while the form is invalid. Today the pattern shows `Estimated total: $0.00` for any invalid form. Options: (a) keep that (default; FR-073 then only blocks the review step); (b) show the line only when the form is valid; (c) show a placeholder such as an em dash while the form is invalid. (b) and (c) change what a user of the pattern sees, so they need a criterion in FR-073 or a later fix task. FR-073 does not wait on this answer.
+  **Answer (Justin, 2027-01-02):** (c). The line reads `Estimated total: —` while the form is invalid, because `$0.00` looks like a real price and hiding the line makes the layout jump. specs/09 §2.3 says so, and FR-073-6 tests it. Note from the session that applied it: the example app's Trade screen stays as it is, because it already shows words (`not available`, `Market price at execution`) and never `$0.00` for an invalid form.
 
 ### From specs/12 §3 (Justin, 2026-12-12: keep every default)
 - **OQ-1** (specs/12 §3): The plan names the repo `design-system-mcp`; this folder is `ui-component-mcp`. Which name for the GitHub repo and the server? Default: `design-system-mcp`. (Planner note: the GitHub repository is already named `design-system-mcp`, and FR-001 and FR-016 use that name.)
@@ -238,9 +238,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-057 | #129 | haiku | 2 | 2 | no | routed |
 | FR-058 | #130 | haiku | 2 | 2 | no | routed |
 | FR-059 | #131 | haiku | 2 | 1 | no | routed |
+| FR-055 | #128 | haiku | 2 | 1 | yes | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-31 FR-055 (#128): `example-app/tests/visual.spec.ts` (AC-APP-2, AC-APP-3: five routes screen-ready with no console errors, six screenshots), `a11y.spec.ts` (AC-APP-4: axe, no serious or critical) and `tests/data/example-app.test.ts` (AC-APP-5: zero validate_code issues on every screen file).
+  The first six baselines came from the update-baselines workflow (run 52981176110); the shell's Tabs got `opacity: 1` to pass color-contrast.
+  Escalated once because the baseline workflow could not run (fixed in #135); approved in review round 1.
 
 - 2026-12-31 FR-059 (#131): `tests/data/patterns/ranking.test.ts` (AC-RP-7: D-01 to D-04 and D-09 with exact ids and scores; AC-RP-1 extended to every trigger in `data/`) and `tests/data/validate-performance.test.ts` (AC-VC-8).
   The AC-VC-8 snippet is the five pattern examples in one pass (about 25 KB), since five whole examples cannot be cut to 20 KB.
