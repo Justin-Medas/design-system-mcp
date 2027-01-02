@@ -198,14 +198,14 @@ const totalLine = (html: string) => /Estimated total: (?:<!-- -->)?([^<]*)/.exec
 describe("trade-entry unknown symbol (FR-073)", () => {
   it('FR-073-1 an unknown symbol shows "Enter a known symbol" on the touched Symbol field', () => {
     const html = render({ symbol: "ZZZZ", quantity: "10", touched: allTouched });
-    expect(html).toContain("Enter a known symbol");
+    expect(html).toMatch(/<p class="MuiFormHelperText-root Mui-error[^"]*"[^>]*>Enter a known symbol<\/p>/);
     expect(html).toContain('aria-invalid="true"');
     expect(html).not.toContain("For example AAPL");
   });
 
   it('FR-073-1 an empty symbol still shows "Enter a symbol"', () => {
     const html = render({ symbol: "", quantity: "10", touched: allTouched });
-    expect(html).toContain("Enter a symbol");
+    expect(html).toMatch(/<p class="MuiFormHelperText-root Mui-error[^"]*"[^>]*>Enter a symbol<\/p>/);
     expect(html).not.toContain("Enter a known symbol");
   });
 
