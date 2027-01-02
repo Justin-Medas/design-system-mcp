@@ -7,6 +7,7 @@ import { Pattern } from "../../../src/data/schemas.js";
 import { scorePatterns } from "../../../src/search/pattern-score.js";
 import { validate } from "../../../src/validate/index.js";
 import { checkExampleModule, muiNamedImports } from "../../helpers/example-checks.js";
+import { createHarness, findAll, textOf, type Node } from "../../helpers/render-example.js";
 import { typecheckFiles } from "../../helpers/tsc-sandbox.js";
 
 const raw: unknown = JSON.parse(readFileSync("data/patterns/login.json", "utf8"));
@@ -117,5 +118,84 @@ describe("login pattern", () => {
     expect(code).toContain("(previous) => previous + 1");
     expect(code).toContain("failedAttempts > 0 && (");
     expect(code).not.toContain("setFailed(");
+  });
+
+  const CREDS = {
+    valid: ["alex@example.com", "correct-horse"],
+    badEmail: ["nope", "correct-horse"],
+    noPassword: ["alex@example.com", ""],
+    both: ["nope", ""],
+    wrong: ["alex@example.com", "wrong-pass"],
+  } as const;
+  type Step = keyof typeof CREDS;
+
+  function session() {
+    const h = createHarness(pattern.exampleCode);
+    let tree = h.render();
+    const field = (label: string) => findAll(tree, (n) => n.type === "TextField" && n.props.label === label)[0] as Node;
+    const submit = (step: Step) => {
+      const [email, password] = CREDS[step];
+      (field("Email").props.onChange as (e: unknown) => void)({ target: { value: email } });
+      tree = h.render();
+      (field("Password").props.onChange as (e: unknown) => void)({ target: { value: password } });
+      tree = h.render();
+      const form = findAll(tree, (n) => n.type === "form")[0] as Node;
+      (form.props.onSubmit as (e: unknown) => void)({ preventDefault: () => undefined });
+      tree = h.render();
+      return tree;
+    };
+    return { submit, field };
+  }
+  const success = (tree: Node) =>
+    findAll(tree, (n) => n.type === "Alert" && n.props.severity === "success" && textOf(n) === "You are signed in.");
+  const errorAlerts = (tree: Node) => findAll(tree, (n) => n.type === "Alert" && n.props.role === "alert");
+
+  it("FR-072-1 a submit that does not sign in removes the success Alert", () => {
+    const s = session();
+    expect(success(s.submit("valid"))).toHaveLength(1);
+    expect(errorAlerts(s.submit("valid"))).toHaveLength(0);
+
+    for (const step of ["badEmail", "noPassword", "wrong"] as const) {
+      const s2 = session();
+      expect(success(s2.submit("valid"))).toHaveLength(1);
+      const tree = s2.submit(step);
+      expect(success(tree), step).toHaveLength(0);
+      if (step === "badEmail") {
+        expect(s2.field("Email").props.error).toBe(true);
+        expect(s2.field("Email").props.helperText).toBe("Enter a valid email address.");
+      } else if (step === "noPassword") {
+        expect(s2.field("Password").props.error).toBe(true);
+        expect(s2.field("Password").props.helperText).toBe("Enter your password.");
+      } else {
+        expect(errorAlerts(tree)).toHaveLength(1);
+      }
+    }
+  });
+
+  it("FR-072-2 the success Alert never shows with a field error", () => {
+    const steps = Object.keys(CREDS) as Step[];
+    let sequences = 0;
+    let successSeen = 0;
+    const run = (seq: Step[]) => {
+      const s = session();
+      for (const step of seq) {
+        const tree = s.submit(step);
+        const fields = findAll(tree, (n) => n.type === "TextField");
+        expect(fields).toHaveLength(2);
+        const hasFieldError = fields.some((f) => f.props.error === true || f.props.helperText !== "");
+        if (success(tree).length > 0) {
+          successSeen++;
+          expect(hasFieldError, seq.join(",")).toBe(false);
+        }
+      }
+      sequences++;
+    };
+    const walk = (seq: Step[]) => {
+      if (seq.length > 0) run(seq);
+      if (seq.length < 3) for (const st of steps) walk([...seq, st]);
+    };
+    walk([]);
+    expect(sequences).toBe(5 + 25 + 125);
+    expect(successSeen).toBeGreaterThan(0);
   });
 });
