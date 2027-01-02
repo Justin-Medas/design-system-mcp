@@ -1,3 +1,7 @@
+import { compileFunction } from "node:vm";
+import { createRequire } from "node:module";
+import ts from "typescript";
+import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import * as t from "@babel/types";
 import { parse } from "@babel/parser";
@@ -150,5 +154,87 @@ describe("trade-entry pattern", () => {
     expect(code).toContain("alertRef.current?.focus()");
 
     expect(code).toContain('new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })');
+  });
+});
+
+interface Case {
+  step?: number;
+  symbol?: string;
+  quantity?: string;
+  orderType?: string;
+  price?: string;
+  touched?: { symbol: boolean; quantity: boolean; price: boolean };
+}
+
+const nodeRequire = createRequire(import.meta.url);
+
+function render(c: Case): string {
+  const js = ts.transpileModule(pattern.exampleCode, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020 },
+  }).outputText;
+  const React = nodeRequire("react") as typeof import("react");
+  const values = [c.step, c.symbol, undefined, c.quantity, c.orderType, c.price, undefined, c.touched];
+  let i = 0;
+  const fakeReact = {
+    ...React,
+    useState: (init: unknown) => {
+      const v = values[i++];
+      return [v === undefined ? init : v, () => undefined];
+    },
+  };
+  const mod = { exports: {} as { default: () => React.ReactElement } };
+  const req = (id: string): unknown => (id === "react" ? fakeReact : nodeRequire(id));
+  const run = compileFunction(js, ["require", "module", "exports"]) as (...a: unknown[]) => void;
+  run(req, mod, mod.exports);
+  i = 0;
+  return renderToStaticMarkup(React.createElement(mod.exports.default));
+}
+
+const allTouched = { symbol: true, quantity: true, price: true };
+const buttonTag = (html: string, label: string) => new RegExp(`<button[^>]*>(?:(?!</button>).)*?${label}`, "s").exec(html)?.[0] ?? "";
+const reviewDisabled = (html: string) => /disabled/.test(buttonTag(html, "Review order"));
+const totalLine = (html: string) => /Estimated total: (?:<!-- -->)?([^<]*)/.exec(html)?.[1];
+
+describe("trade-entry unknown symbol (FR-073)", () => {
+  it('FR-073-1 an unknown symbol shows "Enter a known symbol" on the touched Symbol field', () => {
+    const html = render({ symbol: "ZZZZ", quantity: "10", touched: allTouched });
+    expect(html).toContain("Enter a known symbol");
+    expect(html).toContain('aria-invalid="true"');
+    expect(html).not.toContain("For example AAPL");
+  });
+
+  it('FR-073-1 an empty symbol still shows "Enter a symbol"', () => {
+    const html = render({ symbol: "", quantity: "10", touched: allTouched });
+    expect(html).toContain("Enter a symbol");
+    expect(html).not.toContain("Enter a known symbol");
+  });
+
+  it("FR-073-2 an unknown symbol keeps Review order disabled for Market, Limit and Stop", () => {
+    for (const orderType of ["market", "limit", "stop"]) {
+      const html = render({ symbol: "ZZZZ", quantity: "10", orderType, price: "100" });
+      expect(reviewDisabled(html)).toBe(true);
+      expect(html).not.toContain("Place order");
+    }
+    const known = render({ symbol: "AAPL", quantity: "10", orderType: "limit", price: "100" });
+    expect(reviewDisabled(known)).toBe(false);
+  });
+
+  it("FR-073-3 exampleCode has no fallback price for a symbol without a quote", () => {
+    expect(pattern.exampleCode).not.toMatch(/\?\?\s*0|\|\|\s*0/);
+    expect(reviewDisabled(render({ symbol: "ZZZZ", quantity: "10" }))).toBe(true);
+  });
+
+  it("FR-073-4 a quoted symbol enables Review order and shows the estimated total", () => {
+    const html = render({ symbol: "AAPL", quantity: "10" });
+    expect(reviewDisabled(html)).toBe(false);
+    expect(totalLine(html)).toBe("$1,895.00");
+  });
+
+  it("FR-073-6 an invalid form shows a dash instead of an estimated total", () => {
+    for (const c of [{}, { symbol: "ZZZZ", quantity: "10" }, { symbol: "AAPL", quantity: "" }]) {
+      const html = render(c);
+      expect(totalLine(html)).toBe("—");
+      expect(html).not.toContain("$0.00");
+    }
   });
 });
