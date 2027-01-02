@@ -75,7 +75,7 @@
 | FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
 | FR-071 | LLM eval runner and CLI | G | merged | FR-062 | agent | #126 | 2 |
 | FR-072 | Fix: login success Alert stays next to field errors | D | provisional | FR-035 | human | #143 | 1 |
-| FR-073 | Fix: trade entry rejects a symbol with no quote | D | todo | FR-037 | human | | 0 |
+| FR-073 | Fix: trade entry rejects a symbol with no quote | D | provisional | FR-037 | human | #144 | 2 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
 A dependency is satisfied by merged or provisional.
@@ -86,6 +86,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 - FR-035 (#114): Pattern: login (`data/patterns/login.json`, status `draft`). Check the `exampleCode` and the a11y notes; the error Alert takes focus on every failed sign-in.
 - FR-037 (#117): Pattern: trade entry (`data/patterns/trade-entry.json`, status `draft`). Check the `exampleCode` and the a11y notes; validation messages show on touched (blurred) fields, and the success Alert takes focus.
 - FR-072 (#143): Fix for FR-035's rejection: `handleSubmit` in the `login` `exampleCode` now calls `setSignedIn(false)` on the validation-error return, so "You are signed in." never shows next to a field error. Check the fix and the new test harness `tests/helpers/render-example.ts`.
+- FR-073 (#144): Fix for FR-037's rejection: in the `trade-entry` `exampleCode` a symbol with no mock quote gives "Enter a known symbol" on the Symbol field, so Review order stays disabled, and the estimated total reads `Estimated total: —` while the form is invalid (OQ-23). Check the fix and the render tests.
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
@@ -241,9 +242,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-059 | #131 | haiku | 2 | 1 | no | routed |
 | FR-055 | #128 | haiku | 2 | 1 | yes | routed |
 | FR-072 | #143 | sonnet | 5 | 1 | no | routed |
+| FR-073 | #144 | sonnet | 5 | 2 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2027-01-02 FR-073 (#144): the `trade-entry` pattern treats a symbol with no mock quote as an error ("Enter a known symbol"), drops the `?? 0` price fallback and keeps Review order disabled.
+  While the form is invalid the estimated total reads `Estimated total: —` (OQ-23 (c)); `tests/data/patterns/trade-entry.test.ts` renders `exampleCode` for FR-073-1 to FR-073-6.
+  Round 1 asked for exact helperText assertions and a full Break checks table; approved in round 2. Provisional until Justin reviews it (fixes FR-037's rejection).
 
 - 2027-01-02 FR-072 (#143): the `login` pattern's `handleSubmit` clears `signedIn` on the validation-error early return, so the success Alert never shows next to a field error.
   `tests/data/patterns/login.test.ts` adds FR-072-1 and FR-072-2 (every sequence of up to three submits), run through the new test-only harness `tests/helpers/render-example.ts`.

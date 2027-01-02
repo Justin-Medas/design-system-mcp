@@ -85,6 +85,7 @@ Columns:
 | FR-059 | #131 | haiku | opus | 1 | 2 | no | 18 | 120 | 214 | 52952301928 | not measured |
 | FR-055 | #128 | haiku | opus | 1 | 1 | yes | 583 | 200 | 102 | 52995163664 | not measured |
 | FR-072 | #143 | sonnet | opus | 1 | 0 | no | 12 | 145 | 142 | 53307038521 | not measured |
+| FR-073 | #144 | sonnet | opus | 2 | 0 | no | 15 | 110 | 88 | 53307038521 | not measured |
 
 ## Rework notes
 
@@ -394,3 +395,8 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 ### FR-055 (#128): 0 findings, 1 failed CI run
 - The `visual` job failed because the six baselines did not exist yet, and the update-baselines workflow could not write them (`sh` in the Playwright container, no `gh`). Escalated as `needs-human`; Justin's local session fixed the workflow (#135), wrote the baselines and re-ran CI. `[other]`
 - Reviewer note, not a finding: in the light theme the selected tab is no longer visually distinct (the Tabs indicator is primary on a primary AppBar). A later task could set `indicatorColor="secondary"`.
+
+### FR-073 (#144): 3 findings in 1 REQUEST_CHANGES review(s)
+- tests/data/patterns/trade-entry.test.ts:70: FR-073-1 says the Symbol `helperText` "is exactly `Enter a known symbol`". The test used `toContain`, so `Enter a known symbol.` still passed. `[tests-that-bite]`
+- tests/data/patterns/trade-entry.test.ts:77: FR-073-1 says "An empty symbol still gives `Enter a symbol`"; changing it to `Enter a symbol first` still passed (specs/02 §4). `[tests-that-bite]`
+- PR body, Break checks table: no rows for FR-073-2, FR-073-4 or the two FR-073-1 messages, and the FR-073-3 row said "no" (specs/02 §4). `[pr-body]`
