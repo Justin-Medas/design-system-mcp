@@ -38,10 +38,10 @@
 | FR-033 | Pattern scoring and ranking | D | merged | FR-004, FR-014, FR-018 | agent | #31 | 2 |
 | FR-034 | recommend_pattern tool | D | merged | FR-016, FR-033 | agent | #34 | 2 |
 | FR-035 | Pattern: login | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #114 | 2 |
-| FR-036 | Pattern: account overview | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #115 | 2 |
+| FR-036 | Pattern: account overview | D | merged | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #115 | 2 |
 | FR-037 | Pattern: trade entry | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #117 | 2 |
-| FR-038 | Pattern: transaction history | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #118 | 3 |
-| FR-039 | Pattern: portfolio dashboard | D | provisional | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #119 | 2 |
+| FR-038 | Pattern: transaction history | D | merged | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #118 | 3 |
+| FR-039 | Pattern: portfolio dashboard | D | merged | FR-028, FR-033, FR-041, FR-042, FR-043, FR-044, FR-045 | human | #119 | 2 |
 | FR-040 | Validator pipeline and bindings | E | merged | FR-013, FR-014, FR-018 | agent | #66 | 2 |
 | FR-041 | validate_code tool and unknown-component rule | E | merged | FR-004, FR-016, FR-040 | agent | #67 | 2 |
 | FR-042 | unknown-prop and invalid-variant rules | E | merged | FR-004, FR-040 | agent | #68 | 3 |
@@ -57,7 +57,7 @@
 | FR-052 | Trade screen | F | merged | FR-048, FR-049 | agent | #85 | 3 |
 | FR-053 | Transactions screen | F | merged | FR-048, FR-049 | agent | #98 | 2 |
 | FR-054 | Dashboard screen | F | merged | FR-048, FR-049 | agent | #99 | 2 |
-| FR-055 | Visual and accessibility tests, first baselines and screen validation | F | todo | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | | 0 |
+| FR-055 | Visual and accessibility tests, first baselines and screen validation | F | merged | FR-018, FR-019, FR-028, FR-041, FR-042, FR-043, FR-044, FR-045, FR-050, FR-051, FR-052, FR-053, FR-054 | agent | #128 | 1 |
 | FR-056 | stdio contract for all five tools | G | merged | FR-017, FR-030, FR-031, FR-032, FR-034, FR-041 | agent | #92 | 2 |
 | FR-057 | Component and fixture examples validate clean | G | merged | FR-028, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | #129 | 2 |
 | FR-058 | Deterministic eval suite | G | merged | FR-030, FR-031, FR-032, FR-034, FR-035, FR-036, FR-037, FR-038, FR-039, FR-041, FR-042, FR-043, FR-044, FR-045 | agent | #130 | 2 |
@@ -83,10 +83,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 ## Human Review Queue
 (Provisional tasks waiting on Justin. He comments /approve or /reject <reason> on the PR.)
 - FR-035 (#114): Pattern: login (`data/patterns/login.json`, status `draft`). Check the `exampleCode` and the a11y notes; the error Alert takes focus on every failed sign-in.
-- FR-036 (#115): Pattern: account overview (`data/patterns/account-overview.json`, status `draft`). Check the `exampleCode` and the a11y notes; the masked account number is named through `role="img"` plus `aria-label`.
 - FR-037 (#117): Pattern: trade entry (`data/patterns/trade-entry.json`, status `draft`). Check the `exampleCode` and the a11y notes; validation messages show on touched (blurred) fields, and the success Alert takes focus.
-- FR-038 (#118): Pattern: transaction history (`data/patterns/transaction-history.json`, status `draft`). Check the `exampleCode` and the a11y notes; the result count sits in an `aria-live="polite"` line above the table.
-- FR-039 (#119): Pattern: portfolio dashboard (`data/patterns/dashboard.json`, status `draft`). Check the `exampleCode` and the a11y notes; the CardHeader titles use the default Typography because the validator rejects `titleTypographyProps`, and the h1 is the AppBar title.
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
@@ -238,9 +235,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-057 | #129 | haiku | 2 | 2 | no | routed |
 | FR-058 | #130 | haiku | 2 | 2 | no | routed |
 | FR-059 | #131 | haiku | 2 | 1 | no | routed |
+| FR-055 | #128 | haiku | 2 | 1 | yes | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2026-12-31 FR-055 (#128): `example-app/tests/visual.spec.ts` (AC-APP-2, AC-APP-3: five routes screen-ready with no console errors, six screenshots), `a11y.spec.ts` (AC-APP-4: axe, no serious or critical) and `tests/data/example-app.test.ts` (AC-APP-5: zero validate_code issues on every screen file).
+  The first six baselines came from the update-baselines workflow (run 52981176110); the shell's Tabs got `opacity: 1` to pass color-contrast.
+  Escalated once because the baseline workflow could not run (fixed in #135); approved in review round 1.
 
 - 2026-12-31 FR-059 (#131): `tests/data/patterns/ranking.test.ts` (AC-RP-7: D-01 to D-04 and D-09 with exact ids and scores; AC-RP-1 extended to every trigger in `data/`) and `tests/data/validate-performance.test.ts` (AC-VC-8).
   The AC-VC-8 snippet is the five pattern examples in one pass (about 25 KB), since five whole examples cannot be cut to 20 KB.

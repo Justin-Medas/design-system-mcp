@@ -55,7 +55,9 @@ describe("dashboard pattern", () => {
     expect(pattern.id).toBe("dashboard");
     expect(pattern.name).toBe("Portfolio dashboard");
     expect(pattern.summary).toBe("A dashboard with portfolio value, day change and gain summary cards, a holdings table and an allocation breakdown.");
-    expect(pattern.status).toBe("draft");
+    expect(pattern.status).toBe("approved");
+    expect(pattern.reviewedBy).toBe("Justin");
+    expect(pattern.reviewedAt).toBe("2026-12-31");
     for (const trigger of TRIGGERS) expect(pattern.triggers).toContain(trigger);
     for (const keyword of KEYWORDS) expect(pattern.keywords).toContain(keyword);
   });

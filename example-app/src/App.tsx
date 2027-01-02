@@ -53,7 +53,7 @@ export function App() {
               </Typography>
               <Tabs value={route} textColor="inherit">
                 {TABS.map((tab) => (
-                  <Tab key={tab.route} label={tab.label} value={tab.route} href={`#/${tab.route}`} component="a" />
+                  <Tab key={tab.route} label={tab.label} value={tab.route} href={`#/${tab.route}`} component="a" sx={{ opacity: 1 }} />
                 ))}
               </Tabs>
             </Toolbar>

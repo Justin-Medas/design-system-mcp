@@ -83,6 +83,7 @@ Columns:
 | FR-057 | #129 | haiku | opus | 2 | 0 | no | 12 | 60 | 28 | 52952301928 | not measured |
 | FR-058 | #130 | haiku | opus | 2 | 0 | no | 9 | 220 | 297 | 52952301928 | not measured |
 | FR-059 | #131 | haiku | opus | 1 | 2 | no | 18 | 120 | 214 | 52952301928 | not measured |
+| FR-055 | #128 | haiku | opus | 1 | 1 | yes | 583 | 200 | 102 | 52995163664 | not measured |
 
 ## Rework notes
 
@@ -388,3 +389,7 @@ What the reviewer asked to change, one line per finding, copied from the PR comm
 ### FR-059 (#131): 0 findings, 2 failed CI runs
 - The `quality` job failed once on two 5000 ms timeouts in tests the PR did not touch (`tests/unit/evals/builder.test.ts` AC-EVAL-2 comment-only export default, `tests/unit/evals/run.test.ts` FR-062-1 record-baseline). An empty commit re-ran CI, which passed with no code change. `[ci-flake]`
 - The `node-24` job then failed once on the same FR-062-1 record-baseline timeout; another run passed with no code change. `[ci-flake]`
+
+### FR-055 (#128): 0 findings, 1 failed CI run
+- The `visual` job failed because the six baselines did not exist yet, and the update-baselines workflow could not write them (`sh` in the Playwright container, no `gh`). Escalated as `needs-human`; Justin's local session fixed the workflow (#135), wrote the baselines and re-ran CI. `[other]`
+- Reviewer note, not a finding: in the light theme the selected tab is no longer visually distinct (the Tabs indicator is primary on a primary AppBar). A later task could set `indicatorColor="secondary"`.
