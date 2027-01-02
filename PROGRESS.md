@@ -74,7 +74,7 @@
 | FR-069 | Fix: nightly mutation report | A | merged | FR-002, FR-019 | human | #111 | 1 |
 | FR-070 | Fix: mutation gate fails on the code fixture positions | A | merged | FR-002 | agent | #110 | 1 |
 | FR-071 | LLM eval runner and CLI | G | merged | FR-062 | agent | #126 | 2 |
-| FR-072 | Fix: login success Alert stays next to field errors | D | todo | FR-035 | human | | 0 |
+| FR-072 | Fix: login success Alert stays next to field errors | D | provisional | FR-035 | human | #143 | 1 |
 | FR-073 | Fix: trade entry rejects a symbol with no quote | D | todo | FR-037 | human | | 0 |
 
 Status values: todo, in-progress, in-review, provisional, merged, blocked.
@@ -85,6 +85,7 @@ In-flight status (in-progress, in-review, blocked) is read from open PRs and lab
 (Provisional tasks waiting on Justin. He comments /approve or /reject <reason> on the PR.)
 - FR-035 (#114): Pattern: login (`data/patterns/login.json`, status `draft`). Check the `exampleCode` and the a11y notes; the error Alert takes focus on every failed sign-in.
 - FR-037 (#117): Pattern: trade entry (`data/patterns/trade-entry.json`, status `draft`). Check the `exampleCode` and the a11y notes; validation messages show on touched (blurred) fields, and the success Alert takes focus.
+- FR-072 (#143): Fix for FR-035's rejection: `handleSubmit` in the `login` `exampleCode` now calls `setSignedIn(false)` on the validation-error return, so "You are signed in." never shows next to a field error. Check the fix and the new test harness `tests/helpers/render-example.ts`.
 
 ## Blocked
 (Task, reason, and the tasks it holds up.)
@@ -239,9 +240,14 @@ Also: SDK 1.32.2 answers non-object `arguments` with JSON-RPC error -32603 befor
 | FR-058 | #130 | haiku | 2 | 2 | no | routed |
 | FR-059 | #131 | haiku | 2 | 1 | no | routed |
 | FR-055 | #128 | haiku | 2 | 1 | yes | routed |
+| FR-072 | #143 | sonnet | 5 | 1 | no | routed |
 
 ## Log
 (One entry per completed task: date, ID, 3-line summary.)
+
+- 2027-01-02 FR-072 (#143): the `login` pattern's `handleSubmit` clears `signedIn` on the validation-error early return, so the success Alert never shows next to a field error.
+  `tests/data/patterns/login.test.ts` adds FR-072-1 and FR-072-2 (every sequence of up to three submits), run through the new test-only harness `tests/helpers/render-example.ts`.
+  Approved in review round 1; provisional until Justin reviews it (fixes FR-035's rejection).
 
 - 2026-12-31 FR-055 (#128): `example-app/tests/visual.spec.ts` (AC-APP-2, AC-APP-3: five routes screen-ready with no console errors, six screenshots), `a11y.spec.ts` (AC-APP-4: axe, no serious or critical) and `tests/data/example-app.test.ts` (AC-APP-5: zero validate_code issues on every screen file).
   The first six baselines came from the update-baselines workflow (run 52981176110); the shell's Tabs got `opacity: 1` to pass color-contrast.
